@@ -232,6 +232,7 @@ class FAIRCheck:
             use_headless_browser=use_headless_browser,
         )
         self.repo_helper = None
+        RequestHelper.route_log_db.clear()  # reset route log
         RequestHelper.reset_cache()
 
     @classmethod
@@ -750,4 +751,114 @@ class FAIRCheck:
                 repoharvester.allowed_harvesting_methods = ["json_in_html", "rdfa", "signposting", "typed_links"]
                 await repoharvester.retrieve_metadata_embedded()
                 await repoharvester.retrieve_metadata_external()
+                # TODO: make something useful with the repo info
                 # print(repoharvester.metadata_merged)
+
+    async def assess(self):
+        # the main method which actually performs all metric assessments and returns the FAIR assessment result
+        results = []
+        core_metadata_result = await self.check_minimal_metatadata()
+        access_level_result = await self.check_data_access_level()
+        license_result = await self.check_license()
+        license_file_result = await self.check_license_file()
+        related_resources_result = await self.check_relatedresources()
+        # print('F-UJI checks: searchable')
+        check_searchable_result = await self.check_searchable()
+        # print('F-UJI checks: data content')
+        self.harvest_all_data()
+        uid_result, pid_result = await self.check_unique_persistent_metadata_identifier()
+        content_identifier_included_result = await self.check_data_identifier_included_in_metadata()
+        retrievable_result = await self.check_metadata_data_retrievable()
+        data_identifier_included_result = await self.check_data_content_metadata()
+        metadata_identifier_included_result = await self.check_metadata_identifier_included_in_metadata()
+        data_file_format_result = await self.check_data_file_format()
+        upid_software_result = await self.check_unique_persistent_software_identifier()
+        software_component_result = await self.check_software_component_identifier()
+        version_identifier_result = await self.check_version_identifier()
+        development_metadata_result = await self.check_development_metadata()
+        open_api_result = await self.check_open_api()
+        requirements_result = await self.check_requirements()
+        test_cases_result = await self.check_test_cases()
+        community_standards_result = await self.check_community_metadatastandards()
+        data_provenance_result = await self.check_data_provenance()
+        code_provenance_result = await self.check_code_provenance()
+        formal_metadata_result = await self.check_formal_metadata()
+        semantic_vocab_result = await self.check_semantic_vocabulary()
+        metadata_preserved_result = await self.check_metadata_preservation()
+        standard_protocol_data_result = await self.check_standardised_protocol_data()
+        standard_protocol_metadata_result = await self.check_standardised_protocol_metadata()
+        standard_protocol_auth_result = await self.check_standardised_protocol_authentication()
+
+        ########## result output preparation ###########
+
+        if uid_result:
+            results.append(uid_result)
+        if pid_result:
+            results.append(pid_result)
+        if retrievable_result:
+            results.append(retrievable_result)
+        if upid_software_result:
+            results.append(upid_software_result)
+        if software_component_result:
+            results.append(software_component_result)
+        if version_identifier_result:
+            results.append(version_identifier_result)
+        if development_metadata_result:
+            results.append(development_metadata_result)
+        if open_api_result:
+            results.append(open_api_result)
+        if requirements_result:
+            results.append(requirements_result)
+        if test_cases_result:
+            results.append(test_cases_result)
+        if core_metadata_result:
+            results.append(core_metadata_result)
+        if content_identifier_included_result:
+            results.append(content_identifier_included_result)
+        if check_searchable_result:
+            results.append(check_searchable_result)
+        if formal_metadata_result:
+            results.append(formal_metadata_result)
+        if semantic_vocab_result:
+            results.append(semantic_vocab_result)
+        if related_resources_result:
+            results.append(related_resources_result)
+        if data_identifier_included_result:
+            results.append(data_identifier_included_result)
+        if metadata_identifier_included_result:
+            results.append(metadata_identifier_included_result)
+        if license_result:
+            results.append(license_result)
+        if license_file_result:
+            results.append(license_file_result)
+        if access_level_result:
+            results.append(access_level_result)
+        if data_provenance_result:
+            results.append(data_provenance_result)
+        if code_provenance_result:
+            results.append(code_provenance_result)
+        if community_standards_result:
+            results.append(community_standards_result)
+        if data_file_format_result:
+            results.append(data_file_format_result)
+        if standard_protocol_data_result:
+            results.append(standard_protocol_data_result)
+        if standard_protocol_metadata_result:
+            results.append(standard_protocol_metadata_result)
+        if standard_protocol_auth_result:
+            results.append(standard_protocol_auth_result)
+        if metadata_preserved_result:
+            results.append(metadata_preserved_result)
+        return results
+
+    def enable_remote_logging(self, allow_remote_logging):
+        remote_log_host, remote_log_path = Preprocessor.remote_log_host, Preprocessor.remote_log_path
+        # print(remote_log_host, remote_log_path)
+        if remote_log_host and remote_log_path and allow_remote_logging:
+            print("Remote logging enabled...")
+            if self.weblogger:
+                self.logger.addHandler(self.weblogger)
+        else:
+            print("Remote logging disabled...")
+            if self.weblogger:
+                self.logger.removeHandler(self.weblogger)
