@@ -10,6 +10,7 @@ import re
 import ssl
 import traceback
 import urllib
+from datetime import datetime
 from enum import Enum
 from http.client import IncompleteRead
 
@@ -95,6 +96,7 @@ class ResponseData:
 
 
 class RequestHelper:
+    route_log_db = []
     checked_content = {}
 
     rdf_type_dict = {
@@ -108,7 +110,7 @@ class RequestHelper:
         "trix": "text/xml",
     }
 
-    def __init__(self, url, logInst: object = None):
+    def __init__(self, url, logInst: object = None, origin=None):
         self.user_agent = "F-UJI/4.0 (+https://github.com/pangaea-data-publisher/fuji)"
         self.browser_like_user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; F-UJI)"
         self.logger = logInst if logInst else Preprocessor.logger
@@ -122,6 +124,12 @@ class RequestHelper:
         self.checked_content_hash = None
         self.authtoken = None
         self.tokentype = None
+        self.route_log = {
+            "request_url": self.request_url,
+            "datetime_start": datetime.now(),
+            "antibot": False,
+            "origin": origin,
+        }
         # print('REQUEST HELPER CACHE: ', len(self.checked_content))
 
     @classmethod
@@ -189,8 +197,8 @@ class RequestHelper:
             )
 
         self.response.headers = response.headers
-        self.response.redirect_url = response.url
-        self.response.content_type = self.response.headers.get("Content-Type")
+        self.response.redirect_url = self.route_log["redirect_url"] = response.url
+        self.response.content_type = self.route_log["content_type"] = self.response.headers.get("Content-Type")
 
         self.response.content_length = response.headers.get("Content-Length")
         self.response.content_size = 0
@@ -220,7 +228,8 @@ class RequestHelper:
                 except Exception as e:
                     print("Error: " + str(e))
 
-            self.response.content_type = self._detect_mime_type()
+            self.response.content_type = self.route_log["content_type"] = self._detect_mime_type()
+
             self.response.parse_format, self.response.parsed_content = self._set_format_and_parsed_content()
 
     def _request_content_sync(self, metric_id="", ignore_html=True, check_antibot=False):
@@ -376,6 +385,8 @@ class RequestHelper:
             # check if anti-robot software is in place
             if check_antibot:
                 self._check_antibot(metric_id)
+
+            self.route_log_db.append(self.route_log)
 
     async def render_page(self, metric_id=""):
         # print("################ JS rendering starting ################", metric_id)
