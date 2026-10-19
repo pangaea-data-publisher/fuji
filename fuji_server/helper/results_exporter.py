@@ -16,6 +16,7 @@ EVAL = Namespace("http://purl.org/net/EvaluationResult#")
 EARL = Namespace("http://www.w3.org/ns/earl#")
 OA = Namespace("http://www.w3.org/ns/oa#")
 SDMXATT = Namespace("http://purl.org/linked-data/sdmx/2009/attribute#")
+FTR = Namespace("https://w3id.org/ftr#")
 
 
 class FAIRResultsMapper:
@@ -43,6 +44,7 @@ class FAIRResultsMapper:
         self.g.bind("oa", OA)
         self.g.bind("prov", PROV)
         self.g.bind("sdmxatt", SDMXATT)
+        self.g.bind("ftr", FTR)
         if isinstance(result, fuji_server.models.fair_results.FAIRResults):
             self.result = result
             self.result_uri = URIRef("urn:uuid:" + self.result.test_id)
