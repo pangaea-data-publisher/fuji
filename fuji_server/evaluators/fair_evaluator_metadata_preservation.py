@@ -51,7 +51,7 @@ class FAIREvaluatorMetadataPreserved(FAIREvaluator):
                     test_status = True
                     self.score.earned += test_score
                     self.outputs.append(MetadataPreservedOutput(metadata_preservation_method="datacite"))
-                    self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                    self.setMetricTestResults(test_id, test_score, "pass")
                     self.maturity = self.getTestConfigMaturity(test_id)
                     self.logger.log(
                         self.fuji.LOG_SUCCESS,

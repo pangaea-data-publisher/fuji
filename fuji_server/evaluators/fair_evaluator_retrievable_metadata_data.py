@@ -49,7 +49,7 @@ class FAIREvaluatorMetadataDataRetrievable(FAIREvaluator):
                     self.fuji.LOG_SUCCESS,
                     self.metric_identifier + " : Found retrievable metadata using the given identifier",
                 )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 # self.output.guid = self.fuji.id
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
                 self.score.earned += test_score
@@ -88,7 +88,7 @@ class FAIREvaluatorMetadataDataRetrievable(FAIREvaluator):
                     self.fuji.LOG_SUCCESS,
                     self.metric_identifier + " : Found retrievable data using the given identifier",
                 )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 # self.output.guid = self.fuji.id
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
                 self.score.earned += test_score

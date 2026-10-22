@@ -152,7 +152,7 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                     preferance_reason = []
                     subject_area = []
                     if mimetype in self.fuji.SCIENCE_FILE_FORMATS:
-                        self.setEvaluationCriteriumScore("FsF-R1.3-02D-1c", 0, "pass")
+                        self.setMetricTestResults("FsF-R1.3-02D-1c", 0, "pass")
                         if self.maturity < self.getTestConfigMaturity("FsF-R1.3-02D-1c"):
                             self.maturity = self.getTestConfigMaturity("FsF-R1.3-02D-1c")
                         if self.fuji.SCIENCE_FILE_FORMATS.get(mimetype) == "Generic":
@@ -165,7 +165,7 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
 
                     # check if long term format
                     if mimetype in self.fuji.LONG_TERM_FILE_FORMATS:
-                        self.setEvaluationCriteriumScore("FsF-R1.3-02D-1b", 0, "pass")
+                        self.setMetricTestResults("FsF-R1.3-02D-1b", 0, "pass")
                         if self.maturity < self.getTestConfigMaturity("FsF-R1.3-02D-1b"):
                             self.maturity = self.getTestConfigMaturity("FsF-R1.3-02D-1b")
                         preferance_reason.append("long term format")
@@ -173,7 +173,7 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                         test_status = data_file_output.is_preferred_format = True
                     # check if open format
                     if mimetype in self.fuji.OPEN_FILE_FORMATS:
-                        self.setEvaluationCriteriumScore("FsF-R1.3-02D-1a", 0, "pass")
+                        self.setMetricTestResults("FsF-R1.3-02D-1a", 0, "pass")
                         if self.maturity < self.getTestConfigMaturity("FsF-R1.3-02D-1a"):
                             self.maturity = self.getTestConfigMaturity("FsF-R1.3-02D-1a")
                         preferance_reason.append("open format")
@@ -182,9 +182,9 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                     # generic text/xml/json file check
 
                     if "html" not in mimetype and re.search(text_format_regex, mimetype):
-                        self.setEvaluationCriteriumScore("FsF-R1.3-02D-1a", 0, "pass")
-                        self.setEvaluationCriteriumScore("FsF-R1.3-02D-1b", 0, "pass")
-                        self.setEvaluationCriteriumScore("FsF-R1.3-02D-1c", 0, "fail")
+                        self.setMetricTestResults("FsF-R1.3-02D-1a", 0, "pass")
+                        self.setMetricTestResults("FsF-R1.3-02D-1b", 0, "pass")
+                        self.setMetricTestResults("FsF-R1.3-02D-1c", 0, "fail")
                         self.maturity = self.getTestConfigMaturity("FsF-R1.3-02D-1b")
                         preferance_reason.extend(["long term format", "open format", "generic science format"])
                         subject_area.append("General")
@@ -208,7 +208,7 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                     self.data_file_list.append(data_file_output)
         if test_status:
             self.score.earned = test_score
-            self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+            self.setMetricTestResults(test_id, test_score, "pass")
         return test_status
 
     def testFormatDocumented(self):

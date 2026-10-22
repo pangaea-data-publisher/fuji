@@ -70,10 +70,10 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
             test_score = self.getTestConfigScore(self.metric_identifier + "-1")
             if self.fuji.namespace_uri or self.fuji.linked_namespace_uri:
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-1")
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.score.earned += test_status
                 test_status = True
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
             else:
                 self.logger.warning(
                     f"{self.metric_identifier} : NO namespaces of semantic vocabularies found in the metadata"
@@ -119,7 +119,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
                 test_status = True
                 self.score.earned += test_score
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-2")
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.logger.log(
                     self.fuji.LOG_SUCCESS,
                     f"{self.metric_identifier} : Namespace matches found -: {self.knownnamespaceuris}",

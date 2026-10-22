@@ -70,7 +70,7 @@ class FAIREvaluatorStandardisedProtocolData(FAIREvaluator):
                                 output_inner.target = "data"
                                 self.data_output.append(output_inner)
                                 # self.data_output = {data_url_scheme: self.fuji.STANDARD_PROTOCOLS.get(data_url_scheme)}
-                                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                                self.setMetricTestResults(test_id, test_score, "pass")
                                 self.maturity = self.getTestConfigMaturity(test_id)
                                 test_status = True
                                 self.score.earned = test_score

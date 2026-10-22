@@ -68,7 +68,7 @@ class FAIREvaluatorPersistentIdentifierMetadataData(FAIREvaluator):
                             + " : PID syntax is OK but the PID seems to resolve to a different entity, will not use this PID for content negotiation"
                         )
             if remaining_pid_dict:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.score.earned = test_score
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
                 test_status = True
@@ -104,7 +104,7 @@ class FAIREvaluatorPersistentIdentifierMetadataData(FAIREvaluator):
                                     + str(pid_info.get("status_list")[0])
                                 )
             if test_status:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
                 if test_score:
                     if self.score.earned + test_score <= self.score.total:
@@ -133,7 +133,7 @@ class FAIREvaluatorPersistentIdentifierMetadataData(FAIREvaluator):
                         + str(pid),
                     )
                     test_status = True
-                    self.setEvaluationCriteriumScore(self.metric_identifier + "-3", test_score, "pass")
+                    self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                     self.maturity = self.metric_tests.get(self.metric_identifier + "-3").metric_test_maturity_config
                     if test_score:
                         if self.score.earned + test_score <= self.score.total:
@@ -170,7 +170,7 @@ class FAIREvaluatorPersistentIdentifierMetadataData(FAIREvaluator):
                                 )
 
             if test_status:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-5", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-5", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-5").metric_test_maturity_config
                 if test_score:
                     if self.score.earned + test_score <= self.score.total:
@@ -195,7 +195,7 @@ class FAIREvaluatorPersistentIdentifierMetadataData(FAIREvaluator):
                 if pid_info.get("is_persistent"):
                     test_status = True
             if test_status:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-4", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-4", test_score, "pass")
                 if test_score:
                     if self.score.earned + test_score <= self.score.total:
                         self.score.earned += test_score

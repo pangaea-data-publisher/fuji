@@ -754,9 +754,11 @@ class FAIRCheck:
                 # TODO: make something useful with the repo info
                 # print(repoharvester.metadata_merged)
 
-    async def assess(self):
+    async def assess(self, metric_id=None):
         # the main method which actually performs all metric assessments and returns the FAIR assessment result
         results = []
+        if metric_id in self.METRICS:
+            self.METRICS = {metric_id: self.METRICS.get(metric_id)}
         core_metadata_result = await self.check_minimal_metatadata()
         access_level_result = await self.check_data_access_level()
         license_result = await self.check_license()

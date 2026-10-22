@@ -82,7 +82,7 @@ class FAIREvaluatorSearchable(FAIREvaluator):
                 if self.fuji.sparql_endpoint:
                     standards_supported.append("SPARQL")
                 if standards_supported:
-                    self.setEvaluationCriteriumScore(self.metric_identifier + "-3", test_score, "pass")
+                    self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                     self.set_maturity(self.getTestConfigMaturity(self.metric_identifier + "-3"))
                     self.score.earned += test_score
                     # standards_supported.append(self.fuji.self.metadata_service_type)
@@ -161,7 +161,7 @@ class FAIREvaluatorSearchable(FAIREvaluator):
             search_engine_support_match = list(set(search_engine_support_match))
             # Check search mechanisms based on sources of metadata extracted.
             if search_engine_support_match:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.set_maturity(self.getTestConfigMaturity(self.metric_identifier + "-1"))
                 self.score.earned += test_score
                 test_status = True
@@ -227,7 +227,7 @@ class FAIREvaluatorSearchable(FAIREvaluator):
                     + " : No resolvable PID or responding landing page found, therefore skipping data catalogue coverage tests"
                 )
             if registries_supported:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.set_maturity(self.getTestConfigMaturity(self.metric_identifier + "-2"))
                 self.score.earned += test_score
                 self.search_mechanisms.append(

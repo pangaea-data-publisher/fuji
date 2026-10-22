@@ -96,7 +96,7 @@ class FAIREvaluatorDataAccessLevel(FAIREvaluator):
                     + " : Found access rights information in dedicated metadata element -: "
                     + str(access_rights)
                 )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.score.earned = test_score
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
             else:
@@ -119,7 +119,7 @@ class FAIREvaluatorDataAccessLevel(FAIREvaluator):
                             self.maturity = self.metric_tests.get(
                                 self.metric_identifier + "-3"
                             ).metric_test_maturity_config
-                            self.setEvaluationCriteriumScore(self.metric_identifier + "-3", test_score, "pass")
+                            self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                             self.score.earned = test_score
                         self.access_level = self.lower_case_access_dict.get(access_right.lower())
                         self.access_details["access_condition"] = access_right
@@ -180,7 +180,7 @@ class FAIREvaluatorDataAccessLevel(FAIREvaluator):
                                     + str(right_status)
                                 )
                                 if test_score:
-                                    self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                                    self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                                     self.score.earned = test_score
                                     self.maturity = self.metric_tests.get(
                                         self.metric_identifier + "-2"

@@ -56,7 +56,7 @@ class FAIREvaluatorStandardisedProtocolAuthentication(FAIREvaluator):
 
             if test_status:
                 self.score.earned += test_score
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-1")
             else:
                 self.logger.warning(
@@ -98,7 +98,7 @@ class FAIREvaluatorStandardisedProtocolAuthentication(FAIREvaluator):
                                     break
 
                     if test_status:
-                        self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                        self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                         self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-2")
                         self.score.earned += test_score
             else:

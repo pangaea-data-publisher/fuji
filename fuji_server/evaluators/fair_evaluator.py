@@ -49,7 +49,6 @@ class FAIREvaluator:
         self.metric_number = None
         self.metric_name = None
         self.result = None
-        self.outcomes = {}
         self.maturity = 0
         self.metric_tests = dict()
         self.isDebug = self.fuji.isDebug
@@ -107,11 +106,6 @@ class FAIREvaluator:
         else:
             return {}
 
-    # outcomes: found vs. expected
-    def addOutComeFound(self, testid, found):
-        if self.outcomes.get(testid):
-            self.outcomes[testid]["found"].append(found)
-
     def isTestDefined(self, testid):
         if testid in self.metric_tests:
             return True
@@ -141,9 +135,7 @@ class FAIREvaluator:
                         test_req = {}
                         test_req["modality"] = test_requirements.get("modality")
                         test_req["required"] = test_requirements.get("required")
-                        testid = metric_test.get("agnostic_test_identifier")
-                        if testid:
-                            self.outcomes[testid] = {"expected": test_req["required"], "found": []}
+                        # testid = metric_test.get("agnostic_test_identifier")
                         test_req["tested_on"] = test_requirements.get("tested_on")
                         test_req["comment"] = test_requirements.get("comment")
                         if test_requirements.get("target"):
@@ -159,20 +151,20 @@ class FAIREvaluator:
                 if metric_test.get("agnostic_test_identifier"):
                     self.metric_tests[metric_test.get("agnostic_test_identifier")] = evaluation_criterium
 
-    def setEvaluationCriteriumScore(
-        self, criterium_id, metric_test_score=0, metric_test_status="fail", metric_test_maturity=None
-    ):
+    def setMetricTestResults(self, criterium_id, metric_test_score=0, metric_test_status="fail", facts_found=[]):
         """Set the evaluation criterium score of each evaluator.
 
         Parameters
         ----------
         criterium_id : str
-            The metric identifier
+            The metric test identifier
         metric_test_score : float, optional
             the default is 0
         metric_test_status : str, optional
             the default is 'fail'
-        metric_test_maturity : int, optional
+        metric_test_found : dict, optional
+            in case the test was sucessful, this dict holds the type and name(value) of the fact which was found
+            the default is {}
         """
         evaluation_criterium = self.metric_tests.get(criterium_id)
         if evaluation_criterium is not None:
@@ -183,6 +175,10 @@ class FAIREvaluator:
             if metric_test_status == "pass":
                 evaluation_criterium.metric_test_maturity = evaluation_criterium.metric_test_maturity_config
             self.metric_tests[criterium_id] = evaluation_criterium
+            if facts_found:
+                for fact in facts_found:
+                    if isinstance(fact, dict):
+                        evaluation_criterium.metric_test_facts.append(fact)
 
     def getTestConfigScore(self, criterium_id):
         if self.metric_tests.get(criterium_id):

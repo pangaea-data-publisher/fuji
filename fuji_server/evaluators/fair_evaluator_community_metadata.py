@@ -302,7 +302,7 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                     self.logger.info(
                         "FsF-R1.3-01M : Found non-disciplinary standards (but RDA listed) using namespaces or schemas in provided metadata "
                     )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-3", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-3").metric_test_maturity_config
                 self.score.earned = test_score
                 test_status = True
@@ -323,7 +323,7 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                     self.fuji.LOG_SUCCESS,
                     "FsF-R1.3-01M : Found disciplinary standard listed in the re3data record of the responsible repository",
                 )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
                 self.score.earned = test_score
                 return True
@@ -359,7 +359,7 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                         self.fuji.LOG_SUCCESS,
                         "FsF-R1.3-01M : Found disciplinary standard using namespaces or schemas found in provided metadata ",
                     )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
                 self.score.earned = test_score
                 test_status = True

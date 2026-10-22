@@ -186,7 +186,7 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
                     self.fuji.LOG_SUCCESS, f"{self.metric_identifier} : Found licence file: {license_file_paths}."
                 )
                 self.maturity = max(self.maturity, self.getTestConfigMaturity(test_id))
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned += test_score
             else:
                 self.logger.warning(f"{self.metric_identifier} : Did not find licence file.")
@@ -250,7 +250,7 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
             if test_status:
                 self.maturity = max(self.maturity, self.getTestConfigMaturity(test_id))
                 self.score.earned += test_score
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
 
         return test_status
 
@@ -280,7 +280,7 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
                         if str(p.parent) == ".":  # pass: LICENSE file at root
                             test_status = True
                             self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                            self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                            self.setMetricTestResults(test_id, test_score, "pass")
                             self.score.earned += test_score
                             if p.suffix == ".txt":
                                 self.logger.log(
@@ -356,7 +356,7 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
                     self.logger.warning(f"{self.metric_identifier} : No source code files found ({test_id}).")
             if test_status:  # test passed, update score and maturity
                 self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned += test_score
         return test_status
 
@@ -420,7 +420,7 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
                                 f"{self.metric_identifier} : Maven POM checks for license headers in source files ({test_id}).",
                             )
                             self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                            self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                            self.setMetricTestResults(test_id, test_score, "pass")
                             self.score.earned += test_score
                             break
                     if not found_license_plugin:

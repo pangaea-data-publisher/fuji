@@ -97,7 +97,7 @@ class FAIREvaluatorDataProvenance(FAIREvaluator):
                 )
                 self.maturity = self.getTestConfigMaturity(test_id)
                 self.score.earned = test_score
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
             self.output.provenance_metadata_included = provenance_metadata_output
         return test_status
 
@@ -135,7 +135,7 @@ class FAIREvaluatorDataProvenance(FAIREvaluator):
                 structured_metadata_output.is_available = True
                 for used_prov_ns in used_provenance_namespace:
                     structured_metadata_output.provenance_metadata.append({"namespace": used_prov_ns})
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.maturity = self.getTestConfigMaturity(test_id)
                 self.logger.log(
                     self.fuji.LOG_SUCCESS, self.metric_identifier + " : Found use of dedicated provenance ontologies"

@@ -59,7 +59,7 @@ class FAIREvaluatorCoreMetadata(FAIREvaluator):
                 self.logger.info(
                     "FsF-F2-01M : Found some descriptive metadata elements -: " + str(self.metadata_found.keys())
                 )
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 source_mechanisms = dict((y, x) for x, y in list(set(self.fuji.metadata_sources)))
 
                 for source_mechanism in source_mechanisms:
@@ -71,13 +71,13 @@ class FAIREvaluatorCoreMetadata(FAIREvaluator):
                         # MetadataOfferingMethods.MICRODATA_RDFA,
                         # MetadataOfferingMethods.HTML_EMBEDDING,
                     ]:
-                        self.setEvaluationCriteriumScore(f"{test_id}a", 0, "pass")
+                        self.setMetricTestResults(f"{test_id}a", 0, "pass")
                     if source_mechanism == MetadataOfferingMethods.CONTENT_NEGOTIATION:
-                        self.setEvaluationCriteriumScore(f"{test_id}b", 0, "pass")
+                        self.setMetricTestResults(f"{test_id}b", 0, "pass")
                     if source_mechanism == MetadataOfferingMethods.TYPED_LINKS:
-                        self.setEvaluationCriteriumScore(f"{test_id}c", 0, "pass")
+                        self.setMetricTestResults(f"{test_id}c", 0, "pass")
                     if source_mechanism == MetadataOfferingMethods.SIGNPOSTING:
-                        self.setEvaluationCriteriumScore(f"{test_id}d", 0, "pass")
+                        self.setMetricTestResults(f"{test_id}d", 0, "pass")
                 self.maturity = self.metric_tests.get(test_id).metric_test_maturity_config
                 self.score.earned = test_score
                 partial_missing = list(set(self.partial_elements) - set(self.metadata_found))
@@ -138,7 +138,7 @@ class FAIREvaluatorCoreMetadata(FAIREvaluator):
                 )
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-3").metric_test_maturity_config
                 self.score.earned = self.total_score
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-3", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                 test_status = True
             else:
                 core_missing = list(set(self.required_metadata_properties) - set(self.metadata_found))
@@ -166,7 +166,7 @@ class FAIREvaluatorCoreMetadata(FAIREvaluator):
                     + f" : Found required core citation metadata elements -: {self.partial_elements}",
                 )
                 self.maturity = self.metric_tests.get(test_id).metric_test_maturity_config
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned = self.score.earned + test_score
                 test_status = True
         return test_status

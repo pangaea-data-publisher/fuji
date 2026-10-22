@@ -191,7 +191,7 @@ class FAIREvaluatorLicense(FAIREvaluator):
                     self.fuji.LOG_SUCCESS, f"{self.metric_identifier} : Found licence information in metadata"
                 )
                 self.maturity = self.getTestConfigMaturity(test_id)
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned += test_score
             else:
                 self.logger.warning(f"{self.metric_identifier} : License information unavailable in metadata")
@@ -250,7 +250,7 @@ class FAIREvaluatorLicense(FAIREvaluator):
             if test_status:
                 self.maturity = self.getTestConfigMaturity(test_id)
                 self.score.earned += test_score
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
 
         return test_status
 

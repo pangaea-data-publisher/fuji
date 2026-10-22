@@ -135,7 +135,7 @@ class FAIREvaluatorRequirements(FAIREvaluator):
                     self.fuji.LOG_SUCCESS, f"{self.metric_identifier} : Found required keywords ({test_id})."
                 )
                 self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned += test_score
             else:  # does not pass
                 self.logger.warning(
@@ -196,7 +196,7 @@ class FAIREvaluatorRequirements(FAIREvaluator):
                     f"{self.metric_identifier} : Found dependency and automation files ({test_id}).",
                 )
                 self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned += test_score
             else:  # fail
                 if not dependency_present:
@@ -272,7 +272,7 @@ class FAIREvaluatorRequirements(FAIREvaluator):
                     f"{self.metric_identifier} : Found dependency, build and automation keywords ({test_id}).",
                 )
                 self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned += test_score
             else:  # fail
                 if not found_instructions:
@@ -347,7 +347,7 @@ class FAIREvaluatorRequirements(FAIREvaluator):
                     f"{self.metric_identifier} : Found build badge and automation keywords ({test_id}).",
                 )
                 self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned += test_score
             else:  # fail
                 if not found_build_badge:
@@ -388,7 +388,7 @@ class FAIREvaluatorRequirements(FAIREvaluator):
                         f"{self.metric_identifier} : Found build badge indicating build status ({test_id}).",
                     )
                     self.maturity = max(self.getTestConfigMaturity(test_id), self.maturity)
-                    self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                    self.setMetricTestResults(test_id, test_score, "pass")
                     self.score.earned += test_score
                 else:
                     self.logger.warning(

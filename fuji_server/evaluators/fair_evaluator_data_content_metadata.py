@@ -38,7 +38,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
         test_score = self.getTestConfigScore(self.metric_identifier + "-1b")
         if isinstance(self.fuji.content_identifier, dict):
             if len(self.fuji.content_identifier) > 0:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1b", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1b", test_score, "pass")
         return test_result
 
     def subtestResourceTypeGiven(self):
@@ -83,7 +83,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
 
             if test_result:
                 self.output.object_type = str(output_types)
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1a", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1a", test_score, "pass")
             # actually another subtest...
             if valid_type_found:
                 self.logger.log(
@@ -126,11 +126,11 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             test_score = self.getTestConfigScore(self.metric_identifier + "-1")
             if self.subtestResourceTypeGiven():
                 test_result = True
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
             if self.fuji.metric_helper.get_metric_version() < 0.8:
                 if self.subtestDataContentInfoGiven():
                     test_result = True
-                    self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                    self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
             if test_result and self.metric_identifier + "-1" not in self.test_passed:
                 self.test_passed.append(self.metric_identifier + "-1")
                 self.score.earned += test_score
@@ -145,7 +145,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             data_object = self.fuji.content_identifier.get(test_data_content_url)
             if data_object.get("claimed_type") and data_object.get("claimed_size"):
                 test_result = True
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2a", 0, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2a", 0, "pass")
                 self.logger.log(
                     self.fuji.LOG_SUCCESS,
                     self.metric_identifier
@@ -187,7 +187,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             self.data_content_descriptors.append(resource_filetype_inner)
             self.test_passed.append(self.metric_identifier + "-2")
             self.score.earned += test_score
-            self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+            self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
             self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
         return test_result
 
@@ -197,7 +197,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             data_object = self.fuji.content_identifier.get(test_data_content_url)
             if data_object.get("claimed_service") and data_object.get("url"):
                 test_result = True
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2c", 0, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2c", 0, "pass")
                 self.logger.log(
                     self.fuji.LOG_SUCCESS,
                     self.metric_identifier
@@ -213,7 +213,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
         test_result = False
         if self.fuji.metadata_merged.get("measured_variable"):
             test_result = True
-            self.setEvaluationCriteriumScore(self.metric_identifier + "-2b", 0, "pass")
+            self.setMetricTestResults(self.metric_identifier + "-2b", 0, "pass")
             self.logger.log(
                 self.fuji.LOG_SUCCESS,
                 self.metric_identifier
@@ -229,7 +229,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             if test_result and self.metric_identifier + "-3" not in self.test_passed:
                 self.test_passed.append(self.metric_identifier + "-3")
                 self.score.earned += test_score
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-3", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-3").metric_test_maturity_config
             return test_result
         return test_result
@@ -249,7 +249,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             if test_result and self.metric_identifier + "-2" not in self.test_passed:
                 self.test_passed.append(self.metric_identifier + "-2")
                 self.score.earned += test_score
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
         return test_result
 
@@ -396,7 +396,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             ):
                 self.test_passed.append(self.metric_identifier + "-3")
                 self.score.earned += test_score
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-3", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-3").metric_test_maturity_config
                 test_result = True
         return test_result
@@ -440,7 +440,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                 if test_result and self.metric_identifier + "-4" not in self.test_passed and do_score:
                     self.test_passed.append(self.metric_identifier + "-4")
                     self.score.earned += test_score
-                    self.setEvaluationCriteriumScore(self.metric_identifier + "-4", test_score, "pass")
+                    self.setMetricTestResults(self.metric_identifier + "-4", test_score, "pass")
                     self.maturity = self.metric_tests.get(self.metric_identifier + "-4").metric_test_maturity_config
         return test_result
 

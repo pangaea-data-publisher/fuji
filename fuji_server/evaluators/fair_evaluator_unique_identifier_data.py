@@ -58,7 +58,7 @@ class FAIREvaluatorUniqueIdentifierData(FAIREvaluator):
                     + " : Could NOT find any data identifier in metadata, therefore skipping uniqueness test"
                 )
             if found_ids:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", self.total_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", self.total_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
 
                 self.output.guid = self.fuji.id

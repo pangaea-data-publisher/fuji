@@ -60,7 +60,7 @@ class FAIREvaluatorDataIdentifierIncluded(FAIREvaluator):
                             test_result = True
                             if isinstance(datainfo.get("source"), enum.Enum):
                                 datainfo["source"] = datainfo.get("source").name
-                            self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                            self.setMetricTestResults(test_id, test_score, "pass")
                             self.maturity = self.metric_tests.get(test_id).metric_test_maturity_config
                             did_output_content = IdentifierIncludedOutputInner()
                             did_output_content.content_identifier_included = {
@@ -95,7 +95,7 @@ class FAIREvaluatorDataIdentifierIncluded(FAIREvaluator):
                             }
                             self.content_list.append(did_output_content)
                             test_result = True
-                            self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                            self.setMetricTestResults(test_id, test_score, "pass")
                             self.maturity = self.metric_tests.get(test_id).metric_test_maturity_config
                         else:
                             self.logger.warning(

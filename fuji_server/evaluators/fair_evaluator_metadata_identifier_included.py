@@ -48,7 +48,7 @@ class FAIREvaluatorMetadataIdentifierIncluded(FAIREvaluator):
                                         + f" : Found metadata identifier in metadata -: {oid} via {method}"
                                     )
             if test_result:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
                 self.score.earned += test_score
         return test_result

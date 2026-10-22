@@ -49,7 +49,7 @@ class FAIREvaluatorRelatedResources(FAIREvaluator):
                 )
                 test_status = True
                 self.output = self.fuji.related_resources
-                self.setEvaluationCriteriumScore(test_id, test_score, "pass")
+                self.setMetricTestResults(test_id, test_score, "pass")
                 self.score.earned = self.total_score
                 self.maturity = self.getTestConfigMaturity(test_id)
             else:
@@ -82,7 +82,7 @@ class FAIREvaluatorRelatedResources(FAIREvaluator):
                         test_status = True
             if test_status:
                 self.score.earned = self.total_score
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-2")
         return test_status
 

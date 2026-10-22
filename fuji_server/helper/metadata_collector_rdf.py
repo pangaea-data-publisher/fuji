@@ -4,6 +4,7 @@
 
 import json
 import re
+import threading
 import urllib
 
 import dateutil
@@ -312,10 +313,30 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                 self.logger.warning("FsF-F2-01M : Given JSON-LD seems to be invalid JSON")
                             if json_valid:
                                 jsonldgraph = rdflib.ConjunctiveGraph(identifier=self.resolved_url)
-
-                                rdf_response_graph = jsonldgraph.parse(
-                                    data=rdf_response, format="json-ld", publicID=self.resolved_url
+                                warning_timer = threading.Timer(
+                                    5.0,
+                                    lambda: print(
+                                        "JSON-LD parsing is taking longer than 5 seconds. "
+                                        "The remote @context may be slow to load. URL: %s",
+                                        self.resolved_url,
+                                    ),
                                 )
+                                warning_timer.start()
+                                try:
+                                    rdf_response_graph = jsonldgraph.parse(
+                                        data=rdf_response, format="json-ld", publicID=self.resolved_url
+                                    )
+                                finally:
+                                    warning_timer.cancel()
+
+                                    try:
+                                        rdf_response_graph = jsonldgraph.parse(
+                                            data=rdf_response,
+                                            format="json-ld",
+                                            publicID=self.resolved_url,
+                                        )
+                                    finally:
+                                        warning_timer.cancel()
 
                                 # rdf_response_graph = jsonldgraph
                                 self.setLinkedNamespaces(self.getAllURIS(jsonldgraph))

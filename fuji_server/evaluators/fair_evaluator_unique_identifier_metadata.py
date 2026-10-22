@@ -45,7 +45,7 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
                     self.fuji.LOG_SUCCESS,
                     self.metric_identifier + f" : Unique identifier schemes found {found_ids}",
                 )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", self.total_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", self.total_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
 
                 self.output.guid = self.fuji.id
@@ -95,7 +95,7 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
                     + " : Could NOT find any data identifier in metadata, therefore skipping uniqueness test"
                 )
             if found_ids:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", self.total_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", self.total_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
 
                 self.output.guid = self.fuji.id
@@ -131,7 +131,7 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
                 )
                 test_status = True
             if test_status:
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.output.guid = self.fuji.id
                 self.maturity = self.maturity = self.metric_tests.get(
                     self.metric_identifier + "-2"
@@ -157,7 +157,7 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
                     self.fuji.LOG_SUCCESS,
                     self.metric_identifier + f" : Unique identifier schemes found {found_ids}",
                 )
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
                 self.output.guid = self.fuji.id
                 self.score.earned += test_score

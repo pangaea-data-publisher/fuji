@@ -82,7 +82,7 @@ class FAIREvaluatorFormalMetadata(FAIREvaluator):
                     self.score.earned += test_score
                 # self.score.earned += test_score
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-1")
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-1", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
 
         return test_status
 
@@ -171,7 +171,7 @@ class FAIREvaluatorFormalMetadata(FAIREvaluator):
                             self.fuji.LOG_SUCCESS,
                             f"{self.metric_identifier} : Found RDF content through SPARQL endpoint",
                         )
-                        self.setEvaluationCriteriumScore("FsF-I1-01M-2", 1, "pass")
+                        self.setMetricTestResults("FsF-I1-01M-2", 1, "pass")
                         self.fuji.namespace_uri.extend(sparql_provider.getNamespaces())
                     else:
                         self.logger.warning(
@@ -190,7 +190,7 @@ class FAIREvaluatorFormalMetadata(FAIREvaluator):
                     self.score.earned += test_score
                 # self.score.earned += self.getTestConfigScore(self.metric_identifier + "-2")
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-2")
-                self.setEvaluationCriteriumScore(self.metric_identifier + "-2", test_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
 
         return test_status
 

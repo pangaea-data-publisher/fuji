@@ -561,6 +561,16 @@ components:
           enum:
           - pass
           - fail
+          - indeterminate
+        metric_test_facts:
+          type: array
+          description: >
+            Supportive facts identified by the metric test,
+            such as metadata standards, persistent identifiers,
+            controlled vocabularies, or machine-readable metadata.
+          items:
+            type: object
+            additionalProperties: true
     FAIRResultCommon_score:
       type: object
       properties:
