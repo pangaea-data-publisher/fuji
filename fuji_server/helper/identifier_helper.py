@@ -282,7 +282,7 @@ class IdentifierHelper:
     def get_normalized_id(self):
         return self.normalized_id
 
-    def get_agency(self):  # registration agency for doi
+    async def get_agency(self):  # registration agency for doi
         agency = None
         if self.preferred_schema == "doi":
             prefix = self.normalized_id.split("/")[0]
@@ -290,7 +290,7 @@ class IdentifierHelper:
                 try:
                     requestHelper = RequestHelper("https://doi.org/ra/" + prefix, self.logger)
                     requestHelper.setAcceptType(AcceptTypes.default)  # request
-                    requestHelper.content_negotiate("FsF-F1-02D", ignore_html=False)
+                    await requestHelper.content_negotiate("FsF-F1-02D", ignore_html=False)
                     if requestHelper.response.content:
                         auth_json = json.loads(requestHelper.response.content)
                         agency = auth_json[0].get("RA")
@@ -300,7 +300,7 @@ class IdentifierHelper:
         return agency
 
     async def get_identifier_info(self, pidcollector={}, resolve=True):
-        agency = self.get_agency()
+        agency = await self.get_agency()
         if resolve:
             resolved_url, status_list = await self.get_resolved_url(pidcollector)
         else:
