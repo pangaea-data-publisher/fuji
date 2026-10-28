@@ -26,7 +26,7 @@ class SPARQLMetadataProvider(MetadataProvider):
 
     """
 
-    def getMetadataStandards(self):
+    async def getMetadataStandards(self):
         """Method will return the matadata standards in the namespaces
 
         Returns

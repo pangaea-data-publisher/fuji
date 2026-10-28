@@ -27,7 +27,7 @@ class OGCCSWMetadataProvider(MetadataProvider):
         # #The mandatory Dublin Core format provides the identifier element that should be used for this purpose
         return None
 
-    def getMetadataStandards(self):
+    async def getMetadataStandards(self):
         """Method to get the metadata schema from the OGCCSW namespaces
 
         Returns
@@ -39,7 +39,7 @@ class OGCCSWMetadataProvider(MetadataProvider):
         csw_listmetadata_url = csw_endpoint + "?service=CSW&request=GetCapabilities"
         requestHelper = RequestHelper(url=csw_listmetadata_url, logInst=self.logger)
         requestHelper.setAcceptType(AcceptTypes.xml)
-        _response_type, xml = requestHelper.content_negotiate(self.metric_id)
+        _response_type, xml = await requestHelper.content_negotiate(self.metric_id)
         schemas = {}
         if xml:
             try:

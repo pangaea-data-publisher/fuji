@@ -35,7 +35,7 @@ class RSSAtomMetadataProvider(MetadataProvider):
         # #The mandatory Dublin Core format provides the identifier element that should be used for this purpose
         return None
 
-    def getMetadataStandards(self):
+    async def getMetadataStandards(self):
         """Method to get the metadata schema from the GeoRSS Atom namespaces
 
         Returns
@@ -48,7 +48,7 @@ class RSSAtomMetadataProvider(MetadataProvider):
         try:
             requestHelper = RequestHelper(self.endpoint, self.logger)
             requestHelper.setAcceptType(AcceptTypes.default)
-            _neg_source, _rss_response = requestHelper.content_negotiate("FsF-F2-01M")
+            _neg_source, _rss_response = await requestHelper.content_negotiate("FsF-F2-01M")
             if requestHelper.response.content is not None:
                 feed = feedparser.parse(requestHelper.response.content)
             # print(feed.namespaces)

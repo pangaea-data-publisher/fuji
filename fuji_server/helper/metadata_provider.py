@@ -64,7 +64,7 @@ class MetadataProvider(ABC):
         pass
 
     @abstractmethod
-    def getMetadataStandards(self):
+    async def getMetadataStandards(self):
         pass
 
     def getNamespacesfromIRIs(self, meta_source):
