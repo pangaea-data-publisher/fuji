@@ -328,6 +328,15 @@ class RequestHelper:
                                 metric_id, self.request_url, self.accept_type, str(e.code)
                             )
                         )
+                except TimeoutError as e:
+                    self.logger.warning(
+                        "%s : Request timed out after 10 seconds, URL: %s, Accept: %s, Error: %s",
+                        metric_id,
+                        self.request_url,
+                        self.accept_type,
+                        str(e),
+                    )
+                    self.response.status = 603
                 except urllib.error.URLError as e:
                     self.logger.warning(
                         "{} : Request failed, reason -: {}, {} - URLError: {}".format(
