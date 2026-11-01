@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2020 PANGAEA (https://www.pangaea.de/)
 #
 # SPDX-License-Identifier: MIT
-
 import copy
 import enum
 import hashlib
@@ -61,6 +60,7 @@ class MetadataHarvester:
         allowed_metadata_standards=None,
         metric_version=0,
         use_headless_browser=True,
+        resolve_pids=True,
     ):
         self.metric_version = metric_version
         ##### helper
@@ -129,6 +129,7 @@ class MetadataHarvester:
             k: v.get("title") for k, v in self.COMMUNITY_METADATA_STANDARDS.items()
         }
         self.use_headless_browser = use_headless_browser
+        self.resolve_pids = resolve_pids
 
     def is_harvesting_method_allowed(self, method):
         if isinstance(method, MetadataOfferingMethods):
@@ -242,7 +243,7 @@ class MetadataHarvester:
                             and pid_helper.is_persistent
                             and pid_helper.preferred_schema in self.valid_pid_types
                         ):
-                            pid_record = await pid_helper.get_identifier_info(self.pid_collector)
+                            pid_record = await pid_helper.get_identifier_info(self.pid_collector, self.resolve_pids)
                             self.pid_collector[pid_helper.identifier_url] = pid_record
                             resolves_to_landing_domain = self.check_if_pid_resolves_to_landing_page(
                                 pid_helper.identifier_url
@@ -431,7 +432,7 @@ class MetadataHarvester:
                         and signidhelper.is_persistent
                         and signidhelper.preferred_schema in self.valid_pid_types
                     ):
-                        signpid_record = signidhelper.get_identifier_info(self.pid_collector)
+                        signpid_record = signidhelper.get_identifier_info(self.pid_collector, self.resolve_pids)
                         self.pid_collector[signidhelper.identifier_url] = signpid_record
                         resolves_to_landing_domain = self.check_if_pid_resolves_to_landing_page(
                             signidhelper.identifier_url
