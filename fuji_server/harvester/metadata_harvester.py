@@ -294,7 +294,9 @@ class MetadataHarvester:
                         "namespaces": namespaces,
                     }
                 )
-                if mdict not in self.metadata_unmerged:
+
+                is_duplicate = mdict in self.metadata_unmerged
+                if not is_duplicate:
                     self.metadata_unmerged.append(mdict)
         except Exception as e:
             print("Metadata Merge Error: " + str(e), format, mimetype, schema)
@@ -1528,66 +1530,58 @@ class MetadataHarvester:
         self.logger.info(
             self.ch.get_metric("metadata_properties") + " : Trying to retrieve RDFa metadata from html page"
         )
-        rdfasource = MetadataSources.RDFA_EMBEDDED
         try:
-            rdfa_dict = {}
-            rdflib_logger = logging.getLogger("rdflib")
-            rdflib_logger.setLevel(logging.ERROR)
-            try:
-                rdfa_html = html.decode("utf-8")
-            except Exception:
-                rdfa_html = html
-                pass
+            rdfa_html = html.decode("utf-8")
+        except (AttributeError, UnicodeDecodeError):
+            rdfa_html = html
+        try:
             rdfa_html = self.clean_html_language_tag(rdfa_html)
             rdfabuffer = io.StringIO(rdfa_html)
-            # rdflib is no longer supporting RDFa: https://stackoverflow.com/questions/68500028/parsing-htmlrdfa-in-rdflib
-            # https://github.com/RDFLib/rdflib/discussions/1582
-
             rdfa_graph = pyRdfa(media_type="text/html").graph_from_source(rdfabuffer)
-            # rdfa_graph = rdflib.Graph().parse(data=rdfa_html, format='rdfa')
-            # filter rdfagraph drop images
+
+            image_suffix = (".jpg", ".jpeg", ".png", ".tif", ".gif", ".svg")
+
             clean_rdfa_graph = rdflib.Graph()
-            img_triple_found = False
-            image_suffix = [".jpg", ".jpeg", ".png", ".tif", ".gif", ".svg", ".png"]
-            for s, o, p in list(rdfa_graph):
-                if not any(x in s for x in image_suffix):
-                    clean_rdfa_graph.add((s, o, p))
-                else:
-                    img_triple_found
-            if img_triple_found:
+
+            for s, p, o in rdfa_graph:
+                p_str = str(p).lower()
+                s_str = str(s).lower()
+                if (
+                    "powder-s#describedby" not in p_str
+                    and "xhtml/vocab#role" not in p_str
+                    and "image" not in p_str
+                    and "xhtml/vocab#license" not in p_str
+                    and not any(suffix in s_str for suffix in image_suffix)
+                ):
+                    print(s, p, o)
+                    clean_rdfa_graph.add((s, p, o))
+            if len(rdfa_graph) > len(clean_rdfa_graph):
                 self.logger.info(
-                    self.ch.get_metric("metadata_properties")
-                    + " : Ignoring RDFa triples indicating image links in HTML"
+                    self.ch.get_metric("metadata_properties"),
+                    "Detected some RDFa initial context terms (describedby, role, image) but ignored them",
                 )
-            rdfa_graph = clean_rdfa_graph
+
             rdfa_collector = MetaDataCollectorRdf(
-                loggerinst=self.logger, target_url=self.landing_url, source=rdfasource
+                loggerinst=self.logger, target_url=self.landing_url, source=MetadataSources.RDFA_EMBEDDED
             )
-            try:
-                rdfa_dict = rdfa_collector.get_metadata_from_graph(rdfa_graph)
-            except Exception as e:
-                print("RDFa Graph error: ", e)
-            if len(rdfa_dict) > 0:
-                # self.metadata_sources.append((rdfasource, 'embedded'))
-                self.add_metadata_source(rdfasource)
+
+            rdfa_dict = rdfa_collector.get_metadata_from_graph(clean_rdfa_graph)
+
+            if rdfa_dict:
+                self.add_metadata_source(MetadataSources.RDFA_EMBEDDED)
+
                 self.namespace_uri.extend(rdfa_collector.getNamespaces())
-                # rdfa_dict['object_identifier']=self.pid_url
+
                 rdfa_dict = self.exclude_null(rdfa_dict)
-                # print(method, url, offering_method, format, mimetype, schema)
 
                 await self.merge_metadata(
                     rdfa_dict,
                     self.landing_url,
-                    rdfasource,
+                    MetadataSources.RDFA_EMBEDDED,
                     rdfa_collector.metadata_format,
                     rdfa_collector.getContentType(),
                     rdfa_collector.main_entity_format,
                     rdfa_collector.getNamespaces(),
-                )
-
-                self.logger.log(
-                    self.LOG_SUCCESS,
-                    self.ch.get_metric("metadata_properties") + " : Found RDFa metadata -: " + str(rdfa_dict.keys()),
                 )
         except Exception as e:
             print("RDFa parsing error", str(e))
