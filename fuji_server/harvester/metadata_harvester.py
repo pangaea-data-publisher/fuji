@@ -1551,9 +1551,9 @@ class MetadataHarvester:
                     and "xhtml/vocab#role" not in p_str
                     and "image" not in p_str
                     and "xhtml/vocab#license" not in p_str
+                    and "http://ogp.me/ns" not in p_str
                     and not any(suffix in s_str for suffix in image_suffix)
                 ):
-                    print(s, p, o)
                     clean_rdfa_graph.add((s, p, o))
             if len(rdfa_graph) > len(clean_rdfa_graph):
                 self.logger.info(
