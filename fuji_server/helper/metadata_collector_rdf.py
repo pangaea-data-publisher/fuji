@@ -157,7 +157,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 rdflib.term.URIRef("http://www.w3.org/2004/02/skos/core#"),
                 rdflib.term.URIRef("http://www.w3.org/2002/07/owl#"),
             ]
-            if isinstance(rdf_response_graph, rdflib.graph.Graph) or isinstance(rdflib.graph.ConjunctiveGraph):
+            if isinstance(rdf_response_graph, (rdflib.graph.Graph, rdflib.graph.ConjunctiveGraph)):
                 self.logger.info("FsF-F2-01M : Found RDF Graph which was sucessfully parsed")
                 self.logger.info("FsF-F2-01M : Trying to identify namespaces in RDF Graph")
                 graph_namespaces = self.set_namespaces(rdf_response_graph)
@@ -789,7 +789,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 namespaces = []
                 for tp in types:
                     type_name = re.split(r"/|#", str(tp))[-1]
-                    if type_name.lower in creative_work_types:
+                    if type_name.lower() in creative_work_types:
                         creative_work_detected = True
                     types_names.append(type_name)
                     namespaces.append(tp)
