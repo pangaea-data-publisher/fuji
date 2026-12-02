@@ -60,7 +60,6 @@ from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.metric_helper import MetricHelper
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.repository_helper import RepositoryHelper
-from fuji_server.helper.request_helper import RequestHelper
 
 
 class FAIRCheck:
@@ -232,8 +231,10 @@ class FAIRCheck:
             use_headless_browser=use_headless_browser,
         )
         self.repo_helper = None
-        RequestHelper.route_log_db.clear()  # reset route log
-        RequestHelper.reset_cache()
+        self.request_cache = {}
+        self.route_log_db = []
+        # RequestHelper.route_log_db.clear()  # reset route log
+        # RequestHelper.reset_cache()
 
     @classmethod
     def load_predata(cls):
