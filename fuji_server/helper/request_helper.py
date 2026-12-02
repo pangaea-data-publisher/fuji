@@ -1,15 +1,25 @@
 # SPDX-FileCopyrightText: 2020 PANGAEA (https://www.pangaea.de/)
 #
 # SPDX-License-Identifier: MIT
+from __future__ import annotations
+
 import asyncio
+import contextlib
+import contextvars
 import gzip
 import http.cookiejar
 import json
 import mimetypes
+import os
 import re
 import ssl
-import traceback
+import sys
+import time
 import urllib
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from enum import Enum
 from http.client import IncompleteRead
@@ -22,6 +32,78 @@ from tika import parser
 from fuji_server.helper.browser_manager import BrowserManager
 from fuji_server.helper.metadata_collector import MetadataFormats
 from fuji_server.helper.preprocessor import Preprocessor
+
+# Dedicated thread pool for blocking HTTP requests (urllib).
+# Keeps slow servers from occupying asyncio's default executor, which is shared with
+# asyncio.to_thread() calls elsewhere (Tika, parsing, ...).
+HTTP_MAX_WORKERS = int(os.environ.get("FUJI_HTTP_MAX_WORKERS", "32"))
+# Upper bound in seconds for reading one response body. urllib's timeout=10 applies per
+# socket operation only, so a server trickling data could otherwise keep a thread busy for minutes.
+HTTP_BODY_READ_DEADLINE = float(os.environ.get("FUJI_HTTP_BODY_READ_DEADLINE", "30"))
+_HTTP_READ_CHUNK = 64 * 1024
+# Headless browser rendering (render_page)
+RENDER_GOTO_TIMEOUT = float(os.environ.get("FUJI_RENDER_TIMEOUT", "15"))  # seconds, Playwright default would be 30
+RENDER_NETWORKIDLE_TIMEOUT = 3  # seconds
+RENDER_CLOSE_TIMEOUT = 5  # seconds, for page.content() and closing page/context
+_http_executor = ThreadPoolExecutor(max_workers=HTTP_MAX_WORKERS, thread_name_prefix="fuji-http")
+
+
+# Per-assessment request context (content cache + route log).
+# Set once where an assessment starts; every RequestHelper created inside that
+# assessment (same thread / asyncio task, incl. tasks and asyncio.to_thread calls
+# started from it) picks it up without knowing the F-UJI instance.
+_request_context = contextvars.ContextVar("fuji_request_context", default=None)
+
+
+class RequestContext:
+    def __init__(self, cache: dict | None = None, route_log_db: list | None = None):
+        self.cache = cache if cache is not None else {}
+        self.route_log_db = route_log_db if route_log_db is not None else []
+        # documents retrieved during this assessment, used to infer the origin of later requests:
+        # list of (final url, Link header, body bytes) - bodies are references, not copies
+        self.documents = []
+
+
+@contextlib.contextmanager
+def request_context(cache: dict | None = None, route_log_db: list | None = None):
+    """Usage:
+    with request_context() as ctx:
+        await fair_check.run_assessment()   # or sync code
+    ctx.route_log_db -> all requests of this assessment
+    """
+    ctx = RequestContext(cache, route_log_db)
+    token = _request_context.set(ctx)
+    try:
+        yield ctx
+    finally:
+        _request_context.reset(token)
+
+
+def get_request_context():
+    return _request_context.get()
+
+
+_THIS_FILE = os.path.normcase(os.path.abspath(__file__))
+
+
+def _find_initiator():
+    """Return 'module.Qualname:line' of the first caller outside this module, or None.
+    If the chain runs into the asyncio event loop first (e.g. asyncio.create_task(helper.content_negotiate())),
+    the real initiator is not on the stack anymore -> None instead of a misleading frame."""
+    try:
+        frame = sys._getframe(1)
+    except Exception:
+        return None
+    while frame is not None:
+        code = frame.f_code
+        module = frame.f_globals.get("__name__", "")
+        if module == "asyncio" or module.startswith("asyncio."):
+            return None
+        if os.path.normcase(os.path.abspath(code.co_filename)) != _THIS_FILE:
+            qualname = getattr(code, "co_qualname", code.co_name)  # co_qualname: Python >= 3.11
+            return f"{module}.{qualname}:{frame.f_lineno}"
+        frame = frame.f_back
+    return None
 
 
 class FUJIHTTPRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -96,9 +178,6 @@ class ResponseData:
 
 
 class RequestHelper:
-    route_log_db = []
-    checked_content = {}
-
     rdf_type_dict = {
         "xml": "application/xml",
         "json-ld": "application/ld+json",
@@ -110,7 +189,7 @@ class RequestHelper:
         "trix": "text/xml",
     }
 
-    def __init__(self, url, logInst: object = None, origin=None):
+    def __init__(self, url, logInst: object | None = None, origin=None):
         self.user_agent = "F-UJI/4.0 (+https://github.com/pangaea-data-publisher/fuji)"
         self.browser_like_user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; F-UJI)"
         self.logger = logInst if logInst else Preprocessor.logger
@@ -122,19 +201,97 @@ class RequestHelper:
         # maximum size which will be downloaded and analysed by F-UJU
         self.max_content_size = Preprocessor.max_content_size
         self.checked_content_hash = None
+        # per-assessment content cache, key: (final URL, Content-Type header w/o params),
+        # and request log, both taken from the active request_context();
+        # outside of a request_context: no caching / no logging
+        ctx = _request_context.get()
+        self.checked_content = ctx.cache if ctx is not None else None
+        self.route_log_db = ctx.route_log_db if ctx is not None else None
+        self._cache_key = None
+        self._from_cache = False
+        self.metric_id = ""
         self.authtoken = None
         self.tokentype = None
-        self.route_log = {
-            "request_url": self.request_url,
-            "datetime_start": datetime.now(),
-            "antibot": False,
-            "origin": origin,
-        }
+        self.origin = origin
+        self.route_log = self._new_route_log()
         # print('REQUEST HELPER CACHE: ', len(self.checked_content))
 
-    @classmethod
-    def reset_cache(cls):
-        cls.checked_content = {}
+    def _new_route_log(self, initiator=None, metric_id=None):
+        # one log entry per request (a helper may be reused for several Accept types)
+        return {
+            "request_url": self.request_url,
+            "datetime_start": datetime.now().isoformat(timespec="seconds"),
+            "antibot": None,  # None = not checked, True/False = result of the check
+            "antibot_provider": None,
+            "antibot_detection": None,
+            "origin": self.origin,
+            "origin_source": "explicit" if self.origin else None,
+            "metric_id": metric_id or None,
+            "initiator": initiator,
+            "method": "http",
+            "accept": None,
+            "status": None,
+            "from_cache": False,
+            "duration_s": None,
+            "read_timeout": False,
+            "user_agent_retry": False,
+            "user_agent_retry_success": None,
+            "render_timeout": False,
+        }
+
+    def _origin_needles(self):
+        """Byte strings that indicate request_url is referenced in a document."""
+        url = self.request_url
+        variants = {url, url.replace("&", "&amp;"), url.replace("/", "\\/")}  # HTML entity / escaped JSON
+        parsed = urllib.parse.urlsplit(url)
+        relative = parsed.path + (("?" + parsed.query) if parsed.query else "")
+        return [v.encode("utf-8", errors="ignore") for v in variants], parsed.netloc, relative
+
+    def _infer_origin(self):
+        """Find the earliest document of this assessment that references request_url
+        (in its body or its Link header). Returns the document's URL or None."""
+        ctx = _request_context.get()
+        if ctx is None or not ctx.documents:
+            return None
+        try:
+            needles, host, relative = self._origin_needles()
+            rel_needles = []
+            if len(relative) > 1:  # do not match a bare "/"
+                rel_needles = [f'"{relative}"'.encode(), f"'{relative}'".encode(), f"<{relative}>".encode()]
+            for doc_url, link_header, body in list(ctx.documents):
+                if not doc_url or doc_url == self.request_url:
+                    continue
+                link_header = link_header or ""
+                if self.request_url in link_header:
+                    return doc_url
+                same_host = urllib.parse.urlsplit(doc_url).netloc == host
+                if same_host and rel_needles and f"<{relative}>" in link_header:
+                    return doc_url
+                if isinstance(body, str):
+                    body = body.encode("utf-8", errors="ignore")
+                if not body:
+                    continue
+                if any(n in body for n in needles):
+                    return doc_url
+                if same_host and any(n in body for n in rel_needles):
+                    return doc_url
+        except Exception as e:
+            self.logger.debug(f"{self.metric_id} : origin inference failed ({e})")
+        return None
+
+    def _set_origin(self, route_log):
+        if self.origin:
+            return
+        inferred = self._infer_origin()
+        if inferred:
+            route_log["origin"] = inferred
+            route_log["origin_source"] = "inferred"
+
+    @staticmethod
+    def _register_document(url, link_header, body):
+        ctx = _request_context.get()
+        if ctx is not None and body:
+            ctx.documents.append((str(url) if url else None, link_header, body))
 
     def setAuthToken(self, authtoken, tokentype):
         if isinstance(authtoken, str):
@@ -161,8 +318,16 @@ class RequestHelper:
             pass
         return True"""
 
-    async def request_content(self, metric_id="", ignore_html=True, check_antibot=False):
-        return await asyncio.to_thread(self._request_content_sync, metric_id, ignore_html, check_antibot)
+    async def request_content(self, metric_id="", ignore_html=True, check_antibot=False, _initiator=None):
+        # must run before the first await, while the caller's frame is still on the stack
+        self.route_log = self._new_route_log(_initiator or _find_initiator(), metric_id)
+        self._set_origin(self.route_log)
+        loop = asyncio.get_running_loop()
+        # run_in_executor does not propagate contextvars by itself (unlike asyncio.to_thread)
+        ctx = contextvars.copy_context()
+        return await loop.run_in_executor(
+            _http_executor, ctx.run, self._request_content_sync, metric_id, ignore_html, check_antibot
+        )
 
     def _check_antibot(self, metric_id):
         try:
@@ -174,7 +339,12 @@ class RequestHelper:
                 body=body,
                 status_code=self.response.status,
             )
+            self.route_log["antibot"] = bool(antibot_result.detected)
             if antibot_result.detected:
+                provider = getattr(antibot_result, "provider", None)
+                detection = getattr(antibot_result, "detection", None)
+                self.route_log["antibot_provider"] = str(provider) if provider is not None else None
+                self.route_log["antibot_detection"] = str(detection) if detection is not None else None
                 self.logger.error(
                     metric_id
                     + " : ANTIBOT PROTECTION detected. You need to expose SOME metadata to allow FAIR assessment -: "
@@ -183,26 +353,85 @@ class RequestHelper:
                     + str(antibot_result.provider)
                 )
         except Exception as e:
-            print("antibot detection failed...", e)
+            self.logger.debug(f"{metric_id} : antibot detection failed -: {e!s}")
+
+    @staticmethod
+    def _header_content_type(headers):
+        try:
+            ct = headers.get("Content-Type") or ""
+        except Exception:
+            ct = ""
+        return ct.split(";", 1)[0].strip().lower()
+
+    def _restore_from_cache(self, cached):
+        self.response.content = cached["response_content"]
+        self.response.content_type = self.route_log["content_type"] = cached["content_type"]
+        self.response.content_size = cached["content_size"]
+        self.response.truncated = cached["content_truncated"]
+        self.response.parsed_content = cached["parse_response"]
+        self.response.parse_format = cached["format"]
+
+    def _read_body(self, response):
+        """Read at most max_content_size + 1 bytes, but stop at the body read deadline."""
+        limit = self.max_content_size + 1
+        deadline = time.monotonic() + HTTP_BODY_READ_DEADLINE
+        # read1: at most one socket read per call, so the deadline is checked regularly
+        reader = getattr(response, "read1", None) or response.read
+        chunks = []
+        size = 0
+        try:
+            while size < limit:
+                if time.monotonic() > deadline:
+                    self._read_timed_out = True
+                    self.route_log["read_timeout"] = True
+                    self.logger.warning(
+                        "%s : Reading response body exceeded %ss, using %d bytes received so far -: %s",
+                        self.metric_id,
+                        HTTP_BODY_READ_DEADLINE,
+                        size,
+                        self.request_url,
+                    )
+                    try:
+                        response.close()
+                    except Exception:
+                        pass
+                    break
+                chunk = reader(min(_HTTP_READ_CHUNK, limit - size))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                size += len(chunk)
+        except IncompleteRead as e:
+            if e.partial:
+                chunks.append(e.partial)
+            self.logger.warning(
+                "%s : Incomplete HTTP response, using partial content: received %d bytes",
+                self.metric_id,
+                size + len(e.partial or b""),
+            )
+        except TimeoutError:
+            self._read_timed_out = True
+            self.route_log["read_timeout"] = True
+            self.logger.warning(
+                "%s : Socket timeout while reading body, using %d bytes received so far -: %s",
+                self.metric_id,
+                size,
+                self.request_url,
+            )
+        return b"".join(chunks)
 
     def _set_response_object(self, response, redirect_handler=None):
-        try:
-            self.response.content = response.read(self.max_content_size + 1)
-        except IncompleteRead as e:
-            content = e.partial
-            self.logger.warning(
-                "%s : Could not create response object, incomplete HTTP response: received %d bytes",
-                self.metric_id,
-                len(content),
-            )
-
+        # headers, status and redirects are always taken from the live response,
+        # the metrics need them to judge content negotiation
         self.response.headers = response.headers
         self.response.redirect_url = self.route_log["redirect_url"] = response.url
         self.response.content_type = self.route_log["content_type"] = self.response.headers.get("Content-Type")
-
         self.response.content_length = response.headers.get("Content-Length")
         self.response.content_size = 0
         self.response.truncated = False
+        self.response.content = None
+        self.response.parsed_content = None
+        self.response.parse_format = None
 
         self.response.status = getattr(response, "status", getattr(response, "code", None))
         if redirect_handler is not None:
@@ -211,6 +440,33 @@ class RequestHelper:
                 self.response.redirect_list = redirect_handler.redirect_list
                 self.response.redirect_status_list = redirect_handler.redirect_status_list
                 self.response.status_list = redirect_handler.status_list
+
+        # cache lookup BEFORE reading the body: typical case is a server that answers
+        # every Accept header with the same text/html landing page
+        self._from_cache = False
+        self._read_timed_out = False
+        self._cache_key = None
+        header_ct = self._header_content_type(response.headers)
+        if self.checked_content is not None and header_ct and self.response.status == 200:
+            self._cache_key = (str(response.url), header_ct)
+            cached = self.checked_content.get(self._cache_key)
+            if cached is not None:
+                try:
+                    response.close()
+                except Exception:
+                    pass
+                self._restore_from_cache(cached)
+                self._from_cache = True
+                self.checked_content_hash = self._cache_key
+                self.route_log["from_cache"] = True
+                self.logger.info(
+                    "{} : Using cached response content (body not downloaded) {} - {}".format(
+                        self.metric_id, cached["content_type"], response.url
+                    )
+                )
+                return
+
+        self.response.content = self._read_body(response)
 
         if self.response.content:
             try:
@@ -226,17 +482,61 @@ class RequestHelper:
                 try:
                     self.response.content = self.response.content.rsplit(b"\n", 1)[0]
                 except Exception as e:
-                    print("Error: " + str(e))
+                    self.logger.debug("%s : Could not cut truncated content at line end -: %s", self.metric_id, e)
 
             self.response.content_type = self.route_log["content_type"] = self._detect_mime_type()
 
             self.response.parse_format, self.response.parsed_content = self._set_format_and_parsed_content()
+
+        # remember the document so that later requests can find out where their URL came from
+        try:
+            link_header = response.headers.get("Link")
+        except Exception:
+            link_header = None
+        # error pages (404 etc.) often link to arbitrary pages -> only successful responses and tombstones
+        if self.response.status is not None and (200 <= self.response.status < 300 or self.response.status == 410):
+            self._register_document(response.url, link_header, self.response.content)
+
+    def _retry_with_browser_user_agent(self, opener, redirect_handler, request_headers, metric_id):
+        retry_headers = dict(request_headers)
+        retry_headers["User-Agent"] = self.browser_like_user_agent
+        # redirects of the failed attempt should not be mixed into the retry
+        redirect_handler.redirect_list = []
+        redirect_handler.redirect_status_list = []
+        redirect_handler.status_list = []
+        redirect_handler.redirect_url = None
+        self.route_log["user_agent_retry"] = True
+        try:
+            retry_response = opener.open(urllib.request.Request(self.request_url, headers=retry_headers), timeout=10)
+            self._set_response_object(retry_response, redirect_handler)
+            self.route_log["user_agent_retry_success"] = True
+            self.logger.warning(
+                "%s : Retry with browser-like User-Agent succeeded, the host blocks the F-UJI User-Agent -: %s",
+                metric_id,
+                self.request_url,
+            )
+        except urllib.error.HTTPError as e:
+            self._set_response_object(e, redirect_handler)
+            self.route_log["user_agent_retry_success"] = False
+            self.logger.error(
+                "%s : Retry with browser-like User-Agent failed too, status code -: %s, %s",
+                metric_id,
+                e.code,
+                self.request_url,
+            )
+        except Exception as e:
+            self.route_log["user_agent_retry_success"] = False
+            self.logger.error(
+                "%s : Retry with browser-like User-Agent failed -: %s, %s", metric_id, e, self.request_url
+            )
 
     def _request_content_sync(self, metric_id="", ignore_html=True, check_antibot=False):
 
         # async def request_content(self, metric_id="", ignore_html=True):
         self.metric_id = metric_id
         tp_response = None
+        t_start = time.perf_counter()
+        self.route_log["accept"] = self.accept_type
         if self.request_url is not None:
             try:
                 self.logger.info(f"{metric_id} : Retrieving page -: {self.request_url} as {self.accept_type}")
@@ -252,7 +552,7 @@ class RequestHelper:
                     urllib.request.HTTPHandler(),
                     redirect_handler,
                 )
-                urllib.request.install_opener(opener)
+                # urllib.request.install_opener(opener)
                 request_headers = {"Accept": self.accept_type, "User-Agent": self.user_agent}
                 # print('HEADERS: ',request_headers)
                 if self.authtoken:
@@ -269,10 +569,11 @@ class RequestHelper:
                             % metric_id
                         )
                     elif e.code == 405 or e.code == 403:
-                        self.logger.error(
-                            "%s : Received a 405 or 403 HTTP error, either a 'method not allowed' error or the host denied the User-Agent used (web scraping detection), retrying..."
-                            % metric_id
+                        self.logger.warning(
+                            "%s : Received a %s HTTP error, either a 'method not allowed' error or the host denied the User-Agent used (web scraping detection), retrying with browser-like User-Agent..."
+                            % (metric_id, e.code)
                         )
+                        self._retry_with_browser_user_agent(opener, redirect_handler, request_headers, metric_id)
                     elif e.code >= 500:
                         if "doi.org" in self.request_url:
                             self.logger.error(
@@ -309,8 +610,7 @@ class RequestHelper:
                                         tp_response = opener.open(tp_request, timeout=10)
                                         self._set_response_object(tp_response, redirect_handler)
                             except Exception as e:
-                                print("Redirect fix error:" + str(e))
-                                pass
+                                self.logger.warning("%s : http->https redirect fix failed -: %s", metric_id, e)
                     elif e.code == 410:
                         self.logger.warning(
                             "{} : Content GONE, this could be a tombstone page, status code -: {}, {} - {}".format(
@@ -321,7 +621,7 @@ class RequestHelper:
                             tp_response = e  # so take the error response as response instead
                             self._set_response_object(tp_response)
                         except Exception as e:
-                            print("ERROR ", e)
+                            self.logger.warning("%s : Could not use 410 response content -: %s", metric_id, e)
                     else:
                         self.logger.warning(
                             "{} : Request failed, status code -: {}, {} - {}".format(
@@ -352,8 +652,7 @@ class RequestHelper:
                         self.response.redirect_status_list = getattr(redirect_handler, "redirect_status_list", [])
                         self.response.status_list = getattr(redirect_handler, "status_list", [])
                 except Exception as e:
-                    traceback.print_exc()
-                    print("Request ERROR: ", e)
+                    self.logger.debug("%s : Request error traceback", metric_id, exc_info=True)
                     self.logger.warning(
                         "{} : Request failed, reason -: {}, {} - Error: {}".format(
                             metric_id, self.request_url, self.accept_type, str(e)
@@ -395,50 +694,67 @@ class RequestHelper:
             if check_antibot:
                 self._check_antibot(metric_id)
 
-            self.route_log_db.append(self.route_log)
+            self.route_log["status"] = self.response.status
+            self.route_log["duration_s"] = round(time.perf_counter() - t_start, 3)
+            if self.route_log_db is not None:
+                self.route_log_db.append(self.route_log)
 
     async def render_page(self, metric_id=""):
-        # print("################ JS rendering starting ################", metric_id)
-        self.logger.warning(f"{metric_id}: Trying to render JS generated page using a headless browser")
+        self.logger.warning(f"{metric_id} : Trying to render JS generated page using a headless browser")
+        # before the first await, while the caller is still on the stack
+        route_log = self._new_route_log(_find_initiator(), metric_id)
+        route_log["method"] = "render"
+        self._set_origin(route_log)
+        t_start = time.perf_counter()
 
-        async def _run():
-            page = None
-            context = None
-            try:
-                # get a new browser context + page
-                context = await BrowserManager._browser.new_context()
-                page = await context.new_page()
-                await page.goto(self.request_url)  # do not force wait strategy here
-                try:
-                    await page.wait_for_load_state("networkidle", timeout=3000)
-                except Exception as e:
-                    self.logger.debug(f"{metric_id}: networkidle timeout ({e})")
-                    pass  # many SPAs never become idle (polling / websockets)
-
-                html = await page.content()
-                return html
-            except Exception as e:
-                # print("############ page rendering error: ", e)
-                self.logger.error(f"{metric_id}: Javascript page rendering error: E: " + str(e))
-
-            finally:
-                # clean up properly
-                if page:
-                    await page.close()
-                if context:
-                    await context.close()
-
+        html = None
+        page = None
+        context = None
         try:
-            html = await _run()
-            self.logger.info("FsF-F2-01M : Javascript page rendering finished")
-            # print("################ JS rendering finished ################")
-            return html
-
+            if BrowserManager._browser is None:
+                raise RuntimeError("no headless browser available")
+            context = await BrowserManager._browser.new_context()
+            page = await context.new_page()
+            goto_ok = False
+            try:
+                # 'domcontentloaded' instead of the default 'load': do not wait for images, fonts etc.
+                await page.goto(self.request_url, wait_until="domcontentloaded", timeout=RENDER_GOTO_TIMEOUT * 1000)
+                goto_ok = True
+            except Exception as e:
+                if type(e).__name__ != "TimeoutError":
+                    raise
+                route_log["render_timeout"] = True
+                self.logger.warning(
+                    f"{metric_id} : JS page rendering did not finish within {RENDER_GOTO_TIMEOUT}s, "
+                    f"using the DOM rendered so far -: {self.request_url}"
+                )
+            if goto_ok:
+                try:
+                    # give JS a short moment to load metadata via XHR
+                    await page.wait_for_load_state("networkidle", timeout=RENDER_NETWORKIDLE_TIMEOUT * 1000)
+                except Exception as e:
+                    # many SPAs never become idle (polling / websockets)
+                    self.logger.debug(f"{metric_id} : networkidle timeout ({e})")
+            html = await asyncio.wait_for(page.content(), timeout=RENDER_CLOSE_TIMEOUT)
         except Exception as e:
-            # self.logger.info("FsF-F2-01M : Javascript rendering failed: "+str(e))
-            # print("################ JS rendering failed ################", e)
-            self.logger.warning(f"{metric_id}: Rendering JS generated page failed: {e!s} : {self.request_url}")
-            return None
+            self.logger.warning(f"{metric_id} : Rendering JS generated page failed -: {e!s} : {self.request_url}")
+        finally:
+            for obj in (page, context):
+                if obj is not None:
+                    try:
+                        await asyncio.wait_for(obj.close(), timeout=RENDER_CLOSE_TIMEOUT)
+                    except Exception as e:
+                        self.logger.debug(f"{metric_id} : closing headless browser page/context failed ({e})")
+
+        route_log["duration_s"] = round(time.perf_counter() - t_start, 3)
+        route_log["status"] = 200 if html else None
+        if html:
+            self._register_document(self.request_url, None, html.encode("utf-8", errors="replace"))
+        if self.route_log_db is not None:
+            self.route_log_db.append(route_log)
+        if html:
+            self.logger.info(f"{metric_id} : Javascript page rendering finished")
+        return html
 
     def _detect_mime_type(self):
         mime_type = self.response.content_type
@@ -451,7 +767,7 @@ class RequestHelper:
                 if re.search(b"<!doctype html>|<html", self.response.content.strip(), re.IGNORECASE) is not None:
                     mime_type = "text/html"
             except Exception as e:
-                print(e, "Request helper")
+                self.logger.debug("%s : HTML sniffing failed -: %s", self.metric_id, e)
         # TIKA CONTENT TYPE DETECTION
         if mime_type is None:
             try:
@@ -469,7 +785,7 @@ class RequestHelper:
                 if re.search(b"<!doctype html>|<html", self.response.content.strip(), re.IGNORECASE) is None:
                     mime_type = "text/xml"
             except Exception as e:
-                print(e, "Request helper")
+                self.logger.debug("%s : HTML sniffing failed -: %s", self.metric_id, e)
 
         if "text/plain" in mime_type:
             self.logger.info(
@@ -537,6 +853,9 @@ class RequestHelper:
         # format = MetadataFormats.HTML
         format = self.response.parse_format or MetadataFormats.HTML
         if self.response.content:
+            if self._from_cache:
+                # already decompressed, parsed and logged when it was cached
+                return format, self.response.parsed_content
             # self.http_response = tp_response
             if self.response.headers.get("Content-Encoding") == "gzip":
                 self.logger.info("FsF-F2-01M : Retrieving gzipped content")
@@ -552,36 +871,22 @@ class RequestHelper:
                     metric_id, self.request_url, self.accept_type, str(self.response.status), str(self.response.content_type)
                 )
             )"""
-            # key for content cache
-            checked_content_id = hash(str(self.response.redirect_url) + str(self.response.content_type))
-            # body is only loaded in case it is not yet in the cache for the given content type and url
-            if checked_content_id in self.checked_content:
-                self.checked_content_hash = checked_content_id
-                format = self.checked_content.get(checked_content_id).get("format")
-                self.response.parsed_content = self.checked_content.get(checked_content_id).get("parse_response")
-                self.response.content = self.checked_content.get(checked_content_id).get("response_content")
-                self.response.content_type = self.checked_content.get(checked_content_id).get("content_type")
-                self.response.content_size = self.checked_content.get(checked_content_id).get("content_size")
-                # content_truncated = self.checked_content.get(checked_content_id).get("content_truncated")
-                # print('USING CACHE ...')
-                self.logger.info(
-                    "{} : Using Cached response content {} - {}".format(
-                        metric_id, self.response.content_type, self.response.redirect_url
-                    )
-                )
-            else:
-                # self.logger.info("%s : Creating Cached response content" % metric_id)
-                if self.response.status in [200]:
-                    if self.response.truncated:
-                        self.logger.warning(
-                            "{} : Downloaded content has been TRUNCATED by F-UJI since it is larger than: -: {}".format(
-                                metric_id, str(self.max_content_size)
-                            )
+            if self.response.status in [200]:
+                if self.response.truncated:
+                    self.logger.warning(
+                        "{} : Downloaded content has been TRUNCATED by F-UJI since it is larger than: -: {}".format(
+                            metric_id, str(self.max_content_size)
                         )
-
-                    if format:
-                        # cache downloaded content
-                        self.checked_content[checked_content_id] = {
+                    )
+                if format:
+                    if (
+                        self.checked_content is not None
+                        and self._cache_key is not None
+                        and not getattr(self, "_read_timed_out", False)
+                    ):
+                        # cache downloaded content, key: (final URL, Content-Type header)
+                        self.checked_content_hash = self._cache_key
+                        self.checked_content[self._cache_key] = {
                             "format": format,
                             "parse_response": self.response.parsed_content,
                             "response_content": self.response.content,
@@ -589,12 +894,12 @@ class RequestHelper:
                             "content_size": self.response.content_size,
                             "content_truncated": self.response.truncated,
                         }
-                    else:
-                        self.logger.warning(f"{metric_id} : Content-type is NOT SPECIFIED")
                 else:
-                    self.logger.warning(
-                        f"{metric_id} : NO successful response received, status code -: {self.response.status!s}"
-                    )
+                    self.logger.warning(f"{metric_id} : Content-type is NOT SPECIFIED")
+            else:
+                self.logger.warning(
+                    f"{metric_id} : NO successful response received, status code -: {self.response.status!s}"
+                )
         else:
             self.logger.warning(f"{metric_id} : No response received from -: {self.request_url}, {self.accept_type}")
         return format, self.response.parsed_content
@@ -610,7 +915,9 @@ class RequestHelper:
         ignore_html=True,
         check_antibot=False,
     ):
+        initiator = _find_initiator()  # before the first await
         await self.request_content(
+            _initiator=initiator,
             metric_id=metric_id,
             check_antibot=check_antibot,
         )
@@ -621,13 +928,3 @@ class RequestHelper:
         )
 
         return result
-
-
-##################### test ... to be deleted (later)
-"""async def test():
-    r = RequestHelper('http://www.w3id.org/example')
-    r.setAcceptType(AcceptTypes.jsonld)
-    neg_format, xml_response = await r.content_negotiate('Tset')
-    print(r.response.content[:100])
-
-asyncio.run(test())"""
