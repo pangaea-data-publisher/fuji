@@ -1122,7 +1122,7 @@ class MetadataHarvester:
                     + str(oai_link["type"] + ")")
                 )
                 ore_atom_collector = MetaDataCollectorOreAtom(loggerinst=self.logger, target_url=oai_link["url"])
-                source_ore, ore_dict = ore_atom_collector.parse_metadata()
+                source_ore, ore_dict = await ore_atom_collector.parse_metadata()
                 ore_dict = self.exclude_null(ore_dict)
                 if ore_dict:
                     self.logger.log(
@@ -1557,8 +1557,8 @@ class MetadataHarvester:
                     clean_rdfa_graph.add((s, p, o))
             if len(rdfa_graph) > len(clean_rdfa_graph):
                 self.logger.info(
-                    self.ch.get_metric("metadata_properties"),
-                    "Detected some RDFa initial context terms (describedby, role, image) but ignored them",
+                    self.ch.get_metric("metadata_properties")
+                    + " : Detected some RDFa initial context terms (describedby, role, image) but ignored them"
                 )
 
             rdfa_collector = MetaDataCollectorRdf(
@@ -1590,3 +1590,19 @@ class MetadataHarvester:
                 + " : RDFa metadata parsing exception, probably no RDFa embedded in HTML -:"
                 + str(e)
             )
+
+
+"""
+import asyncio
+url_to_test='https://doi.org/10.17989/encsr580tqs'
+async def main(url_to_test):
+    oa_harvester = MetadataHarvester(url_to_test, use_datacite=False, use_headless_browser=False, resolve_pids = False)
+    print(url_to_test)
+    await oa_harvester.retrieve_metadata_embedded()
+    if oa_harvester.landing_redirect_status_list:
+        # print(oa_harvester.landing_redirect_status_list)
+        status_list = [lps[1] for lps in oa_harvester.landing_redirect_status_list]
+        redirect_list = [rps for rps in oa_harvester.landing_redirect_list]
+    print(oa_harvester.metadata_unmerged)
+if __name__ == "__main__":
+    asyncio.run(main(url_to_test))"""
