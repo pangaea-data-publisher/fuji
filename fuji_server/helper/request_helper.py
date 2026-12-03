@@ -60,6 +60,10 @@ class RequestContext:
     def __init__(self, cache: dict | None = None, route_log_db: list | None = None):
         self.cache = cache if cache is not None else {}
         self.route_log_db = route_log_db if route_log_db is not None else []
+        # hostnames which may receive the auth token of this assessment:
+        # None = not restricted (token goes to the host of the requested URL),
+        # set  = restricted to these hosts (see restrict_auth_hosts / allow_auth_host)
+        self.auth_hosts = None
         # documents retrieved during this assessment, used to infer the origin of later requests:
         # list of (final url, Link header, body bytes) - bodies are references, not copies
         self.documents = []
@@ -82,6 +86,25 @@ def request_context(cache: dict | None = None, route_log_db: list | None = None)
 
 def get_request_context():
     return _request_context.get()
+
+
+def restrict_auth_hosts():
+    """From now on the auth token is only sent to hosts registered with allow_auth_host()
+    (none yet) within the current request_context."""
+    ctx = _request_context.get()
+    if ctx is not None and ctx.auth_hosts is None:
+        ctx.auth_hosts = set()
+
+
+def allow_auth_host(url_or_host):
+    """Allow sending the auth token to this host for the rest of the current request_context."""
+    ctx = _request_context.get()
+    if ctx is None or not url_or_host:
+        return
+    host = _hostname(url_or_host) if "://" in str(url_or_host) else str(url_or_host).lower()
+    if host:
+        restrict_auth_hosts()
+        ctx.auth_hosts.add(host)
 
 
 _THIS_FILE = os.path.normcase(os.path.abspath(__file__))
@@ -107,13 +130,24 @@ def _find_initiator():
     return None
 
 
+def _hostname(url):
+    try:
+        return (urllib.parse.urlsplit(str(url)).hostname or "").lower()
+    except Exception:
+        return ""
+
+
 class FUJIHTTPRedirectHandler(urllib.request.HTTPRedirectHandler):
-    def __init__(self):
+    def __init__(self, auth_header=None, auth_hosts=None):
+        """auth_header: value of the Authorization header (None: no credentials)
+        auth_hosts: hostnames allowed to receive it; None: only the host of the original request"""
         super().__init__()
         self.redirect_list = []
         self.redirect_url = None
         self.redirect_status_list = []
         self.status_list = []
+        self.auth_header = auth_header
+        self.auth_hosts = auth_hosts
 
     def redirect_request(self, req, fp, code, msg, hdrs, newurl):
         self.redirect_url = newurl
@@ -121,19 +155,27 @@ class FUJIHTTPRedirectHandler(urllib.request.HTTPRedirectHandler):
         self.redirect_status_list.append((newurl, code))
         self.status_list.append(code)
         new_req = super().redirect_request(req, fp, code, msg, hdrs, newurl)
+        if new_req is None or not self.auth_header:
+            return new_req
         # urllib copies all headers to the redirected request, including Authorization.
-        # Never send credentials to another host or over a downgraded (https -> http) connection.
-        if new_req is not None and self._should_strip_auth(req.full_url, newurl):
+        # Credentials only go to allowed hosts and never over a downgraded (https -> http) connection;
+        # a redirect from e.g. doi.org to an allowed repository host gets them added.
+        if self._auth_allowed(req, newurl):
+            new_req.add_header("Authorization", self.auth_header)
+        else:
             new_req.remove_header("Authorization")
         return new_req
 
-    @staticmethod
-    def _should_strip_auth(old_url, new_url):
-        old = urllib.parse.urlsplit(old_url)
+    def _auth_allowed(self, req, new_url):
+        old = urllib.parse.urlsplit(req.full_url)
         new = urllib.parse.urlsplit(new_url)
-        if (old.hostname or "").lower() != (new.hostname or "").lower():
-            return True
-        return old.scheme == "https" and new.scheme != "https"
+        if old.scheme == "https" and new.scheme != "https":
+            return False
+        if self.auth_hosts is None:
+            # no allowed hosts known: keep the token only on the host it was sent to
+            same_host = (old.hostname or "").lower() == (new.hostname or "").lower()
+            return same_host and req.has_header("Authorization")
+        return (new.hostname or "").lower() in self.auth_hosts
 
 
 class FUJIHTTPSHandler(urllib.request.HTTPSHandler):
@@ -275,6 +317,7 @@ class RequestHelper:
             "read_timeout": False,
             "user_agent_retry": False,
             "user_agent_retry_success": None,
+            "auth_sent": False,
             "render_timeout": False,
             "tls_verified": None,
             "tls_error": None,
@@ -335,11 +378,29 @@ class RequestHelper:
         if ctx is not None and body:
             ctx.documents.append((str(url) if url else None, link_header, body))
 
-    def setAuthToken(self, authtoken, tokentype):
+    def setAuthToken(self, authtoken, tokentype, allowed_hosts=None):
+        """allowed_hosts: hostnames which may receive the token. Default: the hosts registered with
+        allow_auth_host() in the current request_context, or - without any - the host of request_url."""
         if isinstance(authtoken, str):
             self.authtoken = authtoken
         if tokentype in ["Bearer", "Basic"]:
             self.tokentype = tokentype
+        if allowed_hosts:
+            self.auth_allowed_hosts = {str(h).lower() for h in allowed_hosts}
+
+    def _auth_hosts(self):
+        """Hosts allowed to receive the token; None means: only the host of request_url."""
+        if getattr(self, "auth_allowed_hosts", None):
+            return self.auth_allowed_hosts
+        ctx = _request_context.get()
+        if ctx is not None and ctx.auth_hosts is not None:
+            return set(ctx.auth_hosts)
+        return None
+
+    def _auth_header(self):
+        if self.authtoken and self.tokentype:
+            return self.tokentype + " " + self.authtoken
+        return None
 
     def setAcceptType(self, accepttype):
         if not isinstance(accepttype, AcceptTypes):
@@ -619,7 +680,9 @@ class RequestHelper:
                 self.logger.info(f"{metric_id} : Retrieving page -: {self.request_url} as {self.accept_type}")
                 cookiejar = http.cookiejar.MozillaCookieJar()
                 https_handler = FUJIHTTPSHandler()
-                redirect_handler = FUJIHTTPRedirectHandler()
+                auth_header = self._auth_header()
+                auth_hosts = self._auth_hosts()
+                redirect_handler = FUJIHTTPRedirectHandler(auth_header=auth_header, auth_hosts=auth_hosts)
                 opener = urllib.request.build_opener(
                     urllib.request.HTTPCookieProcessor(cookiejar),
                     https_handler,
@@ -628,8 +691,14 @@ class RequestHelper:
                 )
                 request_headers = {"Accept": self.accept_type, "User-Agent": self.user_agent}
                 # print('HEADERS: ',request_headers)
-                if self.authtoken:
-                    request_headers["Authorization"] = self.tokentype + " " + self.authtoken
+                if auth_header:
+                    if auth_hosts is None or _hostname(self.request_url) in auth_hosts:
+                        request_headers["Authorization"] = auth_header
+                        self.route_log["auth_sent"] = True
+                    else:
+                        self.logger.debug(
+                            f"{metric_id} : Auth token not sent to non allowed host -: {self.request_url}"
+                        )
                 tp_request = urllib.request.Request(self.request_url, headers=request_headers)
                 try:
                     tp_response = self._open_with_tls_fallback(

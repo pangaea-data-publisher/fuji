@@ -63,6 +63,8 @@ class MetaDataCollectorDatacite(MetaDataCollector):
             self.logger.info("FsF-F2-01M : Trying to retrieve datacite metadata")
             requestHelper = RequestHelper(self.pid_url, self.logger)
             requestHelper.setAcceptType(self.accept_type)
+            # RequestHelper only sends the token to allowed hosts (e.g. not to doi.org)
+            requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
             neg_format, ext_meta = await requestHelper.content_negotiate("FsF-F2-01M")
             response = requestHelper.response
             if response.status != 200:

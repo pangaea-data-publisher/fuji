@@ -60,6 +60,7 @@ from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.metric_helper import MetricHelper
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.repository_helper import RepositoryHelper
+from fuji_server.helper.request_helper import request_context
 
 
 class FAIRCheck:
@@ -231,10 +232,14 @@ class FAIRCheck:
             use_headless_browser=use_headless_browser,
         )
         self.repo_helper = None
+        # per assessment request cache and route log, used via request_context()
         self.request_cache = {}
         self.route_log_db = []
-        # RequestHelper.route_log_db.clear()  # reset route log
-        # RequestHelper.reset_cache()
+
+    def request_context(self):
+        """Context for one assessment: request cache, route log and allowed auth token hosts.
+        Usage: with fuji.request_context(): ... harvesting and assess() ..."""
+        return request_context(cache=self.request_cache, route_log_db=self.route_log_db)
 
     @classmethod
     def load_predata(cls):
@@ -461,7 +466,7 @@ class FAIRCheck:
         self.related_resources = list(
             {v["related_resource"]: v for v in self.related_resources if v.get("related_resource")}.values()
         )
-        self.metadata_harvester.get_signposting_object_identifier()
+        await self.metadata_harvester.get_signposting_object_identifier()
         self.pid_url = self.metadata_harvester.pid_url
         self.pid_scheme = self.metadata_harvester.pid_scheme
         self.pid_collector.update(self.metadata_harvester.pid_collector)
@@ -633,7 +638,8 @@ class FAIRCheck:
                     logger_messages[metric] = []
                 if message not in logger_messages[metric]:
                     logger_messages[metric].append(level.replace("\n", "") + ": " + message.strip())
-        self.logger_message_stream = io.StringIO
+        # a new stream instance (io.StringIO without () assigned the class, the next call failed on seek())
+        self.logger_message_stream = io.StringIO()
 
         return logger_messages
 

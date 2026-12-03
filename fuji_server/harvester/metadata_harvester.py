@@ -9,7 +9,6 @@ import json
 import logging
 import mimetypes
 import re
-import traceback
 import urllib
 import warnings
 from urllib.parse import urlparse
@@ -37,7 +36,13 @@ from fuji_server.helper.metadata_collector_xml import MetaDataCollectorXML
 from fuji_server.helper.metadata_helper import MetadataHelper
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.preprocessor import Preprocessor
-from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
+from fuji_server.helper.request_helper import (
+    AcceptTypes,
+    RequestHelper,
+    allow_auth_host,
+    get_request_context,
+    restrict_auth_hosts,
+)
 from fuji_server.helper.signposting_helper import SignpostingHelper
 
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
@@ -131,6 +136,13 @@ class MetadataHarvester:
         self.use_headless_browser = use_headless_browser
         self.resolve_pids = resolve_pids
 
+    def share_auth_token(self, collector):
+        """Pass the auth token to a collector whose URL may point to any host. The RequestHelper only
+        sends it to hosts registered via allow_auth_host(), which requires an active request_context -
+        without one the token would go to every requested host, therefore it is not shared then."""
+        if self.auth_token and get_request_context() is not None:
+            collector.set_auth_token(self.auth_token, self.auth_token_type)
+
     def is_harvesting_method_allowed(self, method):
         if isinstance(method, MetadataOfferingMethods):
             method = method.value.get("acronym")
@@ -144,14 +156,18 @@ class MetadataHarvester:
         try:
             self.metadata_sources.append((source.name, source.value.get("method")))
         except Exception as e:
-            print("Add Metadata Source Error: ", str(e))
+            self.logger.debug(f"Could not add metadata source -: {e}")
 
-    async def merge_metadata(self, metadict, url, method, format, mimetype, schema="", namespaces=[]):
+    async def merge_metadata(self, metadict, url, method, format, mimetype, schema="", namespaces=None):
         try:
             offering_method = None
-            if not isinstance(namespaces, list):
+            if namespaces is None:
+                namespaces = []
+            elif not isinstance(namespaces, list):
                 namespaces = [namespaces]
-            test_uris = namespaces
+            # copy: inserting the schema must neither change the collector's namespace list
+            # nor a shared default list (namespaces=[] grew with every call before)
+            test_uris = list(namespaces)
             if schema != "":
                 test_uris.insert(0, schema)
             metadata_standard = self.metadata_helper.get_metadata_standard_by_uris(test_uris)
@@ -265,8 +281,7 @@ class MetadataHarvester:
                         {v["related_resource"]: v for v in self.related_resources if v.get("related_resource")}.values()
                     )
                 except Exception as e:
-                    print("Relation uniquifiy ERROR: ", e, format, mimetype, schema, metadict.get("related_resources"))
-                    pass
+                    self.logger.debug(f"Could not uniquify related resources -: {e}")
                 if metadict.get("object_content_identifier"):
                     self.logger.info(
                         "FsF-F3-01M : Found data links in "
@@ -299,20 +314,13 @@ class MetadataHarvester:
                 if not is_duplicate:
                     self.metadata_unmerged.append(mdict)
         except Exception as e:
-            print("Metadata Merge Error: " + str(e), format, mimetype, schema)
+            self.logger.warning(
+                f"{self.ch.get_metric('metadata_properties')} : Metadata merge error -: {e} ({format}, {mimetype}, {schema})"
+            )
 
     def exclude_null(self, dt):
-        if isinstance(dt, dict):
-            return dict((k, self.exclude_null(v)) for k, v in dt.items() if v and self.exclude_null(v))
-        elif isinstance(dt, list):
-            try:
-                return list(set([self.exclude_null(v) for v in dt if v and self.exclude_null(v)]))
-            except Exception:
-                return [self.exclude_null(v) for v in dt if v and self.exclude_null(v)]
-        elif isinstance(dt, str):
-            return dt.strip()
-        else:
-            return dt
+        # identical to MetaDataCollector.exclude_null (each value is cleaned once, not twice per level)
+        return MetaDataCollector.exclude_null(self, dt)
 
     def check_if_pid_resolves_to_landing_page(self, pid_url=None):
         if pid_url in self.pid_collector:
@@ -366,8 +374,7 @@ class MetadataHarvester:
                                 + " : Found parent (isPartOf) identifier which is a PID in metadata, you may consider to assess the parent"
                             )
                 except Exception as e:
-                    print("Relation error: ", e)
-                    pass
+                    self.logger.debug(f"Relation check error -: {e}")
         if self.metadata_merged.get("object_identifier"):
             if isinstance(self.metadata_merged.get("object_identifier"), list):
                 identifiertotest = self.metadata_merged.get("object_identifier")
@@ -404,7 +411,7 @@ class MetadataHarvester:
                     else:
                         self.pid_scheme, self.pid_url = next(iter(found_pids.items()))
 
-    def get_signposting_object_identifier(self):
+    async def get_signposting_object_identifier(self):
         # check if there is a cite-as signposting link
         signposting_pid_link_list = self.signposting_helper.get_links("cite-as")
 
@@ -434,7 +441,7 @@ class MetadataHarvester:
                         and signidhelper.is_persistent
                         and signidhelper.preferred_schema in self.valid_pid_types
                     ):
-                        signpid_record = signidhelper.get_identifier_info(self.pid_collector, self.resolve_pids)
+                        signpid_record = await signidhelper.get_identifier_info(self.pid_collector, self.resolve_pids)
                         self.pid_collector[signidhelper.identifier_url] = signpid_record
                         resolves_to_landing_domain = self.check_if_pid_resolves_to_landing_page(
                             signidhelper.identifier_url
@@ -576,7 +583,7 @@ class MetadataHarvester:
                 if len(extracted) == 0:
                     extracted = {}
         else:
-            print("NO LANDING HTML")
+            self.logger.debug(f"{self.ch.get_metric('metadata_properties')} : No landing page HTML for extruct")
         return extracted
 
     async def download_and_init_content(self):
@@ -600,6 +607,12 @@ class MetadataHarvester:
                 self.pid_collector[self.pid_url]["verified"] = True
 
             input_url = idhelper.get_identifier_url()
+            # the auth token belongs to the repository: allow it for the input host only if the input
+            # is not a PID (doi.org, handle.net etc. must not receive it); the landing host follows below
+            if self.auth_token:
+                restrict_auth_hosts()
+                if not idhelper.is_persistent:
+                    allow_auth_host(input_url)
 
             input_urlscheme = urlparse(input_url).scheme
             if input_urlscheme in self.STANDARD_PROTOCOLS:
@@ -611,6 +624,24 @@ class MetadataHarvester:
                 _neg_source, _landingpage_html = await requestHelper.content_negotiate(
                     self.ch.get_metric("pid"), ignore_html=False, check_antibot=True
                 )
+                landing_candidate = requestHelper.response.redirect_url
+                if self.auth_token and landing_candidate:
+                    # the resolved landing page host may receive the token from now on
+                    allow_auth_host(landing_candidate)
+                    # a PID redirected to a protected landing page: the token was not sent to the
+                    # (until then unknown) landing host -> request the landing page again with token
+                    if requestHelper.response.status in [401, 403] and not requestHelper.route_log.get("auth_sent"):
+                        self.logger.info(
+                            self.ch.get_metric("pid")
+                            + " : Landing page requires authentication, retrying with auth token -: "
+                            + str(landing_candidate)
+                        )
+                        requestHelper = RequestHelper(landing_candidate, self.logger)
+                        requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
+                        requestHelper.setAcceptType(AcceptTypes.default)
+                        await requestHelper.content_negotiate(
+                            self.ch.get_metric("pid"), ignore_html=False, check_antibot=True
+                        )
                 if "html" not in str(requestHelper.response.content_type):
                     self.logger.info(
                         self.ch.get_metric("metadata_properties")
@@ -651,9 +682,8 @@ class MetadataHarvester:
                     + (str(self.id))
                 )
         except Exception as e:
-            traceback.print_exc()
+            self.logger.debug("Landing page retrieval traceback", exc_info=True)
             self.logger.error(self.ch.get_metric("metadata_properties") + " : Resource inaccessible -: E:" + str(e))
-            pass
         if self.landing_url:
             if self.landing_url not in ["https://datacite.org/invalid.html"]:
                 if response_status == 200:
@@ -689,8 +719,8 @@ class MetadataHarvester:
                                         + str(render_ratio)
                                         + "% "
                                     )
-
-                            self.landing_html = rendered_html
+                                # only replace the downloaded HTML if rendering produced something
+                                self.landing_html = rendered_html
                     self.landing_content_type = requestHelper.response.content_type
                     self.landing_redirect_list = requestHelper.response.redirect_list
                     self.landing_redirect_status_list = requestHelper.response.redirect_status_list
@@ -930,7 +960,7 @@ class MetadataHarvester:
                     )
                     self.namespace_uri.append("http://a9.com/-/spec/opensearch/1.1/")
 
-    async def retrieve_metadata_external_rdf_negotiated(self, target_url_list=[]):
+    async def retrieve_metadata_external_rdf_negotiated(self, target_url_list=()):
         # ========= retrieve rdf metadata namespaces by content negotiation ========
         if self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
             source = MetadataSources.RDF_NEGOTIATED
@@ -953,7 +983,11 @@ class MetadataHarvester:
                     # in case F-UJi was redirected and the landing page content negotiation doesnt return anything try the origin URL
                     if not rdf_dict:
                         if self.origin_url is not None and self.origin_url != targeturl:
-                            neg_rdf_collector.target_url = self.origin_url
+                            # new collector: the failed attempt's content type / resolved URL must not be reused
+                            neg_rdf_collector = MetaDataCollectorRdf(
+                                loggerinst=self.logger, target_url=self.origin_url, source=source
+                            )
+                            neg_rdf_collector.set_auth_token(self.auth_token, self.auth_token_type)
                             source_rdf, rdf_dict = await neg_rdf_collector.parse_metadata()
                     self.namespace_uri.extend(neg_rdf_collector.getNamespaces())
                     rdf_dict = self.exclude_null(rdf_dict)
@@ -987,7 +1021,7 @@ class MetadataHarvester:
                 + str(MetadataSources.RDF_NEGOTIATED.value.get("label"))
             )
 
-    async def retrieve_metadata_external_schemaorg_negotiated(self, target_url_list=[]):
+    async def retrieve_metadata_external_schemaorg_negotiated(self, target_url_list=()):
         if self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
             for target_url in target_url_list:
                 # ========= retrieve json-ld/schema.org metadata namespaces by content negotiation ========
@@ -1000,6 +1034,7 @@ class MetadataHarvester:
                     loggerinst=self.logger, target_url=target_url, source=MetadataSources.SCHEMAORG_NEGOTIATED
                 )
                 schemaorg_collector_negotiated.setAcceptType(AcceptTypes.jsonld)
+                self.share_auth_token(schemaorg_collector_negotiated)
                 source_schemaorg, schemaorg_dict = await schemaorg_collector_negotiated.parse_metadata()
                 schemaorg_dict = self.exclude_null(schemaorg_dict)
                 if schemaorg_dict:
@@ -1036,7 +1071,7 @@ class MetadataHarvester:
                 + str(MetadataSources.SCHEMAORG_NEGOTIATED.value.get("label"))
             )
 
-    async def retrieve_metadata_external_xml_negotiated(self, target_url_list=[]):
+    async def retrieve_metadata_external_xml_negotiated(self, target_url_list=()):
         if self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
             # print('TARGET URLS:',target_url_list)
             for target_url in target_url_list:
@@ -1112,8 +1147,8 @@ class MetadataHarvester:
 
     async def retrieve_metadata_external_oai_ore(self):
         # oai_link = self.get_html_typed_links("resourcemap")
-        oai_link = self.signposting_helper.get_links("resourcemap", ["content", "header"])
-        if oai_link:
+        # get_links() returns a list of links (calling .get() on it raised an AttributeError before)
+        for oai_link in self.signposting_helper.get_links("resourcemap", ["content", "header"]) or []:
             if oai_link.get("type") in ["application/atom+xml"]:
                 # elif metadata_link['type'] in ['application/atom+xml'] and metadata_link['rel'] == 'resourcemap':
                 self.logger.info(
@@ -1122,6 +1157,7 @@ class MetadataHarvester:
                     + str(oai_link["type"] + ")")
                 )
                 ore_atom_collector = MetaDataCollectorOreAtom(loggerinst=self.logger, target_url=oai_link["url"])
+                self.share_auth_token(ore_atom_collector)
                 source_ore, ore_dict = await ore_atom_collector.parse_metadata()
                 ore_dict = self.exclude_null(ore_dict)
                 if ore_dict:
@@ -1132,13 +1168,16 @@ class MetadataHarvester:
                         + str(ore_dict.keys()),
                     )
                     self.add_metadata_source(source_ore)
+                    # argument order: metadict, url, method, format, mimetype, schema, namespaces
+                    # (format got the content type before, so format.acronym() failed and the entry was lost)
                     await self.merge_metadata(
                         ore_dict,
                         oai_link["url"],
                         source_ore,
+                        ore_atom_collector.metadata_format,
                         ore_atom_collector.getContentType(),
                         "http://www.openarchives.org/ore/terms",
-                        "http://www.openarchives.org/ore/terms",
+                        ore_atom_collector.getNamespaces(),
                     )
 
     async def retrieve_metadata_external_datacite(self):
@@ -1154,6 +1193,7 @@ class MetadataHarvester:
                 dcite_collector = MetaDataCollectorDatacite(
                     mapping=Mapper.DATACITE_JSON_MAPPING, loggerinst=self.logger, pid_url=datacite_target_url
                 )
+                self.share_auth_token(dcite_collector)
                 source_dcitejsn, dcitejsn_dict = await dcite_collector.parse_metadata()
                 dcitejsn_dict = self.exclude_null(dcitejsn_dict)
                 if dcitejsn_dict:
@@ -1266,6 +1306,7 @@ class MetadataHarvester:
                             source=source,
                             pref_mime_type=metadata_link["type"],
                         )
+                        self.share_auth_token(typed_rdf_collector)
                         if typed_rdf_collector is not None:
                             source_rdf, rdf_dict = await typed_rdf_collector.parse_metadata()
                             self.namespace_uri.extend(typed_rdf_collector.getNamespaces())
@@ -1311,12 +1352,18 @@ class MetadataHarvester:
                             + " : Found e.g. Typed Links in HTML Header linking to XML Metadata -: ("
                             + str(metadata_link["type"] + " " + metadata_link["url"] + ")")
                         )
+                        # MetaDataCollectorXML compares link_type with MetadataOfferingMethods members,
+                        # the link only carries the member name (e.g. "SIGNPOSTING")
+                        link_type = MetadataOfferingMethods.__members__.get(
+                            str(metadata_link.get("source")), MetadataOfferingMethods.TYPED_LINKS
+                        )
                         linked_xml_collector = MetaDataCollectorXML(
                             loggerinst=self.logger,
                             target_url=metadata_link["url"],
-                            link_type=metadata_link.get("source"),
+                            link_type=link_type,
                             pref_mime_type=metadata_link.get("type"),
                         )
+                        self.share_auth_token(linked_xml_collector)
                         if linked_xml_collector is not None:
                             source_linked_xml, linked_xml_dict = await linked_xml_collector.parse_metadata()
                             lkd_namespace = "unknown xml"
@@ -1329,9 +1376,10 @@ class MetadataHarvester:
                                 if linked_xml_dict:
                                     # self.metadata_sources.append((MetaDataCollector.Sources.XML_TYPED_LINKS.value.get('label'), metadata_link['source']))
                                     if metadata_link.get("source") == MetadataOfferingMethods.SIGNPOSTING.name:
-                                        self.add_metadata_source(MetadataSources.XML_SIGNPOSTING_LINKS)
+                                        source_linked_xml = MetadataSources.XML_SIGNPOSTING_LINKS
                                     else:
-                                        self.add_metadata_source(MetadataSources.XML_TYPED_LINKS)
+                                        source_linked_xml = MetadataSources.XML_TYPED_LINKS
+                                    self.add_metadata_source(source_linked_xml)
                                     await self.merge_metadata(
                                         linked_xml_dict,
                                         metadata_link["url"],
@@ -1424,7 +1472,7 @@ class MetadataHarvester:
         preferred_links = []
         other_links = []
         for link in linklist:
-            if self.landing_url in str(link.get("url")):
+            if self.landing_url and self.landing_url in str(link.get("url")):
                 preferred_links.append(link)
             else:
                 other_links.append(link)
@@ -1564,7 +1612,10 @@ class MetadataHarvester:
             rdfa_collector = MetaDataCollectorRdf(
                 loggerinst=self.logger, target_url=self.landing_url, source=MetadataSources.RDFA_EMBEDDED
             )
+            self.share_auth_token(rdfa_collector)
 
+            # remote DCAT distributions are retrieved asynchronously before the (sync) graph evaluation
+            await rdfa_collector.retrieve_remote_dcat_distributions(clean_rdfa_graph)
             rdfa_dict = rdfa_collector.get_metadata_from_graph(clean_rdfa_graph)
 
             if rdfa_dict:
@@ -1584,7 +1635,6 @@ class MetadataHarvester:
                     rdfa_collector.getNamespaces(),
                 )
         except Exception as e:
-            print("RDFa parsing error", str(e))
             self.logger.info(
                 self.ch.get_metric("metadata_properties")
                 + " : RDFa metadata parsing exception, probably no RDFa embedded in HTML -:"
