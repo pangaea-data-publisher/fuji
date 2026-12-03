@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2020 PANGAEA (https://www.pangaea.de/)
 #
 # SPDX-License-Identifier: MIT
-
 import enum
 import logging
 
@@ -11,6 +10,16 @@ from fuji_server.helper import metadata_mapper
 from fuji_server.helper.linked_vocab_helper import LinkedVocabHelper
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.preprocessor import Preprocessor
+
+_url_extractor = None
+
+
+def _get_url_extractor():
+    # URLExtract loads/parses its TLD list on construction -> create it only once per process
+    global _url_extractor
+    if _url_extractor is None:
+        _url_extractor = URLExtract()
+    return _url_extractor
 
 
 class MetadataFormats(enum.Enum):
@@ -234,7 +243,7 @@ class MetaDataCollector:
     def __init__(
         self,
         sourcemetadata: dict | None = None,
-        mapping: metadata_mapper.Mapper = None,
+        mapping: metadata_mapper.Mapper | None = None,
         logger: logging.Logger | None = None,
     ):
         """
@@ -310,7 +319,7 @@ class MetaDataCollector:
         ----------
         meta_source:str or lst
         """
-        extractor = URLExtract()
+        extractor = _get_url_extractor()
         found_urls = []
         lov_helper = LinkedVocabHelper(Preprocessor.linked_vocab_index)
         if meta_source is not None:
@@ -329,13 +338,27 @@ class MetaDataCollector:
         self.auth_token_type = authtokentype
 
     def exclude_null(self, dt):
+        # each value is cleaned only once - calling exclude_null twice per level (as before)
+        # doubled the work on every nesting level (2^depth)
         if isinstance(dt, dict):
-            return dict((k, self.exclude_null(v)) for k, v in dt.items() if v and self.exclude_null(v))
+            cleaned = {}
+            for k, v in dt.items():
+                if v:
+                    cv = self.exclude_null(v)
+                    if cv:
+                        cleaned[k] = cv
+            return cleaned
         elif isinstance(dt, list):
+            cleaned = []
+            for v in dt:
+                if v:
+                    cv = self.exclude_null(v)
+                    if cv:
+                        cleaned.append(cv)
             try:
-                return list(set([self.exclude_null(v) for v in dt if v and self.exclude_null(v)]))
-            except Exception:
-                return [self.exclude_null(v) for v in dt if v and self.exclude_null(v)]
+                return list(set(cleaned))
+            except TypeError:  # unhashable items (dicts, lists)
+                return cleaned
         elif isinstance(dt, str):
             return dt.strip()
         else:

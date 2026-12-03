@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 import feedparser
+import requests
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats
 
@@ -57,7 +58,19 @@ class MetaDataCollectorOreAtom(MetaDataCollector):
             self.source_name = self.getEnumSourceNames().OAI_ORE
             self.metadata_format = MetadataFormats.XML
             try:
-                feed = feedparser.parse(self.target_url)
+                # feedparser.parse(url) downloads without any timeout -> fetch first, then parse the content
+                feed_response = requests.get(
+                    self.target_url,
+                    headers={"Accept": "application/atom+xml, application/xml;q=0.5", "User-Agent": "F-UJI/4.0"},
+                    timeout=10,
+                )
+                feed = None
+                if feed_response.ok:
+                    feed = feedparser.parse(feed_response.content)
+                else:
+                    self.logger.info(
+                        f"FsF-F2-01M : Could not retrieve OAI ORE from -: {self.target_url}, status -: {feed_response.status_code}"
+                    )
                 if feed:
                     if feed.get("entries"):
                         if len(feed.get("entries")) == 1:
@@ -73,7 +86,8 @@ class MetaDataCollectorOreAtom(MetaDataCollector):
                             if feed.get("entries")[0].get("link"):
                                 pid = feed.get("entries")[0].get("link")
                                 if pid != self.target_url:
-                                    ore_metadata["object_identifier"] = feed.get("entries")[0].get("link")
+                                    # keep it a list like everywhere else (was overwritten by a plain string)
+                                    ore_metadata["object_identifier"] = [pid]
                             if feed.get("entries")[0].get("links"):
                                 ore_metadata["object_content_identifier"] = []
                                 for link in feed.get("entries")[0].get("links"):

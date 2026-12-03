@@ -5,7 +5,7 @@
 import json
 import re
 import threading
-import urllib
+import urllib.parse
 
 import dateutil
 import rdflib
@@ -25,6 +25,11 @@ from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFor
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
+
+
+def _mime_types(*accept_types):
+    """Mime types (without q-values) of the given AcceptTypes members."""
+    return [t.strip().split(";", 1)[0] for at in accept_types for t in at.value.split(",") if t.strip()]
 
 
 class MetaDataCollectorRdf(MetaDataCollector):
@@ -182,8 +187,8 @@ class MetaDataCollectorRdf(MetaDataCollector):
                         | self.exclude_null(dcat_metadata)
                         | self.exclude_null(schema_metadata)
                     )
-                except:
-                    print("RDF METADICT MERGE ERROR !")
+                except Exception as e:
+                    self.logger.warning(f"FsF-F2-01M : Could not merge RDF metadata -: {e}")
                 # else:
                 if not rdf_metadata:
                     self.logger.info(
@@ -218,17 +223,17 @@ class MetaDataCollectorRdf(MetaDataCollector):
             if self.pref_mime_type:
                 requestHelper.addAcceptType(self.pref_mime_type)
             neg_format, rdf_response = await requestHelper.content_negotiate("FsF-F2-01M")
-            self.metadata_format = neg_format
-            if requestHelper.checked_content_hash:
-                if (
-                    requestHelper.checked_content.get(requestHelper.checked_content_hash).get("checked")
-                    and "xml" in requestHelper.content_type
-                ):
-                    requestHelper.response.content = None
-                    self.logger.info("FsF-F2-01M : Ignoring RDF XML since content already has been parsed as XML")
-            if requestHelper.response.content is not None:
-                self.content_type = requestHelper.response.content_type
-                self.resolved_url = requestHelper.response.redirect_url
+            response = requestHelper.response
+            # only successful responses are parsed - error pages (404 HTML etc.) are no RDF metadata
+            if response.status == 200 and response.content:
+                self.metadata_format = neg_format
+                self.content_type = response.content_type
+                self.resolved_url = response.redirect_url or self.target_url
+            else:
+                rdf_response = None
+                self.logger.info(
+                    f"FsF-F2-01M : No RDF metadata received from -: {self.target_url}, status -: {response.status}"
+                )
         else:
             self.content_type = "application/ld+json"
             rdf_response = self.json_ld_content
@@ -266,8 +271,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                         try:
                             rdf_response = json.dumps(rdf_response)
                         except Exception as e:
-                            print("RDF Collector Error (JSON DUMPS): ", e)
-                            pass
+                            self.logger.warning(f"FsF-F2-01M : Could not serialise JSON-LD structure -: {e}")
                     # try to make graph from JSON-LD string
                     if isinstance(rdf_response, str) and rdf_response not in ["null", "None"]:
                         # url escape malformed (spaces) URIs
@@ -315,9 +319,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                 jsonldgraph = rdflib.ConjunctiveGraph(identifier=self.resolved_url)
                                 warning_timer = threading.Timer(
                                     5.0,
-                                    lambda: print(
-                                        "JSON-LD parsing is taking longer than 5 seconds. "
-                                        "The remote @context may be slow to load. URL: %s",
+                                    lambda: self.logger.warning(
+                                        "FsF-F2-01M : JSON-LD parsing is taking longer than 5 seconds, "
+                                        "the remote @context may be slow to load -: %s",
                                         self.resolved_url,
                                     ),
                                 )
@@ -329,22 +333,18 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                 finally:
                                     warning_timer.cancel()
 
-                                    try:
-                                        rdf_response_graph = jsonldgraph.parse(
-                                            data=rdf_response,
-                                            format="json-ld",
-                                            publicID=self.resolved_url,
-                                        )
-                                    finally:
-                                        warning_timer.cancel()
-
                                 # rdf_response_graph = jsonldgraph
                                 self.setLinkedNamespaces(self.getAllURIS(jsonldgraph))
 
                         except Exception as e:
                             self.logger.info(f"FsF-F2-01M : Parsing error (RDFLib), failed to extract JSON-LD -: {e}")
-            # elif self.content_type in AcceptTypes.rdf.list() + ["text/plain"]:
-            elif self.content_type in [*AcceptTypes.rdf.list(), "text/plain"]:
+            # AcceptTypes.list() is a staticmethod returning the mime types of ALL accept types (incl. text/html),
+            # therefore the RDF mime types are taken from the enum values. RDF/XML delivered as application/xml
+            # is recognised by RequestHelper (root element) and returned as MetadataFormats.RDF.
+            elif (
+                self.content_type in [*_mime_types(AcceptTypes.rdf, AcceptTypes.rdfxml, AcceptTypes.nt), "text/plain"]
+                or self.metadata_format == MetadataFormats.RDF
+            ):
                 # parse all other RDF formats (non JSON-LD schema.org)
                 # parseformat = re.search(r'[\/+]([a-z0-9]+)$', str(requestHelper.content_type))
                 format_dict = {
@@ -397,6 +397,8 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                         "FsF-F2-01M : Failed to parse RDF, trying to fix RDF string and retry parsing everything before line -: %s "
                                         % str(badline)
                                     )
+                                    if isinstance(rdf_response, str):
+                                        rdf_response = rdf_response.encode("utf-8")
                                     splitRDF = rdf_response.splitlines()
                                     if len(splitRDF) >= 1 and badline <= len(splitRDF) and badline > 1:
                                         rdf_response = b"\n".join(splitRDF[: badline - 1])
@@ -830,7 +832,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
             self.logger.info(
                 "FsF-F2-01M : Failed to detect main entity in metadata given as RDF Graph due to error -:" + str(ee)
             )
-            print("MAIN ENTITY IDENTIFICATION ERROR: ", ee)
         return main_entity_item, main_entity_type, main_entity_namespace
 
     """def find_root_candidates(self, graph, allowed_types=["Dataset"]):
@@ -1140,7 +1141,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     dcat_root_type = "Dataset"
             if not datasets:
                 datasets = list(graph[: RDF.type : DCAT[dcat_root_type]])
-        table = list(graph[: RDF.type : CSVW.Column])
+        _table = list(graph[: RDF.type : CSVW.Column])  # TODO: not evaluated yet
         # print("TABLE", len(table))
         if len(datasets) > 1:
             self.logger.info("FsF-F2-01M : Found more than one DCAT Dataset description, will use first one")
@@ -1149,9 +1150,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
             dcat_metadata = self.get_core_metadata(graph, datasets[0], type=dcat_root_type)
             # distribution
             distribution = graph.objects(datasets[0], DCAT.distribution)
-            # do something (check for table headers) with the table here..
-            for t in table:
-                print(t)
+            # TODO: do something (check for table headers) with the table here..
             dcat_metadata["object_content_identifier"] = []
             for dist in distribution:
                 dtype, durl, dsize, dservice = None, None, None, None
@@ -1166,8 +1165,12 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     try:
                         distgraph = rdflib.Graph()
                         disturl = str(dist)
-                        distresponse = requests.get(disturl, headers={"Accept": "application/rdf+xml"})
-                        if distresponse.text:
+                        distresponse = requests.get(
+                            disturl,
+                            headers={"Accept": "application/rdf+xml", "User-Agent": "F-UJI/4.0"},
+                            timeout=10,
+                        )
+                        if distresponse.ok and distresponse.text:
                             distgraph.parse(data=distresponse.text, format="application/rdf+xml")
                             extdist = list(distgraph[: RDF.type : DCAT.Distribution])
                             durl = distgraph.value(extdist[0], DCAT.accessURL) or distgraph.value(

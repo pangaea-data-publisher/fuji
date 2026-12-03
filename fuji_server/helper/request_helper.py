@@ -7,6 +7,7 @@ import asyncio
 import contextlib
 import contextvars
 import gzip
+import http.client
 import http.cookiejar
 import json
 import mimetypes
@@ -24,9 +25,9 @@ from datetime import datetime
 from enum import Enum
 from http.client import IncompleteRead
 
-import lxml
 import rdflib
 from is_antibot import is_antibot
+from lxml import etree
 from tika import parser
 
 from fuji_server.helper.browser_manager import BrowserManager
@@ -119,7 +120,45 @@ class FUJIHTTPRedirectHandler(urllib.request.HTTPRedirectHandler):
         self.redirect_list.append(newurl)
         self.redirect_status_list.append((newurl, code))
         self.status_list.append(code)
-        return super().redirect_request(req, fp, code, msg, hdrs, newurl)
+        new_req = super().redirect_request(req, fp, code, msg, hdrs, newurl)
+        # urllib copies all headers to the redirected request, including Authorization.
+        # Never send credentials to another host or over a downgraded (https -> http) connection.
+        if new_req is not None and self._should_strip_auth(req.full_url, newurl):
+            new_req.remove_header("Authorization")
+        return new_req
+
+    @staticmethod
+    def _should_strip_auth(old_url, new_url):
+        old = urllib.parse.urlsplit(old_url)
+        new = urllib.parse.urlsplit(new_url)
+        if (old.hostname or "").lower() != (new.hostname or "").lower():
+            return True
+        return old.scheme == "https" and new.scheme != "https"
+
+
+class FUJIHTTPSHandler(urllib.request.HTTPSHandler):
+    """HTTPS handler that verifies certificates by default; verification can be switched off
+    for a retry, so that servers with broken TLS setups can still be assessed."""
+
+    def __init__(self):
+        super().__init__()
+        self.verify = True
+        self._verified_context = ssl.create_default_context()
+        self._unverified_context = ssl._create_unverified_context()
+        try:
+            self._unverified_context.set_ciphers("DEFAULT@SECLEVEL=0")
+        except ssl.SSLError:
+            pass
+
+    def https_open(self, req):
+        context = self._verified_context if self.verify else self._unverified_context
+        return self.do_open(http.client.HTTPSConnection, req, context=context)
+
+
+def _is_tls_error(exc):
+    if isinstance(exc, ssl.SSLError):
+        return True
+    return isinstance(exc, urllib.error.URLError) and isinstance(getattr(exc, "reason", None), ssl.SSLError)
 
 
 class AcceptTypes(Enum):
@@ -237,6 +276,9 @@ class RequestHelper:
             "user_agent_retry": False,
             "user_agent_retry_success": None,
             "render_timeout": False,
+            "tls_verified": None,
+            "tls_error": None,
+            "parse_error": None,
         }
 
     def _origin_needles(self):
@@ -424,6 +466,7 @@ class RequestHelper:
         # headers, status and redirects are always taken from the live response,
         # the metrics need them to judge content negotiation
         self.response.headers = response.headers
+        self.response.url = response.url  # final URL, used for mime type guessing
         self.response.redirect_url = self.route_log["redirect_url"] = response.url
         self.response.content_type = self.route_log["content_type"] = self.response.headers.get("Content-Type")
         self.response.content_length = response.headers.get("Content-Length")
@@ -497,6 +540,40 @@ class RequestHelper:
         if self.response.status is not None and (200 <= self.response.status < 300 or self.response.status == 410):
             self._register_document(response.url, link_header, self.response.content)
 
+    def _open_with_tls_fallback(self, opener, https_handler, redirect_handler, request, metric_id):
+        """Open with certificate verification; on a TLS error retry once without verification.
+        The result is recorded in route_log['tls_verified'] (None: no https involved)."""
+        try:
+            response = opener.open(request, timeout=10)
+        except urllib.error.HTTPError:
+            self._record_tls_verified(redirect_handler)
+            raise
+        except Exception as e:
+            if not _is_tls_error(e):
+                raise
+            reason = getattr(e, "reason", e)
+            self.route_log["tls_verified"] = False
+            self.route_log["tls_error"] = str(reason)
+            self.logger.warning(
+                "%s : TLS certificate verification failed, retrying without verification -: %s, %s",
+                metric_id,
+                reason,
+                self.request_url,
+            )
+            https_handler.verify = False
+            redirect_handler.redirect_list = []
+            redirect_handler.redirect_status_list = []
+            redirect_handler.status_list = []
+            redirect_handler.redirect_url = None
+            return opener.open(request, timeout=10)
+        self._record_tls_verified(redirect_handler)
+        return response
+
+    def _record_tls_verified(self, redirect_handler):
+        urls = [self.request_url, *redirect_handler.redirect_list]
+        if any(str(u).lower().startswith("https://") for u in urls):
+            self.route_log["tls_verified"] = True
+
     def _retry_with_browser_user_agent(self, opener, redirect_handler, request_headers, metric_id):
         retry_headers = dict(request_headers)
         retry_headers["User-Agent"] = self.browser_like_user_agent
@@ -540,26 +617,24 @@ class RequestHelper:
         if self.request_url is not None:
             try:
                 self.logger.info(f"{metric_id} : Retrieving page -: {self.request_url} as {self.accept_type}")
-                urllib.request.HTTPRedirectHandler.http_error_308 = urllib.request.HTTPRedirectHandler.http_error_301
-
                 cookiejar = http.cookiejar.MozillaCookieJar()
-                context = ssl._create_unverified_context()
-                context.set_ciphers("DEFAULT@SECLEVEL=0")
+                https_handler = FUJIHTTPSHandler()
                 redirect_handler = FUJIHTTPRedirectHandler()
                 opener = urllib.request.build_opener(
                     urllib.request.HTTPCookieProcessor(cookiejar),
-                    urllib.request.HTTPSHandler(context=context),
+                    https_handler,
                     urllib.request.HTTPHandler(),
                     redirect_handler,
                 )
-                # urllib.request.install_opener(opener)
                 request_headers = {"Accept": self.accept_type, "User-Agent": self.user_agent}
                 # print('HEADERS: ',request_headers)
                 if self.authtoken:
                     request_headers["Authorization"] = self.tokentype + " " + self.authtoken
                 tp_request = urllib.request.Request(self.request_url, headers=request_headers)
                 try:
-                    tp_response = opener.open(tp_request, timeout=10)
+                    tp_response = self._open_with_tls_fallback(
+                        opener, https_handler, redirect_handler, tp_request, metric_id
+                    )
                     self._set_response_object(tp_response, redirect_handler)
                 except urllib.error.HTTPError as e:
                     self._set_response_object(e, redirect_handler)
@@ -815,10 +890,10 @@ class RequestHelper:
                 # in case the such a XML indeed is a RDF:
                 root_element = ""
                 try:
-                    xmlparser = lxml.etree.XMLParser(strip_cdata=False, recover=True)
-                    xmltree = lxml.etree.XML(self.response.content, xmlparser)
+                    xmlparser = etree.XMLParser(strip_cdata=False, recover=True)
+                    xmltree = etree.XML(self.response.content, xmlparser)
                     root_element = xmltree.tag
-                    parsed_content = lxml.etree.tostring(xmltree)
+                    parsed_content = etree.tostring(xmltree)
                 except Exception:
                     self.logger.warning("%s : Parsing XML document failed !" % self.metric_id)
                 if re.match(r"(\{.+\})?RDF", root_element):
@@ -836,8 +911,18 @@ class RequestHelper:
             elif "html" in self.response.content_type:
                 format = MetadataFormats.HTML
             elif "json" in self.response.content_type:  # or "linkset" in self.response.content_type:
-                parsed_content = json.loads(self.response.content)
                 format = MetadataFormats.JSON
+                try:
+                    parsed_content = json.loads(self.response.content)
+                except ValueError as e:  # JSONDecodeError and UnicodeDecodeError
+                    parsed_content = None
+                    self.route_log["parse_error"] = f"invalid JSON: {e!s}"
+                    self.logger.warning(
+                        "%s : Content type is %s but the content is not valid JSON -: %s",
+                        self.metric_id,
+                        self.response.content_type,
+                        e,
+                    )
 
             # since we already parse HTML in the landing page we ignore this and do not parse again
             """if ignore_html is False:

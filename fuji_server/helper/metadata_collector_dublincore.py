@@ -65,7 +65,7 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                         if cvi[0].strip() in period_keys:
                             cov["value"].append(cvi[1])
         except Exception as e:
-            print("ERROR: ", e)
+            self.logger.info(f"FsF-I3-01M : Parsing error, failed to parse Dublin Core coverage -: {e}")
         return cov
 
     def parse_metadata(self):
@@ -168,15 +168,17 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                             #   self.logger.info('FsF-F2-01M: DublinCore metadata element, %s = %s , ' % (k, v)
                             if k.lower() in dcterms:
                                 # self.logger.info('FsF-F2-01M: DublinCore metadata element, %s = %s , ' % (k, v))
-                                try:
-                                    elem = next(
+                                # elem must not keep the value of the previous loop iteration
+                                elem = next(
+                                    (
                                         key
                                         for (key, value) in Mapper.DC_MAPPING.value.items()
                                         if k.lower() in str(value).lower()
-                                    )  # fuji ref fields
-                                except Exception:
-                                    # nothing found so just continue
-                                    pass
+                                    ),
+                                    None,
+                                )  # fuji ref fields
+                                if elem is None:
+                                    continue
                                 if elem in ["coverage_spatial", "coverage_temporal"]:
                                     try:
                                         coverage_info = self.parse_coverage(v, elem.split("_")[-1])

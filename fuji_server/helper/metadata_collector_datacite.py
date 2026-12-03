@@ -64,8 +64,21 @@ class MetaDataCollectorDatacite(MetaDataCollector):
             requestHelper = RequestHelper(self.pid_url, self.logger)
             requestHelper.setAcceptType(self.accept_type)
             neg_format, ext_meta = await requestHelper.content_negotiate("FsF-F2-01M")
-            self.metadata_format = neg_format
-            self.content_type = requestHelper.response.content_type
+            response = requestHelper.response
+            if response.status != 200:
+                self.logger.info(
+                    f"FsF-F2-01M : No DataCite metadata received from -: {self.pid_url}, status -: {response.status}"
+                )
+                ext_meta = None
+            else:
+                self.metadata_format = neg_format
+                self.content_type = response.content_type
+                if ext_meta and not isinstance(ext_meta, dict):
+                    # e.g. the DOI resolver answered with the HTML landing page instead of DataCite JSON
+                    self.logger.info(
+                        f"FsF-F2-01M : Expected DataCite JSON but received -: {response.content_type}, {self.pid_url}"
+                    )
+                    ext_meta = None
             if ext_meta:
                 try:
                     if ext_meta.get("agency"):  # should be datacite => DataCite JSON
@@ -74,13 +87,13 @@ class MetaDataCollectorDatacite(MetaDataCollector):
                         self.setLinkedNamespaces(str(ext_meta))
                         self.namespaces.append("http://datacite.org/schema/")
                         source_name = MetadataSources.DATACITE_JSON_NEGOTIATED
-                        if dcite_metadata["creator"] is None:
-                            first = dcite_metadata["creator_first"]
-                            last = dcite_metadata["creator_last"]
+                        if dcite_metadata.get("creator") is None:
+                            first = dcite_metadata.get("creator_first")
+                            last = dcite_metadata.get("creator_last")
                             # default type of creator is []
                             if isinstance(first, list) and isinstance(last, list):
                                 if len(first) == len(last):
-                                    names = [i + " " + j for i, j in zip(first, last)]
+                                    names = [f"{i} {j}" for i, j in zip(first, last, strict=True)]
                                     dcite_metadata["creator"] = names
 
                         if dcite_metadata.get("related_resources"):

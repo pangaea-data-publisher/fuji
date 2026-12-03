@@ -62,12 +62,13 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                 "meta", attrs={"name": re.compile(r"(eprints\.|citation_)([A-Z_a-z]+)")}
             )
             flipped_hw = Mapper.flip_dict(Mapper.HIGHWIRE_MAPPING.value)
-            flipped_hw.update(flipped_eprints=Mapper.flip_dict(Mapper.EPRINTS_MAPPING.value))
+            # merge the eprints mapping into the lookup (update(flipped_eprints=...) only added one key "flipped_eprints")
+            flipped_hw.update(Mapper.flip_dict(Mapper.EPRINTS_MAPPING.value))
             for meta_tag in meta_hw_soupresult:
                 hw_name_parts = str(meta_tag["name"]).split(".")
                 if len(hw_name_parts) == 1:
                     elem_name = hw_name_parts[0]
-                    if not "https://www.highwirepress.com/terms/" not in self.namespaces:
+                    if "https://www.highwirepress.com/terms/" not in self.namespaces:
                         self.namespaces.append("https://www.highwirepress.com/terms/")
                 elif len(hw_name_parts) == 2:
                     elem_name = hw_name_parts[1]
@@ -98,6 +99,7 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                         if isinstance(hw_core_metadata.get(elem), list):
                             hw_core_metadata[elem].append(value)
                         else:
-                            hw_core_metadata[elem] = [hw_core_metadata[elem]].append(value)
+                            # list.append() returns None - the former one-liner replaced the value by None
+                            hw_core_metadata[elem] = [hw_core_metadata[elem], value]
 
         return source, hw_core_metadata

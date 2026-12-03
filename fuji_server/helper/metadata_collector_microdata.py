@@ -60,12 +60,16 @@ class MetaDataCollectorMicroData(MetaDataCollector):
         if self.source_metadata:
             # print(self.source_metadata)
             if len(self.source_metadata) > 1:
-                try:
-                    for sm in self.source_metadata:
-                        if str(sm.get("type").split("/")[-1]).lower() in self.SCHEMA_ORG_CREATIVEWORKS:
+                for sm in self.source_metadata:
+                    try:
+                        sm_types = sm.get("type")
+                        if not isinstance(sm_types, list):
+                            sm_types = [sm_types]
+                        if any(str(t).split("/")[-1].lower() in self.SCHEMA_ORG_CREATIVEWORKS for t in sm_types):
                             ext_meta = sm
-                except:
-                    pass
+                            break  # first creative work wins
+                    except AttributeError:
+                        continue
             self.source_name = self.getEnumSourceNames().MICRODATA_EMBEDDED
             if not ext_meta:
                 ext_meta = self.source_metadata[0]

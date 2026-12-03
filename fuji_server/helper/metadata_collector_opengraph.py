@@ -56,7 +56,10 @@ class MetaDataCollectorOpenGraph(MetaDataCollector):
             self.metadata_format = MetadataFormats.RDFA
             # self.logger.info('FsF-F2-01M : Trying to extract OpenGraph metadata from html page')
             self.source_name = self.getEnumSourceNames().OPENGRAPH_EMBEDDED
-            ext_meta = dict(self.source_metadata[0].get("properties"))
+            properties = (
+                self.source_metadata[0].get("properties") if isinstance(self.source_metadata[0], dict) else None
+            )
+            ext_meta = dict(properties) if properties else None
         if ext_meta is not None:
             for map_key, map_value in self.metadata_mapping.value.items():
                 if ext_meta.get(map_value):

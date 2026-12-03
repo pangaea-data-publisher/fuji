@@ -4,8 +4,8 @@
 
 import re
 
-import lxml
 from idutils import is_url, is_urn
+from lxml import etree
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataOfferingMethods
 from fuji_server.helper.metadata_mapper import Mapper
@@ -74,7 +74,7 @@ class MetaDataCollectorXML(MetaDataCollector):
             # //text()
             # //@*
         except Exception as e:
-            print("getAllURIs XML error: " + str(e))
+            self.logger.debug(f"FsF-F2-01M : getAllURIs XML error -: {e}")
         return founduris
 
     async def parse_metadata(self):
@@ -94,6 +94,7 @@ class MetaDataCollectorXML(MetaDataCollector):
         self.content_type = "application/xml"
 
         XSI = "http://www.w3.org/2001/XMLSchema-instance"
+        root_element = ""
 
         if self.link_type == MetadataOfferingMethods.TYPED_LINKS:
             source_name = self.getEnumSourceNames().XML_TYPED_LINKS
@@ -103,6 +104,9 @@ class MetaDataCollectorXML(MetaDataCollector):
             source_name = self.getEnumSourceNames().XML_NEGOTIATED
         else:
             source_name = self.getEnumSourceNames().XML_TYPED_LINKS
+        if not self.target_url:
+            self.logger.info("FsF-F2-01M : No URL given to retrieve XML metadata from")
+            return source_name, None
         requestHelper = RequestHelper(self.target_url, self.logger)
         requestHelper.setAcceptType(AcceptTypes.xml)
         requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
@@ -110,8 +114,13 @@ class MetaDataCollectorXML(MetaDataCollector):
             requestHelper.addAcceptType(self.pref_mime_type)
         # self.logger.info('FsF-F2-01M : Sending request to access metadata from -: {}'.format(self.target_url))
         neg_format, xml_response = await requestHelper.content_negotiate("FsF-F2-01M")
-        self.metadata_format = neg_format
-        if requestHelper.response.content is not None:
+        response = requestHelper.response
+        if response.status != 200 or response.content is None:
+            self.logger.info(
+                f"FsF-F2-01M : No XML metadata received from -: {self.target_url}, status -: {response.status}"
+            )
+        else:
+            self.metadata_format = neg_format
             self.content_type = requestHelper.response.content_type
             self.logger.info(f"FsF-F2-01M : Trying to extract/parse XML metadata from URL -: {self.target_url}")
             # dom = lxml.html.fromstring(self.landing_html.encode('utf8'))
@@ -121,8 +130,8 @@ class MetaDataCollectorXML(MetaDataCollector):
             else:
                 self.is_xml = True
                 try:
-                    parser = lxml.etree.XMLParser(strip_cdata=False, recover=True)
-                    tree = lxml.etree.XML(xml_response, parser)
+                    parser = etree.XMLParser(strip_cdata=False, recover=True)
+                    tree = etree.XML(xml_response, parser)
                     root_element = tree.tag
                     if root_element.endswith("}OAI-PMH"):
                         self.logger.info(
@@ -156,7 +165,6 @@ class MetaDataCollectorXML(MetaDataCollector):
                         metatree = tree
                 except Exception as e:
                     self.logger.info("FsF-F2-01M : XML parsing failed -: E: " + str(e))
-                    print("FsF-F2-01M : XML parsing failed -: " + str(e))
                 if metatree is not None and root_element.lower() != "html":
                     self.logger.info(
                         "FsF-F2-01M : Found some XML properties, trying to identify (domain) specific format to parse"
@@ -254,9 +262,6 @@ class MetaDataCollectorXML(MetaDataCollector):
             xml_metadata = {k: v for k, v in xml_metadata.items() if v}
 
         if xml_metadata:
-            if requestHelper.checked_content_hash:
-                if requestHelper.checked_content.get(requestHelper.checked_content_hash):
-                    requestHelper.checked_content.get(requestHelper.checked_content_hash)["checked"] = True
             self.logger.info("FsF-F2-01M : Found some metadata in XML -: " + (str(xml_metadata.keys())))
         else:
             self.logger.info("FsF-F2-01M : Could not identify metadata properties in XML")
@@ -271,7 +276,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                 elif len(propcontent[0].get("tree")) == 0:
                     res = propcontent[0].get("tree").text
                 else:
-                    res = lxml.etree.tostring(propcontent[0].get("tree"), method="text", encoding="unicode")
+                    res = etree.tostring(propcontent[0].get("tree"), method="text", encoding="unicode")
                     res = re.sub(r"\s+", " ", res)
                     res = res.strip()
                 res = [res]
@@ -282,7 +287,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                     elif len(propelem.get("tree")) == 0:
                         res.append(propelem.get("tree").text)
                     else:
-                        resprop = lxml.etree.tostring(propelem.get("tree"), method="text", encoding="unicode")
+                        resprop = etree.tostring(propelem.get("tree"), method="text", encoding="unicode")
                         resprop = re.sub(r"\s+", " ", resprop)
                         resprop = resprop.strip()
                         res.append(resprop)
@@ -302,7 +307,7 @@ class MetaDataCollectorXML(MetaDataCollector):
             subtrees = tree.findall(pathdef[0])
         except Exception as e:
             subtrees = []
-            print("XML XPATH error ", str(e), str(pathdef[0]))
+            self.logger.debug(f"FsF-F2-01M : XML XPATH error -: {e} {pathdef[0]}")
         return subtrees, attribute
 
     def get_mapped_xml_metadata(self, tree, mapping):
@@ -340,7 +345,8 @@ class MetaDataCollectorXML(MetaDataCollector):
             elif mapping.get(prop).get("element"):
                 el_path = mapping.get(prop).get("element")
                 el = tree.find(el_path)
-                if el:
+                # lxml elements are falsy when they have no children -> compare with None
+                if el is not None:
                     res[prop] = el.tag
             # otherwise as xpath is checked
             else:
@@ -361,7 +367,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                                     res[prop + "_" + subprop] = []
                                 subsubtrees, subattribute = self.path_query(subpath, subtree)
                                 if not subsubtrees:
-                                    subsubtrees = [lxml.etree.Element("none")]
+                                    subsubtrees = [etree.Element("none")]
                                     subattribute = None
                                 # print(prop+'_'+subprop,subsubtrees[0], ' -#- ',lxml.etree.tostring(subsubtrees[0], method="text", encoding="unicode"),' -#- ', subattribute)
                                 subpropcontent = [{"tree": subsubtrees[0], "attribute": subattribute}]
@@ -403,7 +409,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                 if not isinstance(res["publisher_url"], list):
                     res["publisher_url"] = [res["publisher_url"]]
             pi = 0
-            for publisher_info in res.get("publisher_name") or res.get("publisher_url"):
+            for _publisher_info in res.get("publisher_name") or res.get("publisher_url"):
                 publisher_name = None
                 publisher_url = None
                 if res.get("publisher_name"):
@@ -448,12 +454,14 @@ class MetaDataCollectorXML(MetaDataCollector):
             res.pop("object_content_identifier_size", None)
             res.pop("object_content_identifier_url", None)
             res.pop("object_content_identifier_service", None)
-        if res.get("coverage_temporal_dates") or res.get("coverage_temporal_names"):
+        if res.get("coverage_temporal_dates") or res.get("coverage_temporal_name"):
             res["coverage_temporal"] = []
-            if not isinstance(res["coverage_temporal_dates"], list):
-                res["coverage_temporal_dates"] = [res["coverage_temporal_dates"]]
+            if not isinstance(res.get("coverage_temporal_dates"), list):
+                res["coverage_temporal_dates"] = (
+                    [res["coverage_temporal_dates"]] if res.get("coverage_temporal_dates") else []
+                )
             ci = 0
-            for temporal_info in res["coverage_temporal_dates"] or res.get("coverage_temporal_names"):
+            for _temporal_info in res["coverage_temporal_dates"] or res.get("coverage_temporal_name"):
                 temporal_dates = None
                 temporal_name = None
                 if res.get("coverage_temporal_dates"):
@@ -467,12 +475,14 @@ class MetaDataCollectorXML(MetaDataCollector):
         res.pop("coverage_temporal_dates", None)
         res.pop("coverage_temporal_name", None)
 
-        if res.get("coverage_spatial_coordinates") or res.get("coverage_spatial_names"):
+        if res.get("coverage_spatial_coordinates") or res.get("coverage_spatial_name"):
             res["coverage_spatial"] = []
-            if not isinstance(res["coverage_spatial_coordinates"], list):
-                res["coverage_spatial_coordinates"] = [res["coverage_spatial_coordinates"]]
+            if not isinstance(res.get("coverage_spatial_coordinates"), list):
+                res["coverage_spatial_coordinates"] = (
+                    [res["coverage_spatial_coordinates"]] if res.get("coverage_spatial_coordinates") else []
+                )
             ci = 0
-            for spatial_info in res["coverage_spatial_coordinates"] or res.get("coverage_spatial_names"):
+            for _spatial_info in res["coverage_spatial_coordinates"] or res.get("coverage_spatial_name"):
                 spatial_coordinates = None
                 spatial_name = None
                 if res.get("coverage_spatial_coordinates"):
