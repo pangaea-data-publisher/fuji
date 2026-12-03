@@ -42,6 +42,17 @@ HTTP_MAX_WORKERS = int(os.environ.get("FUJI_HTTP_MAX_WORKERS", "32"))
 # socket operation only, so a server trickling data could otherwise keep a thread busy for minutes.
 HTTP_BODY_READ_DEADLINE = float(os.environ.get("FUJI_HTTP_BODY_READ_DEADLINE", "30"))
 _HTTP_READ_CHUNK = 64 * 1024
+# HTTP 429: one retry after Retry-After seconds, capped (the default if the header is missing or a date)
+RATE_LIMIT_MAX_WAIT = float(os.environ.get("FUJI_RATE_LIMIT_MAX_WAIT", "5"))
+RATE_LIMIT_DEFAULT_WAIT = 2.0
+# HTTP 403 without anti-bot protection: retry once with a browser-like User-Agent.
+# Disable for strict assessments - a host blocking non-browser clients is then reported, not worked around.
+ALLOW_USER_AGENT_RETRY = os.environ.get("FUJI_ALLOW_USER_AGENT_RETRY", "true").strip().lower() not in (
+    "0",
+    "false",
+    "no",
+    "off",
+)
 # Headless browser rendering (render_page)
 RENDER_GOTO_TIMEOUT = float(os.environ.get("FUJI_RENDER_TIMEOUT", "15"))  # seconds, Playwright default would be 30
 RENDER_NETWORKIDLE_TIMEOUT = 3  # seconds
@@ -317,6 +328,7 @@ class RequestHelper:
             "read_timeout": False,
             "user_agent_retry": False,
             "user_agent_retry_success": None,
+            "rate_limit_retry": False,
             "auth_sent": False,
             "render_timeout": False,
             "tls_verified": None,
@@ -433,6 +445,10 @@ class RequestHelper:
         )
 
     def _check_antibot(self, metric_id):
+        """Check the current response for anti-bot protection, record the result in the route log.
+        Returns True if detected. A response is only checked (and logged) once."""
+        if self.route_log.get("antibot") is True:
+            return True
         try:
             body = self.response.content
             if isinstance(body, bytes):
@@ -455,8 +471,42 @@ class RequestHelper:
                     + ", "
                     + str(antibot_result.provider)
                 )
+                return True
         except Exception as e:
             self.logger.debug(f"{metric_id} : antibot detection failed -: {e!s}")
+        return False
+
+    def _retry_after_rate_limit(self, opener, redirect_handler, request_headers, metric_id, retry_after):
+        """One retry after HTTP 429, waiting as requested by Retry-After (capped)."""
+        wait = RATE_LIMIT_DEFAULT_WAIT
+        try:
+            if retry_after is not None:
+                wait = float(retry_after)  # only the seconds form, an HTTP date falls back to the default
+        except ValueError:
+            pass
+        wait = max(0.0, min(wait, RATE_LIMIT_MAX_WAIT))
+        self.logger.warning(
+            "%s : Received HTTP 429 (too many requests), retrying once after %.1fs -: %s",
+            metric_id,
+            wait,
+            self.request_url,
+        )
+        time.sleep(wait)  # runs in the HTTP worker thread, the event loop is not blocked
+        redirect_handler.redirect_list = []
+        redirect_handler.redirect_status_list = []
+        redirect_handler.status_list = []
+        redirect_handler.redirect_url = None
+        self.route_log["rate_limit_retry"] = True
+        try:
+            retry_response = opener.open(urllib.request.Request(self.request_url, headers=request_headers), timeout=10)
+            self._set_response_object(retry_response, redirect_handler)
+        except urllib.error.HTTPError as e:
+            self._set_response_object(e, redirect_handler)
+            self.logger.warning(
+                "%s : Retry after HTTP 429 failed, status code -: %s, %s", metric_id, e.code, self.request_url
+            )
+        except Exception as e:
+            self.logger.warning("%s : Retry after HTTP 429 failed -: %s, %s", metric_id, e, self.request_url)
 
     @staticmethod
     def _header_content_type(headers):
@@ -712,12 +762,34 @@ class RequestHelper:
                             "%s : F-UJI 308 redirect failed, most likely this patch: https://github.com/python/cpython/pull/19588/commits is not installed"
                             % metric_id
                         )
-                    elif e.code == 405 or e.code == 403:
+                    elif e.code == 405:
+                        # a different User-Agent does not change the allowed methods -> no retry
                         self.logger.warning(
-                            "%s : Received a %s HTTP error, either a 'method not allowed' error or the host denied the User-Agent used (web scraping detection), retrying with browser-like User-Agent..."
-                            % (metric_id, e.code)
+                            "%s : Received a 405 HTTP error (method not allowed) -: %s" % (metric_id, self.request_url)
                         )
-                        self._retry_with_browser_user_agent(opener, redirect_handler, request_headers, metric_id)
+                    elif e.code == 403:
+                        # anti-bot protection (e.g. JS challenges) is reported, not circumvented;
+                        # only a plain User-Agent block is retried with a browser-like User-Agent
+                        if self._check_antibot(metric_id):
+                            self.logger.warning(
+                                "%s : Received a 403 HTTP error caused by anti-bot protection, no retry -: %s"
+                                % (metric_id, self.request_url)
+                            )
+                        elif ALLOW_USER_AGENT_RETRY:
+                            self.logger.warning(
+                                "%s : Received a 403 HTTP error, the host may deny the User-Agent used (web scraping detection), retrying with browser-like User-Agent..."
+                                % metric_id
+                            )
+                            self._retry_with_browser_user_agent(opener, redirect_handler, request_headers, metric_id)
+                        else:
+                            self.logger.warning(
+                                "%s : Received a 403 HTTP error, the host may deny the User-Agent used (web scraping detection), retry with browser-like User-Agent is disabled -: %s"
+                                % (metric_id, self.request_url)
+                            )
+                    elif e.code == 429:
+                        self._retry_after_rate_limit(
+                            opener, redirect_handler, request_headers, metric_id, e.headers.get("Retry-After")
+                        )
                     elif e.code >= 500:
                         if "doi.org" in self.request_url:
                             self.logger.error(
@@ -835,6 +907,7 @@ class RequestHelper:
                 self.logger.warning(f"{metric_id} : Request Failed -: {e!s} : {self.request_url}")
 
             # check if anti-robot software is in place
+            # (a 403 response has already been checked; a successful retry is checked again)
             if check_antibot:
                 self._check_antibot(metric_id)
 
