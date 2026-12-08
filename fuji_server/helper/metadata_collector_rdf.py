@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: MIT
 
+import asyncio
+import io
 import json
 import re
 import threading
@@ -9,8 +11,8 @@ import urllib.parse
 
 import dateutil
 import rdflib
-import requests
 from idutils import is_url
+from lxml import etree
 from rdflib import RDFS, SKOS, Namespace
 from rdflib.namespace import (
     DC,
@@ -25,6 +27,42 @@ from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFor
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
+
+# upper limit of remote DCAT distribution descriptions retrieved per graph
+MAX_REMOTE_DCAT_DISTRIBUTIONS = 10
+DCAT_NS = Namespace("http://www.w3.org/ns/dcat#")
+
+
+def _rdflib_format(content_type):
+    """rdflib parser name for a response content type."""
+    ct = str(content_type or "").lower()
+    if "json" in ct:
+        return "json-ld"
+    if "n-triples" in ct:
+        return "nt"
+    if "n-quads" in ct:
+        return "nquads"
+    if "turtle" in ct or "ttl" in ct or "n3" in ct:
+        return "turtle"
+    return "xml"
+
+
+RDF_XML_ROOT = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF"
+
+
+def _is_rdf_xml(content_type, content):
+    """True if XML content (e.g. served as application/xml) is RDF/XML, decided by its root element only."""
+    if not content or "xml" not in str(content_type or ""):
+        return False
+    data = content if isinstance(content, bytes) else str(content).encode("utf-8")
+    try:
+        for _event, element in etree.iterparse(
+            io.BytesIO(data), events=("start",), recover=True, resolve_entities=False, no_network=True
+        ):
+            return element.tag == RDF_XML_ROOT
+    except etree.Error:
+        return False
+    return False
 
 
 def _mime_types(*accept_types):
@@ -98,6 +136,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
         # self.rdf_graph = rdf_graph
         self.accept_type = AcceptTypes.rdf
         self.pref_mime_type = pref_mime_type
+        # remote DCAT distribution descriptions, retrieved in parse_metadata() before the graph is evaluated:
+        # {distribution URI: rdflib.Graph or None if retrieval/parsing failed}
+        self.remote_dcat_distributions = {}
 
     def getAllURIS(self, graph):
         founduris = []
@@ -214,34 +255,24 @@ class MetaDataCollectorRdf(MetaDataCollector):
         rdf_metadata = dict()
         rdf_response_graph = None
         # if self.rdf_graph is None:
+        content_type = None
+        rdf_response = None
         if not self.json_ld_content and self.target_url:
-            if not self.accept_type:
-                self.accept_type = AcceptTypes.rdf
-            requestHelper: RequestHelper = RequestHelper(self.target_url, self.logger)
-            requestHelper.setAcceptType(self.accept_type)
-            requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
-            if self.pref_mime_type:
-                requestHelper.addAcceptType(self.pref_mime_type)
-            neg_format, rdf_response = await requestHelper.content_negotiate("FsF-F2-01M")
-            response = requestHelper.response
-            # only successful responses are parsed - error pages (404 HTML etc.) are no RDF metadata
-            if response.status == 200 and response.content:
-                self.metadata_format = neg_format
-                self.content_type = response.content_type
+            # only successful responses are returned - error pages (404 HTML etc.) are no RDF metadata
+            response = await self.request(self.target_url, accept=self.accept_type or AcceptTypes.rdf)
+            if response is not None:
                 self.resolved_url = response.redirect_url or self.target_url
-            else:
-                rdf_response = None
-                self.logger.info(
-                    f"FsF-F2-01M : No RDF metadata received from -: {self.target_url}, status -: {response.status}"
-                )
+                content_type = response.content_type
+                rdf_response = response.content  # as retrieved, parsed below
         else:
             self.content_type = "application/ld+json"
+            content_type = self.content_type
             rdf_response = self.json_ld_content
-        if self.content_type is not None:
-            self.content_type = self.content_type.split(";", 1)[0]
+        if content_type is not None:
+            content_type = content_type.split(";", 1)[0].strip().lower()
             # handle JSON-LD
             json_types = ["application/ld+json", "application/json", "application/vnd.schemaorg.ld+json"]
-            if self.content_type in json_types or self.pref_mime_type in json_types:
+            if content_type in json_types or self.pref_mime_type in json_types:
                 if self.target_url:
                     jsonld_source_url = self.resolved_url
                 else:
@@ -249,12 +280,13 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 if self.json_ld_content:
                     self.source_name = MetadataSources.SCHEMAORG_EMBEDDED
                     self.metadata_format = MetadataFormats.JSONLD
-                elif (
-                    self.source_name != MetadataSources.RDF_TYPED_LINKS
-                    and self.source_name != MetadataSources.RDF_SIGNPOSTING_LINKS
-                ):
-                    self.source_name = MetadataSources.SCHEMAORG_NEGOTIATED
+                else:
                     self.metadata_format = MetadataFormats.JSONLD
+                    if (
+                        self.source_name != MetadataSources.RDF_TYPED_LINKS
+                        and self.source_name != MetadataSources.RDF_SIGNPOSTING_LINKS
+                    ):
+                        self.source_name = MetadataSources.SCHEMAORG_NEGOTIATED
                 if rdf_response:
                     self.logger.info("FsF-F2-01M : Try to parse RDF (JSON-LD) from -: %s" % (jsonld_source_url))
                     if isinstance(rdf_response, bytes):
@@ -339,12 +371,13 @@ class MetaDataCollectorRdf(MetaDataCollector):
                         except Exception as e:
                             self.logger.info(f"FsF-F2-01M : Parsing error (RDFLib), failed to extract JSON-LD -: {e}")
             # AcceptTypes.list() is a staticmethod returning the mime types of ALL accept types (incl. text/html),
-            # therefore the RDF mime types are taken from the enum values. RDF/XML delivered as application/xml
-            # is recognised by RequestHelper (root element) and returned as MetadataFormats.RDF.
-            elif (
-                self.content_type in [*_mime_types(AcceptTypes.rdf, AcceptTypes.rdfxml, AcceptTypes.nt), "text/plain"]
-                or self.metadata_format == MetadataFormats.RDF
-            ):
+            # therefore the RDF mime types are taken from the enum values. RDF/XML delivered with a generic
+            # XML content type (application/xml, text/xml) is recognised by its root element.
+            elif content_type in [
+                *_mime_types(AcceptTypes.rdf, AcceptTypes.rdfxml, AcceptTypes.nt),
+                "text/plain",
+            ] or _is_rdf_xml(content_type, rdf_response):
+                self.metadata_format = MetadataFormats.RDF
                 # parse all other RDF formats (non JSON-LD schema.org)
                 # parseformat = re.search(r'[\/+]([a-z0-9]+)$', str(requestHelper.content_type))
                 format_dict = {
@@ -354,10 +387,10 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     "application/n-quads": "nquads",
                 }
 
-                if self.content_type in format_dict:
-                    parseformat = (None, format_dict[self.content_type])
+                if content_type in format_dict:
+                    parseformat = (None, format_dict[content_type])
                 else:
-                    parseformat = re.search(r"[\/+]([a-z0-9]+)$", str(self.content_type))
+                    parseformat = re.search(r"[\/+]([a-z0-9]+)$", str(content_type))
                 if parseformat:
                     parse_format = str(parseformat[1])
                     if parse_format == "rdfa":
@@ -420,13 +453,67 @@ class MetaDataCollectorRdf(MetaDataCollector):
             else:
                 self.logger.info(
                     "FsF-F2-01M : Seems not to be a RDF serialisation F-UJI asked for, therefore skipped parsing RDF from -: %s, %s"
-                    % (self.target_url, self.content_type)
+                    % (self.target_url, content_type)
                 )
+
+        if rdf_response_graph is not None:
+            await self.retrieve_remote_dcat_distributions(rdf_response_graph)
 
         if not rdf_metadata:
             rdf_metadata = self.get_metadata_from_graph(rdf_response_graph)
 
         return self.source_name, rdf_metadata
+
+    async def retrieve_remote_dcat_distributions(self, graph):
+        """Retrieve DCAT distributions which are only referenced by URI (no accessURL, downloadURL
+        or accessService in the graph) via RequestHelper. Results are stored in
+        self.remote_dcat_distributions and used by get_dcat_metadata()."""
+        try:
+            candidates = []
+            for dist in graph.objects(None, DCAT_NS.distribution):
+                if not isinstance(dist, rdflib.term.URIRef) or not is_url(str(dist)):
+                    continue
+                if (
+                    graph.value(dist, DCAT_NS.accessURL)
+                    or graph.value(dist, DCAT_NS.downloadURL)
+                    or graph.value(dist, DCAT_NS.accessService)
+                ):
+                    continue
+                if str(dist) not in self.remote_dcat_distributions and str(dist) not in candidates:
+                    candidates.append(str(dist))
+        except Exception as e:
+            self.logger.info(f"FsF-F2-01M : Could not identify remote DCAT distributions -: {e}")
+            return
+        if not candidates:
+            return
+        if len(candidates) > MAX_REMOTE_DCAT_DISTRIBUTIONS:
+            self.logger.info(
+                f"FsF-F2-01M : Found {len(candidates)} remote DCAT distributions, "
+                f"retrieving the first {MAX_REMOTE_DCAT_DISTRIBUTIONS} only"
+            )
+            candidates = candidates[:MAX_REMOTE_DCAT_DISTRIBUTIONS]
+        results = await asyncio.gather(*(self._retrieve_dcat_distribution(u) for u in candidates))
+        self.remote_dcat_distributions.update(zip(candidates, results, strict=True))
+
+    async def _retrieve_dcat_distribution(self, disturl):
+        self.logger.info(f"FsF-F2-01M : Trying to retrieve DCAT distribution from remote location -: {disturl}")
+        try:
+            request_helper = RequestHelper(disturl, self.logger)
+            request_helper.setAcceptType(AcceptTypes.rdf)
+            request_helper.setAuthToken(self.auth_token, self.auth_token_type)
+            await request_helper.content_negotiate("FsF-F2-01M")
+            response = request_helper.response
+            if response.status != 200 or not response.content:
+                self.logger.info(
+                    f"FsF-F2-01M : Failed to retrieve DCAT distribution -: {disturl}, status -: {response.status}"
+                )
+                return None
+            distgraph = rdflib.Graph()
+            distgraph.parse(data=response.content, format=_rdflib_format(response.content_type), publicID=disturl)
+            return distgraph
+        except Exception as e:
+            self.logger.info(f"FsF-F2-01M : Failed to parse DCAT distribution -: {disturl} -: {e}")
+            return None
 
     def get_sparqled_metadata(self, g):
         """Get the default metadata given the RDF graph.
@@ -1159,19 +1246,15 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     or graph.value(dist, DCAT.downloadURL)
                     or graph.value(dist, DCAT.accessService)
                 ):
-                    self.logger.info(
-                        "FsF-F2-01M : Trying to retrieve DCAT distributions from remote location -:" + str(dist)
-                    )
+                    # retrieved beforehand via RequestHelper in retrieve_remote_dcat_distributions()
                     try:
-                        distgraph = rdflib.Graph()
-                        disturl = str(dist)
-                        distresponse = requests.get(
-                            disturl,
-                            headers={"Accept": "application/rdf+xml", "User-Agent": "F-UJI/4.0"},
-                            timeout=10,
-                        )
-                        if distresponse.ok and distresponse.text:
-                            distgraph.parse(data=distresponse.text, format="application/rdf+xml")
+                        distgraph = self.remote_dcat_distributions.get(str(dist))
+                        if distgraph is None:
+                            self.logger.info(
+                                "FsF-F2-01M : No remote DCAT distribution description available for -: " + str(dist)
+                            )
+                            durl = str(dist)
+                        else:
                             extdist = list(distgraph[: RDF.type : DCAT.Distribution])
                             durl = distgraph.value(extdist[0], DCAT.accessURL) or distgraph.value(
                                 extdist[0], DCAT.downloadURL

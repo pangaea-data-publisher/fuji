@@ -9,7 +9,7 @@ from lxml import etree
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataOfferingMethods
 from fuji_server.helper.metadata_mapper import Mapper
-from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
+from fuji_server.helper.request_helper import AcceptTypes
 
 
 class MetaDataCollectorXML(MetaDataCollector):
@@ -47,11 +47,12 @@ class MetaDataCollectorXML(MetaDataCollector):
         pref_mime_type : str, optional
             Preferred mime type, e.g. specific XML format
         """
+        super().__init__(logger=loggerinst)
         self.target_url = target_url
         self.link_type = link_type
         self.pref_mime_type = pref_mime_type
         self.is_xml = False
-        super().__init__(logger=loggerinst)
+        self.accept_type = AcceptTypes.xml
 
     def getAllURIs(self, metatree):
         founduris = []
@@ -91,7 +92,6 @@ class MetaDataCollectorXML(MetaDataCollector):
         xml_mapping = None
         metatree = None
         envelope_metadata = {}
-        self.content_type = "application/xml"
 
         XSI = "http://www.w3.org/2001/XMLSchema-instance"
         root_element = ""
@@ -107,33 +107,26 @@ class MetaDataCollectorXML(MetaDataCollector):
         if not self.target_url:
             self.logger.info("FsF-F2-01M : No URL given to retrieve XML metadata from")
             return source_name, None
-        requestHelper = RequestHelper(self.target_url, self.logger)
-        requestHelper.setAcceptType(AcceptTypes.xml)
-        requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
-        if self.pref_mime_type:
-            requestHelper.addAcceptType(self.pref_mime_type)
-        # self.logger.info('FsF-F2-01M : Sending request to access metadata from -: {}'.format(self.target_url))
-        neg_format, xml_response = await requestHelper.content_negotiate("FsF-F2-01M")
-        response = requestHelper.response
-        if response.status != 200 or response.content is None:
-            self.logger.info(
-                f"FsF-F2-01M : No XML metadata received from -: {self.target_url}, status -: {response.status}"
-            )
-        else:
-            self.metadata_format = neg_format
-            self.content_type = requestHelper.response.content_type
+        # only successful responses are returned, pref_mime_type is added to the Accept header by request()
+        response = await self.request(self.target_url)
+        if response is not None:
+            content_type = str(response.content_type or "").split(";", 1)[0].strip().lower()
             self.logger.info(f"FsF-F2-01M : Trying to extract/parse XML metadata from URL -: {self.target_url}")
-            # dom = lxml.html.fromstring(self.landing_html.encode('utf8'))
-            if neg_format != MetadataFormats.XML:
-                # if neg_source != 'xml':
-                self.logger.info("FsF-F2-01M : Expected XML but content negotiation responded -: " + str(neg_format))
+            if not content_type.endswith("xml"):  # application/xml, text/xml, application/...+xml
+                self.logger.info("FsF-F2-01M : Expected XML but content negotiation responded -: " + content_type)
             else:
-                self.is_xml = True
                 try:
                     parser = etree.XMLParser(strip_cdata=False, recover=True)
-                    tree = etree.XML(xml_response, parser)
+                    tree = etree.XML(response.content, parser)
                     root_element = tree.tag
-                    if root_element.endswith("}OAI-PMH"):
+                    self.is_xml = True
+                    self.metadata_format = MetadataFormats.XML
+                    if root_element == "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF":
+                        # RDF/XML is handled by the RDF collector
+                        self.is_xml = False
+                        self.metadata_format = MetadataFormats.RDF
+                        self.logger.info("FsF-F2-01M : Expected XML but found RDF/XML (root element rdf:RDF)")
+                    elif root_element.endswith("}OAI-PMH"):
                         self.logger.info(
                             "FsF-F2-01M : Found OAI-PMH type XML envelope, unpacking 'metadata' element for further processing"
                         )
@@ -245,7 +238,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                     self.setLinkedNamespaces(linkeduris)
                     if xml_mapping is None:
                         self.logger.info("FsF-F2-01M : Could not identify (domain) specific XML format to parse")
-                else:
+                elif self.is_xml:
                     self.logger.info(
                         "FsF-F2-01M : Could not find XML properties, could not identify specific XML format to parse"
                     )
