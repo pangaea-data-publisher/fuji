@@ -2,19 +2,54 @@
 #
 # SPDX-License-Identifier: MIT
 
+import asyncio
 import io
 import os
 import re
-import ssl
-import threading
+import time
 import urllib
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, wait
 from ftplib import FTP_TLS
 
 from idutils import is_url
-from tika import parser
 
 from fuji_server.helper.identifier_helper import IdentifierHelper
-from fuji_server.helper.request_helper import FUJIHTTPRedirectHandler
+from fuji_server.helper.mime_helper import identify_mime
+from fuji_server.helper.request_helper import (
+    FUJIHTTPRedirectHandler,
+    FUJIHTTPSHandler,
+    decode_content,
+    get_request_context,
+)
+
+# data files are downloaded by a shared pool: limits the load on the servers,
+# also when several assessments run at the same time
+MAX_PARALLEL_DATA_DOWNLOADS = int(os.environ.get("FUJI_MAX_PARALLEL_DATA_DOWNLOADS", "8"))
+# maximum time to read one data file (the socket timeout only applies to a single read)
+DATA_READ_DEADLINE = float(os.environ.get("FUJI_DATA_READ_DEADLINE", "20"))
+# mime types whose content is text (besides text/*, +xml, +json): text is extracted for the data content tests
+TEXT_MIME_TYPES = {
+    "application/json",
+    "application/ld+json",
+    "application/xml",
+    "application/javascript",
+    "application/x-ndjson",
+    "application/csv",
+    "application/x-yaml",
+    "application/yaml",
+    "application/sql",
+}
+
+
+def is_text_mime(mime):
+    mime = str(mime or "").split(";")[0].strip().lower()
+    return mime.startswith("text/") or mime.endswith(("+xml", "+json")) or mime in TEXT_MIME_TYPES
+
+
+_download_executor = ThreadPoolExecutor(max_workers=MAX_PARALLEL_DATA_DOWNLOADS, thread_name_prefix="fuji-data")
 
 # Prevent the "unknown url type" validation rejection
 if "ftps" not in urllib.parse.uses_netloc:
@@ -84,9 +119,7 @@ class DataHarvester:
         self.max_number_per_mime = 5
         self.data = {}
         self.landing_page = landing_page
-        self.content_type = None
         self.delay_time = 3
-        self.responses = {}
 
     def expand_url(self, url):
         # replace local urls with full path from landing_page URI
@@ -124,14 +157,16 @@ class DataHarvester:
                     size = size * 1000000
                 elif mult.startswith("G"):
                     size = size * 1000000000
-                elif mult.startswith("P"):
+                elif mult.startswith("T"):
                     size = size * 1000000000000
+                elif mult.startswith("P"):
+                    size = size * 1000000000000000
         except Exception as e:
-            print("Content site Byte parsing error: ", str(e))
+            self.logger.debug(f"FsF-F3-01M : Could not parse content size -: {size} ({e})")
         return size
 
     def retrieve_all_data(self, scan_content=True):
-        # TODO: prioritise scientific files which can be opened by tika or other parsers for content analysis
+        # TODO: prioritise scientific files which can be opened by parsers for content analysis
         # choose sample of data_links which are accessible the smallest file per mime type (onbe per mime type)
         sorted_files = {}
         urls_to_check = {}
@@ -163,9 +198,7 @@ class DataHarvester:
                     else:
                         sorted_files[fl.get("type")] = [fl]
 
-        # threaded download starts here
         for fmime, ft in sorted_files.items():
-            timeout = 10
             if len(ft) > self.max_number_per_mime:
                 self.logger.warning(
                     f"FsF-F3-01M : Found more than -: {self.max_number_per_mime!s} data links (out of {len(ft)!s}) of type {fmime} will only take {self.max_number_per_mime!s} for content analysis"
@@ -184,31 +217,60 @@ class DataHarvester:
                     urls_to_check[f.get("url")] = f
             # urls_to_check.extend([f.get('url') for f in ft[:self.max_number_per_mime]])
             # urls = [f.get('url') for f in ft[:self.max_number_per_mime]]
-        e = threading.Event()
         if urls_to_check:
-            # urls_to_check =list(set([u for u in urls_to_check if u]))
-            threads = [
-                threading.Thread(target=self.get_url_data_and_info, args=(url, timeout))
-                for url in urls_to_check.values()
+            # hosts allowed to receive the auth token, taken here since the pool threads do not
+            # run in the request_context of the assessment
+            auth_hosts = self._auth_hosts()
+            # downloads run in the shared pool; each one is limited by the socket timeout and
+            # DATA_READ_DEADLINE (formerly the join timeouts were without effect and a slowly
+            # sending server could stop the assessment)
+            futures = [
+                _download_executor.submit(self.get_url_data_and_info, urldict, self.timeout, auth_hosts)
+                for urldict in urls_to_check.values()
             ]
-            for thread in threads:
-                thread.start()
-            for ti, thread in enumerate(threads):
-                if ti > 0:
-                    timeout = 1
-                thread.join(timeout)
-                if thread.is_alive():
-                    e.set()
-                thread.join()
-                # thread ends here
-                # print(self.data)
+            wait(futures)
+            for future in futures:
+                if future.exception() is not None:
+                    self.logger.warning(f"FsF-F3-01M : Data file retrieval failed -: {future.exception()!r}")
         return True
 
-    def get_url_data_and_info(self, urldict, timeout):
+    async def retrieve_all_data_async(self, scan_content=True):
+        """retrieve_all_data() without blocking the event loop (asyncio.to_thread copies the request context)"""
+        return await asyncio.to_thread(self.retrieve_all_data, scan_content)
+
+    def _auth_hosts(self):
+        """Hosts which may receive the auth token: those allowed in the current request_context,
+        otherwise only the landing page host. Data links may point to any host."""
+        ctx = get_request_context()
+        if ctx is not None and ctx.auth_hosts is not None:
+            return set(ctx.auth_hosts)
+        landing_host = (urllib.parse.urlsplit(str(self.landing_page or "")).hostname or "").lower()
+        return {landing_host} if landing_host else set()
+
+    def _read_limited(self, response):
+        """Read at most max_download_size bytes within DATA_READ_DEADLINE.
+        Returns (content, truncated): truncated if there was more data or the deadline was reached."""
+        limit = self.max_download_size + 1  # one byte more to recognise truncation
+        deadline = time.monotonic() + DATA_READ_DEADLINE
+        reader = getattr(response, "read1", None) or response.read
+        chunks = []
+        size = 0
+        timed_out = False
+        while size < limit:
+            if time.monotonic() > deadline:
+                timed_out = True
+                break
+            chunk = reader(min(65536, limit - size))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            size += len(chunk)
+        content = b"".join(chunks)
+        return content[: self.max_download_size], (size > self.max_download_size or timed_out)
+
+    def get_url_data_and_info(self, urldict, timeout=None, auth_hosts=None):
+        timeout = timeout or self.timeout
         header = {"Accept": "*/*", "User-Agent": self.user_agent}
-        if self.auth_token:
-            header["Authorization"] = self.auth_token_type + " " + self.auth_token
-        # header["Range"] = "bytes=0-" + str(self.max_download_size)
         url = urldict.get("url")
         # print('URL: ', url)
         if url:
@@ -217,26 +279,27 @@ class DataHarvester:
             # print("Downloading.. ", url)
             response = None
             redirect_status_list = []
+            # the token only goes to allowed hosts, also after redirects
+            auth_header = None
+            if self.auth_token:
+                auth_header = self.auth_token_type + " " + self.auth_token
+                if (urllib.parse.urlsplit(url).hostname or "").lower() in (auth_hosts or set()):
+                    header["Authorization"] = auth_header
+            redirect_handler = FUJIHTTPRedirectHandler(auth_header=auth_header, auth_hosts=auth_hosts or set())
             try:
-                context = ssl._create_unverified_context()
-                context.set_ciphers("DEFAULT@SECLEVEL=0")
-                redirect_handler = FUJIHTTPRedirectHandler()
+                # certificates are not verified (as before): only the content of the data files is analysed
+                https_handler = FUJIHTTPSHandler()
+                https_handler.verify = False
+                # own opener per download; install_opener() set it globally for the whole process before
                 opener = urllib.request.build_opener(
-                    urllib.request.HTTPSHandler(context=context),
+                    https_handler,
                     urllib.request.HTTPHandler(),
                     urllib.request.FTPHandler(),
                     FTPSHandler(),
                     redirect_handler,
                 )
-                urllib.request.install_opener(opener)
                 request = urllib.request.Request(url, headers=header)
-                response = opener.open(request, timeout=10)
-                # redirect_list = redirect_handler.redirect_list
-                # redirect_status_list = redirect_handler.redirect_status_list
-                # redirect_url = redirect_handler.redirect_url
-                # request = urllib.request.Request(url, headers=header)
-                # response = urllib.request.urlopen(request, timeout=timeout)
-                self.responses[url] = response
+                response = opener.open(request, timeout=timeout)
                 redirect_status_list = redirect_handler.status_list
             except urllib.error.HTTPError as e:
                 self.logger.warning(f"FsF-F3-01M : Content identifier inaccessible -: {url}, HTTPError code {e.code} ")
@@ -262,9 +325,18 @@ class DataHarvester:
                 self.logger.warning("FsF-R1-01MD : Content identifier inaccessible -:" + url + " E: " + str(e))
                 self.logger.warning("FsF-R1.3-02D : Content identifier inaccessible -:" + url + " E: " + str(e))
                 redirect_status_list = redirect_handler.status_list
-            self.set_data_info(urldict, response, redirect_status_list)
+            try:
+                self.set_data_info(urldict, response, redirect_status_list)
+            finally:
+                if response is not None:
+                    try:
+                        response.close()
+                    except Exception:
+                        pass
 
-    def set_data_info(self, urldict, response, redirect_status_list=[]):
+    def set_data_info(self, urldict, response, redirect_status_list=None):
+        if redirect_status_list is None:
+            redirect_status_list = []
         fileinfo = {}
         if isinstance(urldict, dict):
             fileinfo = {
@@ -292,12 +364,15 @@ class DataHarvester:
                 if fileinfo.get("status_code") == 200:
                     fileinfo["verified"] = True
                 fileinfo["resolved_url"] = response.geturl()
+                # per file (self.content_type was shared by all download threads, so the fallback
+                # could get the content type of another file)
+                header_content_type = None
                 if response.headers.get("content-type"):
-                    self.content_type = fileinfo["header_content_type"] = response.headers.get("content-type").split(
+                    header_content_type = fileinfo["header_content_type"] = response.headers.get("content-type").split(
                         ";"
                     )[0]
                 elif response.headers.get("Content-Type"):
-                    self.content_type = fileinfo["header_content_type"] = response.headers.get("Content-Type").split(
+                    header_content_type = fileinfo["header_content_type"] = response.headers.get("Content-Type").split(
                         ";"
                     )[0]
                 if response.headers.get("content-length"):
@@ -310,55 +385,49 @@ class DataHarvester:
                     except:
                         fileinfo["header_content_size"] = self.max_download_size
                         pass
-                content = response.read(self.max_download_size)
+                content, truncated = self._read_limited(response)
                 file_buffer_object.write(content)
                 fileinfo["content_size"] = file_buffer_object.getbuffer().nbytes
+                fileinfo["truncated"] = truncated
                 if fileinfo.get("header_content_size"):
                     if fileinfo["content_size"] < fileinfo["header_content_size"]:
                         fileinfo["truncated"] = True
                 if fileinfo["content_size"] > 0:
-                    fileinfo.update(self.tika(file_buffer_object, urldict.get("url")))
+                    fileinfo.update(
+                        self.identify_content(file_buffer_object.getvalue(), urldict.get("url"), header_content_type)
+                    )
             else:
                 if len(fileinfo["status_list"]) > 0:
                     fileinfo["status_code"] = fileinfo["status_list"][-1]
             self.data[urldict.get("url")] = fileinfo
         return fileinfo
 
-    def tika(self, file_buffer_object, url):
-        parsed_content = ""
-        tika_content_types = ""
-        fileinfo = {"tika_content_type": []}
-        status = None
+    def identify_content(self, content, url, header_content_type=None):
+        """File type identification with s-uji and text extraction for text formats (formerly Apache Tika).
+        The keys tika_content_type and test_data_content_text are kept for the evaluators."""
+        filename = os.path.basename(urllib.parse.urlsplit(str(url or "")).path) or None
+        fileinfo = {"tika_content_type": [], "test_data_content_text": ""}
+        detected = None
         try:
-            if len(file_buffer_object.getvalue()) > 0:
-                parsedFile = parser.from_buffer(file_buffer_object.getvalue())
-                fileinfo["tika_status"] = status = parsedFile.get("status")
-                tika_content_types = parsedFile.get("metadata").get("Content-Type")
-                parsed_content = parsedFile.get("content")
-                self.logger.info("{} : Successfully parsed data object file using TIKA".format("FsF-R1-01MD"))
-                file_buffer_object.close()
-                parsedFile.clear()
-            else:
-                self.logger.warning("{} : Could not parse data object file using TIKA".format("FsF-R1-01MD"))
-
+            detected = identify_mime(content, filename)
         except Exception as e:
-            self.logger.warning("{} : File parsing using TIKA failed -: {}".format("FsF-R1-01MD", e))
-            # in case TIKA request fails use response header info
-            tika_content_types = str(self.content_type)
+            self.logger.warning(f"FsF-R1-01MD : File type identification failed -: {url} ({e})")
+        content_types = [detected] if detected else []
+        if not detected and header_content_type:
+            # nothing identified: use the response header info (as on Tika failures before)
+            content_types = [header_content_type]
+        fileinfo["tika_content_type"] = self.extend_mime_type_list(
+            list(dict.fromkeys(str(t).split(";")[0].strip() for t in content_types if t))
+        )
+        if detected:
+            self.logger.info(f"FsF-R1-01MD : Identified data file type -: {fileinfo['tika_content_type']} ({url})")
 
-        if isinstance(tika_content_types, list):
-            fileinfo["tika_content_type"] = list(set(i.split(";")[0] for i in tika_content_types))
+        # text of text formats for the data content tests; binary formats (NetCDF, HDF, PDF..) give no text
+        if any(is_text_mime(t) for t in fileinfo["tika_content_type"]):
+            text = decode_content(content, header_content_type) or ""
+            fileinfo["test_data_content_text"] = re.sub(r"[\r\n\t\s]+", " ", text)
+            if fileinfo["test_data_content_text"]:
+                self.logger.info(f"FsF-R1-01MD : Succesfully parsed data file(s) -: {url}")
         else:
-            content_types_str = tika_content_types.split(";")[0]
-            fileinfo["tika_content_type"].append(content_types_str)
-        fileinfo["tika_content_type"] = self.extend_mime_type_list(fileinfo["tika_content_type"])
-
-        # Extract the text content from the parsed file and convert to string
-        self.logger.info("{} : File request status code -: {}".format("FsF-R1-01MD", status))
-
-        fileinfo["test_data_content_text"] = str(re.sub(r"[\r\n\t\s]+", " ", str(parsed_content)))
-
-        # Escape any slash # test_data_content_text = parsed_content.replace('\\', '\\\\').replace('"', '\\"')
-        if fileinfo["test_data_content_text"]:
-            self.logger.info(f"FsF-R1-01MD : Succesfully parsed data file(s) -: {url}")
+            self.logger.info(f"FsF-R1-01MD : No text extracted from (binary) data file -: {url}")
         return fileinfo

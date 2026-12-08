@@ -419,11 +419,19 @@ class FAIRCheck:
                 )
             )
 
-    def harvest_all_data(self):
+    async def harvest_all_data(self):
         if self.metadata_merged.get("object_content_identifier"):
             data_links = self.metadata_merged.get("object_content_identifier")  # [: self.FILES_LIMIT]
-            data_harvester = DataHarvester(data_links, self.logger, self.landing_url, metrics=self.METRICS.keys())
-            data_harvester.retrieve_all_data()
+            data_harvester = DataHarvester(
+                data_links,
+                self.logger,
+                self.landing_url,
+                auth_token=self.auth_token,
+                auth_token_type=self.auth_token_type,
+                metrics=self.METRICS.keys(),
+            )
+            # downloads and Tika parsing in a thread: the event loop (other assessments) is not blocked
+            await data_harvester.retrieve_all_data_async()
             self.content_identifier = data_harvester.data
 
     def harvest_github(self):
@@ -776,7 +784,7 @@ class FAIRCheck:
         # print('F-UJI checks: searchable')
         check_searchable_result = await self.check_searchable()
         # print('F-UJI checks: data content')
-        self.harvest_all_data()
+        await self.harvest_all_data()
         uid_result, pid_result = await self.check_unique_persistent_metadata_identifier()
         content_identifier_included_result = await self.check_data_identifier_included_in_metadata()
         retrievable_result = await self.check_metadata_data_retrievable()
