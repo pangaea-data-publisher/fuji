@@ -4,7 +4,6 @@
 
 from lxml import etree
 
-from fuji_server.helper.metadata_collector import MetadataFormats
 from fuji_server.helper.metadata_provider import MetadataProvider
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 
@@ -52,16 +51,22 @@ class OAIMetadataProvider(MetadataProvider):
         oai_listmetadata_url = oai_endpoint + "?verb=ListMetadataFormats"
         requestHelper = RequestHelper(url=oai_listmetadata_url, logInst=self.logger)
         requestHelper.setAcceptType(AcceptTypes.xml)
-        _response_type, xml = await requestHelper.content_negotiate(self.metric_id)
+        await requestHelper.content_negotiate(self.metric_id)
+        response = requestHelper.response
         schemas = {}
-        if _response_type == MetadataFormats.HTML:
+        if response.status != 200 or not response.content:
+            self.logger.info(
+                f"{self.metric_id} : No response from OAI-PMH endpoint -: {oai_endpoint}, status -: {response.status}"
+            )
+            return schemas
+        if "html" in str(response.content_type):
             self.logger.info(
                 f"{self.metric_id} : Retrieved HTML content instead of XML from OAI-PMH endpoint: " + str(oai_endpoint)
             )
             return schemas
-        if xml:
+        if response.content:
             try:
-                root = etree.fromstring(requestHelper.response.content)
+                root = etree.fromstring(response.content)
                 metadata_nodes = root.xpath(
                     "//oai:OAI-PMH/oai:ListMetadataFormats/oai:metadataFormat",
                     namespaces=OAIMetadataProvider.oai_namespaces,
@@ -92,7 +97,6 @@ class OAIMetadataProvider(MetadataProvider):
                     + ";E: "
                     + str(e)
                 )
-                print("OAI-PMH Parsing Error: ", e)
         return schemas
 
     def getNamespaces(self):

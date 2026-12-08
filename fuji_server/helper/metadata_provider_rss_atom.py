@@ -48,16 +48,20 @@ class RSSAtomMetadataProvider(MetadataProvider):
         try:
             requestHelper = RequestHelper(self.endpoint, self.logger)
             requestHelper.setAcceptType(AcceptTypes.default)
-            _neg_source, _rss_response = await requestHelper.content_negotiate("FsF-F2-01M")
-            if requestHelper.response.content is not None:
-                feed = feedparser.parse(requestHelper.response.content)
-            # print(feed.namespaces)
-            for namespace_pre, namespace_uri in feed.namespaces.items():
-                if namespace_uri not in self.namespaces:
-                    self.namespaces.append(str(namespace_uri))
-                    schemas[str(namespace_pre)] = str(namespace_uri)
+            await requestHelper.content_negotiate("FsF-F2-01M")
+            response = requestHelper.response
+            # feed was undefined (NameError) when there was no content
+            if response.status == 200 and response.content:
+                feed = feedparser.parse(response.content)
+                for namespace_pre, namespace_uri in feed.namespaces.items():
+                    if namespace_uri not in self.namespaces:
+                        self.namespaces.append(str(namespace_uri))
+                        schemas[str(namespace_pre)] = str(namespace_uri)
+            else:
+                self.logger.info(
+                    f"{self.metric_id} : No response from RSS/Atom Feed endpoint -: {self.endpoint}, status -: {response.status}"
+                )
         except Exception as e:
-            print("RSS Error ", e)
             self.logger.info(
                 f"{self.metric_id} : Could not parse response retrieved from RSS/Atom Feed endpoint -: {e!s}"
             )

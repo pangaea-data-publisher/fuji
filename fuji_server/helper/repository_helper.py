@@ -47,21 +47,23 @@ class RepositoryHelper:
                 )  # https://re3data.org/api/beta/repositories?query=
                 q = RequestHelper(url=query_url, logInst=self.logger)
                 q.setAcceptType(AcceptTypes.xml)
-                _re_source, xml = await q.content_negotiate(metric_id="FsF-R1.3-01M")
+                await q.content_negotiate(metric_id="FsF-R1.3-01M")
                 try:
-                    if isinstance(xml, bytes):
-                        xml = xml.decode().encode()
-                    if isinstance(xml, str):
-                        root = etree.fromstring(xml)
+                    # parse the retrieved XML (the former isinstance(xml, str) check never matched,
+                    # the RequestHelper returned bytes, so the re3data record was never queried)
+                    if q.response.status == 200 and q.response.content:
+                        root = etree.fromstring(q.response.content)
                         # <link href="https://www.re3data.org/api/beta/repository/r3d100010134" rel="self" />
-                        re3link = root.xpath("//link")[0].attrib["href"]
+                        links = root.xpath("//link")
+                        re3link = links[0].attrib.get("href") if links else None
                         if re3link is not None:
                             self.logger.info("FsF-R1.3-01M : Found match re3data metadata record -: " + str(re3link))
                             # query reposiroty metadata
                             q2 = RequestHelper(url=re3link, logInst=self.logger)
                             q2.setAcceptType(AcceptTypes.xml)
-                            _re3_source, re3_response = await q2.content_negotiate(metric_id="FsF-R1.3-01M")
-                            self.re3metadata_raw = re3_response
+                            await q2.content_negotiate(metric_id="FsF-R1.3-01M")
+                            if q2.response.status == 200 and q2.response.content:
+                                self.re3metadata_raw = q2.response.content
                             self.parseRe3data()
                 except Exception as e:
                     # traceback.print_exc()

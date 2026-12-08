@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 import json
+import logging
 import re
 import urllib
 import uuid
@@ -12,6 +13,9 @@ from idutils import to_url as _to_url
 
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
+
+# used when no (assessment) logger is given - IdentifierHelper is often created without one
+module_logger = logging.getLogger(__name__)
 
 
 class IdentifierHelper:
@@ -69,7 +73,8 @@ class IdentifierHelper:
         ret = False
         if "urn:" in idstring and not idstring.startswith("urn:"):
             try:
-                urnsplit = re.split(r"(urn:(?:nbn|doi|lex|):[a-z]+)", idstring, re.IGNORECASE)
+                # flags as keyword: positionally re.IGNORECASE was taken as maxsplit
+                urnsplit = re.split(r"(urn:(?:nbn|doi|lex|):[a-z]+)", idstring, flags=re.IGNORECASE)
                 if len(urnsplit) > 1:
                     urnid = urnsplit[1]
                     candidateurn = urnid + str(urnsplit[2])
@@ -82,13 +87,13 @@ class IdentifierHelper:
                             self.identifier_url = "https://" + candresolver + candidateurn
                             ret = True
             except Exception as e:
-                print("URN parsing error", e)
+                (self.logger or module_logger).debug(f"URN parsing error -: {e}")
         return ret
 
     def __init__(self, idstring, logger=None):
+        self.logger = logger
         self.identifier = idstring
         self.normalized_id = None
-        self.logger = logger
         if self.identifier and isinstance(self.identifier, str):
             idparts = urllib.parse.urlparse(self.identifier)
             if len(self.identifier) > 4 and not self.identifier.isnumeric():
@@ -237,7 +242,7 @@ class IdentifierHelper:
             else:
                 return False
         except Exception as e:
-            print("handle verification error: " + str(e))
+            (self.logger or module_logger).debug(f"Handle verification error -: {e}")
             return False
 
     def to_url(self, id, schema):
@@ -250,12 +255,14 @@ class IdentifierHelper:
             if schema in ["doi", "handle"]:
                 idurl = idurl.replace("http:", "https:")
         except Exception as e:
-            print("ID helper to_url error " + str(e))
+            (self.logger or module_logger).debug(f"Identifier to URL error -: {e}")
         return idurl
 
-    async def get_resolved_url(self, pid_collector={}):
+    async def get_resolved_url(self, pid_collector=None):
+        """Returns (resolved URL, status list) - always a tuple, callers unpack it."""
+        pid_collector = pid_collector or {}
         candidate_pid = self.identifier_url
-        if candidate_pid not in pid_collector or not pid_collector:
+        if candidate_pid not in pid_collector:
             try:
                 requestHelper = RequestHelper(candidate_pid, self.logger)
                 requestHelper.setAcceptType(AcceptTypes.default)  # request
@@ -265,10 +272,12 @@ class IdentifierHelper:
                 else:
                     return None, requestHelper.response.status_list
             except Exception as e:
-                print("PID resolve test error", e)
-                return None
+                (self.logger or module_logger).warning(f"FsF-F1-02D : PID resolve test error -: {e}")
+                return None, None
         else:
-            return pid_collector[candidate_pid].get("landing_page")
+            # already resolved; pid collector entries carry "resolved_url" (there is no "landing_page" key)
+            known = pid_collector[candidate_pid] or {}
+            return known.get("resolved_url"), known.get("status_list")
 
     def get_preferred_schema(self):
         return self.preferred_schema
@@ -296,10 +305,10 @@ class IdentifierHelper:
                         agency = auth_json[0].get("RA")
                         Preprocessor.add_doi_prefix(prefix, agency)
                 except Exception as e:
-                    print("DOI authority lookup error", e)
+                    (self.logger or module_logger).debug(f"DOI registration agency lookup error -: {e}")
         return agency
 
-    async def get_identifier_info(self, pidcollector={}, resolve=True):
+    async def get_identifier_info(self, pidcollector=None, resolve=True):
         agency = await self.get_agency()
         if resolve:
             resolved_url, status_list = await self.get_resolved_url(pidcollector)

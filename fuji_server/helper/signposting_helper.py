@@ -2,11 +2,12 @@
 #
 # SPDX-License-Identifier: MIT
 
+import json
 import logging
 import re
 from urllib.parse import urljoin, urlparse
 
-import lxml
+import lxml.html
 
 from fuji_server.helper.compatibility_helper import CompatibiltyHelper
 from fuji_server.helper.metadata_collector import MetadataOfferingMethods
@@ -32,16 +33,14 @@ class SignpostingHelper:
         "service-meta",
     ]
 
-    def __init__(self, metric_version=0):
+    def __init__(self, metric_version=0, logger_inst=None):
+        """logger_inst: assessment logger - messages logged to the module logger do not appear in the report"""
         self.ch = CompatibiltyHelper(metric_version=metric_version)
         self.typed_links = []  # all typed links
         self.url = None
         self.headers = {}
         self.html = None
-        if logger:
-            self.logger = logger
-        else:
-            self.logger = logging.getLogger()
+        self.logger = logger_inst or logger
 
     async def set_all_typed_and_signposting_links(self, url, pid, html, headers):
         self.url = url
@@ -89,7 +88,9 @@ class SignpostingHelper:
                         if linkparts.scheme == "":
                             href = urljoin(self.url, href)
                         if linkparts.path.endswith(".xml"):
-                            if stype not in ["application/xml", "text/xml"] and not type.endswith("+xml"):
+                            # stype, not the builtin type (type.endswith raised an AttributeError which
+                            # made the whole typed link identification fail)
+                            if stype not in ["application/xml", "text/xml"] and not stype.endswith("+xml"):
                                 stype += "+xml"
                         # signposting links
                         # https://www.w3.org/2001/sw/RDFCore/20031212-rdfinhtml/ recommends: link rel="meta" as well as "alternate meta"
@@ -122,9 +123,9 @@ class SignpostingHelper:
                                     "origin": "content",
                                 }
                             )
-                except:
+                except Exception as e:
                     self.logger.info(
-                        self.ch.get_metric("metadata_properties") + " : Typed links identification failed -:"
+                        self.ch.get_metric("metadata_properties") + f" : Typed links identification failed -: {e}"
                     )
             else:
                 self.logger.info(
@@ -180,9 +181,8 @@ class SignpostingHelper:
             if linksetlink.get("url"):
                 requestHelper = RequestHelper(linksetlink.get("url"), self.logger)
                 requestHelper.setAcceptType(AcceptTypes.linkset)
-                _neg_source, linkset_data = await requestHelper.content_negotiate(
-                    self.ch.get_metric("metadata_properties")
-                )
+                await requestHelper.content_negotiate(self.ch.get_metric("metadata_properties"))
+                linkset_data = self._linkset_content(requestHelper.response)
                 if isinstance(linkset_data, dict):
                     if isinstance(linkset_data.get("linkset"), list):
                         validlinkset = None
@@ -226,7 +226,7 @@ class SignpostingHelper:
                 else:
                     validlinkset = False
                     if linkset_data:
-                        parsed_links = self.parse_signposting_http_link_format(linkset_data.decode(), origin="linkset")
+                        parsed_links = self.parse_signposting_http_link_format(linkset_data, origin="linkset")
                         try:
                             if parsed_links[0].get("anchor"):
                                 self.logger.info(
@@ -248,9 +248,8 @@ class SignpostingHelper:
                         except Exception as e:
                             self.logger.warning(
                                 self.ch.get_metric("metadata_properties")
-                                + " : Found Signposting Linkset but could not correctly parse the file"
+                                + f" : Found Signposting Linkset but could not correctly parse the file -: {e}"
                             )
-                            print("Error parsing signposting", e)
                     else:
                         self.logger.warning(
                             self.ch.get_metric("metadata_properties")
@@ -260,6 +259,24 @@ class SignpostingHelper:
             self.logger.warning(
                 self.ch.get_metric("metadata_properties") + " : Failed to parse Signposting Linkset -: E: " + str(e)
             )
+
+    def _linkset_content(self, response):
+        """Linkset as dict (JSON linkset, application/linkset+json) or text (application/linkset),
+        None if nothing usable was received."""
+        if response is None or response.status != 200 or not response.content:
+            return None
+        content = response.content
+        if isinstance(content, bytes):
+            content = content.decode("utf-8", errors="replace")
+        if "json" in str(response.content_type):
+            try:
+                return json.loads(content)
+            except ValueError as e:
+                self.logger.warning(
+                    self.ch.get_metric("metadata_properties") + f" : Signposting Linkset is not valid JSON -: {e}"
+                )
+                return None
+        return content
 
     def get_links(self, rel="item", origin="header", allkeys=True):
         # Use Typed Links in HTTP Link headers to help machines find the resources that make up a publication.

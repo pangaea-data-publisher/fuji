@@ -39,11 +39,12 @@ class OGCCSWMetadataProvider(MetadataProvider):
         csw_listmetadata_url = csw_endpoint + "?service=CSW&request=GetCapabilities"
         requestHelper = RequestHelper(url=csw_listmetadata_url, logInst=self.logger)
         requestHelper.setAcceptType(AcceptTypes.xml)
-        _response_type, xml = await requestHelper.content_negotiate(self.metric_id)
+        await requestHelper.content_negotiate(self.metric_id)
+        response = requestHelper.response
         schemas = {}
-        if xml:
+        if response.status == 200 and response.content:
             try:
-                root = etree.fromstring(requestHelper.response.content)
+                root = etree.fromstring(response.content)
                 metadata_nodes = root.xpath(
                     '//ows:Parameter[@name="outputSchema"]/ows:Value', namespaces=OGCCSWMetadataProvider.csw_namespaces
                 )
@@ -52,8 +53,14 @@ class OGCCSWMetadataProvider(MetadataProvider):
                         if node.text not in self.namespaces:
                             self.namespaces.append(str(node.text))
                             schemas[str(node.text)] = str(node.text)
-            except:
-                self.logger.info(f"{self.metric_id} : Could not parse XML response retrieved from OGC CSW endpoint")
+            except Exception as e:
+                self.logger.info(
+                    f"{self.metric_id} : Could not parse XML response retrieved from OGC CSW endpoint -: {e}"
+                )
+        else:
+            self.logger.info(
+                f"{self.metric_id} : No response from OGC CSW endpoint -: {csw_endpoint}, status -: {response.status}"
+            )
 
         return schemas
 
