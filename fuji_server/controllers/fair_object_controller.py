@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
+import asyncio
 import datetime
 
 import connexion
@@ -12,6 +13,11 @@ from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.results_exporter import FAIRResultsMapper
 from fuji_server.models.fair_results import FAIRResults
 from fuji_server.models.harvest_results_metadata import HarvestResultsMetadata
+
+
+def _utc_timestamp():
+    """RFC 3339 timestamp as specified in openapi3, in UTC (formerly local time marked as UTC)"""
+    return datetime.datetime.now(datetime.UTC).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
 
 
 async def assess_by_id(body):
@@ -25,18 +31,15 @@ async def assess_by_id(body):
     :rtype: FAIRResults
     """
 
-    allow_remote_logging = False
     # Request POST BODY has to be JSON
     if connexion.request.content_type == "application/json":
         # The client has to send this HTTP header (Allow-Remote-Logging:True) explicitely to enable remote logging
         # Useful for e.g. web clients..
-        allow_remote_logging = connexion.request.headers.get("Allow-Remote-Logging")
-        debug = True
-        results = []
-        # json_body = await connexion.request.json()
-        # body = Body.from_dict(json_body)
-        # clienturi = Body.from_dict(connexion.request
+        # header values are strings, "False" would be truthy
+        allow_remote_logging = str(connexion.request.headers.get("Allow-Remote-Logging", "")).strip().lower() == "true"
         identifier = body.get("object_identifier")
+        if not identifier:
+            return "", 400, {"content-type": "application/json"}
         debug = body.get("test_debug")
         metadata_service_endpoint = body.get("metadata_service_endpoint")
         oaipmh_endpoint = body.get("oaipmh_endpoint")
@@ -44,17 +47,15 @@ async def assess_by_id(body):
         usedatacite = body.get("use_datacite")
         usegithub = body.get("use_github")
         metric_version = body.get("metric_version")
-        print("BODY METRIC", metric_version)
         auth_token = body.get("auth_token")
         auth_token_type = body.get("auth_token_type")
         use_headless_browser = body.get("use_headless", False)
         logger = Preprocessor.logger
-        # updating re3data
-        Preprocessor.retrieve_datacite_re3repos()
+        # updating re3data, synchronous HTTP requests: run in a thread to not block the event loop
+        await asyncio.to_thread(Preprocessor.retrieve_datacite_re3repos)
 
-        logger.info("Assessment target: " + identifier)
-        print("Assessment target: ", identifier, flush=True)
-        starttimestmp = datetime.datetime.now().replace(microsecond=0).isoformat() + "Z"
+        logger.info("Assessment target: %s, metric version: %s", identifier, metric_version)
+        starttimestmp = _utc_timestamp()
         ft = FAIRCheck(
             uid=identifier,
             test_debug=debug,
@@ -71,19 +72,22 @@ async def assess_by_id(body):
             ft.set_auth_token(auth_token, auth_token_type)
         # set target for remote logging
         ft.enable_remote_logging(allow_remote_logging)
-        print("F-UJI Version: ", ft.FUJI_VERSION)
-        print("starting harvesting ")
-        await ft.harvest_all_metadata()
-        ft.set_harvested_metadata()
-        if ft.repeat_pid_check:
-            await ft.retrieve_metadata_external(ft.pid_url, repeat_mode=True)
+        logger.info("F-UJI Version: %s, starting harvesting", ft.FUJI_VERSION)
+        # per assessment request cache, route log and auth token hosts for all RequestHelper calls;
+        # without it nothing is cached and the auth token is not passed to the collectors
+        with ft.request_context():
+            await ft.harvest_all_metadata()
             ft.set_harvested_metadata()
-            ft.clean_metadata()
-        await ft.harvest_re3_data()
-        ft.harvest_github()
+            if ft.repeat_pid_check:
+                await ft.retrieve_metadata_external(ft.pid_url, repeat_mode=True)
+                ft.set_harvested_metadata()
+                ft.clean_metadata()
+            await ft.harvest_re3_data()
+            # synchronous GitHub API requests, run in a thread (the request context is copied)
+            await asyncio.to_thread(ft.harvest_github)
 
-        # MAIN FAIR Assessment
-        results = ft.assess()
+            # MAIN FAIR Assessment
+            results = await ft.assess()
 
         debug_messages = ft.get_log_messages_dict()
         # ft.logger_message_stream.flush()
@@ -97,12 +101,9 @@ async def assess_by_id(body):
                     results[res_k]["test_debug"] = ["INFO: No debug messages received"]
             else:
                 results[res_k]["test_debug"] = ["INFO: Debugging disabled"]
-                debug_messages = {}
         if len(ft.logger.handlers) > 1:
             ft.logger.handlers = [ft.logger.handlers[-1]]
-        endtimestmp = (
-            datetime.datetime.now().replace(microsecond=0).isoformat() + "Z"
-        )  # use timestamp format from RFC 3339 as specified in openapi3
+        endtimestmp = _utc_timestamp()
         metric_spec = ft.metric_helper.metric_specification
         metric_version = ft.metric_helper.metric_version
         resolved_url = ft.landing_url
@@ -143,17 +144,17 @@ async def assess_by_id(body):
             resolved_url=resolved_url,
             harvested_metadata=harvest_result,
         )
-        accept_header = connexion.request.headers.get("Accept")
-        print("ACCEPT HEADER ", accept_header)
+        # first media type of the Accept header without parameters, missing header: */*
+        accept_header = (connexion.request.headers.get("Accept") or "*/*").split(",")[0].split(";")[0].strip()
+        logger.debug("Accept header: %s", accept_header)
         # RDF
         rdf_mimes = FAIRResultsMapper.allowed_serialisations
-        if connexion.request.headers.get("Accept") in rdf_mimes:
+        if accept_header in rdf_mimes:
             rdf_mapper = FAIRResultsMapper(final_response)
-            rdf = rdf_mapper.getQualityVocabularyRDF(connexion.request.headers.get("Accept"))
-            print("RDF")
-            return rdf, 200, {"content-type": connexion.request.headers.get("Accept")}
+            rdf = rdf_mapper.getQualityVocabularyRDF(accept_header)
+            return rdf, 200, {"content-type": accept_header}
         # Standard JSON
-        elif connexion.request.headers.get("Accept") in ["application/json", "*/*"]:
+        elif accept_header in ["application/json", "*/*"]:
             return final_response.to_dict(), 200, {"content-type": "application/json"}
         else:
             return "", 400, {"content-type": "application/json"}
