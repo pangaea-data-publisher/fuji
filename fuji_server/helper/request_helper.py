@@ -28,15 +28,15 @@ from http.client import IncompleteRead
 import rdflib
 from is_antibot import is_antibot
 from lxml import etree
-from tika import parser
 
 from fuji_server.helper.browser_manager import BrowserManager
 from fuji_server.helper.metadata_collector import MetadataFormats
+from fuji_server.helper.mime_helper import identify_mime
 from fuji_server.helper.preprocessor import Preprocessor
 
 # Dedicated thread pool for blocking HTTP requests (urllib).
 # Keeps slow servers from occupying asyncio's default executor, which is shared with
-# asyncio.to_thread() calls elsewhere (Tika, parsing, ...).
+# asyncio.to_thread() calls elsewhere (parsing, ...).
 HTTP_MAX_WORKERS = int(os.environ.get("FUJI_HTTP_MAX_WORKERS", "32"))
 # Upper bound in seconds for reading one response body. urllib's timeout=10 applies per
 # socket operation only, so a server trickling data could otherwise keep a thread busy for minutes.
@@ -121,8 +121,10 @@ def allow_auth_host(url_or_host):
 _THIS_FILE = os.path.normcase(os.path.abspath(__file__))
 
 
-def _find_initiator():
+def find_initiator(skip=0):
     """Return 'module.Qualname:line' of the first caller outside this module, or None.
+    skip: number of further callers outside this module to pass over - for helpers which only
+    forward a request on behalf of their caller (e.g. MetaDataCollector.request uses skip=1).
     If the chain runs into the asyncio event loop first (e.g. asyncio.create_task(helper.content_negotiate())),
     the real initiator is not on the stack anymore -> None instead of a misleading frame."""
     try:
@@ -135,10 +137,15 @@ def _find_initiator():
         if module == "asyncio" or module.startswith("asyncio."):
             return None
         if os.path.normcase(os.path.abspath(code.co_filename)) != _THIS_FILE:
-            qualname = getattr(code, "co_qualname", code.co_name)  # co_qualname: Python >= 3.11
-            return f"{module}.{qualname}:{frame.f_lineno}"
+            if skip <= 0:
+                qualname = getattr(code, "co_qualname", code.co_name)  # co_qualname: Python >= 3.11
+                return f"{module}.{qualname}:{frame.f_lineno}"
+            skip -= 1
         frame = frame.f_back
     return None
+
+
+_find_initiator = find_initiator  # former name
 
 
 def _hostname(url):
@@ -979,23 +986,27 @@ class RequestHelper:
             # print("RESPONS:", self.response.url, type(self.response.url))
             mime_type = mimetypes.guess_type(self.response.url, strict=True)[0]
         if mime_type is None:
-            # just in case tika is not running use this as quick check for the most obvious
+            # quick check for the most obvious case before the file type identification
             try:
                 if re.search(b"<!doctype html>|<html", self.response.content.strip(), re.IGNORECASE) is not None:
                     mime_type = "text/html"
             except Exception as e:
                 self.logger.debug("%s : HTML sniffing failed -: %s", self.metric_id, e)
-        # TIKA CONTENT TYPE DETECTION
+        # file type identification (s-uji)
         if mime_type is None:
+            self.logger.info(
+                "%s : No content type (mime) given by server, trying to identify mime with s-uji" % self.metric_id
+            )
             try:
-                self.logger.info(
-                    "%s : No content type (mime) given by server, trying to identify mime with TIKA " % self.metric_id
-                )
-                parsedFile = parser.from_buffer(self.response.content)
-                mime_type = parsedFile.get("metadata").get("Content-Type")
+                # the file name (extension) is used as additional evidence by s-uji
+                filename = urllib.parse.urlsplit(str(self.response.url or self.request_url)).path.rsplit("/", 1)[-1]
+                mime_type = identify_mime(self.response.content, filename or None)
             except Exception as e:
-                self.logger.info("{} : TIKA content type guessing failed -: E: {} ".format(self.metric_id, str(e)))
-                mime_type = "application/octet-stream"
+                self.logger.info(f"{self.metric_id} : s-uji content type identification failed -: E: {e}")
+            if mime_type:
+                self.route_log["mime_identified"] = mime_type
+        if not mime_type:
+            mime_type = "application/octet-stream"
 
         if "application/xhtml+xml" in mime_type:
             try:
@@ -1141,8 +1152,10 @@ class RequestHelper:
         metric_id="",
         ignore_html=True,
         check_antibot=False,
+        initiator=None,
     ):
-        initiator = _find_initiator()  # before the first await
+        """initiator: caller to record in the route log, default: detected from the call stack"""
+        initiator = initiator or find_initiator()  # before the first await
         await self.request_content(
             _initiator=initiator,
             metric_id=metric_id,

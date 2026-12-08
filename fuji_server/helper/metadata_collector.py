@@ -210,28 +210,17 @@ class MetaDataCollector:
     metadata_mapping : metadata_mapper.Mapper
         Metadata mapping to metadata sources
     logger : logging.Logger
-    target_metadata : dict
     namespaces : list
         List of namespace.
+    response : ResponseData
+        Response of the last request() of this collector, None if it did not request anything
 
     Methods
     -------
     getEnumSourceNames()
         Class method returning the source names.
-    getMetadataMapping()
-        Get/return the metadata mapping.
-    getLogger()
-        Get/return the logger object.
-    setLogger(l)
-        Set the logger according to inpur paramter l.
-    getSourceMetadata()
-        Get source metadata.
-    setSourceMetadata(em)
-        Set the source metadata according to input parameter em.
-    setTargetMetadata(tm)
-        Set the target metadata according to input parameter tm.
-    getTargetMetadata()
-        Returm the target metadata.
+    request(url, accept=None, metric_id="FsF-F2-01M", pref_mime_type=None)
+        Retrieve url via RequestHelper, returns the response if successful.
     getNamespaces()
         Return the namespaces of the metadata.
     getNamespacesfromIRIs(meta_source)
@@ -260,12 +249,13 @@ class MetaDataCollector:
         self.metadata_mapping = mapping
         self.metadata_format = None
         self.logger = logger
-        self.target_metadata = {}
+        # response of the last request() made by this collector
+        self.response = None
         # namespaces used in the declaration parts
         self.namespaces = []
         # namespaces recognized in lonked URIs
         self.linked_namespaces = {}
-        self.content_type = None
+        self._content_type = None
         self.uris = []
         self.auth_token_type = "Basic"
         self.auth_token = None
@@ -282,26 +272,49 @@ class MetaDataCollector:
     def setAcceptType(self, type):
         self.accept_type = type
 
-    def getMetadataMapping(self):
-        return self.metadata_mapping
+    @property
+    def content_type(self):
+        """Content type set by the collector (e.g. "text/html" for embedded metadata),
+        otherwise the one of the response retrieved with request()."""
+        if self._content_type is not None:
+            return self._content_type
+        if self.response is not None:
+            return self.response.content_type
+        return None
 
-    def getLogger(self):
-        return self.logger
+    @content_type.setter
+    def content_type(self, value):
+        self._content_type = value
 
-    def setLogger(self, logger):
-        self.logger = logger
+    async def request(self, url, accept=None, metric_id="FsF-F2-01M", pref_mime_type=None):
+        """Retrieve url via RequestHelper.
 
-    def getSourceMetadata(self):
-        return self.source_metadata
+        accept: AcceptTypes member, default: self.accept_type of the collector
+        pref_mime_type: mime type preferred in the Accept header, default: self.pref_mime_type if the collector has one
+        Returns the response (ResponseData) if it was successful (status 200 with content), otherwise None.
+        The response is kept in self.response in both cases. The content is returned as retrieved,
+        parsing is up to the collector."""
+        # imported here: request_helper itself imports from this module
+        from fuji_server.helper.request_helper import AcceptTypes, RequestHelper, find_initiator
 
-    def setSourceMetadata(self, em):
-        self.source_metadata = em
-
-    def setTargetMetadata(self, tm):
-        self.target_metadata = tm
-
-    def getTargetMetadata(self):
-        return self.target_metadata
+        # the collector method calling request() is the initiator in the route log, not request() itself
+        initiator = find_initiator(skip=1)
+        self.response = None
+        if not url:
+            self.logger.info(f"{metric_id} : No URL given to retrieve metadata from")
+            return None
+        request_helper = RequestHelper(url, self.logger)
+        request_helper.setAcceptType(accept or self.accept_type or AcceptTypes.default)
+        pref_mime_type = pref_mime_type or getattr(self, "pref_mime_type", None)
+        if pref_mime_type:
+            request_helper.addAcceptType(pref_mime_type)
+        request_helper.setAuthToken(self.auth_token, self.auth_token_type)
+        await request_helper.content_negotiate(metric_id, initiator=initiator)
+        self.response = request_helper.response
+        if self.response.status == 200 and self.response.content:
+            return self.response
+        self.logger.info(f"{metric_id} : No metadata received from -: {url}, status -: {self.response.status}")
+        return None
 
     def getNamespaces(self):
         return self.namespaces
