@@ -20,6 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 from http.client import IncompleteRead
@@ -244,28 +245,59 @@ class AcceptTypes(Enum):
         return list(set([item.strip().split(";", 1)[0] for sublist in al for item in sublist]))
 
 
+_HEADER_CHARSET_RE = re.compile(r"""charset\s*=\s*["']?([A-Za-z0-9_.:-]+)""", re.I)
+_XML_ENCODING_RE = re.compile(rb"""^\s*<\?xml[^>]*encoding\s*=\s*["']([A-Za-z0-9_.:-]+)""")
+_META_CHARSET_RE = re.compile(rb"""<meta[^>]+charset\s*=\s*["']?\s*([A-Za-z0-9_.:-]+)""", re.I)
+
+
+def decode_content(content, content_type_header=None):
+    """Decode a response body to str: charset of the Content-Type header, XML declaration or
+    HTML meta tag, then UTF-8 - the first one which decodes without errors. Fallback: cp1252
+    (superset of Latin-1) with replacement characters. str is returned unchanged."""
+    if content is None or isinstance(content, str):
+        return content
+    candidates = []
+    m = _HEADER_CHARSET_RE.search(str(content_type_header or ""))
+    if m:
+        candidates.append(m[1])
+    head = content[:4096]
+    for regex in (_XML_ENCODING_RE, _META_CHARSET_RE):
+        m = regex.search(head)
+        if m:
+            candidates.append(m[1].decode("ascii", errors="ignore"))
+    candidates.append("utf-8")
+    for encoding in dict.fromkeys(c.lower() for c in candidates):
+        if encoding in ("utf-8", "utf8"):
+            encoding = "utf-8-sig"  # drops a BOM
+        try:
+            return content.decode(encoding)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return content.decode("cp1252", errors="replace")
+
+
+@dataclass
 class ResponseData:
-    def __init__(self):
-        self.status = 0
-        self.headers = {}
-        self.content = None
-        self.url = None
-        self.truncated = False
-        self.content_type = None
-        self.content_size = 0
-        self.content_length = 0
-        self.charset = None
-        self.content_encoding = None
-        self.redirect_url = None
-        self.redirect_list = []
-        self.redirect_status_list = []
-        self.status_list = []
+    """Result of a request. content is the body as received (bytes, gzip decompressed, possibly
+    truncated) - not changed in any other way, decoding and parsing is up to the caller (see text)."""
 
-    def getHeader(self):
-        return dict(self.headers or {})
+    url: str | None = None  # final URL after redirects
+    status: int | None = 0
+    headers: dict = field(default_factory=dict)  # response headers (http.client.HTTPMessage)
+    content: bytes | None = None
+    content_type: str | None = None  # identified mime type without parameters
+    content_size: int = 0
+    truncated: bool = False
+    redirect_url: str | None = None
+    redirect_list: list = field(default_factory=list)
+    redirect_status_list: list = field(default_factory=list)
+    status_list: list = field(default_factory=list)
 
-    def getContent(self):
-        return self.content
+    @property
+    def text(self):
+        """content decoded to str (see decode_content), None without content"""
+        header_ct = self.headers.get("Content-Type") if self.headers else None
+        return decode_content(self.content, header_ct)
 
 
 class RequestHelper:
@@ -448,12 +480,9 @@ class RequestHelper:
         if self.route_log.get("antibot") is True:
             return True
         try:
-            body = self.response.content
-            if isinstance(body, bytes):
-                body = body.decode("utf-8", errors="replace")
             antibot_result = is_antibot(
-                headers=self.response.getHeader(),
-                body=body,
+                headers=dict(self.response.headers or {}),
+                body=self.response.text,
                 status_code=self.response.status,
             )
             self.route_log["antibot"] = bool(antibot_result.detected)
@@ -588,7 +617,6 @@ class RequestHelper:
         self.response.url = response.url  # final URL, used for mime type guessing
         self.response.redirect_url = self.route_log["redirect_url"] = response.url
         self.response.content_type = self.route_log["content_type"] = self.response.headers.get("Content-Type")
-        self.response.content_length = response.headers.get("Content-Length")
         self.response.content_size = 0
         self.response.truncated = False
         self.response.content = None
@@ -628,11 +656,8 @@ class RequestHelper:
         self.response.content = self._read_body(response)
 
         if self.response.content:
-            try:
-                self.response.content.decode("utf-8")
-            except (UnicodeDecodeError, AttributeError):
-                self.logger.warning("%s : Content UTF-8 encoding problem, trying to fix.. " % self.metric_id)
-                self.response.content = self.response.content.decode("utf-8", errors="replace").encode("utf-8")
+            # the content is kept as received (formerly non UTF-8 content was re-encoded here, which
+            # destroyed binary content and other charsets); response.text decodes it
             self.response.content_size = len(self.response.content)
             if self.response.content_size > self.max_content_size:
                 self.response.truncated = True

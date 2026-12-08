@@ -697,10 +697,11 @@ class MetadataHarvester:
                     upp = extract(self.landing_url)
                     self.landing_origin = f"{up.scheme}://{up.netloc}"
                     self.landing_domain = upp.domain + "." + upp.suffix
-                    self.landing_headers = requestHelper.response.getHeader()
+                    self.landing_headers = dict(requestHelper.response.headers or {})
                     rendered_html = ""
                     if self.is_html_page:
-                        self.landing_html = requestHelper.response.getContent()
+                        # str, decoded with the charset of the page (rendered HTML is str as well)
+                        self.landing_html = requestHelper.response.text
 
                         # check if page was JS generated, if so use a headless browser and replace the html to investigate
                         if (
