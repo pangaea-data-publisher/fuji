@@ -1,13 +1,16 @@
 # SPDX-FileCopyrightText: 2020 PANGAEA (https://www.pangaea.de/)
 #
 # SPDX-License-Identifier: MIT
+import asyncio
 import copy
 import enum
+import functools
 import hashlib
 import io
 import json
 import logging
 import mimetypes
+import os
 import re
 import urllib
 import warnings
@@ -47,6 +50,9 @@ from fuji_server.helper.signposting_helper import SignpostingHelper
 
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
+# maximum number of metadata sources (collectors) retrieved concurrently per harvester call
+MAX_PARALLEL_METADATA_REQUESTS = int(os.environ.get("FUJI_MAX_PARALLEL_METADATA_REQUESTS", "6"))
+
 
 class MetadataHarvester:
     LOG_SUCCESS = 25
@@ -70,7 +76,6 @@ class MetadataHarvester:
         self.metric_version = metric_version
         ##### helper
         self.ch = CompatibiltyHelper(metric_version=metric_version)  # TODO: move to metric helper
-        self.signposting_helper = SignpostingHelper(metric_version=metric_version)
         self.metadata_helper = MetadataHelper()
 
         uid_bytes = uid.encode("utf-8")
@@ -83,6 +88,8 @@ class MetadataHarvester:
             self.logger = logger
         else:
             self.logger = logging.getLogger(self.test_id)
+        # assessment logger: signposting messages have to appear in the report
+        self.signposting_helper = SignpostingHelper(metric_version=metric_version, logger_inst=self.logger)
         self.auth_token = auth_token
         self.auth_token_type = auth_token_type
         self.landing_html = None
@@ -621,9 +628,8 @@ class MetadataHarvester:
                 requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
                 # requestHelper.setAcceptType(AcceptTypes.html_xml)  # request
                 requestHelper.setAcceptType(AcceptTypes.default)  # request
-                _neg_source, _landingpage_html = await requestHelper.content_negotiate(
-                    self.ch.get_metric("pid"), ignore_html=False, check_antibot=True
-                )
+                # content_negotiate() returns the response, the content is read from requestHelper.response
+                await requestHelper.content_negotiate(self.ch.get_metric("pid"), ignore_html=False, check_antibot=True)
                 landing_candidate = requestHelper.response.redirect_url
                 if self.auth_token and landing_candidate:
                     # the resolved landing page host may receive the token from now on
@@ -960,176 +966,218 @@ class MetadataHarvester:
                     )
                     self.namespace_uri.append("http://a9.com/-/spec/opensearch/1.1/")
 
-    async def retrieve_metadata_external_rdf_negotiated(self, target_url_list=()):
-        # ========= retrieve rdf metadata namespaces by content negotiation ========
-        if self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
-            source = MetadataSources.RDF_NEGOTIATED
-            # if self.pid_scheme == 'purl':
-            #    targeturl = self.pid_url
-            # else:
-            #    targeturl = self.landing_url
-            # print('TARGET URLS:',target_url_list)
+    # ================= EXTERNAL metadata: parallel retrieval, ordered merging =================
+    # Every external source is split into a fetch step (network: collector.parse_metadata) and a
+    # merge step (merge_metadata, namespaces, logging). All fetch steps run concurrently, the merge
+    # steps run one after another in the order of the job list - this is the order of the former
+    # sequential implementation, therefore the merged metadata does not depend on response times.
 
-            for targeturl in target_url_list:
-                self.logger.info(
-                    self.ch.get_metric("metadata_properties")
-                    + " : Trying to retrieve RDF metadata through content negotiation from URL -: "
-                    + str(targeturl)
+    async def _run_jobs(self, jobs):
+        """jobs: list of (fetch, merge); fetch() returns a tuple which is passed to merge(*tuple)."""
+        if not jobs:
+            return
+        semaphore = asyncio.Semaphore(MAX_PARALLEL_METADATA_REQUESTS)
+
+        async def guarded(fetch):
+            async with semaphore:
+                return await fetch()
+
+        results = await asyncio.gather(*(guarded(fetch) for fetch, _merge in jobs), return_exceptions=True)
+        for (_fetch, merge), result in zip(jobs, results, strict=True):
+            if isinstance(result, BaseException):
+                if not isinstance(result, Exception):  # e.g. CancelledError, KeyboardInterrupt
+                    raise result
+                # one failing source must not stop the others (sequentially it aborted the whole harvesting)
+                self.logger.warning(
+                    self.ch.get_metric("metadata_properties") + " : Metadata retrieval failed -: " + repr(result)
                 )
-                neg_rdf_collector = MetaDataCollectorRdf(loggerinst=self.logger, target_url=targeturl, source=source)
-                neg_rdf_collector.set_auth_token(self.auth_token, self.auth_token_type)
-                if neg_rdf_collector is not None:
-                    source_rdf, rdf_dict = await neg_rdf_collector.parse_metadata()
-                    # in case F-UJi was redirected and the landing page content negotiation doesnt return anything try the origin URL
-                    if not rdf_dict:
-                        if self.origin_url is not None and self.origin_url != targeturl:
-                            # new collector: the failed attempt's content type / resolved URL must not be reused
-                            neg_rdf_collector = MetaDataCollectorRdf(
-                                loggerinst=self.logger, target_url=self.origin_url, source=source
-                            )
-                            neg_rdf_collector.set_auth_token(self.auth_token, self.auth_token_type)
-                            source_rdf, rdf_dict = await neg_rdf_collector.parse_metadata()
-                    self.namespace_uri.extend(neg_rdf_collector.getNamespaces())
-                    rdf_dict = self.exclude_null(rdf_dict)
-                    if rdf_dict:
-                        self.logger.log(
-                            self.LOG_SUCCESS,
-                            self.ch.get_metric("metadata_properties")
-                            + " : Found Linked Data metadata -: "
-                            + str(rdf_dict.keys()),
-                        )
-                        # self.metadata_sources.append((source_rdf, 'negotiated'))
-                        self.add_metadata_source(source_rdf)
-                        await self.merge_metadata(
-                            rdf_dict,
-                            targeturl,
-                            source_rdf,
-                            neg_rdf_collector.metadata_format,
-                            neg_rdf_collector.getContentType(),
-                            neg_rdf_collector.main_entity_format,
-                            neg_rdf_collector.getNamespaces(),
-                        )
+                continue
+            try:
+                await merge(*result)
+            except Exception as e:
+                self.logger.warning(
+                    self.ch.get_metric("metadata_properties") + " : Merging retrieved metadata failed -: " + repr(e)
+                )
 
-                    else:
-                        self.logger.info(
-                            self.ch.get_metric("metadata_properties") + " : Linked Data metadata UNAVAILABLE"
-                        )
-        else:
+    # ---------- RDF (content negotiation)
+
+    def _jobs_rdf_negotiated(self, target_url_list):
+        if not self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
             self.logger.info(
                 self.ch.get_metric("metadata_properties")
                 + " : Skipped disabled harvesting method -: "
                 + str(MetadataSources.RDF_NEGOTIATED.value.get("label"))
             )
+            return []
+        return [(functools.partial(self._fetch_rdf_negotiated, u), self._merge_rdf_negotiated) for u in target_url_list]
 
-    async def retrieve_metadata_external_schemaorg_negotiated(self, target_url_list=()):
-        if self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
-            for target_url in target_url_list:
-                # ========= retrieve json-ld/schema.org metadata namespaces by content negotiation ========
-                self.logger.info(
-                    self.ch.get_metric("metadata_properties")
-                    + " : Trying to retrieve schema.org JSON-LD metadata through content negotiation from URL -: "
-                    + str(target_url)
-                )
-                schemaorg_collector_negotiated = MetaDataCollectorRdf(
-                    loggerinst=self.logger, target_url=target_url, source=MetadataSources.SCHEMAORG_NEGOTIATED
-                )
-                schemaorg_collector_negotiated.setAcceptType(AcceptTypes.jsonld)
-                self.share_auth_token(schemaorg_collector_negotiated)
-                source_schemaorg, schemaorg_dict = await schemaorg_collector_negotiated.parse_metadata()
-                schemaorg_dict = self.exclude_null(schemaorg_dict)
-                if schemaorg_dict:
-                    self.namespace_uri.extend(schemaorg_collector_negotiated.namespaces)
-                    # self.metadata_sources.append((source_schemaorg, 'negotiated'))
-                    self.add_metadata_source(source_schemaorg)
+    async def _fetch_rdf_negotiated(self, targeturl):
+        source = MetadataSources.RDF_NEGOTIATED
+        self.logger.info(
+            self.ch.get_metric("metadata_properties")
+            + " : Trying to retrieve RDF metadata through content negotiation from URL -: "
+            + str(targeturl)
+        )
+        neg_rdf_collector = MetaDataCollectorRdf(loggerinst=self.logger, target_url=targeturl, source=source)
+        neg_rdf_collector.set_auth_token(self.auth_token, self.auth_token_type)
+        source_rdf, rdf_dict = await neg_rdf_collector.parse_metadata()
+        # in case F-UJI was redirected and the landing page content negotiation doesnt return anything try the origin URL
+        if not rdf_dict and self.origin_url is not None and self.origin_url != targeturl:
+            # new collector: the failed attempt's content type / resolved URL must not be reused
+            neg_rdf_collector = MetaDataCollectorRdf(loggerinst=self.logger, target_url=self.origin_url, source=source)
+            neg_rdf_collector.set_auth_token(self.auth_token, self.auth_token_type)
+            source_rdf, rdf_dict = await neg_rdf_collector.parse_metadata()
+        return targeturl, neg_rdf_collector, source_rdf, rdf_dict
 
-                    # add object type for future reference
-                    await self.merge_metadata(
-                        schemaorg_dict,
-                        target_url,
-                        source_schemaorg,
-                        schemaorg_collector_negotiated.metadata_format,
-                        "application/ld+json",
-                        "http://www.schema.org",
-                        schemaorg_collector_negotiated.namespaces,
-                    )
-
-                    self.logger.log(
-                        self.LOG_SUCCESS,
-                        self.ch.get_metric("metadata_properties")
-                        + " : Found Schema.org metadata through content negotiation-: "
-                        + str(schemaorg_dict.keys()),
-                    )
-                else:
-                    self.logger.info(
-                        self.ch.get_metric("metadata_properties")
-                        + " : Schema.org metadata through content negotiation UNAVAILABLE"
-                    )
+    async def _merge_rdf_negotiated(self, targeturl, neg_rdf_collector, source_rdf, rdf_dict):
+        self.namespace_uri.extend(neg_rdf_collector.getNamespaces())
+        rdf_dict = self.exclude_null(rdf_dict)
+        if rdf_dict:
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties") + " : Found Linked Data metadata -: " + str(rdf_dict.keys()),
+            )
+            self.add_metadata_source(source_rdf)
+            await self.merge_metadata(
+                rdf_dict,
+                targeturl,
+                source_rdf,
+                neg_rdf_collector.metadata_format,
+                neg_rdf_collector.getContentType(),
+                neg_rdf_collector.main_entity_format,
+                neg_rdf_collector.getNamespaces(),
+            )
         else:
+            self.logger.info(self.ch.get_metric("metadata_properties") + " : Linked Data metadata UNAVAILABLE")
+
+    async def retrieve_metadata_external_rdf_negotiated(self, target_url_list=()):
+        # ========= retrieve rdf metadata namespaces by content negotiation ========
+        await self._run_jobs(self._jobs_rdf_negotiated(target_url_list))
+
+    # ---------- schema.org JSON-LD (content negotiation)
+
+    def _jobs_schemaorg_negotiated(self, target_url_list):
+        if not self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
             self.logger.info(
                 self.ch.get_metric("metadata_properties")
                 + " : Skipped disabled harvesting method -: "
                 + str(MetadataSources.SCHEMAORG_NEGOTIATED.value.get("label"))
             )
+            return []
+        return [
+            (functools.partial(self._fetch_schemaorg_negotiated, u), self._merge_schemaorg_negotiated)
+            for u in target_url_list
+        ]
 
-    async def retrieve_metadata_external_xml_negotiated(self, target_url_list=()):
-        if self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
-            # print('TARGET URLS:',target_url_list)
-            for target_url in target_url_list:
-                self.logger.info(
-                    self.ch.get_metric("metadata_properties")
-                    + " : Trying to retrieve XML metadata through content negotiation from URL -: "
-                    + str(target_url)
-                )
-                negotiated_xml_collector = MetaDataCollectorXML(
-                    loggerinst=self.logger,
-                    target_url=target_url,
-                    link_type=MetadataOfferingMethods.CONTENT_NEGOTIATION,
-                )
-                negotiated_xml_collector.set_auth_token(self.auth_token, self.auth_token_type)
-                source_neg_xml, metadata_neg_dict = await negotiated_xml_collector.parse_metadata()
-                # print('### ',metadata_neg_dict)
-                neg_namespace = "unknown xml"
-                metadata_neg_dict = self.exclude_null(metadata_neg_dict)
-                if len(negotiated_xml_collector.getNamespaces()) > 0:
-                    self.namespace_uri.extend(negotiated_xml_collector.getNamespaces())
-                    neg_namespace = negotiated_xml_collector.getNamespaces()[0]
-                self.linked_namespace_uri.update(negotiated_xml_collector.getLinkedNamespaces())
-                # print('LINKED NS XML ',self.linked_namespace_uri)
-                if metadata_neg_dict:
-                    # self.metadata_sources.append((source_neg_xml, 'negotiated'))
-                    self.add_metadata_source(source_neg_xml)
-                    await self.merge_metadata(
-                        metadata_neg_dict,
-                        self.landing_url,
-                        source_neg_xml,
-                        negotiated_xml_collector.metadata_format,
-                        negotiated_xml_collector.getContentType(),
-                        neg_namespace,
-                    )
-                    ####
-                    self.logger.log(
-                        self.LOG_SUCCESS,
-                        self.ch.get_metric("metadata_properties")
-                        + " : Found XML metadata through content negotiation-: "
-                        + str(metadata_neg_dict.keys()),
-                    )
-                    self.namespace_uri.extend(negotiated_xml_collector.getNamespaces())
-                # also add found xml namespaces without recognized data
-                elif len(negotiated_xml_collector.getNamespaces()) > 0:
-                    await self.merge_metadata(
-                        {},
-                        self.landing_url,
-                        source_neg_xml,
-                        negotiated_xml_collector.metadata_format,
-                        negotiated_xml_collector.getContentType(),
-                        neg_namespace,
-                    )
+    async def _fetch_schemaorg_negotiated(self, target_url):
+        self.logger.info(
+            self.ch.get_metric("metadata_properties")
+            + " : Trying to retrieve schema.org JSON-LD metadata through content negotiation from URL -: "
+            + str(target_url)
+        )
+        schemaorg_collector_negotiated = MetaDataCollectorRdf(
+            loggerinst=self.logger, target_url=target_url, source=MetadataSources.SCHEMAORG_NEGOTIATED
+        )
+        schemaorg_collector_negotiated.setAcceptType(AcceptTypes.jsonld)
+        self.share_auth_token(schemaorg_collector_negotiated)
+        source_schemaorg, schemaorg_dict = await schemaorg_collector_negotiated.parse_metadata()
+        return target_url, schemaorg_collector_negotiated, source_schemaorg, schemaorg_dict
+
+    async def _merge_schemaorg_negotiated(
+        self, target_url, schemaorg_collector_negotiated, source_schemaorg, schemaorg_dict
+    ):
+        schemaorg_dict = self.exclude_null(schemaorg_dict)
+        if schemaorg_dict:
+            self.namespace_uri.extend(schemaorg_collector_negotiated.namespaces)
+            self.add_metadata_source(source_schemaorg)
+            await self.merge_metadata(
+                schemaorg_dict,
+                target_url,
+                source_schemaorg,
+                schemaorg_collector_negotiated.metadata_format,
+                "application/ld+json",
+                "http://www.schema.org",
+                schemaorg_collector_negotiated.namespaces,
+            )
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties")
+                + " : Found Schema.org metadata through content negotiation-: "
+                + str(schemaorg_dict.keys()),
+            )
         else:
+            self.logger.info(
+                self.ch.get_metric("metadata_properties")
+                + " : Schema.org metadata through content negotiation UNAVAILABLE"
+            )
+
+    async def retrieve_metadata_external_schemaorg_negotiated(self, target_url_list=()):
+        await self._run_jobs(self._jobs_schemaorg_negotiated(target_url_list))
+
+    # ---------- generic XML (content negotiation)
+
+    def _jobs_xml_negotiated(self, target_url_list):
+        if not self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
             self.logger.info(
                 self.ch.get_metric("metadata_properties")
                 + " : Skipped disabled harvesting method -: "
                 + str(MetadataSources.XML_NEGOTIATED.value.get("label"))
             )
+            return []
+        return [(functools.partial(self._fetch_xml_negotiated, u), self._merge_xml_negotiated) for u in target_url_list]
+
+    async def _fetch_xml_negotiated(self, target_url):
+        self.logger.info(
+            self.ch.get_metric("metadata_properties")
+            + " : Trying to retrieve XML metadata through content negotiation from URL -: "
+            + str(target_url)
+        )
+        negotiated_xml_collector = MetaDataCollectorXML(
+            loggerinst=self.logger,
+            target_url=target_url,
+            link_type=MetadataOfferingMethods.CONTENT_NEGOTIATION,
+        )
+        negotiated_xml_collector.set_auth_token(self.auth_token, self.auth_token_type)
+        source_neg_xml, metadata_neg_dict = await negotiated_xml_collector.parse_metadata()
+        return negotiated_xml_collector, source_neg_xml, metadata_neg_dict
+
+    async def _merge_xml_negotiated(self, negotiated_xml_collector, source_neg_xml, metadata_neg_dict):
+        neg_namespace = "unknown xml"
+        metadata_neg_dict = self.exclude_null(metadata_neg_dict)
+        if len(negotiated_xml_collector.getNamespaces()) > 0:
+            self.namespace_uri.extend(negotiated_xml_collector.getNamespaces())
+            neg_namespace = negotiated_xml_collector.getNamespaces()[0]
+        self.linked_namespace_uri.update(negotiated_xml_collector.getLinkedNamespaces())
+        if metadata_neg_dict:
+            self.add_metadata_source(source_neg_xml)
+            await self.merge_metadata(
+                metadata_neg_dict,
+                self.landing_url,
+                source_neg_xml,
+                negotiated_xml_collector.metadata_format,
+                negotiated_xml_collector.getContentType(),
+                neg_namespace,
+            )
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties")
+                + " : Found XML metadata through content negotiation-: "
+                + str(metadata_neg_dict.keys()),
+            )
+            self.namespace_uri.extend(negotiated_xml_collector.getNamespaces())
+        # also add found xml namespaces without recognized data
+        elif len(negotiated_xml_collector.getNamespaces()) > 0:
+            await self.merge_metadata(
+                {},
+                self.landing_url,
+                source_neg_xml,
+                negotiated_xml_collector.metadata_format,
+                negotiated_xml_collector.getContentType(),
+                neg_namespace,
+            )
+
+    async def retrieve_metadata_external_xml_negotiated(self, target_url_list=()):
+        await self._run_jobs(self._jobs_xml_negotiated(target_url_list))
 
     """
     def retrieve_metadata_external_georss(self):
@@ -1145,91 +1193,105 @@ class MetadataHarvester:
                 #self.namespace_uri.extend(feed_helper.getNamespaces())
     """
 
-    async def retrieve_metadata_external_oai_ore(self):
-        # oai_link = self.get_html_typed_links("resourcemap")
-        # get_links() returns a list of links (calling .get() on it raised an AttributeError before)
+    # ---------- OAI ORE (typed links)
+
+    def _jobs_oai_ore(self):
+        jobs = []
+        # get_links() returns a list of links
         for oai_link in self.signposting_helper.get_links("resourcemap", ["content", "header"]) or []:
             if oai_link.get("type") in ["application/atom+xml"]:
-                # elif metadata_link['type'] in ['application/atom+xml'] and metadata_link['rel'] == 'resourcemap':
                 self.logger.info(
                     self.ch.get_metric("metadata_properties")
                     + " : Found e.g. Typed Links in HTML Header linking to OAI ORE (atom) Metadata -: ("
                     + str(oai_link["type"] + ")")
                 )
-                ore_atom_collector = MetaDataCollectorOreAtom(loggerinst=self.logger, target_url=oai_link["url"])
-                self.share_auth_token(ore_atom_collector)
-                source_ore, ore_dict = await ore_atom_collector.parse_metadata()
-                ore_dict = self.exclude_null(ore_dict)
-                if ore_dict:
-                    self.logger.log(
-                        self.LOG_SUCCESS,
-                        self.ch.get_metric("metadata_properties")
-                        + " : Found OAI ORE metadata -: "
-                        + str(ore_dict.keys()),
-                    )
-                    self.add_metadata_source(source_ore)
-                    # argument order: metadict, url, method, format, mimetype, schema, namespaces
-                    # (format got the content type before, so format.acronym() failed and the entry was lost)
-                    await self.merge_metadata(
-                        ore_dict,
-                        oai_link["url"],
-                        source_ore,
-                        ore_atom_collector.metadata_format,
-                        ore_atom_collector.getContentType(),
-                        "http://www.openarchives.org/ore/terms",
-                        ore_atom_collector.getNamespaces(),
-                    )
+                jobs.append((functools.partial(self._fetch_oai_ore, oai_link), self._merge_oai_ore))
+        return jobs
 
-    async def retrieve_metadata_external_datacite(self):
-        if self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
-            # if self.pid_scheme:
-            # ================= datacite by content negotiation ===========
-            # in case use_datacite id false use the landing page URL for content negotiation, otherwise the pid url
-            if self.use_datacite is True and self.pid_url:
-                datacite_target_url = self.pid_url
-            else:
-                datacite_target_url = self.landing_url
-            if datacite_target_url:
-                dcite_collector = MetaDataCollectorDatacite(
-                    mapping=Mapper.DATACITE_JSON_MAPPING, loggerinst=self.logger, pid_url=datacite_target_url
-                )
-                self.share_auth_token(dcite_collector)
-                source_dcitejsn, dcitejsn_dict = await dcite_collector.parse_metadata()
-                dcitejsn_dict = self.exclude_null(dcitejsn_dict)
-                if dcitejsn_dict:
-                    # self.metadata_sources.append((source_dcitejsn, 'negotiated'))
-                    self.add_metadata_source(source_dcitejsn)
-                    self.logger.log(
-                        self.LOG_SUCCESS,
-                        self.ch.get_metric("metadata_properties")
-                        + " : Found Datacite metadata -: "
-                        + str(dcitejsn_dict.keys()),
-                    )
+    async def _fetch_oai_ore(self, oai_link):
+        ore_atom_collector = MetaDataCollectorOreAtom(loggerinst=self.logger, target_url=oai_link["url"])
+        self.share_auth_token(ore_atom_collector)
+        source_ore, ore_dict = await ore_atom_collector.parse_metadata()
+        return oai_link, ore_atom_collector, source_ore, ore_dict
 
-                    self.namespace_uri.extend(dcite_collector.getNamespaces())
+    async def _merge_oai_ore(self, oai_link, ore_atom_collector, source_ore, ore_dict):
+        ore_dict = self.exclude_null(ore_dict)
+        if ore_dict:
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties") + " : Found OAI ORE metadata -: " + str(ore_dict.keys()),
+            )
+            self.add_metadata_source(source_ore)
+            # argument order: metadict, url, method, format, mimetype, schema, namespaces
+            await self.merge_metadata(
+                ore_dict,
+                oai_link["url"],
+                source_ore,
+                ore_atom_collector.metadata_format,
+                ore_atom_collector.getContentType(),
+                "http://www.openarchives.org/ore/terms",
+                ore_atom_collector.getNamespaces(),
+            )
 
-                    await self.merge_metadata(
-                        dcitejsn_dict,
-                        datacite_target_url,
-                        source_dcitejsn,
-                        dcite_collector.metadata_format,
-                        dcite_collector.getContentType(),
-                        "http://datacite.org/schema",
-                        dcite_collector.getNamespaces(),
-                    )
-                else:
-                    self.logger.info(self.ch.get_metric("metadata_properties") + " : Datacite metadata UNAVAILABLE")
-            else:
-                self.logger.info(
-                    self.ch.get_metric("metadata_properties")
-                    + " : No target URL (PID or landing page) given, therefore Datacite metadata (json) not requested."
-                )
-        else:
+    async def retrieve_metadata_external_oai_ore(self):
+        await self._run_jobs(self._jobs_oai_ore())
+
+    # ---------- DataCite JSON (content negotiation)
+
+    def _jobs_datacite(self):
+        if not self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
             self.logger.info(
                 self.ch.get_metric("metadata_properties")
                 + " : Skipped disabled harvesting method -: "
                 + str(MetadataSources.DATACITE_JSON_NEGOTIATED.value.get("label"))
             )
+            return []
+        # in case use_datacite id false use the landing page URL for content negotiation, otherwise the pid url
+        if self.use_datacite is True and self.pid_url:
+            datacite_target_url = self.pid_url
+        else:
+            datacite_target_url = self.landing_url
+        if not datacite_target_url:
+            self.logger.info(
+                self.ch.get_metric("metadata_properties")
+                + " : No target URL (PID or landing page) given, therefore Datacite metadata (json) not requested."
+            )
+            return []
+        return [(functools.partial(self._fetch_datacite, datacite_target_url), self._merge_datacite)]
+
+    async def _fetch_datacite(self, datacite_target_url):
+        dcite_collector = MetaDataCollectorDatacite(
+            mapping=Mapper.DATACITE_JSON_MAPPING, loggerinst=self.logger, pid_url=datacite_target_url
+        )
+        self.share_auth_token(dcite_collector)
+        source_dcitejsn, dcitejsn_dict = await dcite_collector.parse_metadata()
+        return datacite_target_url, dcite_collector, source_dcitejsn, dcitejsn_dict
+
+    async def _merge_datacite(self, datacite_target_url, dcite_collector, source_dcitejsn, dcitejsn_dict):
+        dcitejsn_dict = self.exclude_null(dcitejsn_dict)
+        if dcitejsn_dict:
+            self.add_metadata_source(source_dcitejsn)
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties")
+                + " : Found Datacite metadata -: "
+                + str(dcitejsn_dict.keys()),
+            )
+            self.namespace_uri.extend(dcite_collector.getNamespaces())
+            await self.merge_metadata(
+                dcitejsn_dict,
+                datacite_target_url,
+                source_dcitejsn,
+                dcite_collector.metadata_format,
+                dcite_collector.getContentType(),
+                "http://datacite.org/schema",
+                dcite_collector.getNamespaces(),
+            )
+        else:
+            self.logger.info(self.ch.get_metric("metadata_properties") + " : Datacite metadata UNAVAILABLE")
+
+    async def retrieve_metadata_external_datacite(self):
+        await self._run_jobs(self._jobs_datacite())
 
     def get_connected_metadata_links(self):
         connected_metadata_links = []
@@ -1268,157 +1330,168 @@ class MetadataHarvester:
                     connected_metadata_links.extend(html_typed_links)
         return connected_metadata_links
 
-    async def retrieve_metadata_external_linked_metadata(self):
+    # ---------- typed / signposting links to RDF or XML metadata
+
+    def _jobs_linked_metadata(self):
         # follow all links identified as typed links, signposting links and get xml or rdf metadata from there
+        jobs = []
         typed_metadata_links = self.get_connected_metadata_links()
-        if typed_metadata_links:
-            # unique entries for typed links
-            typed_metadata_links = [dict(t) for t in {tuple(d.items()) for d in typed_metadata_links}]
-            typed_metadata_links = self.sort_link_list(typed_metadata_links)
-            for metadata_link in typed_metadata_links:
-                if not metadata_link["type"]:
-                    # guess type based on e.g. file suffix
-                    try:
-                        metadata_link["type"] = mimetypes.guess_type(metadata_link["url"])[0]
-                    except Exception:
-                        pass
-                if re.search(
-                    r"[\/+](rdf(\+xml)?|(?:x-)?turtle|ttl|n3|n-triples|ld\+json)+$", str(metadata_link["type"])
-                ):
-                    if self.is_harvesting_method_allowed(
-                        MetadataOfferingMethods.TYPED_LINKS
-                    ) or self.is_harvesting_method_allowed(MetadataOfferingMethods.SIGNPOSTING):
-                        self.logger.info(
-                            self.ch.get_metric("metadata_properties")
-                            + " : Found e.g. Typed Links in HTML Header linking to RDF Metadata -: ("
-                            + str(metadata_link["type"])
-                            + " "
-                            + str(metadata_link["url"])
-                            + ")"
-                        )
-                        if metadata_link.get("source") == MetadataOfferingMethods.SIGNPOSTING.name:
-                            source = MetadataSources.RDF_SIGNPOSTING_LINKS
-                        else:
-                            source = MetadataSources.RDF_TYPED_LINKS
-                        typed_rdf_collector = MetaDataCollectorRdf(
-                            loggerinst=self.logger,
-                            target_url=metadata_link["url"],
-                            source=source,
-                            pref_mime_type=metadata_link["type"],
-                        )
-                        self.share_auth_token(typed_rdf_collector)
-                        if typed_rdf_collector is not None:
-                            source_rdf, rdf_dict = await typed_rdf_collector.parse_metadata()
-                            self.namespace_uri.extend(typed_rdf_collector.getNamespaces())
-                            rdf_dict = self.exclude_null(rdf_dict)
-                            if rdf_dict:
-                                self.logger.log(
-                                    self.LOG_SUCCESS,
-                                    self.ch.get_metric("metadata_properties")
-                                    + " : Found Linked Data (RDF) metadata -: "
-                                    + str(rdf_dict.keys()),
-                                )
-                                # self.metadata_sources.append((source_rdf, metadata_link['source']))
-                                self.add_metadata_source(source_rdf)
-
-                                await self.merge_metadata(
-                                    rdf_dict,
-                                    metadata_link["url"],
-                                    source_rdf,
-                                    typed_rdf_collector.metadata_format,
-                                    typed_rdf_collector.getContentType(),
-                                    typed_rdf_collector.main_entity_format,
-                                    # "http://www.w3.org/1999/02/22-rdf-syntax-ns",
-                                    typed_rdf_collector.getNamespaces(),
-                                )
-
-                            else:
-                                self.logger.info(
-                                    self.ch.get_metric("metadata_properties") + " : Linked Data metadata UNAVAILABLE"
-                                )
-                    else:
-                        self.logger.info(
-                            self.ch.get_metric("metadata_properties")
-                            + " : Skipped disabled harvesting method -: "
-                            + str(MetadataSources.RDF_TYPED_LINKS.value.get("label"))
-                        )
-
-                elif re.search(r"[+\/]xml$", str(metadata_link["type"])):
-                    if self.is_harvesting_method_allowed(
-                        MetadataOfferingMethods.TYPED_LINKS
-                    ) or self.is_harvesting_method_allowed(MetadataOfferingMethods.SIGNPOSTING):
-                        self.logger.info(
-                            self.ch.get_metric("metadata_properties")
-                            + " : Found e.g. Typed Links in HTML Header linking to XML Metadata -: ("
-                            + str(metadata_link["type"] + " " + metadata_link["url"] + ")")
-                        )
-                        # MetaDataCollectorXML compares link_type with MetadataOfferingMethods members,
-                        # the link only carries the member name (e.g. "SIGNPOSTING")
-                        link_type = MetadataOfferingMethods.__members__.get(
-                            str(metadata_link.get("source")), MetadataOfferingMethods.TYPED_LINKS
-                        )
-                        linked_xml_collector = MetaDataCollectorXML(
-                            loggerinst=self.logger,
-                            target_url=metadata_link["url"],
-                            link_type=link_type,
-                            pref_mime_type=metadata_link.get("type"),
-                        )
-                        self.share_auth_token(linked_xml_collector)
-                        if linked_xml_collector is not None:
-                            source_linked_xml, linked_xml_dict = await linked_xml_collector.parse_metadata()
-                            lkd_namespace = "unknown xml"
-                            if linked_xml_collector.is_xml:
-                                if len(linked_xml_collector.getNamespaces()) > 0:
-                                    lkd_namespace = linked_xml_collector.getNamespaces()[0]
-                                    self.namespace_uri.extend(linked_xml_collector.getNamespaces())
-                                self.linked_namespace_uri.update(linked_xml_collector.getLinkedNamespaces())
-
-                                if linked_xml_dict:
-                                    # self.metadata_sources.append((MetaDataCollector.Sources.XML_TYPED_LINKS.value.get('label'), metadata_link['source']))
-                                    if metadata_link.get("source") == MetadataOfferingMethods.SIGNPOSTING.name:
-                                        source_linked_xml = MetadataSources.XML_SIGNPOSTING_LINKS
-                                    else:
-                                        source_linked_xml = MetadataSources.XML_TYPED_LINKS
-                                    self.add_metadata_source(source_linked_xml)
-                                    await self.merge_metadata(
-                                        linked_xml_dict,
-                                        metadata_link["url"],
-                                        source_linked_xml,
-                                        linked_xml_collector.metadata_format,
-                                        linked_xml_collector.getContentType(),
-                                        lkd_namespace,
-                                        [],
-                                    )
-
-                                    self.logger.log(
-                                        self.LOG_SUCCESS,
-                                        self.ch.get_metric("metadata_properties")
-                                        + " : Found XML metadata through typed links-: "
-                                        + str(linked_xml_dict.keys()),
-                                    )
-                                # also add found xml namespaces without recognized data
-                                elif len(linked_xml_collector.getNamespaces()) > 0:
-                                    await self.merge_metadata(
-                                        dict(),
-                                        metadata_link["url"],
-                                        source_linked_xml,
-                                        linked_xml_collector.metadata_format,
-                                        linked_xml_collector.getContentType(),
-                                        lkd_namespace,
-                                        linked_xml_collector.getNamespaces(),
-                                    )
-                    else:
-                        self.logger.info(
-                            self.ch.get_metric("metadata_properties")
-                            + " : Skipped disabled harvesting method -: "
-                            + str(MetadataSources.XML_TYPED_LINKS.value.get("label"))
-                        )
+        if not typed_metadata_links:
+            return jobs
+        # unique entries for typed links (keeping the order, a set made the order random)
+        unique_links = {}
+        for link in typed_metadata_links:
+            try:
+                unique_links.setdefault(tuple(link.items()), link)
+            except TypeError:  # unhashable values
+                unique_links.setdefault(repr(link), link)
+        typed_metadata_links = self.sort_link_list([dict(link) for link in unique_links.values()])
+        link_methods_allowed = self.is_harvesting_method_allowed(
+            MetadataOfferingMethods.TYPED_LINKS
+        ) or self.is_harvesting_method_allowed(MetadataOfferingMethods.SIGNPOSTING)
+        for metadata_link in typed_metadata_links:
+            if not metadata_link.get("type"):
+                # guess type based on e.g. file suffix
+                try:
+                    metadata_link["type"] = mimetypes.guess_type(metadata_link["url"])[0]
+                except Exception:
+                    pass
+            if re.search(r"[\/+](rdf(\+xml)?|(?:x-)?turtle|ttl|n3|n-triples|ld\+json)+$", str(metadata_link["type"])):
+                if link_methods_allowed:
+                    self.logger.info(
+                        self.ch.get_metric("metadata_properties")
+                        + " : Found e.g. Typed Links in HTML Header linking to RDF Metadata -: ("
+                        + str(metadata_link["type"])
+                        + " "
+                        + str(metadata_link["url"])
+                        + ")"
+                    )
+                    jobs.append((functools.partial(self._fetch_linked_rdf, metadata_link), self._merge_linked_rdf))
                 else:
                     self.logger.info(
                         self.ch.get_metric("metadata_properties")
-                        + " : Found typed link or signposting link but will ignore (can't handle) mime type -:"
-                        + str(metadata_link["type"])
+                        + " : Skipped disabled harvesting method -: "
+                        + str(MetadataSources.RDF_TYPED_LINKS.value.get("label"))
                     )
+            elif re.search(r"[+\/]xml$", str(metadata_link["type"])):
+                if link_methods_allowed:
+                    self.logger.info(
+                        self.ch.get_metric("metadata_properties")
+                        + " : Found e.g. Typed Links in HTML Header linking to XML Metadata -: ("
+                        + str(metadata_link["type"] + " " + metadata_link["url"] + ")")
+                    )
+                    jobs.append((functools.partial(self._fetch_linked_xml, metadata_link), self._merge_linked_xml))
+                else:
+                    self.logger.info(
+                        self.ch.get_metric("metadata_properties")
+                        + " : Skipped disabled harvesting method -: "
+                        + str(MetadataSources.XML_TYPED_LINKS.value.get("label"))
+                    )
+            else:
+                self.logger.info(
+                    self.ch.get_metric("metadata_properties")
+                    + " : Found typed link or signposting link but will ignore (can't handle) mime type -:"
+                    + str(metadata_link["type"])
+                )
+        return jobs
+
+    async def _fetch_linked_rdf(self, metadata_link):
+        if metadata_link.get("source") == MetadataOfferingMethods.SIGNPOSTING.name:
+            source = MetadataSources.RDF_SIGNPOSTING_LINKS
+        else:
+            source = MetadataSources.RDF_TYPED_LINKS
+        typed_rdf_collector = MetaDataCollectorRdf(
+            loggerinst=self.logger,
+            target_url=metadata_link["url"],
+            source=source,
+            pref_mime_type=metadata_link["type"],
+        )
+        self.share_auth_token(typed_rdf_collector)
+        source_rdf, rdf_dict = await typed_rdf_collector.parse_metadata()
+        return metadata_link, typed_rdf_collector, source_rdf, rdf_dict
+
+    async def _merge_linked_rdf(self, metadata_link, typed_rdf_collector, source_rdf, rdf_dict):
+        self.namespace_uri.extend(typed_rdf_collector.getNamespaces())
+        rdf_dict = self.exclude_null(rdf_dict)
+        if rdf_dict:
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties")
+                + " : Found Linked Data (RDF) metadata -: "
+                + str(rdf_dict.keys()),
+            )
+            self.add_metadata_source(source_rdf)
+            await self.merge_metadata(
+                rdf_dict,
+                metadata_link["url"],
+                source_rdf,
+                typed_rdf_collector.metadata_format,
+                typed_rdf_collector.getContentType(),
+                typed_rdf_collector.main_entity_format,
+                typed_rdf_collector.getNamespaces(),
+            )
+        else:
+            self.logger.info(self.ch.get_metric("metadata_properties") + " : Linked Data metadata UNAVAILABLE")
+
+    async def _fetch_linked_xml(self, metadata_link):
+        # MetaDataCollectorXML compares link_type with MetadataOfferingMethods members,
+        # the link only carries the member name (e.g. "SIGNPOSTING")
+        link_type = MetadataOfferingMethods.__members__.get(
+            str(metadata_link.get("source")), MetadataOfferingMethods.TYPED_LINKS
+        )
+        linked_xml_collector = MetaDataCollectorXML(
+            loggerinst=self.logger,
+            target_url=metadata_link["url"],
+            link_type=link_type,
+            pref_mime_type=metadata_link.get("type"),
+        )
+        self.share_auth_token(linked_xml_collector)
+        source_linked_xml, linked_xml_dict = await linked_xml_collector.parse_metadata()
+        return metadata_link, linked_xml_collector, source_linked_xml, linked_xml_dict
+
+    async def _merge_linked_xml(self, metadata_link, linked_xml_collector, source_linked_xml, linked_xml_dict):
+        lkd_namespace = "unknown xml"
+        if not linked_xml_collector.is_xml:
+            return
+        if len(linked_xml_collector.getNamespaces()) > 0:
+            lkd_namespace = linked_xml_collector.getNamespaces()[0]
+            self.namespace_uri.extend(linked_xml_collector.getNamespaces())
+        self.linked_namespace_uri.update(linked_xml_collector.getLinkedNamespaces())
+        if linked_xml_dict:
+            if metadata_link.get("source") == MetadataOfferingMethods.SIGNPOSTING.name:
+                source_linked_xml = MetadataSources.XML_SIGNPOSTING_LINKS
+            else:
+                source_linked_xml = MetadataSources.XML_TYPED_LINKS
+            self.add_metadata_source(source_linked_xml)
+            await self.merge_metadata(
+                linked_xml_dict,
+                metadata_link["url"],
+                source_linked_xml,
+                linked_xml_collector.metadata_format,
+                linked_xml_collector.getContentType(),
+                lkd_namespace,
+                [],
+            )
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties")
+                + " : Found XML metadata through typed links-: "
+                + str(linked_xml_dict.keys()),
+            )
+        # also add found xml namespaces without recognized data
+        elif len(linked_xml_collector.getNamespaces()) > 0:
+            await self.merge_metadata(
+                dict(),
+                metadata_link["url"],
+                source_linked_xml,
+                linked_xml_collector.metadata_format,
+                linked_xml_collector.getContentType(),
+                lkd_namespace,
+                linked_xml_collector.getNamespaces(),
+            )
+
+    async def retrieve_metadata_external_linked_metadata(self):
+        await self._run_jobs(self._jobs_linked_metadata())
 
     async def retrieve_metadata_external(self, target_url=None, repeat_mode=False):
         if (
@@ -1449,14 +1522,18 @@ class MetadataHarvester:
                     else:
                         target_url_list = [target_url]
                 if target_url_list:
-                    target_url_list = set(tu.split("#")[0] for tu in target_url_list if tu is not None)
-                    await self.retrieve_metadata_external_xml_negotiated(target_url_list)
-                    await self.retrieve_metadata_external_schemaorg_negotiated(target_url_list)
-                    await self.retrieve_metadata_external_rdf_negotiated(target_url_list)
-                    await self.retrieve_metadata_external_datacite()
+                    # unique, without fragment, in a fixed order (a set gave a random order per process)
+                    target_url_list = list(dict.fromkeys(tu.split("#")[0] for tu in target_url_list if tu is not None))
+                    # same order as the former sequential calls - merging happens in this order
+                    jobs = (
+                        self._jobs_xml_negotiated(target_url_list)
+                        + self._jobs_schemaorg_negotiated(target_url_list)
+                        + self._jobs_rdf_negotiated(target_url_list)
+                        + self._jobs_datacite()
+                    )
                     if not repeat_mode:
-                        await self.retrieve_metadata_external_linked_metadata()
-                        await self.retrieve_metadata_external_oai_ore()
+                        jobs += self._jobs_linked_metadata() + self._jobs_oai_ore()
+                    await self._run_jobs(jobs)
 
             # Now if an identifier has been detected in the metadata, potentially check for persistent identifier has to be repeated..
             self.check_pidtest_repeat()
