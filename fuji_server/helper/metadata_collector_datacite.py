@@ -2,10 +2,12 @@
 #
 # SPDX-License-Identifier: MIT
 
+import json
+
 import jmespath
 
-from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataSources
-from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
+from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataSources
+from fuji_server.helper.request_helper import AcceptTypes
 
 
 class MetaDataCollectorDatacite(MetaDataCollector):
@@ -47,6 +49,22 @@ class MetaDataCollectorDatacite(MetaDataCollector):
         self.exclude_conversion = ["creator", "license", "related_resources", "access_level"]
         self.accept_type = AcceptTypes.datacite_json
 
+    def parse_datacite_json(self, response):
+        """DataCite JSON of the response as dict, None if the response is no JSON object."""
+        try:
+            ext_meta = json.loads(response.content)
+        except ValueError as e:  # JSONDecodeError and UnicodeDecodeError
+            # e.g. the DOI resolver answered with the HTML landing page instead of DataCite JSON
+            self.logger.info(
+                f"FsF-F2-01M : Expected DataCite JSON but received -: {response.content_type}, {self.pid_url} ({e})"
+            )
+            return None
+        if not isinstance(ext_meta, dict):
+            self.logger.info(f"FsF-F2-01M : Expected a DataCite JSON object but received -: {type(ext_meta).__name__}")
+            return None
+        self.metadata_format = MetadataFormats.JSON
+        return ext_meta
+
     async def parse_metadata(self):
         """Parse the Datacite metadata from the data
 
@@ -61,26 +79,9 @@ class MetaDataCollectorDatacite(MetaDataCollector):
         dcite_metadata = {}
         if self.pid_url:
             self.logger.info("FsF-F2-01M : Trying to retrieve datacite metadata")
-            requestHelper = RequestHelper(self.pid_url, self.logger)
-            requestHelper.setAcceptType(self.accept_type)
-            # RequestHelper only sends the token to allowed hosts (e.g. not to doi.org)
-            requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
-            neg_format, ext_meta = await requestHelper.content_negotiate("FsF-F2-01M")
-            response = requestHelper.response
-            if response.status != 200:
-                self.logger.info(
-                    f"FsF-F2-01M : No DataCite metadata received from -: {self.pid_url}, status -: {response.status}"
-                )
-                ext_meta = None
-            else:
-                self.metadata_format = neg_format
-                self.content_type = response.content_type
-                if ext_meta and not isinstance(ext_meta, dict):
-                    # e.g. the DOI resolver answered with the HTML landing page instead of DataCite JSON
-                    self.logger.info(
-                        f"FsF-F2-01M : Expected DataCite JSON but received -: {response.content_type}, {self.pid_url}"
-                    )
-                    ext_meta = None
+            # the RequestHelper only sends the auth token to allowed hosts (e.g. not to doi.org)
+            response = await self.request(self.pid_url)
+            ext_meta = self.parse_datacite_json(response) if response else None
             if ext_meta:
                 try:
                     if ext_meta.get("agency"):  # should be datacite => DataCite JSON

@@ -28,16 +28,15 @@ class MetaDataCollectorOpenGraph(MetaDataCollector):
         """
         Parameters
         ----------
-        sourcemetadata : str
-            Source of metadata
+        sourcemetadata : list
+            OpenGraph items extracted from the HTML page (extruct)
         mapping : Mapper
             Mapper to metedata sources
         loggerinst : logging.Logger
             Logger instance
-        target_url : str
-            Target URL
         """
         super().__init__(logger=loggerinst, mapping=mapping, sourcemetadata=sourcemetadata)
+        self.content_type = "text/html"
 
     async def parse_metadata(self):
         """Parse the Open Graph metadata from the data
@@ -49,7 +48,6 @@ class MetaDataCollectorOpenGraph(MetaDataCollector):
         dict
             a dictionary of Open Graph metadata
         """
-        self.content_type = "text/html"
         og_metadata = {}
         ext_meta = None
         if self.source_metadata:

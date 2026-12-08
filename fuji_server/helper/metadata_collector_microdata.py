@@ -32,16 +32,15 @@ class MetaDataCollectorMicroData(MetaDataCollector):
         """
         Parameters
         ----------
-        sourcemetadata : str
-            Source of metadata
+        sourcemetadata : list
+            Microdata items extracted from the HTML page (extruct)
         mapping : Mapper
             Mapper to metedata sources
         loggerinst : logging.Logger
             Logger instance
-        target_url : str
-            Target URL
         """
         super().__init__(logger=loggerinst, mapping=mapping, sourcemetadata=sourcemetadata)
+        self.content_type = "text/html"
 
     def parse_metadata(self):
         """Parse the metadata from Microdata
@@ -55,10 +54,8 @@ class MetaDataCollectorMicroData(MetaDataCollector):
         """
         micro_metadata = {}
         ext_meta = None
-        self.content_type = "text/html"
         self.metadata_format = MetadataFormats.MICRODATA
         if self.source_metadata:
-            # print(self.source_metadata)
             if len(self.source_metadata) > 1:
                 for sm in self.source_metadata:
                     try:
@@ -87,7 +84,6 @@ class MetaDataCollectorMicroData(MetaDataCollector):
                 else:
                     self.logger.info("FsF-F2-01M : Failed to parse non schema.org type Microdata")
             except Exception as err:
-                # print(err.with_traceback())
                 self.logger.info(f"FsF-F2-01M : Failed to parse Microdata -: {err}")
         else:
             self.logger.info("FsF-F2-01M : Could not identify Microdata metadata")

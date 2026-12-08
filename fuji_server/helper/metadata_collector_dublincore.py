@@ -5,7 +5,6 @@
 import re
 import warnings
 
-# from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataSources
@@ -16,7 +15,8 @@ warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 class MetaDataCollectorDublinCore(MetaDataCollector):
     """
-    A class to collect Dublin Core metadata. This class is child class of MetadataCollector.
+    A class to collect Dublin Core metadata embedded in HTML meta tags.
+    This class is child class of MetadataCollector.
 
     ...
 
@@ -32,15 +32,14 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
         Parameters
         ----------
         sourcemetadata : str
-            Source of metadata
+            HTML of the landing page
         mapping : Mapper
             Mapper to metedata sources
         loggerinst : logging.Logger
             Logger instance
-        target_url : str
-            Target URL
         """
         super().__init__(logger=loggerinst, mapping=mapping, sourcemetadata=sourcemetadata)
+        self.content_type = "text/html"
 
     def parse_coverage(self, coverage, type):
         type = type.split(".")[-1]  # DCT.Period
@@ -110,7 +109,6 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                 # meta_dc_matches = re.findall('<meta\s+([^\>]*)name=\"(DC|DCTERMS)?\.([a-z]+)\"(.*?)content=\"(.*?)\"',self.landing_html)
                 # exp = '<\s*meta\s*([^\>]*)name\s*=\s*\"(DC|DCTERMS)?\.([A-Za-z]+)(\.[A-Za-z]+)?\"(.*?)content\s*=\s*\"(.*?)\"'
                 meta_dc_matches = []
-                self.content_type = "text/html"
                 try:
                     metasoup = BeautifulSoup(self.source_metadata, "lxml")
                     meta_dc_soupresult = metasoup.find_all(

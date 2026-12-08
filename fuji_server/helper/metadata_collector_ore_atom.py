@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: MIT
 
 import feedparser
-import requests
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats
+from fuji_server.helper.request_helper import AcceptTypes
 
 
 class MetaDataCollectorOreAtom(MetaDataCollector):
@@ -24,10 +24,8 @@ class MetaDataCollectorOreAtom(MetaDataCollector):
     Methods
     --------
     parse_metadata()
-        Method to parse the ORE Atom metadata from the data.
+        Method to retrieve and parse the ORE Atom metadata.
     """
-
-    source_name = None
 
     def __init__(self, loggerinst, target_url):
         """
@@ -38,12 +36,13 @@ class MetaDataCollectorOreAtom(MetaDataCollector):
         target_url : str
             Target URL
         """
-        # self.is_pid = ispid
-        self.target_url = target_url
         super().__init__(logger=loggerinst)
+        self.target_url = target_url
+        self.source_name = None
+        self.accept_type = AcceptTypes.atom
 
-    def parse_metadata(self):
-        """Parse the ORE Atom metadata from the data
+    async def parse_metadata(self):
+        """Retrieve (via RequestHelper) and parse the ORE Atom metadata
 
         Returns
         ------
@@ -52,57 +51,45 @@ class MetaDataCollectorOreAtom(MetaDataCollector):
         dict
             a dictionary of ORE Atom metadata
         """
-        self.content_type = "application/atom+xml"
         ore_metadata = {}
-        if self.target_url:
-            self.source_name = self.getEnumSourceNames().OAI_ORE
-            self.metadata_format = MetadataFormats.XML
-            try:
-                # feedparser.parse(url) downloads without any timeout -> fetch first, then parse the content
-                feed_response = requests.get(
-                    self.target_url,
-                    headers={"Accept": "application/atom+xml, application/xml;q=0.5", "User-Agent": "F-UJI/4.0"},
-                    timeout=10,
-                )
-                feed = None
-                if feed_response.ok:
-                    feed = feedparser.parse(feed_response.content)
-                else:
-                    self.logger.info(
-                        f"FsF-F2-01M : Could not retrieve OAI ORE from -: {self.target_url}, status -: {feed_response.status_code}"
-                    )
-                if feed:
-                    if feed.get("entries"):
-                        if len(feed.get("entries")) == 1:
-                            ore_metadata["title"] = feed.get("entries")[0].get("title")
-                            ore_metadata["creator"] = feed.get("entries")[0].get("author")
-                            ore_metadata["publisher"] = feed.get("entries")[0].get("source")
-                            ore_metadata["publication_date"] = feed.get("entries")[0].get("published")
-                            if feed.get("entries")[0].get("source"):
-                                ore_metadata["publisher"] = feed.get("entries")[0].get("source").get("author")
-                            ore_metadata["object_identifier"] = [feed.get("entries")[0].get("id")]
-                            if feed.get("entries")[0].get("link"):
-                                ore_metadata["object_identifier"].append(feed.get("entries")[0].get("link"))
-                            if feed.get("entries")[0].get("link"):
-                                pid = feed.get("entries")[0].get("link")
-                                if pid != self.target_url:
-                                    # keep it a list like everywhere else (was overwritten by a plain string)
-                                    ore_metadata["object_identifier"] = [pid]
-                            if feed.get("entries")[0].get("links"):
-                                ore_metadata["object_content_identifier"] = []
-                                for link in feed.get("entries")[0].get("links"):
-                                    if "ore/terms/aggregates" in str(link.get("rel")):
-                                        ore_metadata["object_content_identifier"].append(
-                                            {
-                                                "url": str(link.get("href")),
-                                                "type": str(link.get("type")),
-                                                "size": str(link.get("length")),
-                                            }
-                                        )
-            except Exception as err:
-                # print(err.with_traceback())
-                self.logger.warning(f"FsF-F2-01M : Failed to parse OAI ORE XML -: {err}")
-        else:
+        if not self.target_url:
             self.logger.info("FsF-F2-01M : Could not identify OAI ORE metadata")
-
+            return self.source_name, ore_metadata
+        self.source_name = self.getEnumSourceNames().OAI_ORE
+        self.metadata_format = MetadataFormats.XML
+        response = await self.request(self.target_url)
+        if response is None:
+            return self.source_name, ore_metadata
+        try:
+            # feedparser only parses the retrieved content (feedparser.parse(url) would download without timeout)
+            feed = feedparser.parse(response.content)
+            entries = feed.get("entries") if feed else None
+            if entries and len(entries) == 1:
+                entry = entries[0]
+                ore_metadata["title"] = entry.get("title")
+                ore_metadata["creator"] = entry.get("author")
+                ore_metadata["publisher"] = entry.get("source")
+                ore_metadata["publication_date"] = entry.get("published")
+                if entry.get("source"):
+                    ore_metadata["publisher"] = entry.get("source").get("author")
+                ore_metadata["object_identifier"] = [entry.get("id")]
+                pid = entry.get("link")
+                if pid:
+                    ore_metadata["object_identifier"].append(pid)
+                    if pid != self.target_url:
+                        # keep it a list like everywhere else
+                        ore_metadata["object_identifier"] = [pid]
+                if entry.get("links"):
+                    ore_metadata["object_content_identifier"] = []
+                    for link in entry.get("links"):
+                        if "ore/terms/aggregates" in str(link.get("rel")):
+                            ore_metadata["object_content_identifier"].append(
+                                {
+                                    "url": str(link.get("href")),
+                                    "type": str(link.get("type")),
+                                    "size": str(link.get("length")),
+                                }
+                            )
+        except Exception as err:
+            self.logger.warning(f"FsF-F2-01M : Failed to parse OAI ORE XML -: {err}")
         return self.source_name, ore_metadata

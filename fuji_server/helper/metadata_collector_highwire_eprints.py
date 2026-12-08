@@ -5,7 +5,6 @@
 import re
 import warnings
 
-# from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats
@@ -16,14 +15,15 @@ warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 class MetaDataCollectorHighwireEprints(MetaDataCollector):
     """
-    A class to collect Highwire and eprints metadata. This class is child class of MetadataCollector.
+    A class to collect Highwire and eprints metadata embedded in HTML meta tags.
+    This class is child class of MetadataCollector.
 
     ...
 
     Methods
     --------
     parse_metadata()
-        Method to parse Dublin Core metadata from the data.
+        Method to parse Highwire and eprints metadata from the HTML page.
 
     """
 
@@ -32,18 +32,15 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
         Parameters
         ----------
         sourcemetadata : str
-            Source of metadata
-        mapping : Mapper
-            Mapper to metedata sources
+            HTML of the landing page
         loggerinst : logging.Logger
             Logger instance
-        target_url : str
-            Target URL
         """
         super().__init__(logger=loggerinst, sourcemetadata=sourcemetadata)
+        self.content_type = "text/html"
 
     def parse_metadata(self):
-        """Parse the Dublin Core metadata from the data
+        """Parse the Highwire and eprints metadata from the HTML page
 
         Returns
         ------
@@ -56,7 +53,6 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
         source = self.getEnumSourceNames().HIGHWIRE_EPRINTS_EMBEDDED
         if self.source_metadata is not None:
             self.metadata_format = MetadataFormats.HTML
-            self.content_type = "text/html"
             metasoup = BeautifulSoup(self.source_metadata, "lxml")
             meta_hw_soupresult = metasoup.find_all(
                 "meta", attrs={"name": re.compile(r"(eprints\.|citation_)([A-Z_a-z]+)")}
@@ -80,12 +76,8 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                     value = None
                     elem = flipped_hw.get(elem_name)
                     if isinstance(elem, tuple):
-                        try:
-                            value = elem[1]
-                            elem = elem[0]
-                        except:
-                            elem = elem[0]
-                            pass
+                        # (element, fixed value) or (element,)
+                        elem, value = elem[0], (elem[1] if len(elem) > 1 else None)
                     if not value:
                         value = meta_tag.get("content")
                     if elem == "related_resources" and value:
