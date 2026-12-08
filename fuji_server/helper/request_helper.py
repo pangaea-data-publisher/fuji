@@ -294,6 +294,22 @@ class ResponseData:
     status_list: list = field(default_factory=list)
 
     @property
+    def headers_dict(self):
+        """headers as dict. Repeated headers (e.g. several Link headers) are joined with ", "
+        (RFC 9110) - dict(HTTPMessage) and HTTPMessage.get() only return the first one."""
+        if not self.headers:
+            return {}
+        if not hasattr(self.headers, "get_all"):
+            return dict(self.headers)
+        result = {}
+        names = {}  # header names are case insensitive, the first spelling is kept
+        for name in self.headers.keys():
+            key = names.setdefault(name.lower(), name)
+            if key not in result:
+                result[key] = ", ".join(str(v) for v in (self.headers.get_all(name) or []))
+        return result
+
+    @property
     def text(self):
         """content decoded to str (see decode_content), None without content"""
         header_ct = self.headers.get("Content-Type") if self.headers else None
@@ -481,7 +497,7 @@ class RequestHelper:
             return True
         try:
             antibot_result = is_antibot(
-                headers=dict(self.response.headers or {}),
+                headers=self.response.headers_dict,
                 body=self.response.text,
                 status_code=self.response.status,
             )

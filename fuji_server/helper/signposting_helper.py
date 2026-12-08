@@ -52,7 +52,10 @@ class SignpostingHelper:
         await self.set_signposting_linkset_links()
 
     def set_signposting_header_links(self):
-        header_link_string = self.headers.get("Link")
+        if hasattr(self.headers, "get_all"):  # HTTPMessage: get() would only return the first Link header
+            header_link_string = ", ".join(self.headers.get_all("Link") or []) or None
+        else:
+            header_link_string = self.headers.get("Link")
         header_links = []
         if header_link_string is not None:
             header_links = self.parse_signposting_http_link_format(header_link_string, origin="header")

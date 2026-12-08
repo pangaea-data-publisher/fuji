@@ -697,7 +697,8 @@ class MetadataHarvester:
                     upp = extract(self.landing_url)
                     self.landing_origin = f"{up.scheme}://{up.netloc}"
                     self.landing_domain = upp.domain + "." + upp.suffix
-                    self.landing_headers = dict(requestHelper.response.headers or {})
+                    # all Link headers, not only the first one
+                    self.landing_headers = requestHelper.response.headers_dict
                     rendered_html = ""
                     if self.is_html_page:
                         # str, decoded with the charset of the page (rendered HTML is str as well)
