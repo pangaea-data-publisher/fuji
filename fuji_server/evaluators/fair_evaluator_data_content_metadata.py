@@ -335,7 +335,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                     ) in data_object.get("tika_content_type"):
                         type_matches = True
                         self.logger.info(
-                            "{} : Sucessfully verified content type from downloaded file -: (expected: {}, found: via tika {})".format(
+                            "{} : Sucessfully verified content type from downloaded file -: (expected: {}, found: via s-uji {})".format(
                                 self.metric_identifier,
                                 data_object.get("claimed_type"),
                                 str(data_object.get("tika_content_type"))
@@ -345,7 +345,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                         )
                     else:
                         self.logger.warning(
-                            "{} : Could not verify content type from downloaded file -: (expected: {}, found: via tika {})".format(
+                            "{} : Could not verify content type from downloaded file -: (expected: {}, found: via s-uji {})".format(
                                 self.metric_identifier,
                                 data_object.get("claimed_type"),
                                 str(data_object.get("tika_content_type"))
@@ -360,7 +360,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                             if tika_type in protocol_mime_types:
                                 protocol_matches = True
                                 self.logger.info(
-                                    "{} : Sucessfully verified commonly used protocol mime type -: (expected: {}, found: via tika {})".format(
+                                    "{} : Sucessfully verified commonly used protocol mime type -: (expected: {}, found: via s-uji {})".format(
                                         self.metric_identifier,
                                         protocol_mime_types,
                                         str(data_object.get("tika_content_type")),
