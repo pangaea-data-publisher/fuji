@@ -62,6 +62,9 @@ from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.repository_helper import RepositoryHelper
 from fuji_server.helper.request_helper import request_context
 
+# module logger for service messages; self.logger is the assessment logger whose messages go into the report
+logger = logging.getLogger(__name__)
+
 
 class FAIRCheck:
     METRICS = None
@@ -205,15 +208,15 @@ class FAIRCheck:
         )
         self.METRIC_VERSION = metric_version
         self.metrics_config = self.metric_helper.get_metrics_config()
-        print("METRICS CONFIG: ", self.metrics_config, self.metric_helper.get_metric_version())
+        logger.debug("Metrics config -: %s %s", self.metrics_config, self.metric_helper.get_metric_version())
         allowed_harvesting_methods = self.metrics_config.get("allowed_harvesting_methods")
         allowed_metadata_standards = self.metrics_config.get("allowed_metadata_standards")
         if not isinstance(allowed_metadata_standards, list):
             allowed_metadata_standards = None
         else:
-            print("ALLOWED METADATA STANDARDS: ", allowed_metadata_standards)
+            logger.debug("Allowed metadata standards -: %s", allowed_metadata_standards)
         if allowed_harvesting_methods:
-            print("ALLOWED METADATA OFFERING METHODS: ", allowed_harvesting_methods)
+            logger.debug("Allowed metadata offering methods -: %s", allowed_harvesting_methods)
             if not isinstance(allowed_harvesting_methods, list):
                 allowed_harvesting_methods = None
             else:
@@ -306,8 +309,7 @@ class FAIRCheck:
             nonerepdict = json.dumps(self.metadata_merged).replace('"None"', "null")
             self.metadata_merged = json.loads(nonerepdict)
         except Exception as e:
-            print("Nasty None replace error: ", e)
-            pass
+            logger.debug("Could not replace 'None' strings in merged metadata -: %s", e)
         data_objects = self.metadata_merged.get("object_content_identifier")
         if data_objects == {"url": None} or data_objects == [None]:
             data_objects = self.metadata_merged["object_content_identifier"] = None
@@ -864,10 +866,10 @@ class FAIRCheck:
         remote_log_host, remote_log_path = Preprocessor.remote_log_host, Preprocessor.remote_log_path
         # print(remote_log_host, remote_log_path)
         if remote_log_host and remote_log_path and allow_remote_logging:
-            print("Remote logging enabled...")
+            logger.info("Remote logging enabled")
             if self.weblogger:
                 self.logger.addHandler(self.weblogger)
         else:
-            print("Remote logging disabled...")
+            logger.info("Remote logging disabled")
             if self.weblogger:
                 self.logger.removeHandler(self.weblogger)
