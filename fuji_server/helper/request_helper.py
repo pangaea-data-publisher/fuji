@@ -9,7 +9,6 @@ import contextvars
 import gzip
 import http.client
 import http.cookiejar
-import json
 import mimetypes
 import os
 import re
@@ -27,10 +26,8 @@ from http.client import IncompleteRead
 
 import rdflib
 from is_antibot import is_antibot
-from lxml import etree
 
 from fuji_server.helper.browser_manager import BrowserManager
-from fuji_server.helper.metadata_collector import MetadataFormats
 from fuji_server.helper.mime_helper import identify_mime
 from fuji_server.helper.preprocessor import Preprocessor
 
@@ -263,17 +260,12 @@ class ResponseData:
         self.redirect_list = []
         self.redirect_status_list = []
         self.status_list = []
-        self.parsed_content = None
-        self.parse_format = None
 
     def getHeader(self):
         return dict(self.headers or {})
 
     def getContent(self):
         return self.content
-
-    def getParsedResponse(self):
-        return self.parsed_content
 
 
 class RequestHelper:
@@ -299,7 +291,6 @@ class RequestHelper:
         self.accept_type = AcceptTypes.default.value
         # maximum size which will be downloaded and analysed by F-UJU
         self.max_content_size = Preprocessor.max_content_size
-        self.checked_content_hash = None
         # per-assessment content cache, key: (final URL, Content-Type header w/o params),
         # and request log, both taken from the active request_context();
         # outside of a request_context: no caching / no logging
@@ -528,8 +519,6 @@ class RequestHelper:
         self.response.content_type = self.route_log["content_type"] = cached["content_type"]
         self.response.content_size = cached["content_size"]
         self.response.truncated = cached["content_truncated"]
-        self.response.parsed_content = cached["parse_response"]
-        self.response.parse_format = cached["format"]
 
     def _read_body(self, response):
         """Read at most max_content_size + 1 bytes, but stop at the body read deadline."""
@@ -578,7 +567,19 @@ class RequestHelper:
                 size,
                 self.request_url,
             )
-        return b"".join(chunks)
+        content = b"".join(chunks)
+        # decompress before anything looks at the content (formerly done after type detection and parsing)
+        try:
+            content_encoding = (response.headers.get("Content-Encoding") or "").strip().lower()
+        except Exception:
+            content_encoding = ""
+        if content and content_encoding == "gzip":
+            try:
+                content = gzip.decompress(content)
+                self.logger.info("%s : Retrieved gzipped content" % self.metric_id)
+            except Exception as e:
+                self.logger.warning("%s : Could not decompress gzipped content -: %s" % (self.metric_id, e))
+        return content
 
     def _set_response_object(self, response, redirect_handler=None):
         # headers, status and redirects are always taken from the live response,
@@ -591,8 +592,6 @@ class RequestHelper:
         self.response.content_size = 0
         self.response.truncated = False
         self.response.content = None
-        self.response.parsed_content = None
-        self.response.parse_format = None
 
         self.response.status = getattr(response, "status", getattr(response, "code", None))
         if redirect_handler is not None:
@@ -618,7 +617,6 @@ class RequestHelper:
                     pass
                 self._restore_from_cache(cached)
                 self._from_cache = True
-                self.checked_content_hash = self._cache_key
                 self.route_log["from_cache"] = True
                 self.logger.info(
                     "{} : Using cached response content (body not downloaded) {} - {}".format(
@@ -647,7 +645,26 @@ class RequestHelper:
 
             self.response.content_type = self.route_log["content_type"] = self._detect_mime_type()
 
-            self.response.parse_format, self.response.parsed_content = self._set_format_and_parsed_content()
+            if self.response.truncated:
+                self.logger.warning(
+                    "{} : Downloaded content has been TRUNCATED by F-UJI since it is larger than: -: {}".format(
+                        self.metric_id, str(self.max_content_size)
+                    )
+                )
+            # cache the downloaded content (the lookup happens above, before the body is read);
+            # incomplete content (read timeout) is not cached
+            if (
+                self.checked_content is not None
+                and self._cache_key is not None
+                and self.response.status == 200
+                and not self._read_timed_out
+            ):
+                self.checked_content[self._cache_key] = {
+                    "response_content": self.response.content,
+                    "content_type": self.response.content_type,
+                    "content_size": self.response.content_size,
+                    "content_truncated": self.response.truncated,
+                }
 
         # remember the document so that later requests can find out where their URL came from
         try:
@@ -1031,122 +1048,6 @@ class RequestHelper:
 
         return mime_type
 
-    def _set_format_and_parsed_content(self):
-        parsed_content = self.response.content
-        format = MetadataFormats.HTML
-        if self.response.content_type is not None:
-            if "text/plain" in self.response.content_type:
-                format = MetadataFormats.TEXT
-            # elif self.response.content_type in ["application/xml", "text/xml"]:
-            #        format = MetadataFormats.XML
-            elif str(self.response.content_type).endswith("xml"):
-                # in case the such a XML indeed is a RDF:
-                root_element = ""
-                try:
-                    xmlparser = etree.XMLParser(strip_cdata=False, recover=True)
-                    xmltree = etree.XML(self.response.content, xmlparser)
-                    root_element = xmltree.tag
-                    parsed_content = etree.tostring(xmltree)
-                except Exception:
-                    self.logger.warning("%s : Parsing XML document failed !" % self.metric_id)
-                if re.match(r"(\{.+\})?RDF", root_element):
-                    self.logger.info("%s : Expected XML but found RDF document by root tag!" % self.metric_id)
-                    format = MetadataFormats.RDF
-                else:
-                    self.logger.info(
-                        "%s : Found XML document based on responded content type: %s",
-                        self.metric_id,
-                        self.response.content_type,
-                    )
-                    format = MetadataFormats.XML
-            elif self.response.content_type in self.rdf_type_dict.values():
-                format = MetadataFormats.RDF
-            elif "html" in self.response.content_type:
-                format = MetadataFormats.HTML
-            elif "json" in self.response.content_type:  # or "linkset" in self.response.content_type:
-                format = MetadataFormats.JSON
-                try:
-                    parsed_content = json.loads(self.response.content)
-                except ValueError as e:  # JSONDecodeError and UnicodeDecodeError
-                    parsed_content = None
-                    self.route_log["parse_error"] = f"invalid JSON: {e!s}"
-                    self.logger.warning(
-                        "%s : Content type is %s but the content is not valid JSON -: %s",
-                        self.metric_id,
-                        self.response.content_type,
-                        e,
-                    )
-
-            # since we already parse HTML in the landing page we ignore this and do not parse again
-            """if ignore_html is False:
-                self.logger.info("%s : Found HTML page!" % metric_id)
-            else:
-                self.logger.info("%s : Ignoring HTML response" % metric_id)"""
-
-        self.response.parsed_content = parsed_content
-        self.response.parse_format = format
-        return format, parsed_content
-
-    def handle_content(self, metric_id, ignore_html):
-        # format = MetadataFormats.HTML
-        format = self.response.parse_format or MetadataFormats.HTML
-        if self.response.content:
-            if self._from_cache:
-                # already decompressed, parsed and logged when it was cached
-                return format, self.response.parsed_content
-            # self.http_response = tp_response
-            if self.response.headers.get("Content-Encoding") == "gzip":
-                self.logger.info("FsF-F2-01M : Retrieving gzipped content")
-                self.response.content = gzip.decompress(self.response.content)
-            if self.response.headers.get("Content-Type") == "application/zip":
-                self.logger.warning(
-                    "FsF-F2-01M : Received zipped content which contains several files, therefore skipping tests"
-                )
-                self.response.content = None
-                format = None
-            """print(
-                "{} : Content negotiation on {} accept={}, status={}, content-type={} ".format(
-                    metric_id, self.request_url, self.accept_type, str(self.response.status), str(self.response.content_type)
-                )
-            )"""
-            if self.response.status in [200]:
-                if self.response.truncated:
-                    self.logger.warning(
-                        "{} : Downloaded content has been TRUNCATED by F-UJI since it is larger than: -: {}".format(
-                            metric_id, str(self.max_content_size)
-                        )
-                    )
-                if format:
-                    if (
-                        self.checked_content is not None
-                        and self._cache_key is not None
-                        and not getattr(self, "_read_timed_out", False)
-                    ):
-                        # cache downloaded content, key: (final URL, Content-Type header)
-                        self.checked_content_hash = self._cache_key
-                        self.checked_content[self._cache_key] = {
-                            "format": format,
-                            "parse_response": self.response.parsed_content,
-                            "response_content": self.response.content,
-                            "content_type": self.response.content_type,
-                            "content_size": self.response.content_size,
-                            "content_truncated": self.response.truncated,
-                        }
-                else:
-                    self.logger.warning(f"{metric_id} : Content-type is NOT SPECIFIED")
-            else:
-                self.logger.warning(
-                    f"{metric_id} : NO successful response received, status code -: {self.response.status!s}"
-                )
-        else:
-            self.logger.warning(f"{metric_id} : No response received from -: {self.request_url}, {self.accept_type}")
-        return format, self.response.parsed_content
-
-    """async def content_negotiate(self, metric_id="", ignore_html=True, check_antibot=False):
-        response = await self.request_content(metric_id, ignore_html, check_antibot)
-        format = self.handle_content(response, metric_id, ignore_html)
-        return format, self.parse_response"""
-
     async def content_negotiate(
         self,
         metric_id="",
@@ -1154,17 +1055,17 @@ class RequestHelper:
         check_antibot=False,
         initiator=None,
     ):
-        """initiator: caller to record in the route log, default: detected from the call stack"""
+        """Retrieve request_url with the set Accept type and return the response (ResponseData).
+
+        The content is returned as retrieved (gzip decompressed), parsing is up to the caller.
+        ignore_html: no longer used, kept for compatibility
+        initiator: caller to record in the route log, default: detected from the call stack"""
         initiator = initiator or find_initiator()  # before the first await
         await self.request_content(
             _initiator=initiator,
             metric_id=metric_id,
             check_antibot=check_antibot,
         )
-
-        result = self.handle_content(
-            metric_id=metric_id,
-            ignore_html=ignore_html,
-        )
-
-        return result
+        if self.response.status == 200 and not self.response.content:
+            self.logger.warning(f"{metric_id} : Empty response received from -: {self.request_url}, {self.accept_type}")
+        return self.response
