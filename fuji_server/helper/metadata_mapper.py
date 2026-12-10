@@ -151,6 +151,10 @@ class Mapper(Enum):
         "object_type": "type",
         "publisher": "publisher",
         "summary": "abstract",
+        "keywords": "keywords",
+        "language": "language",
+        # one eprints.document_url per document (MIME type unknown)
+        "object_content_identifier": [("document_url", None)],
     }
 
     # https://www.dublincore.org/specifications/dublin-core/dcmi-terms/

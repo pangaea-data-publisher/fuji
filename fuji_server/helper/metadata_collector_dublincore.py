@@ -5,6 +5,7 @@
 import re
 import warnings
 
+# from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataSources
@@ -15,8 +16,7 @@ warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 class MetaDataCollectorDublinCore(MetaDataCollector):
     """
-    A class to collect Dublin Core metadata embedded in HTML meta tags.
-    This class is child class of MetadataCollector.
+    A class to collect Dublin Core metadata. This class is child class of MetadataCollector.
 
     ...
 
@@ -32,14 +32,15 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
         Parameters
         ----------
         sourcemetadata : str
-            HTML of the landing page
+            Source of metadata
         mapping : Mapper
             Mapper to metedata sources
         loggerinst : logging.Logger
             Logger instance
+        target_url : str
+            Target URL
         """
         super().__init__(logger=loggerinst, mapping=mapping, sourcemetadata=sourcemetadata)
-        self.content_type = "text/html"
 
     def parse_coverage(self, coverage, type):
         type = type.split(".")[-1]  # DCT.Period
@@ -64,7 +65,7 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                         if cvi[0].strip() in period_keys:
                             cov["value"].append(cvi[1])
         except Exception as e:
-            self.logger.info(f"FsF-I3-01M : Parsing error, failed to parse Dublin Core coverage -: {e}")
+            print("ERROR: ", e)
         return cov
 
     def parse_metadata(self):
@@ -109,6 +110,7 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                 # meta_dc_matches = re.findall('<meta\s+([^\>]*)name=\"(DC|DCTERMS)?\.([a-z]+)\"(.*?)content=\"(.*?)\"',self.landing_html)
                 # exp = '<\s*meta\s*([^\>]*)name\s*=\s*\"(DC|DCTERMS)?\.([A-Za-z]+)(\.[A-Za-z]+)?\"(.*?)content\s*=\s*\"(.*?)\"'
                 meta_dc_matches = []
+                self.content_type = "text/html"
                 try:
                     metasoup = BeautifulSoup(self.source_metadata, "lxml")
                     meta_dc_soupresult = metasoup.find_all(
@@ -116,7 +118,9 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                     )
                     if len(meta_dc_soupresult) <= 0:
                         meta_dc_soupresult = metasoup.find_all(
-                            "meta", attrs={"name": re.compile(r"(" + "|".join(dc_core_base_props) + ")")}
+                            # unprefixed names only ("title"), not "eprints.title" or "citation_title"
+                            "meta",
+                            attrs={"name": re.compile(r"^(" + "|".join(dc_core_base_props) + ")$")},
                         )
                     for meta_tag in meta_dc_soupresult:
                         dc_name_parts = str(meta_tag["name"]).split(".")
@@ -166,17 +170,15 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                             #   self.logger.info('FsF-F2-01M: DublinCore metadata element, %s = %s , ' % (k, v)
                             if k.lower() in dcterms:
                                 # self.logger.info('FsF-F2-01M: DublinCore metadata element, %s = %s , ' % (k, v))
-                                # elem must not keep the value of the previous loop iteration
-                                elem = next(
-                                    (
+                                try:
+                                    elem = next(
                                         key
                                         for (key, value) in Mapper.DC_MAPPING.value.items()
                                         if k.lower() in str(value).lower()
-                                    ),
-                                    None,
-                                )  # fuji ref fields
-                                if elem is None:
-                                    continue
+                                    )  # fuji ref fields
+                                except Exception:
+                                    # nothing found so just continue
+                                    pass
                                 if elem in ["coverage_spatial", "coverage_temporal"]:
                                     try:
                                         coverage_info = self.parse_coverage(v, elem.split("_")[-1])

@@ -62,7 +62,7 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                 "meta", attrs={"name": re.compile(r"(eprints\.|citation_)([A-Z_a-z]+)")}
             )
             flipped_hw = Mapper.flip_dict(Mapper.HIGHWIRE_MAPPING.value)
-            flipped_hw.update(flipped_eprints=Mapper.flip_dict(Mapper.EPRINTS_MAPPING.value))
+            flipped_hw.update(Mapper.flip_dict(Mapper.EPRINTS_MAPPING.value))
             for meta_tag in meta_hw_soupresult:
                 hw_name_parts = str(meta_tag["name"]).split(".")
                 if len(hw_name_parts) == 1:
