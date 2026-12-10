@@ -32,15 +32,16 @@ class MetaDataCollectorMicroData(MetaDataCollector):
         """
         Parameters
         ----------
-        sourcemetadata : list
-            Microdata items extracted from the HTML page (extruct)
+        sourcemetadata : str
+            Source of metadata
         mapping : Mapper
             Mapper to metedata sources
         loggerinst : logging.Logger
             Logger instance
+        target_url : str
+            Target URL
         """
         super().__init__(logger=loggerinst, mapping=mapping, sourcemetadata=sourcemetadata)
-        self.content_type = "text/html"
 
     def parse_metadata(self):
         """Parse the metadata from Microdata
@@ -54,19 +55,17 @@ class MetaDataCollectorMicroData(MetaDataCollector):
         """
         micro_metadata = {}
         ext_meta = None
+        self.content_type = "text/html"
         self.metadata_format = MetadataFormats.MICRODATA
         if self.source_metadata:
+            # print(self.source_metadata)
             if len(self.source_metadata) > 1:
-                for sm in self.source_metadata:
-                    try:
-                        sm_types = sm.get("type")
-                        if not isinstance(sm_types, list):
-                            sm_types = [sm_types]
-                        if any(str(t).split("/")[-1].lower() in self.SCHEMA_ORG_CREATIVEWORKS for t in sm_types):
+                try:
+                    for sm in self.source_metadata:
+                        if str(sm.get("type").split("/")[-1]).lower() in self.SCHEMA_ORG_CREATIVEWORKS:
                             ext_meta = sm
-                            break  # first creative work wins
-                    except AttributeError:
-                        continue
+                except:
+                    pass
             self.source_name = self.getEnumSourceNames().MICRODATA_EMBEDDED
             if not ext_meta:
                 ext_meta = self.source_metadata[0]
@@ -80,10 +79,16 @@ class MetaDataCollectorMicroData(MetaDataCollector):
                 # if ext_meta['@context'] in check_context_type['@context'] and ext_meta['@type'] in check_context_type["@type"]:
                 if str(ext_meta.get("type")).find("schema.org") > -1:
                     micro_metadata = jmespath.search(self.metadata_mapping.value, ext_meta)
+                    # schema.org: "Multiple textual entries in a keywords list are typically delimited by commas"
+                    if isinstance(micro_metadata, dict) and isinstance(micro_metadata.get("keywords"), str):
+                        micro_metadata["keywords"] = [
+                            k.strip() for k in micro_metadata["keywords"].split(",") if k.strip()
+                        ]
                     self.namespaces.append("http://schema.org/")
                 else:
                     self.logger.info("FsF-F2-01M : Failed to parse non schema.org type Microdata")
             except Exception as err:
+                # print(err.with_traceback())
                 self.logger.info(f"FsF-F2-01M : Failed to parse Microdata -: {err}")
         else:
             self.logger.info("FsF-F2-01M : Could not identify Microdata metadata")

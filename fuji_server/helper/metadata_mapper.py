@@ -123,9 +123,13 @@ class Mapper(Enum):
         "title": "citation_title",
         "publisher": "citation_publisher",
         "publication_date": ["citation_date", "citation_publication_date"],
-        "summary": ["citation_abstract_html_url"],
+        "summary": ["citation_abstract"],
         "keywords": "citation_keywords",
         "related_resources": ["citation_reference", "citation_collection_id"],
+        "object_content_identifier": [
+            ("citation_pdf_url", "application/pdf"),
+            ("citation_fulltext_html_url", "text/html"),
+        ],
         "object_type": [
             ("citation_inbook_title", "Book"),
             ("citation_conference_title", "ScholarlyArticle"),
@@ -241,10 +245,22 @@ class Mapper(Enum):
 
     # TODO: more real life examples are needed to provide a valid mapping for microdata
     MICRODATA_MAPPING = (
-        "{object_type: type, title: properties.name, summary: properties.description, publication_date: properties.datePublished, "
-        "publisher: (properties.publisher.properties.name || properties.publisher),"
-        "creator: (properties.creator.properties.name || properties.author.properties.name || properties.author),"
-        "license_path: properties.license,"
+        "{object_type: type, "
+        "title: properties.name || properties.headline, "
+        "summary: properties.description || properties.abstract, "
+        "publication_date: properties.datePublished || properties.dateCreated, "
+        "modified_date: properties.dateModified, "
+        "publisher: (properties.publisher.properties.name || properties.publisher[*].properties.name || properties.publisher), "
+        "creator: (properties.creator.properties.name || properties.creator[*].properties.name "
+        "|| properties.author.properties.name || properties.author[*].properties.name "
+        "|| properties.creator || properties.author), "
+        "object_identifier: ([(properties.identifier.properties.value || properties.identifier), id, properties.url][?@] || null), "
+        "keywords: properties.keywords, "
+        "license: (properties.license.properties.url || properties.license.id || properties.license), "
+        "access_free: properties.isAccessibleForFree, "
+        "language: (properties.inLanguage.properties.name || properties.inLanguage), "
+        "object_content_identifier: ((properties.distribution[*].properties.{url: (contentUrl || url), type: (encodingFormat || fileFormat), size: (contentSize || fileSize)} "
+        "|| [properties.distribution.properties.{url: (contentUrl || url), type: (encodingFormat || fileFormat), size: (contentSize || fileSize)}])[?url] || null), "
         "description: properties.text"
         "}"
     )

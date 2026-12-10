@@ -85,12 +85,15 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                         except:
                             elem = elem[0]
                             pass
+                    if elem == "object_content_identifier":
+                        # the mapping tuple carries the MIME type, the tag content is the URL
+                        value = {"url": meta_tag.get("content"), "type": value} if meta_tag.get("content") else None
                     if not value:
                         value = meta_tag.get("content")
                     if elem == "related_resources" and value:
                         value = {"related_resource": value, "relation_type": "isRelatedTo"}
                     if not hw_core_metadata.get(elem):
-                        if elem == "related_resources":
+                        if elem in ("related_resources", "object_content_identifier"):
                             hw_core_metadata[elem] = [value]
                         else:
                             hw_core_metadata[elem] = value
@@ -98,6 +101,6 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                         if isinstance(hw_core_metadata.get(elem), list):
                             hw_core_metadata[elem].append(value)
                         else:
-                            hw_core_metadata[elem] = [hw_core_metadata[elem]].append(value)
+                            hw_core_metadata[elem] = [hw_core_metadata[elem], value]
 
         return source, hw_core_metadata
