@@ -5,6 +5,7 @@
 import re
 import warnings
 
+# from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats
@@ -15,15 +16,14 @@ warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 class MetaDataCollectorHighwireEprints(MetaDataCollector):
     """
-    A class to collect Highwire and eprints metadata embedded in HTML meta tags.
-    This class is child class of MetadataCollector.
+    A class to collect Highwire and eprints metadata. This class is child class of MetadataCollector.
 
     ...
 
     Methods
     --------
     parse_metadata()
-        Method to parse Highwire and eprints metadata from the HTML page.
+        Method to parse Dublin Core metadata from the data.
 
     """
 
@@ -32,15 +32,18 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
         Parameters
         ----------
         sourcemetadata : str
-            HTML of the landing page
+            Source of metadata
+        mapping : Mapper
+            Mapper to metedata sources
         loggerinst : logging.Logger
             Logger instance
+        target_url : str
+            Target URL
         """
         super().__init__(logger=loggerinst, sourcemetadata=sourcemetadata)
-        self.content_type = "text/html"
 
     def parse_metadata(self):
-        """Parse the Highwire and eprints metadata from the HTML page
+        """Parse the Dublin Core metadata from the data
 
         Returns
         ------
@@ -53,18 +56,18 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
         source = self.getEnumSourceNames().HIGHWIRE_EPRINTS_EMBEDDED
         if self.source_metadata is not None:
             self.metadata_format = MetadataFormats.HTML
+            self.content_type = "text/html"
             metasoup = BeautifulSoup(self.source_metadata, "lxml")
             meta_hw_soupresult = metasoup.find_all(
                 "meta", attrs={"name": re.compile(r"(eprints\.|citation_)([A-Z_a-z]+)")}
             )
             flipped_hw = Mapper.flip_dict(Mapper.HIGHWIRE_MAPPING.value)
-            # merge the eprints mapping into the lookup (update(flipped_eprints=...) only added one key "flipped_eprints")
-            flipped_hw.update(Mapper.flip_dict(Mapper.EPRINTS_MAPPING.value))
+            flipped_hw.update(flipped_eprints=Mapper.flip_dict(Mapper.EPRINTS_MAPPING.value))
             for meta_tag in meta_hw_soupresult:
                 hw_name_parts = str(meta_tag["name"]).split(".")
                 if len(hw_name_parts) == 1:
                     elem_name = hw_name_parts[0]
-                    if "https://www.highwirepress.com/terms/" not in self.namespaces:
+                    if not "https://www.highwirepress.com/terms/" not in self.namespaces:
                         self.namespaces.append("https://www.highwirepress.com/terms/")
                 elif len(hw_name_parts) == 2:
                     elem_name = hw_name_parts[1]
@@ -76,8 +79,12 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                     value = None
                     elem = flipped_hw.get(elem_name)
                     if isinstance(elem, tuple):
-                        # (element, fixed value) or (element,)
-                        elem, value = elem[0], (elem[1] if len(elem) > 1 else None)
+                        try:
+                            value = elem[1]
+                            elem = elem[0]
+                        except:
+                            elem = elem[0]
+                            pass
                     if not value:
                         value = meta_tag.get("content")
                     if elem == "related_resources" and value:
@@ -91,7 +98,6 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                         if isinstance(hw_core_metadata.get(elem), list):
                             hw_core_metadata[elem].append(value)
                         else:
-                            # list.append() returns None - the former one-liner replaced the value by None
-                            hw_core_metadata[elem] = [hw_core_metadata[elem], value]
+                            hw_core_metadata[elem] = [hw_core_metadata[elem]].append(value)
 
         return source, hw_core_metadata
