@@ -91,7 +91,7 @@ class FAIRResultsMapper:
                     self.g.add((metric_test_identifier, DCTERMS.title, Literal(metric_test_name)))
 
                     # TODO: fix this...
-                    print(metric_test_result)
+                    # print(metric_test_result)
                     metric_test_score = metric_test_result.get("metric_test_score")
                     metric_test_status = metric_test_result.get("metric_test_status")
                     metric_test_requirements = metric_test_result.get("metric_test_requirements")

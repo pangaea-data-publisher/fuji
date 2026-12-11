@@ -84,6 +84,18 @@ class MetaDataCollectorMicroData(MetaDataCollector):
                         micro_metadata["keywords"] = [
                             k.strip() for k in micro_metadata["keywords"].split(",") if k.strip()
                         ]
+                    if isinstance(micro_metadata, dict):
+                        for key in ("object_format",):
+                            if micro_metadata.get(key):
+                                values = (
+                                    micro_metadata[key]
+                                    if isinstance(micro_metadata[key], list)
+                                    else [micro_metadata[key]]
+                                )
+                                micro_metadata[key] = [self.normalize_media_type(v) for v in values if v]
+                        for content in micro_metadata.get("object_content_identifier") or []:
+                            if isinstance(content, dict) and content.get("type"):
+                                content["type"] = self.normalize_media_type(content["type"])
                     self.namespaces.append("http://schema.org/")
                 else:
                     self.logger.info("FsF-F2-01M : Failed to parse non schema.org type Microdata")

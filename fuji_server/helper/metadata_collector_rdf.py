@@ -9,7 +9,6 @@ import re
 import threading
 import urllib.parse
 
-import dateutil
 import rdflib
 import rdflib.collection
 from idutils import is_url
@@ -23,6 +22,7 @@ from rdflib.namespace import (
     SDO,  # schema.org
 )
 
+from fuji_server.helper.coverage_helper import CoverageHelper
 from fuji_server.helper.identifier_helper import IdentifierHelper
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataSources
 from fuji_server.helper.metadata_mapper import Mapper
@@ -901,6 +901,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
         # Finding the main entity of the graph
         graph_entity_list = []
         main_entity = {}
+        self.main_entity_is_creative_work = False
         creative_work_detected = False
         # we aim to only test creative works and subtypes taking the terms (names) from schema.org
         creative_work_types = Preprocessor.get_schema_org_creativeworks()
@@ -909,17 +910,30 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 types = list(graph.objects(predicate=RDF.type, subject=cw))
                 types_names = []
                 namespaces = []
+                is_creative_work = False
                 for tp in types:
                     type_name = re.split(r"/|#", str(tp))[-1]
                     if type_name.lower() in creative_work_types:
                         creative_work_detected = True
+                        is_creative_work = True
                     types_names.append(type_name)
                     namespaces.append(tp)
                 nsbj = len(list(graph.subjects(object=cw)))
                 nprp = len(list(graph.objects(subject=cw)))
                 graph_entity_list.append(
-                    {"item": cw, "nosbj": nsbj, "noprp": nprp, "types": types_names, "ns": namespaces, "score": 0}
+                    {
+                        "item": cw,
+                        "nosbj": nsbj,
+                        "noprp": nprp,
+                        "types": types_names,
+                        "ns": namespaces,
+                        "score": 0,
+                        "creative_work": is_creative_work,
+                    }
                 )
+            # core metadata is only taken from creative works (and subtypes): if there are any, only they compete
+            if creative_work_detected:
+                graph_entity_list = [gel for gel in graph_entity_list if gel["creative_work"]]
             # score
             if graph_entity_list:
                 max_prp = max(graph_entity_list, key=lambda x: x["noprp"])["noprp"]
@@ -937,6 +951,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     graph_entity_list[gk]["score"] = score
                     gk += 1
                 main_entity = (sorted(graph_entity_list, key=lambda d: d["score"], reverse=True))[0]
+                self.main_entity_is_creative_work = main_entity.get("creative_work", False)
                 if not creative_work_detected:
                     self.logger.info(
                         "FsF-F2-01M : Detected main entity found in RDF graph seems not to be a creative work type"
@@ -998,6 +1013,56 @@ class MetaDataCollectorRdf(MetaDataCollector):
 
         return cand_creative_work, object_types_dict"""
 
+    @staticmethod
+    def _schemaorg_geo_coordinates(graph, node):
+        """schema.org GeoCoordinates / GeoShape of a Place (or the node itself) -> [lon, lat] or [w, s, e, n].
+
+        GeoShape values are 'lat lon' pairs; a box is 'south west north east'."""
+        SMA = Namespace("http://schema.org/")
+
+        def value(subject, prop):
+            return graph.value(subject, SMA[prop]) or graph.value(subject, SDO[prop])
+
+        for geo in [node, *list(graph.objects(node, SMA.geo)), *list(graph.objects(node, SDO.geo))]:
+            if value(geo, "latitude") is not None and value(geo, "longitude") is not None:
+                return CoverageHelper.point(value(geo, "longitude"), value(geo, "latitude"))
+            for shape in ("box", "polygon", "line", "circle"):
+                shape_value = value(geo, shape)
+                if shape_value is not None:
+                    numbers = re.findall(r"[-+]?\d+\.?\d*", str(shape_value))
+                    if shape == "circle":
+                        numbers = numbers[:2]
+                    return CoverageHelper.envelope(CoverageHelper.pairs(numbers, lat_first=True))
+        return None
+
+    @staticmethod
+    def get_csvw_column_names(graph, creative_work):
+        """Names (csvw:name, else csvw:titles) of the columns of CSVW tables linked by schema:mainEntity or
+        schema:about, or of tables the dataset itself describes."""
+        column_names = []
+        for csvw_ns in ("http://www.w3.org/ns/csvw#", "https://www.w3.org/ns/csvw#"):
+            CSVW = Namespace(csvw_ns)
+            tables = [creative_work]
+            for prop in (SDO.mainEntity, SDO.about):
+                tables += list(graph.objects(creative_work, prop))
+                tables += list(
+                    graph.objects(creative_work, rdflib.term.URIRef(str(prop).replace("https://", "http://")))
+                )
+            for table in tables:
+                for table_schema in graph.objects(table, CSVW.tableSchema):
+                    columns = []
+                    for column_prop in (CSVW.column, CSVW.columns):
+                        for column in graph.objects(table_schema, column_prop):
+                            if graph.value(column, RDF.first) is not None:
+                                columns.extend(rdflib.collection.Collection(graph, column))
+                            else:
+                                columns.append(column)
+                    for column in columns:
+                        name = graph.value(column, CSVW.name) or graph.value(column, CSVW.titles)
+                        if name and str(name) not in column_names:
+                            column_names.append(str(name))
+        return column_names
+
     def get_schemaorg_metadata(self, graph):
 
         main_entity_id, main_entity_type, main_entity_namespace = self.get_main_entity(graph)
@@ -1010,7 +1075,13 @@ class MetaDataCollectorRdf(MetaDataCollector):
         # use only schema.org properties and create graph using these.
         # is e.g. important in case schema.org is encoded as RDFa and variuos namespaces are used
         # this is tested by namepace elsewhere
-        if "schema.org" in str(main_entity_namespace):
+        if "schema.org" in str(main_entity_namespace) and not self.main_entity_is_creative_work:
+            # e.g. only an Organization or Person: no dataset metadata (#313, #256)
+            self.logger.info(
+                "FsF-F2-01M : schema.org main entity is not a CreativeWork, core metadata is not taken from it -: "
+                + str(main_entity_type)
+            )
+        elif "schema.org" in str(main_entity_namespace):
             self.main_entity_format = str(SDO)
             # for croissant and bioschemas
             # later add also : list(graph.objects(creative_work, SMA.additionalType)) + list(graph.objects(creative_work, SDO.additionalType)) +
@@ -1099,9 +1170,8 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     or graph.value(dist, SDO.fileSize)
                 )
                 if durl or dtype or dsize:
-                    if is_url(str(durl)):
-                        if dtype:
-                            dtype = "/".join(str(dtype).split("/")[-2:])
+                    if dtype:
+                        dtype = MetaDataCollector.normalize_media_type(dtype)
                     schema_metadata["object_content_identifier"].append(
                         {"url": str(durl), "type": dtype, "size": str(dsize)}
                     )
@@ -1111,7 +1181,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
             )
             # ESIP style file offering via SearchAction via PotentialAction
             for potaction in potential_action:
-                service_url, service_desc, service_type = None, None, None
+                service_url, service_desc, service_type, url_template = None, None, None, None
                 action_target = graph.value(potaction, SMA.target) or graph.value(potaction, SDO.target)
                 if not action_target:
                     service_url = graph.value(potaction, SMA.target) or graph.value(potaction, SDO.target)
@@ -1128,6 +1198,8 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     )
 
                 if service_url:
+                    if service_type:
+                        service_type = MetaDataCollector.normalize_media_type(service_type)
                     data_info = {"url": str(service_url), "type": str(service_type)}
                     if url_template:
                         # add a searchaction as service
@@ -1142,19 +1214,30 @@ class MetaDataCollectorRdf(MetaDataCollector):
                             schema_metadata["object_content_identifier"] = []
                         schema_metadata["object_content_identifier"].append(data_info)
 
-            # temporalCoverage
+            # format(s) of the dataset itself (encodingFormat / fileFormat of the CreativeWork)
+            object_formats = []
+            for object_format in (
+                list(graph.objects(creative_work, SMA.encodingFormat))
+                + list(graph.objects(creative_work, SDO.encodingFormat))
+                + list(graph.objects(creative_work, SMA.fileFormat))
+                + list(graph.objects(creative_work, SDO.fileFormat))
+            ):
+                if not isinstance(object_format, rdflib.term.BNode):
+                    object_format = MetaDataCollector.normalize_media_type(object_format)
+                    if object_format not in object_formats:
+                        object_formats.append(object_format)
+            if object_formats:
+                schema_metadata["object_format"] = object_formats
+
+            # temporalCoverage (ISO 8601 interval or text), harmonised by the CoverageHelper
             schema_metadata["coverage_temporal"] = []
             for temporal_info in list(graph.objects(creative_work, SMA.temporalCoverage)) + list(
                 graph.objects(creative_work, SDO.temporalCoverage)
             ):
-                temp_dates = []
-                for temp_part in str(temporal_info).split(" "):
-                    try:
-                        temp_dates.append(str(dateutil.parser.parse(temp_part)))
-                    except:
-                        pass
-                schema_metadata["coverage_temporal"].append({"dates": temp_dates, "name": str(temporal_info)})
-            # spatialCoverage
+                temporal_entry = CoverageHelper.parse_temporal_text(str(temporal_info))
+                if temporal_entry:
+                    schema_metadata["coverage_temporal"].append(temporal_entry)
+            # spatialCoverage: Place with name and geo (GeoCoordinates or GeoShape)
             schema_metadata["coverage_spatial"] = []
             for spatial in (
                 list(graph.objects(creative_work, SMA.spatialCoverage))
@@ -1162,34 +1245,15 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 + list(graph.objects(creative_work, SMA.spatial))
                 + list(graph.objects(creative_work, SDO.spatial))
             ):
-                spatial_info = {}
-                if graph.value(spatial, SMA.name) or graph.value(spatial, SDO.name):
-                    # Place name
-                    spatial_info["name"] = graph.value(spatial, SMA.name) or graph.value(spatial, SDO.name)
-                if graph.value(spatial, SMA.latitude) or graph.value(spatial, SDO.latitude):
-                    spatial_info["coordinates"] = [
-                        (graph.value(spatial, SMA.latitude) or graph.value(spatial, SDO.latitude)),
-                        (graph.value(spatial, SMA.longitude) or graph.value(spatial, SDO.longitude)),
-                    ]
-                elif graph.value(spatial, SMA.geo) or graph.value(spatial, SDO.geo):
-                    spatial_geo = graph.value(spatial, SMA.geo) or graph.value(spatial, SDO.geo)
-                    if graph.value(spatial_geo, SMA.latitude) or graph.value(spatial_geo, SDO.longitude):
-                        spatial_info["coordinates"] = [
-                            (graph.value(spatial_geo, SMA.latitude) or graph.value(spatial_geo, SDO.latitude)),
-                            (graph.value(spatial_geo, SMA.longitude) or graph.value(spatial_geo, SDO.longitude)),
-                        ]
-                    else:
-                        spatial_extent = (
-                            graph.value(spatial_geo, SMA.box)
-                            or graph.value(spatial_geo, SDO.box)
-                            or graph.value(spatial_geo, SMA.polygon)
-                            or graph.value(spatial_geo, SDO.polygon)
-                            or graph.value(spatial_geo, SMA.line)
-                            or graph.value(spatial_geo, SDO.line)
-                        )
-                        spatial_info["coordinates"] = re.split(r"[\s,]+", str(spatial_extent))
-                if spatial_info:
-                    schema_metadata["coverage_spatial"].append(spatial_info)
+                if isinstance(spatial, rdflib.term.Literal):
+                    spatial_entry = CoverageHelper.parse_spatial_text(str(spatial))
+                else:
+                    spatial_entry = CoverageHelper.spatial_entry(
+                        self._schemaorg_geo_coordinates(graph, spatial),
+                        graph.value(spatial, SMA.name) or graph.value(spatial, SDO.name),
+                    )
+                if spatial_entry:
+                    schema_metadata["coverage_spatial"].append(spatial_entry)
 
             schema_metadata["measured_variable"] = []
             for variable in list(graph.objects(creative_work, SMA.variableMeasured)) + list(
@@ -1201,6 +1265,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     schema_metadata["measured_variable"].append(variablename)
                 else:
                     schema_metadata["measured_variable"].append(variable)
+            # CSVW table schema of the dataset (mainEntity / about a csvw:Table): column names (#331)
+            if not schema_metadata["measured_variable"]:
+                schema_metadata["measured_variable"] = self.get_csvw_column_names(graph, creative_work)
 
             # two routes to API services provided by repositories
             # 1) via the schema.org/DataCatalog 'offers' property
@@ -1254,7 +1321,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
         dcat_metadata = dict()
         DCAT = Namespace("http://www.w3.org/ns/dcat#")
         CSVW = Namespace("http://www.w3.org/ns/csvw#")
-        LOCN = Namespace("http://www.w3.org/ns/locn#")
         dcat_root_type = "Dataset"
         datasets = []
         main_entity_id, _main_entity_type, _main_entity_namespace = self.get_main_entity(graph)
@@ -1340,8 +1406,8 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     )
                     dsize = graph.value(dist, DCAT.byteSize)
                 if durl or dtype or dsize:
-                    if is_url(str(durl)):
-                        dtype = "/".join(str(dtype).split("/")[-2:])
+                    if dtype:
+                        dtype = MetaDataCollector.normalize_media_type(dtype)
                     dcat_metadata["object_content_identifier"].append(
                         {"url": str(durl), "type": dtype, "size": str(dsize), "service": str(dservice)}
                     )
@@ -1358,31 +1424,87 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 service_url = graph.value(data_service, DCAT.endpointURL)
                 service_type = graph.value(data_service, DCTERMS.conformsTo)
                 dcat_metadata["metadata_service"].append({"url": str(service_url), "type": str(service_type)})
-            # spatial coverage
-            spatial_coverages = graph.objects(datasets[0], DCTERMS.spatial)
+            # spatial and temporal coverage (DCAT-AP: dct:Location, dct:PeriodOfTime), harmonised by the CoverageHelper
             dcat_metadata["coverage_spatial"] = []
-            for spatial in spatial_coverages:
-                spatial_name = graph.value(spatial, RDFS.label) or graph.value(spatial, SKOS.prefLabel)
-                spatial_coordinate_data = (
-                    graph.value(spatial, LOCN.geometry)
-                    or graph.value(spatial, DCAT.bbox)
-                    or graph.value(spatial, DCAT.centroid)
-                )
-                spatial_coordinates = spatial_coordinate_data
-                # TODO: finalize parse_dcat_spatial and replace above with: spatial_coordinates = parse_dcat_spatial(spatial_coordinate_data)
-                dcat_metadata["coverage_spatial"].append({"name": spatial_name, "coordinates": spatial_coordinates})
+            for spatial in graph.objects(datasets[0], DCTERMS.spatial):
+                spatial_entry = self.parse_dcat_spatial(graph, spatial)
+                if spatial_entry:
+                    dcat_metadata["coverage_spatial"].append(spatial_entry)
+            dcat_metadata["coverage_temporal"] = []
+            for temporal in graph.objects(datasets[0], DCTERMS.temporal):
+                temporal_entry = self.parse_dcat_temporal(graph, temporal)
+                if temporal_entry:
+                    dcat_metadata["coverage_temporal"].append(temporal_entry)
         return dcat_metadata
 
-    def parse_dcat_spatial(self, spatial_text):
-        """Parse the spatial info provided in DCAT e.g as WKT.
+    def parse_dcat_spatial(self, graph, spatial):
+        """Parse a dct:spatial value: a dct:Location (name, locn:geometry, dcat:bbox, dcat:centroid with WKT or
+        GeoJSON literals or a geometry node with geosparql:asWKT / asGeoJSON), a literal (DCSV, WKT or place name)
+        or a URI (e.g. a GeoNames IRI, kept as name).
 
         Returns
         ------
         dict
-            a dict containing coordinates, named places
+            {"name": ..., "coordinates": [...]} in the format of the CoverageHelper, or None
         """
+        LOCN = Namespace("http://www.w3.org/ns/locn#")
+        DCAT = Namespace("http://www.w3.org/ns/dcat#")
+        GSP = Namespace("http://www.opengis.net/ont/geosparql#")
+        if isinstance(spatial, rdflib.term.Literal):
+            return CoverageHelper.parse_spatial_text(str(spatial))
+        spatial_name = (
+            graph.value(spatial, LOCN.geographicName)
+            or graph.value(spatial, SKOS.prefLabel)
+            or graph.value(spatial, RDFS.label)
+            or graph.value(spatial, DCTERMS.title)
+        )
+        coordinates = None
+        for prop in (DCAT.bbox, LOCN.geometry, DCAT.centroid):
+            for geometry in graph.objects(spatial, prop):
+                if not isinstance(geometry, rdflib.term.Literal):
+                    geometry = graph.value(geometry, GSP.asWKT) or graph.value(geometry, GSP.asGeoJSON) or geometry
+                coordinates = CoverageHelper.parse_wkt(str(geometry))
+                if coordinates:
+                    break
+            if coordinates:
+                break
+        if not spatial_name and not coordinates and isinstance(spatial, rdflib.term.URIRef):
+            spatial_name = str(spatial)
+        return CoverageHelper.spatial_entry(coordinates, spatial_name)
 
-        return True
+    def parse_dcat_temporal(self, graph, temporal):
+        """Parse a dct:temporal value: a dct:PeriodOfTime with dcat:startDate/endDate, schema:startDate/endDate
+        or time:hasBeginning/hasEnd, or a literal (ISO 8601 interval, DCSV period, date)."""
+        DCAT = Namespace("http://www.w3.org/ns/dcat#")
+        TIME = Namespace("http://www.w3.org/2006/time#")
+        SMA = Namespace("http://schema.org/")
+        if isinstance(temporal, rdflib.term.Literal):
+            return CoverageHelper.parse_temporal_text(str(temporal))
+
+        def instant(node):
+            if node is None or isinstance(node, rdflib.term.Literal):
+                return node
+            return (
+                graph.value(node, TIME.inXSDDate)
+                or graph.value(node, TIME.inXSDDateTimeStamp)
+                or graph.value(node, TIME.inXSDDateTime)
+                or graph.value(node, TIME.inXSDgYear)
+            )
+
+        start = (
+            graph.value(temporal, DCAT.startDate)
+            or graph.value(temporal, SDO.startDate)
+            or graph.value(temporal, SMA.startDate)
+            or instant(graph.value(temporal, TIME.hasBeginning))
+        )
+        end = (
+            graph.value(temporal, DCAT.endDate)
+            or graph.value(temporal, SDO.endDate)
+            or graph.value(temporal, SMA.endDate)
+            or instant(graph.value(temporal, TIME.hasEnd))
+        )
+        name = graph.value(temporal, RDFS.label) or graph.value(temporal, SKOS.prefLabel)
+        return CoverageHelper.temporal_entry(start, end, name)
 
     def get_content_type(self):
         """Get the content type.

@@ -6,6 +6,7 @@ import json
 
 import jmespath
 
+from fuji_server.helper.coverage_helper import CoverageHelper
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataSources
 from fuji_server.helper.request_helper import AcceptTypes
 
@@ -54,6 +55,8 @@ class MetaDataCollectorDatacite(MetaDataCollector):
             "object_content_identifier",
             "keywords",
             "object_identifier",
+            "coverage_spatial",
+            "coverage_temporal",
         ]
         self.accept_type = AcceptTypes.datacite_json
 
@@ -113,6 +116,28 @@ class MetaDataCollectorDatacite(MetaDataCollector):
                                 if len(first) == len(last):
                                     names = [f"{i} {j}" for i, j in zip(first, last, strict=True)]
                                     dcite_metadata["creator"] = names
+
+                        # coverage in the harmonised format of the CoverageHelper
+                        spatial = []
+                        for geo in dcite_metadata.get("coverage_spatial") or []:
+                            if isinstance(geo, dict):
+                                coords = None
+                                for kind in ("box", "point", "polygon"):
+                                    if geo.get(kind):
+                                        coords = CoverageHelper.spatial_from_dict(geo[kind])
+                                        if coords:
+                                            break
+                                entry = CoverageHelper.spatial_entry(coords, geo.get("name"))
+                                if entry:
+                                    spatial.append(entry)
+                        dcite_metadata["coverage_spatial"] = spatial or None
+                        temporal = []
+                        for period in dcite_metadata.get("coverage_temporal") or []:
+                            if isinstance(period, dict) and period.get("dates"):
+                                entry = CoverageHelper.parse_temporal_text(period["dates"], period.get("name"))
+                                if entry:
+                                    temporal.append(entry)
+                        dcite_metadata["coverage_temporal"] = temporal or None
 
                         if dcite_metadata.get("related_resources"):
                             self.logger.info(
