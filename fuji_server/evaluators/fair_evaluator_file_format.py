@@ -4,8 +4,10 @@
 
 import mimetypes
 import re
+import urllib.parse
 
 from fuji_server.evaluators.fair_evaluator import FAIREvaluator
+from fuji_server.helper.metadata_collector import MetaDataCollector
 from fuji_server.models.data_file_format import DataFileFormat
 from fuji_server.models.data_file_format_output import DataFileFormatOutput
 from fuji_server.models.data_file_format_output_inner import DataFileFormatOutputInner
@@ -38,96 +40,140 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
         }
         self.data_file_list = []
 
-    def setFileFormatDict(self):
-        mime_url_pair = {}
-        if not self.fuji.content_identifier:  # self.content_identifier only includes uris that are accessible
-            contents = self.fuji.metadata_merged.get("object_content_identifier")
-            unverified_content_urls = []
-            if contents:
-                for c in contents:
-                    if c.get("type"):
-                        if c.get("url"):
-                            unverified_content_urls.append(c.get("url"))
-                            mime_url_pair[c.get("type")] = c.get("url")
-                if unverified_content_urls:
-                    self.logger.info(
-                        f"{self.metric_identifier} : Data content (inaccessible) identifier provided -: -: {list(set(unverified_content_urls))}"
-                    )
-        elif len(self.fuji.content_identifier) > 0:
-            verified_content_urls = [item.get("url") for item in self.fuji.content_identifier.values()]
-            self.logger.info(f"{self.metric_identifier} : Data content identifier provided -: {verified_content_urls}")
-            # self.maturity = 1
-            for file_index, data_file in enumerate(self.fuji.content_identifier.values()):
-                mime_type = data_file.get("claimed_type")
-                # print(data_file)
-                if data_file.get("url") is not None:
-                    if (mime_type is None or not re.match(r"[a-z]+\/", mime_type)) and data_file.get(
-                        "header_content_type"
-                    ):
-                        self.logger.info(
-                            "{} : No mime type given in metadata, therefore the mime type given in HTTP header is used -: {}".format(
-                                self.metric_identifier, data_file.get("header_content_type")
-                            )
-                        )
-                        mime_type = data_file.get("header_content_type")
-                    if (
-                        mime_type is None
-                        or not re.match(r"[a-z]+\/", mime_type)
-                        or mime_type in ["application/octet-stream", "binary/octet-stream"]
-                    ):
-                        self.logger.info(
-                            "{} : No mime type given in metadata or generic octet-stream type given, therefore guessing  the type of a file based on its filename or URL -: {}".format(
-                                self.metric_identifier, data_file.get("url")
-                            )
-                        )
-                        # if mime type not given try to guess it based on the file name
-                        guessed_mime_type = mimetypes.guess_type(data_file.get("url"))
-                        mime_type = guessed_mime_type[
-                            0
-                        ]  # the return value is a tuple (type, encoding) where type is None if the type can`t be guessed
-                        if mime_type:
-                            self.logger.info(f"{self.metric_identifier} : Mime type guess return value -: {mime_type}")
-                        else:
-                            self.logger.info("{self.metric_identifier} : Failed to guess mime type based on file name")
+    # types that say nothing about the format of a file
+    GENERIC_MIME_TYPES = [
+        "application/octet-stream",
+        "binary/octet-stream",
+        "application/binary",
+        "application/download",
+        "application/x-download",
+        "application/force-download",
+    ]
+    MIME_TYPE_PATTERN = re.compile(r"^[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*$")
 
-                    if mime_type:
-                        self.logger.info("{self.metric_identifier} : Found mime type in metadata -: " + str(mime_type))
-                        valid_type = True
-                        if data_file.get("tika_content_type"):
-                            if mime_type not in data_file.get("tika_content_type"):
-                                valid_type = False
-                        if mime_type in self.fuji.ARCHIVE_MIMETYPES:  # check archive&compress media type
-                            self.logger.info(
-                                f"{self.metric_identifier} : Archiving/compression format specified -: {mime_type}"
-                            )
-                            if valid_type and data_file.get("tika_content_type"):
-                                # exclude archive format
-                                # if file_index == len(self.fuji.content_identifier) - 1:
-                                data_file["tika_content_type"] = [
-                                    n
-                                    for n in data_file.get("tika_content_type")
-                                    if n not in self.fuji.ARCHIVE_MIMETYPES
-                                ]
-                                self.logger.info(
-                                    "{} : Extracted file formats for selected data object (see FsF-R1-01MD) -: {}".format(
-                                        self.metric_identifier, data_file.get("tika_content_type")
-                                    )
-                                )
-                                for t in data_file.get("tika_content_type"):
-                                    mime_url_pair[t] = data_file.get("url")
-                            else:
-                                self.logger.warning(
-                                    "{} : Content type not verified during FsF-R1-01MD, assuming login page or similar instead of -: {}".format(
-                                        self.metric_identifier, mime_type
-                                    )
-                                )
-                        else:
-                            mime_url_pair[mime_type] = data_file.get("url")
-                            if data_file.get("tika_content_type"):
-                                # add tika detected mimes
-                                for tika_mime in data_file.get("tika_content_type"):
-                                    if valid_type and tika_mime not in mime_url_pair:
-                                        mime_url_pair[tika_mime] = data_file.get("url")
+    def normalize_mime_type(self, value):
+        """MIME type given in metadata, HTTP header or by Tika -> lower case 'type/subtype' or None.
+
+        Accepts lists (first value), parameters ('text/csv; charset=utf-8'), IANA media type URLs,
+        upper case ('Text/CSV') and plain format names or extensions ('CSV', 'netCDF', '.nc')."""
+        if isinstance(value, (list, tuple, set)):
+            value = next((v for v in value if v), None)
+        if value is None:
+            return None
+        value = MetaDataCollector.normalize_media_type(str(value)).split(";", 1)[0].strip().lower()
+        if self.MIME_TYPE_PATTERN.match(value):
+            return value
+        if re.match(r"^\.?[a-z0-9]{1,10}$", value):
+            return mimetypes.guess_type("file." + value.lstrip("."))[0]
+        return None
+
+    def get_data_files(self):
+        """Data files to check: the downloaded sample (content_identifier, including files that could not be
+        retrieved) or, if no data was harvested, the data links given in the metadata."""
+        if self.fuji.content_identifier:
+            return list(self.fuji.content_identifier.values())
+        contents = self.fuji.metadata_merged.get("object_content_identifier") or []
+        if isinstance(contents, dict):
+            contents = [contents]
+        return [
+            {"url": c.get("url"), "claimed_type": c.get("type")}
+            for c in contents
+            if isinstance(c, dict) and c.get("url")
+        ]
+
+    def setFileFormatDict(self):
+        """{mime type: url} of the data files, from the type in the metadata, the HTTP header, the file name and
+        the content type identified by Tika in the downloaded data."""
+        mime_url_pair = {}
+        data_files = self.get_data_files()
+        if not data_files:
+            return mime_url_pair
+        if self.fuji.content_identifier:
+            self.logger.info(
+                f"{self.metric_identifier} : Data content identifier provided -: {[f.get('url') for f in data_files]}"
+            )
+        else:
+            self.logger.info(
+                f"{self.metric_identifier} : Data content (not retrieved) identifier provided -: "
+                f"{[f.get('url') for f in data_files]}"
+            )
+        archive_types = self.fuji.ARCHIVE_MIMETYPES or []
+        for data_file in data_files:
+            url = data_file.get("url")
+            if not url:
+                continue
+            claimed_type = self.normalize_mime_type(data_file.get("claimed_type"))
+            header_type = self.normalize_mime_type(data_file.get("header_content_type"))
+            if header_type in self.GENERIC_MIME_TYPES:
+                header_type = None
+            guessed_type = mimetypes.guess_type(urllib.parse.urlsplit(str(url)).path)[0]
+            tika_types = []
+            for tika_type in data_file.get("tika_content_type") or []:
+                tika_type = self.normalize_mime_type(tika_type)
+                if tika_type and tika_type not in self.GENERIC_MIME_TYPES and tika_type not in tika_types:
+                    tika_types.append(tika_type)
+
+            mime_type = claimed_type if claimed_type not in self.GENERIC_MIME_TYPES else None
+            if not mime_type and header_type:
+                self.logger.info(
+                    f"{self.metric_identifier} : No mime type given in metadata, therefore the mime type given in "
+                    f"HTTP header is used -: {header_type}"
+                )
+                mime_type = header_type
+            if not mime_type and guessed_type:
+                self.logger.info(
+                    f"{self.metric_identifier} : No mime type given in metadata or header, mime type guessed from the "
+                    f"file name -: {guessed_type} ({url})"
+                )
+                mime_type = guessed_type
+            if mime_type:
+                self.logger.info(f"{self.metric_identifier} : Found mime type -: {mime_type} ({url})")
+
+            # archive: declared as such or identified as such in the downloaded file
+            archive_type = mime_type if mime_type in archive_types else None
+            if not archive_type and tika_types and tika_types[0] in archive_types:
+                archive_type = tika_types[0]
+            if tika_types:
+                content_types = [t for t in tika_types if t not in archive_types]
+                if archive_type:
+                    # the formats of the files in the archive count (see archive_members, FsF-R1-01MD)
+                    member_names = [m.get("name") for m in data_file.get("archive_members") or []]
+                    self.logger.info(
+                        f"{self.metric_identifier} : Archiving/compression format -: {archive_type}, "
+                        f"formats of the enclosed files (see FsF-R1-01MD) -: {content_types} {member_names}"
+                    )
+                    types = content_types
+                    if not content_types:
+                        self.logger.warning(
+                            f"{self.metric_identifier} : Content of the archive could not be identified (see "
+                            f"FsF-R1-01MD) -: {archive_type} ({url})"
+                        )
+                elif (
+                    mime_type
+                    and mime_type not in tika_types
+                    and set(tika_types) <= {"text/html", "application/xhtml+xml"}
+                    and mime_type not in ("text/html", "application/xhtml+xml")
+                ):
+                    self.logger.warning(
+                        f"{self.metric_identifier} : Content type not verified, an HTML page (login page or "
+                        f"similar) was retrieved instead of -: {mime_type} ({url})"
+                    )
+                    types = []
+                else:
+                    types = ([mime_type] if mime_type else []) + tika_types
+            elif archive_type:
+                self.logger.warning(
+                    f"{self.metric_identifier} : Content of the archive could not be verified (see FsF-R1-01MD) -: "
+                    f"{mime_type} ({url})"
+                )
+                types = []
+            elif mime_type:
+                types = [mime_type]
+            else:
+                self.logger.info(f"{self.metric_identifier} : Could not determine the mime type of -: {url}")
+                types = []
+            for mime in types:
+                mime_url_pair.setdefault(mime, url)
         return mime_url_pair
 
     def testCommunityFileFormatUsed(self, mime_url_pair):

@@ -116,6 +116,18 @@ class Mapper(Enum):
         "application/zip",
         "application/x-gzip",
         "application/x-zip-compressed",
+        "application/x-tar",
+        "application/tar",
+        "application/gtar",
+        "application/bzip2",
+        "application/xz",
+        "application/x-gtar",
+        "application/x-compressed-tar",
+        "application/x-bzip2",
+        "application/x-xz",
+        "application/x-7z-compressed",
+        "application/vnd.rar",
+        "application/x-rar-compressed",
     ]
     HIGHWIRE_MAPPING = {
         "object_identifier": ["citation_arxiv_id", "citation_pmid", "citation_doi", "citation_id"],
@@ -131,6 +143,16 @@ class Mapper(Enum):
             ("citation_fulltext_html_url", "text/html"),
         ],
         "related_resources": ["citation_reference", "citation_collection_id"],
+        "object_type": [
+            ("citation_inbook_title", "Book"),
+            ("citation_conference_title", "ScholarlyArticle"),
+            ("citation_dissertation_institution", "Thesis"),
+            ("citation_dissertation_name", "Thesis"),
+            ("citation_journal_abbrev", "ScholarlyArticle"),
+            ("citation_technical_report_institution", "TechArticle"),
+            ("citation_technical_report_number", "TechArticle"),
+            ("citation_patent_country", "Patent"),
+        ],
         "language": "citation_language",
     }
 
@@ -256,6 +278,7 @@ class Mapper(Enum):
         "keywords: properties.keywords, "
         "license: (properties.license.properties.url || properties.license.id || properties.license), "
         "access_free: properties.isAccessibleForFree, "
+        "object_format: (properties.encodingFormat || properties.fileFormat), "
         "language: (properties.inLanguage.properties.name || properties.inLanguage), "
         "object_content_identifier: ((properties.distribution[*].properties.{url: (contentUrl || url), type: (encodingFormat || fileFormat), size: (contentSize || fileSize)} "
         "|| [properties.distribution.properties.{url: (contentUrl || url), type: (encodingFormat || fileFormat), size: (contentSize || fileSize)}])[?url] || null), "
@@ -295,8 +318,9 @@ class Mapper(Enum):
         "object_content_identifier: to_array(contentUrl)[*].{url: @}, "
         "access_level: rightsList[*].rightsUri || rightsList[*].rightsURI || rightsList[*].rights, "
         "language: language,"
-        "coverage_spatial: geoLocations[*].{coordinates: geoLocationBox.*[] || geoLocationPoint.*[] || geoLocationPolygons[*].polygonPoints[].*[],name: geoLocationPlace }, "
-        "coverage_temporal: {dates: dates[?dateType == 'Collected'].date, name: dates[?dateType == 'Collected'].dateInformation}}"
+        "coverage_spatial: geoLocations[*].{box: geoLocationBox, point: geoLocationPoint, "
+        "polygon: (geoLocationPolygons || geoLocationPolygon), name: geoLocationPlace}, "
+        "coverage_temporal: dates[?dateType == 'Collected'].{dates: date, name: dateInformation}}"
     )
     #'related_resources: relatedIdentifiers[*].[relatedIdentifier,relationType]}'
 
@@ -425,7 +449,7 @@ class Mapper(Enum):
             ]
         },
         "coverage_spatial_name": {"path": "./{*}geoLocations/{*}geoLocation/{*}geoLocationPlace"},
-        "coverage_temporal": {"path": "./{*}dates/{*}date[@dateType='Collected']"},
+        "coverage_temporal_dates": {"path": "./{*}dates/{*}date[@dateType='Collected']"},
     }
 
     XML_MAPPING_METS = {
@@ -533,9 +557,9 @@ class Mapper(Enum):
             "path": "./{*}dataset/{*}coverage/{*}geographicCoverage/{*}boundingCoordinates"
         },
         "coverage_spatial_name": {"path": "./{*}dataset/{*}coverage/{*}geographicCoverage/{*}geographicDescription"},
-        "coverage_temporal": {
+        "coverage_temporal_dates": {
             "path": [
-                "./{*}dataset/{*}coverage/{*}temporalCoverage/{*}singleDateTime/",
+                "./{*}dataset/{*}coverage/{*}temporalCoverage/{*}singleDateTime",
                 "./{*}dataset/{*}coverage/{*}temporalCoverage/{*}rangeOfDates",
             ]
         },

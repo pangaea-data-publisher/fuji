@@ -17,7 +17,7 @@ from ftplib import FTP_TLS
 from idutils import is_url
 
 from fuji_server.helper.identifier_helper import IdentifierHelper
-from fuji_server.helper.mime_helper import identify_mime
+from fuji_server.helper.mime_helper import identify_file
 from fuji_server.helper.request_helper import (
     FUJIHTTPRedirectHandler,
     FUJIHTTPSHandler,
@@ -404,15 +404,26 @@ class DataHarvester:
 
     def identify_content(self, content, url, header_content_type=None):
         """File type identification with s-uji and text extraction for text formats (formerly Apache Tika).
-        The keys tika_content_type and test_data_content_text are kept for the evaluators."""
+        The keys tika_content_type and test_data_content_text are kept for the evaluators.
+
+        For archives s-uji lists the enclosed files ("contains" of the container match): as with Tika before,
+        tika_content_type then holds the archive type followed by the types of the enclosed files;
+        archive_members gives name, type and size of each enclosed file."""
         filename = os.path.basename(urllib.parse.urlsplit(str(url or "")).path) or None
         fileinfo = {"tika_content_type": [], "test_data_content_text": ""}
         detected = None
+        members = []
         try:
-            detected = identify_mime(content, filename)
+            detected, members = identify_file(content, filename)
         except Exception as e:
             self.logger.warning(f"FsF-R1-01MD : File type identification failed -: {url} ({e})")
         content_types = [detected] if detected else []
+        if members:
+            fileinfo["archive_members"] = members
+            content_types.extend(m["type"] for m in members if m.get("type"))
+            self.logger.info(
+                f"FsF-R1-01MD : Files found in archive -: {[(m.get('name'), m.get('type')) for m in members]} ({url})"
+            )
         if not detected and header_content_type:
             # nothing identified: use the response header info (as on Tika failures before)
             content_types = [header_content_type]

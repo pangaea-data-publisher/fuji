@@ -11,8 +11,62 @@ FILE_MATCHER = FileMatcher.cached()  # loaded once, when this module is imported
 _lock = threading.Lock()  # FileMatcher is not thread-safe
 
 
-def identify_mime(data, filename=None):
+HEAD_SIZE = 65536
+
+
+def _first_mime(rec):
+    ids = (rec.get("identifiers") or []) if isinstance(rec, dict) else []
+    return ids[0].get("value") if ids and isinstance(ids[0], dict) else None
+
+
+def _is_container(rec):
+    """s-uji found a container format (ZIP, GZIP, TAR, OLE2) among the matches."""
+    return any(
+        d.get("puid") in getattr(FILE_MATCHER, "CONTAINER_PUIDS", {})
+        for d in rec.get("details") or []
+        if isinstance(d, dict)
+    )
+
+
+def _contained(matches, depth=0):
+    """Files in a container as reported by s-uji: the container match in the record's "details" has a "contains"
+    list of the matches of the enclosed files ({"file", "size", "mime", "puid", ...}; a generic ZIP, GZIP or TAR,
+    for which no container signature matched). Nested containers are followed.
+    Returns [{"name", "type", "size"}]; type is the preferred MIME type (as identifiers[0] of a record)."""
+    members = []
+    for match in matches or []:
+        for child in (match.get("contains") or []) if isinstance(match, dict) else []:
+            if not isinstance(child, dict):
+                continue
+            ids = FILE_MATCHER.identifiers_of(child)
+            members.append(
+                {
+                    "name": child.get("file") or None,
+                    "type": ids[0]["value"] if ids else None,
+                    "size": child.get("size"),
+                }
+            )
+            if depth < 5:
+                members.extend(_contained([child], depth + 1))
+    return members
+
+
+def _identify(data, filename=None):
     with _lock:
-        rec = FILE_MATCHER.identify(data[:65536], filename)
-    ids = rec.get("identifiers") or []
-    return ids[0]["value"] if ids else None
+        return FILE_MATCHER.identify(data, filename) or {}
+
+
+def identify_file(data, filename=None):
+    """MIME type of the data and the files enclosed in it (archives): (mime, [{"name", "type", "size"}]).
+
+    The first HEAD_SIZE bytes are identified first; if s-uji finds a container (ZIP, GZIP, TAR, OLE2) there, the
+    complete downloaded data is identified again, so that s-uji can list all enclosed files it contains
+    (a ZIP has its directory at the end; a ZIP cut off by the download limit is read through its local headers)."""
+    rec = _identify(data[:HEAD_SIZE], filename)
+    if len(data) > HEAD_SIZE and _is_container(rec):
+        rec = _identify(data, filename)
+    return _first_mime(rec), _contained(rec.get("details"))
+
+
+def identify_mime(data, filename=None):
+    return _first_mime(_identify(data[:HEAD_SIZE], filename))
