@@ -344,6 +344,7 @@ class MetaDataCollectorXML(MetaDataCollector):
             # otherwise as xpath is checked
             else:
                 for mappath in pathlist:
+                    found_before = len(propcontent)
                     subtrees, attribute = self.path_query(mappath, tree)
                     for subtree in subtrees:
                         if mapping.get(prop).get("subpath"):
@@ -372,6 +373,17 @@ class MetaDataCollectorXML(MetaDataCollector):
                         if propcontent:
                             res[prop] = self.get_tree_property_list(propcontent)
                     path_no += 1
+                    # "first_match": the paths are alternatives in order of preference, stop at the first path
+                    # that yields a non-empty value (e.g. an element without the requested attribute does not count)
+                    if mapping.get(prop).get("first_match"):
+                        if mapping.get(prop).get("subpath"):
+                            if subtrees:
+                                break
+                        elif any(str(v).strip() for v in self.get_tree_property_list(propcontent[found_before:]) if v):
+                            break
+                        else:
+                            del propcontent[found_before:]
+                            res[prop] = self.get_tree_property_list(propcontent) if propcontent else []
 
         # related resources
         for kres, vres in res.items():

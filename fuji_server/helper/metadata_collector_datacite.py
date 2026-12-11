@@ -46,7 +46,15 @@ class MetaDataCollectorDatacite(MetaDataCollector):
         """
         super().__init__(logger=loggerinst, mapping=mapping)
         self.pid_url = pid_url
-        self.exclude_conversion = ["creator", "license", "related_resources", "access_level"]
+        self.exclude_conversion = [
+            "creator",
+            "license",
+            "related_resources",
+            "access_level",
+            "object_content_identifier",
+            "keywords",
+            "object_identifier",
+        ]
         self.accept_type = AcceptTypes.datacite_json
 
     def parse_datacite_json(self, response):
@@ -84,9 +92,16 @@ class MetaDataCollectorDatacite(MetaDataCollector):
             ext_meta = self.parse_datacite_json(response) if response else None
             if ext_meta:
                 try:
-                    if ext_meta.get("agency"):  # should be datacite => DataCite JSON
+                    # DataCite JSON: content negotiation adds "agency"; plain kernel-4 JSON carries schemaVersion
+                    if ext_meta.get("agency") or str(ext_meta.get("schemaVersion", "")).startswith(
+                        "http://datacite.org/schema/kernel-4"
+                    ):
                         dcite_metadata = jmespath.search(self.metadata_mapping.value, ext_meta)
                     if dcite_metadata:
+                        if isinstance(dcite_metadata.get("object_identifier"), list):
+                            dcite_metadata["object_identifier"] = (
+                                list(dict.fromkeys(dcite_metadata["object_identifier"])) or None
+                            )
                         self.setLinkedNamespaces(str(ext_meta))
                         self.namespaces.append("http://datacite.org/schema/")
                         source_name = MetadataSources.DATACITE_JSON_NEGOTIATED

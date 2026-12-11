@@ -11,6 +11,7 @@ import urllib.parse
 
 import dateutil
 import rdflib
+import rdflib.collection
 from idutils import is_url
 from lxml import etree
 from rdflib import RDFS, SKOS, Namespace
@@ -534,8 +535,23 @@ class MetaDataCollectorRdf(MetaDataCollector):
             if len(g) >= 1:
                 self.logger.info("FsF-F2-01M : Trying to query generic SPARQL on RDF, found triples: -:" + str(len(g)))
                 r = g.query(Mapper.GENERIC_SPARQL.value)
+                # the OPTIONAL patterns return one row per combination of values: collect all rows of the
+                # first described resource, keep all values of repeatable properties, the first value otherwise
+                multi_valued = ["keywords", "creator"]
+                selected_dataset = None
                 for row in r:
-                    for row_property, row_value in row.asdict().items():
+                    row_dict = row.asdict()
+                    row_dataset = row_dict.pop("dataset", None)
+                    if selected_dataset is None:
+                        if not any(
+                            v is not None and not isinstance(v, rdflib.term.BNode) and k != "object_type"
+                            for k, v in row_dict.items()
+                        ):
+                            continue
+                        selected_dataset = row_dataset
+                    elif row_dataset != selected_dataset:
+                        continue
+                    for row_property, row_value in row_dict.items():
                         if row_property is not None:
                             if row_property in [
                                 "references",
@@ -551,18 +567,20 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                 "requires",
                                 "isRequiredBy",
                             ]:
+                                if row_value is None:
+                                    continue
                                 if not meta.get("related_resources"):
                                     meta["related_resources"] = []
-                                meta["related_resources"].append(
-                                    {"related_resource": str(row_value), "relation_type": row_property}
-                                )
-                            else:
-                                if row_value:
-                                    if not isinstance(row_value, rdflib.term.BNode):
-                                        meta[row_property] = str(row_value)
-                    if meta:
-                        break
-                    # break
+                                rel = {"related_resource": str(row_value), "relation_type": row_property}
+                                if rel not in meta["related_resources"]:
+                                    meta["related_resources"].append(rel)
+                            elif row_value and not isinstance(row_value, rdflib.term.BNode):
+                                if row_property in multi_valued:
+                                    meta.setdefault(row_property, [])
+                                    if str(row_value) not in meta[row_property]:
+                                        meta[row_property].append(str(row_value))
+                                elif row_property not in meta:
+                                    meta[row_property] = str(row_value)
             else:
                 self.logger.warning(
                     "FsF-F2-01M : Graph seems to contain no triple, skipping core metadata element test"
@@ -800,11 +818,12 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 DCTERMS.requires,
                 DCTERMS.isRequiredBy,
             ]:
-                dctrelation = g.value(item, dctrelationtype)
-                if dctrelation:
-                    meta["related_resources"].append(
-                        {"related_resource": str(dctrelation), "relation_type": str(dctrelationtype)}
-                    )
+                for dctrelation in g.objects(item, dctrelationtype):
+                    target = self._related_resource_target(g, dctrelation)
+                    if target:
+                        meta["related_resources"].append(
+                            {"related_resource": target, "relation_type": str(dctrelationtype)}
+                        )
             for schemarelationtype in [
                 SMA.isPartOf,
                 SMA.includedInDataCatalog,
@@ -819,11 +838,12 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 SDO.sameAs,
                 SDO.citation,
             ]:
-                schemarelation = g.value(item, schemarelationtype)
-                if schemarelation:
-                    meta["related_resources"].append(
-                        {"related_resource": str(schemarelation), "relation_type": str(schemarelationtype)}
-                    )
+                for schemarelation in g.objects(item, schemarelationtype):
+                    target = self._related_resource_target(g, schemarelation)
+                    if target:
+                        meta["related_resources"].append(
+                            {"related_resource": target, "relation_type": str(schemarelationtype)}
+                        )
 
         if meta:
             meta["object_type"] = type
@@ -833,6 +853,19 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 + str(meta)
             )
         return meta
+
+    @staticmethod
+    def _related_resource_target(g, node):
+        """URI or literal of a related resource; for a blank node (e.g. a schema.org CreativeWork object
+        without @id) its url, identifier or sameAs. None if the node has no usable reference."""
+        if not isinstance(node, rdflib.term.BNode):
+            return str(node)
+        SMA = Namespace("http://schema.org/")
+        for prop in (SDO.url, SMA.url, SDO.identifier, SMA.identifier, SDO.sameAs, SMA.sameAs, DCTERMS.identifier):
+            value = g.value(node, prop)
+            if value is not None and not isinstance(value, rdflib.term.BNode):
+                return str(value)
+        return None
 
     def get_ontology_metadata(self, graph):
         """Get the ontology given RDF graph.
@@ -1011,15 +1044,25 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 creator_node = SDO.author
 
             if creator_node:
-                creators = graph.objects(creative_work, creator_node)
+                creators = []
+                for creator in graph.objects(creative_work, creator_node):
+                    # ordered author lists ("@list") are RDF collections
+                    if graph.value(creator, RDF.first) is not None:
+                        creators.extend(rdflib.collection.Collection(graph, creator))
+                    else:
+                        creators.append(creator)
                 creator_name = []
                 for creator in creators:
-                    creator_name.append(
-                        graph.value(creator, SMA.familyName)
-                        or graph.value(creator, SDO.familyName)
-                        or graph.value(creator, SDO.name)
-                        or graph.value(creator, SMA.name)
-                    )
+                    if isinstance(creator, rdflib.term.Literal):
+                        creator_name.append(str(creator))
+                        continue
+                    name = graph.value(creator, SDO.name) or graph.value(creator, SMA.name)
+                    given = graph.value(creator, SDO.givenName) or graph.value(creator, SMA.givenName)
+                    family = graph.value(creator, SDO.familyName) or graph.value(creator, SMA.familyName)
+                    if not name and family:
+                        name = f"{given} {family}" if given else family
+                    if name:
+                        creator_name.append(str(name))
                 if len(creator_name) > 0:
                     schema_metadata["creator"] = creator_name
             distribution = list(graph.objects(creative_work, SMA.distribution)) + list(

@@ -952,6 +952,18 @@ class MetadataHarvester:
                     )
                     if self.metadata_merged.get("object_content_identifier") is None:
                         self.metadata_merged["object_content_identifier"] = data_meta_links
+                # ========= licence links (signposting / typed links rel=license) =========
+                license_links = [
+                    lk.get("url")
+                    for lk in self.signposting_helper.get_links("license", ["header", "linkset", "content"])
+                    if lk.get("url")
+                ]
+                if license_links and not self.metadata_merged.get("license"):
+                    self.logger.info(
+                        "FsF-R1.1-01M : Found licence link(s) in signposting or typed links (rel=license) -: "
+                        + str(license_links)
+                    )
+                    self.metadata_merged["license"] = list(dict.fromkeys(license_links))
                 # self.metadata_sources.append((MetaDataCollector.Sources.TYPED_LINK.value,'linked'))
             else:
                 self.logger.warning(
@@ -1324,8 +1336,9 @@ class MetadataHarvester:
             # if signposting_typeset_links:
             #    connected_metadata_links.extend(signposting_typeset_links)
             if self.is_harvesting_method_allowed(MetadataOfferingMethods.TYPED_LINKS):
+                # typed links in the HTML head and in the HTTP Link header (e.g. rel="alternate" to JSON-LD)
                 html_typed_links = self.signposting_helper.get_links(
-                    ["meta", "alternate meta", "metadata", "alternate"], "content", False
+                    ["meta", "alternate meta", "metadata", "alternate"], ["content", "header"], False
                 )
                 # html_typed_links = self.get_html_typed_links(["meta", "alternate meta", "metadata", "alternate"], False)
                 if html_typed_links:

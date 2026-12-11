@@ -125,24 +125,16 @@ class Mapper(Enum):
         "publication_date": ["citation_date", "citation_publication_date"],
         "summary": ["citation_abstract"],
         "keywords": "citation_keywords",
-        "related_resources": ["citation_reference", "citation_collection_id"],
+        # links to the content itself: (tag, MIME type) -> {"url": <tag content>, "type": <MIME type>}
         "object_content_identifier": [
             ("citation_pdf_url", "application/pdf"),
             ("citation_fulltext_html_url", "text/html"),
         ],
-        "object_type": [
-            ("citation_inbook_title", "Book"),
-            ("citation_conference_title", "ScholarlyArticle"),
-            ("citation_dissertation_institution", "Thesis"),
-            ("citation_dissertation_name", "Thesis"),
-            ("citation_journal_abbrev", "ScholarlyArticle"),
-            ("citation_technical_report_institution", "TechArticle"),
-            ("citation_technical_report_number", "TechArticle"),
-            ("citation_patent_country", "Patent"),
-        ],
+        "related_resources": ["citation_reference", "citation_collection_id"],
         "language": "citation_language",
     }
 
+    # EPrints meta tags written by EPrints' Export::Simple plugin: "eprints." + EPrints field name
     EPRINTS_MAPPING = {
         "object_identifier": ["id_number", "official_url"],
         "creator": "creators_name",
@@ -247,7 +239,9 @@ class Mapper(Enum):
     )
     # 'related_resources: [{related_resource: isPartOf, relation_type: \'isPartOf\'}, {related_resource: isBasedOn, relation_type: \'isBasedOn\'}], ' \
 
-    # TODO: more real life examples are needed to provide a valid mapping for microdata
+    # schema.org Microdata as extracted by extruct: {"type": ..., "id": <itemid>, "properties": {...}};
+    # nested items (Person, Organization, DataDownload, ...) again have "type" and "properties",
+    # repeated properties become lists.
     MICRODATA_MAPPING = (
         "{object_type: type, "
         "title: properties.name || properties.headline, "
@@ -271,26 +265,37 @@ class Mapper(Enum):
 
     # <rightsList><rights>
     DATACITE_JSON_MAPPING = (
-        "{object_identifier: id, object_type: types.resourceTypeGeneral,  "
+        # Covers DataCite JSON as returned by content negotiation / REST API and the kernel-4.2/4.3 JSON schemas
+        # (4.2 uses rightsURI/schemeURI, 4.3 and the API rightsUri/schemeUri; publisher is a string up to
+        # kernel-4.4 and an object with publisher.name from kernel-4.5)
+        # all identifiers of the resource: id (DOI URL in API output), doi, identifiers (kernel-4 JSON) and
+        # alternateIdentifiers (API output); duplicates are removed by the collector
+        "{object_identifier: [id, doi, identifiers[*].identifier, alternateIdentifiers[*].alternateIdentifier][] "
+        "| [?@], "
+        "object_type: types.resourceTypeGeneral,  "
         "creator: creators[*].name, creator_first: creators[*].givenName,"
         "creator_last: creators[*].familyName, "
-        "publisher: {name: publisher.name, id: publisher.publisherIdentifier, url: publisher.publisherIdentifier}"
+        # kernel >= 4.5: publisher is an object (publisher.name), kernel <= 4.4: plain string
+        "publisher: {name: publisher.name || publisher, id: publisher.publisherIdentifier, "
+        "url: publisher.publisherIdentifier}, "
         "contributor: contributors[*].name || contributors[*].familyName, "
         "right_holder: contributors[?contributorType == 'RightsHolder'], "
-        "title: titles[0].title, keywords: subjects[*].subject, publication_date: dates[?dateType =='Available'].date || publicationYear,"
-        "license: rightsList[*].rightsUri || rightsList[*].rights ,"
+        "title: titles[0].title, keywords: subjects[*].subject, "
+        "publication_date: (dates[?dateType == 'Issued'].date | [0]) || (dates[?dateType == 'Available'].date | [0]) "
+        "|| to_string(publicationYear), "
+        "license: rightsList[*].rightsUri || rightsList[*].rightsURI || rightsList[*].rights ,"
         "summary: descriptions[?descriptionType == 'Abstract'].description || descriptions[0].description, "
-        "related_resources: ( relatedIdentifiers[*].{related_resource: relatedIdentifier, relation_type:relationType, scheme_uri: schemeUri}), "
+        "related_resources: ( relatedIdentifiers[*].{related_resource: relatedIdentifier, relation_type:relationType, scheme_uri: schemeUri || schemeURI}), "
         "datacite_client: clientId, "
         "modified_date: dates[?dateType == 'Updated'].date,"
         "created_date: dates[?dateType == 'Created'].date,"
         "accepted_date: dates[?dateType == 'Accepted'].date,"
         "submitted_date: dates[?dateType == 'Submitted'].date,"
         "object_size:sizes[0], object_format: formats[0], "
-        "object_content_identifier:  {url: contentUrl} , "
-        "access_level: rightsList[*].rightsUri || rightsList[*].rights, "
+        "object_content_identifier: to_array(contentUrl)[*].{url: @}, "
+        "access_level: rightsList[*].rightsUri || rightsList[*].rightsURI || rightsList[*].rights, "
         "language: language,"
-        "coverage_spatial: geoLocations[*].{coordinates: geoLocationBox.*[] || geoLocationPoint.*[] || geoLocationPolygons[*].polygonPoints[].*[],name: geoLocationPlace }"
+        "coverage_spatial: geoLocations[*].{coordinates: geoLocationBox.*[] || geoLocationPoint.*[] || geoLocationPolygons[*].polygonPoints[].*[],name: geoLocationPlace }, "
         "coverage_temporal: {dates: dates[?dateType == 'Collected'].date, name: dates[?dateType == 'Collected'].dateInformation}}"
     )
     #'related_resources: relatedIdentifiers[*].[relatedIdentifier,relationType]}'
@@ -324,7 +329,7 @@ class Mapper(Enum):
             PREFIX dc: <http://purl.org/dc/elements/1.1/>
             PREFIX sdo: <http://schema.org/>
             PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-            SELECT  ?object_identifier ?title ?summary ?publisher ?publication_date ?creator ?object_type ?license ?access_level ?keywords ?references ?source ?isVersionOf ?isReferencedBy ?isPartOf ?hasVersion ?replaces ?hasPart ?isReplacedBy ?requires ?isRequiredBy ?language
+            SELECT  ?dataset ?object_identifier ?title ?summary ?publisher ?publication_date ?creator ?object_type ?license ?access_level ?keywords ?references ?source ?isVersionOf ?isReferencedBy ?isPartOf ?hasVersion ?replaces ?hasPart ?isReplacedBy ?requires ?isRequiredBy ?language
             WHERE {
             OPTIONAL {?dataset  dct:title|dc:title|sdo:name ?title}
             OPTIONAL {?dataset dct:identifier|dc:identifier|sdo:identifier ?object_identifier}
@@ -347,7 +352,7 @@ class Mapper(Enum):
             OPTIONAL {?dataset  dct:requires ?requires}
             OPTIONAL {?dataset  dct:isRequiredBy ?isRequiredBy}
             OPTIONAL {?dataset  dct:language|dc:language|sdo:inLanguage ?language}
-            }LIMIT 5
+            }LIMIT 500
             """
 
     #################  XML Mappings ###############
@@ -419,13 +424,7 @@ class Mapper(Enum):
                 "./{*}geoLocations/{*}geoLocation/{*}geoLocationPolygon",
             ]
         },
-        "coverage_spatial_name": {
-            "path": [
-                "./{*}geoLocations/{*}geoLocationPlace",
-                "./{*}geoLocations/{*}geoLocationPlace",
-                "./{*}geoLocations/{*}geoLocationPlace",
-            ]
-        },
+        "coverage_spatial_name": {"path": "./{*}geoLocations/{*}geoLocation/{*}geoLocationPlace"},
         "coverage_temporal": {"path": "./{*}dates/{*}date[@dateType='Collected']"},
     }
 
@@ -445,24 +444,60 @@ class Mapper(Enum):
         },
         "publisher": {"path": "./{*}originInfo/{*}publisher"},
         "object_identifier": {"path": "./{*}identifier"},
-        "publication_date": {"path": "./{*}originInfo/{*}dateCreated"},
+        # dateIssued is the publication date in MODS, dateCreated the creation of the resource
+        "publication_date": {
+            "path": [
+                "./{*}originInfo/{*}dateIssued[@keyDate='yes']",
+                "./{*}originInfo/{*}dateIssued",
+                "./{*}originInfo/{*}dateCreated",
+            ],
+            "first_match": True,
+        },
         "related_resource": {
             "path": ["./{*}relatedItem/{*}recordInfo/{*}recordIdentifier", "./{*}relatedItem/{*}identifier"]
         },
         "related_resource_type": {"path": ["./{*}relatedItem@@type", "./{*}relatedItem@@type"]},
         "keywords": {"path": "./{*}subject/{*}topic"},
         "summary": {"path": "./{*}abstract"},
-        "object_type": {"path": "./{*}typeOfResource"},
-        "access_level": {"path": ["./{*}accessCondition", "./{*}accessCondition@@type", "./{*}accessCondition@@href"]},
-        "license": {"path": ["./{*}accessCondition", "./{*}accessCondition@@type", "./{*}accessCondition@@href"]},
+        "object_type": {"path": ["./{*}typeOfResource", "./{*}genre"]},
+        # accessCondition types as recommended by LoC: "restriction on access", "use and reproduction"
+        # (camelCase variants from MODS < 3.4)
+        "access_level": {
+            "path": [
+                "./{*}accessCondition[@type='restriction on access']@@xlink:href",
+                "./{*}accessCondition[@type='restriction on access']",
+                "./{*}accessCondition[@type='restrictionOnAccess']",
+            ],
+            "first_match": True,
+        },
+        "license": {
+            "path": [
+                "./{*}accessCondition[@type='use and reproduction']@@xlink:href",
+                "./{*}accessCondition[@type='use and reproduction']",
+                "./{*}accessCondition[@type='useAndReproduction']",
+            ],
+            "first_match": True,
+        },
         "language": {"path": "./{*}language/{*}languageTerm"},
+        # direct links to the data ("raw object"), not to the landing page ("object in context")
+        "object_content_identifier_url": {"path": "./{*}location/{*}url[@access='raw object']"},
     }
 
     XML_MAPPING_EML = {
         "title": {"path": "./{*}dataset/{*}title"},
         "object_identifier": {"path": ["./{*}dataset/{*}alternateIdentifier", ".//@@packageId"]},
-        "creator": {"path": "./{*}dataset/{*}individualName/{*}surName"},
-        "contributor": {"path": "./{*}dataset/{*}associatedParty/{*}surName"},
+        # EML ResponsibleParty: any combination of individualName (surName mandatory, givenName optional),
+        # organizationName and positionName. Persons and organisations are collected (a person with an
+        # organisation in the same creator element yields both), positionName is a role, not a name.
+        "creator": {
+            "path": ["./{*}dataset/{*}creator/{*}individualName", "./{*}dataset/{*}creator/{*}organizationName"]
+        },
+        "contributor": {
+            "path": [
+                "./{*}dataset/{*}associatedParty/{*}individualName",
+                "./{*}dataset/{*}associatedParty/{*}organizationName",
+            ]
+        },
         "publication_date": {"path": "./{*}dataset/{*}pubDate"},
         "keywords": {"path": "./{*}dataset/{*}keywordSet/{*}keyword"},
         "summary": {"path": "./{*}dataset/{*}abstract/{*}para"},
@@ -470,10 +505,12 @@ class Mapper(Enum):
             "path": [
                 "./{*}dataset/{*}publisher/{*}organizationName",
                 "./{*}dataset/{*}metadataProvider/{*}organizationName",
-            ]
+            ],
+            "first_match": True,
         },
         "publisher_url": {
-            "path": ["./{*}dataset/{*}publisher/{*}onlineUrl", "./{*}dataset/{*}metadataProvider/{*}onlineUrl"]
+            "path": ["./{*}dataset/{*}publisher/{*}onlineUrl", "./{*}dataset/{*}metadataProvider/{*}onlineUrl"],
+            "first_match": True,
         },
         "measured_variable": {"path": ".//{*}additionalMetadata/{*}metadata/{*}variableName"},
         "license": {
@@ -502,9 +539,18 @@ class Mapper(Enum):
                 "./{*}dataset/{*}coverage/{*}temporalCoverage/{*}rangeOfDates",
             ]
         },
-        "related_resource_isReferencedBy": {"path": ["./{*}dataset/{*}usageCitation@@id"]},
+        # citations: identifier in alternateIdentifier (an id attribute is rarely given)
+        "related_resource_isReferencedBy": {
+            "path": ["./{*}dataset/{*}usageCitation/{*}alternateIdentifier", "./{*}dataset/{*}usageCitation@@id"]
+        },
         "related_resource_references": {
-            "path": ["./{*}dataset/{*}literatureCited@@id", "./{*}dataset/{*}referencePublication@@id"]
+            "path": [
+                "./{*}dataset/{*}literatureCited/{*}citation/{*}alternateIdentifier",
+                "./{*}dataset/{*}referencePublication/{*}alternateIdentifier",
+                "./{*}dataset/{*}literatureCited/{*}citation@@id",
+                "./{*}dataset/{*}literatureCited@@id",
+                "./{*}dataset/{*}referencePublication@@id",
+            ]
         },
     }
     # CLARIN CMDI
@@ -514,17 +560,20 @@ class Mapper(Enum):
     # see also https://aclanthology.org/L16-1395.pdf the authors conclude: 'The framework character of CMDI prevents us from defining a general mapping of CMDI-based metadata to bibliographic standards such as DC'
     # This mapping therefore is a simplification and will only check the most widely used metadata components
     # Used here: Clarin core components mappings: https://github.com/clarin-eric/VLO-mapping/blob/master/mapping/facetConcepts.xml
+    # CMDI: path lists cover different component profiles and are alternatives in order of preference
+    # (first_match); the Header (MdCreator, MdCreationDate, ...) describes the metadata record and is the last resort
     XML_MAPPING_CMD = {
         "object_identifier": {"path": [".//{*}Header/{*}MdSelfLink"]},
         "object_type": {
             "path": [
                 ".//{*}Components//{*}OLAC-DcmiTerms/{*}type",
                 ".//{*}Components//{*}DcmiTerms/{*}type",
-                ".//{*}Components//{*}ResourceType/{*}label"
-                ".//{*}Components//{*}dataInfo/{*}type"
+                ".//{*}Components//{*}ResourceType/{*}label",
+                ".//{*}Components//{*}dataInfo/{*}type",
                 ".//{*}Components/*[1]/{*}type",
                 "./{*}Header/{*}MdProfile",
-            ]
+            ],
+            "first_match": True,
         },
         "title": {
             "path": [
@@ -535,7 +584,8 @@ class Mapper(Enum):
                 ".//{*}Components//{*}DataCiteRecord/{*}TitleInfo/{*}title",
                 ".//{*}Components/*[1]/{*}Title",  # first child of compoments => MPI lat-corpus, lat-session
                 ".//{*}Components/*[1]/{*}title",
-            ]
+            ],
+            "first_match": True,
         },
         "summary": {
             "path": [
@@ -547,7 +597,8 @@ class Mapper(Enum):
                 ".//{*}Components/*[1]/{*}descriptions/{*}Description",  # MPI lat-corpus, lat-session
                 ".//{*}Components/*[1]/{*}description",
                 ".//{*}Components/*[1]/{*}Description",
-            ]
+            ],
+            "first_match": True,
         },
         "keywords": {
             "path": [
@@ -576,7 +627,8 @@ class Mapper(Enum):
                 ".//{*}Components/*[1]/{*}Date",
                 ".//{*}Components/*[1]/{*}issued",
                 "./{*}Header/{*}MdCreationDate",
-            ]
+            ],
+            "first_match": True,
         },
         "creator": {
             "path": [
@@ -588,7 +640,8 @@ class Mapper(Enum):
                 ".//{*}Components/*[1]/{*}creator",
                 ".//{*}Components/*[1]/{*}Creator",
                 "./{*}Header/{*}MdCreator",
-            ]
+            ],
+            "first_match": True,
         },
         "publisher": {
             "path": [
@@ -600,7 +653,8 @@ class Mapper(Enum):
                 ".//{*}Components/*[1]/{*}publisher",
                 ".//{*}Components/*[1]/{*}Publisher",
                 "./{*}Header/{*}MdCollectionDisplayName",
-            ]
+            ],
+            "first_match": True,
         },
         # ResourceProxyList is also referring to related metadata etc.
         # Valid resource types are resource, landingpage, metadata, searchpage
@@ -631,19 +685,21 @@ class Mapper(Enum):
                 ".//{*}Components//{*}licenceInfo//{*}licenceURL",
                 ".//{*}Components//{*}licenceInfo//{*}licenceName",
                 ".//{*}Components//{*}licenceInfo//{*}licenceFamily",
-            ]
+            ],
+            "first_match": True,
         },
         "access_level": {
             "path": [
                 ".//{*}Components//{*}OLAC-DcmiTerms/{*}rights",
                 ".//{*}Components//{*}DcmiTerms/{*}rights",
-                ".//{*}Components//{*}DataCiteRecord/{*}AccessInfo/{*}accessRights"
-                ".//{*}Components//{*}teiHeader/{*}{*}publicationStmt/{*}availability@@status",
+                ".//{*}Components//{*}DataCiteRecord/{*}AccessInfo/{*}accessRights",
+                ".//{*}Components//{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}availability@@status",
                 ".//{*}Components//{*}Access/{*}Availability",
                 ".//{*}Components/*[1]/{*}rights",
                 ".//{*}Components/*[1]/{*}Rights",
                 ".//{*}Components//{*}AccessInfo/{*}condition",
-            ]
+            ],
+            "first_match": True,
         },
         "language": {
             "path": [
@@ -695,7 +751,21 @@ class Mapper(Enum):
     XML_MAPPING_DDI_STUDYUNIT = {
         "title": {"path": ".//{*}StudyUnit/{*}Citation/{*}Title"},
         "creator": {"path": ".//{*}StudyUnit/{*}Citation/{*}Creator"},
-        "object_identifier": {"path": ".//{*}StudyUnit/{*}Citation/{*}InternationalIdentifier"},
+        # InternationalIdentifier = IdentifierContent + ManagingAgency (e.g. DOI, URN, URL)
+        "object_identifier": {
+            "path": [
+                ".//{*}StudyUnit/{*}Citation/{*}InternationalIdentifier/{*}IdentifierContent",
+                ".//{*}StudyUnit/{*}Citation/{*}InternationalIdentifier",
+            ],
+            "first_match": True,
+        },
+        "language": {
+            "path": [
+                ".//{*}StudyUnit/{*}Citation/{*}Language",
+                ".//{*}StudyUnit/{*}Citation/{*}Title/{*}String@@xml:lang",
+            ],
+            "first_match": True,
+        },
         "publisher": {"path": ".//{*}StudyUnit/{*}Citation/{*}Publisher"},
         "publication_date": {"path": ".//{*}StudyUnit/{*}Citation/{*}PublicationDate"},
         "summary": {"path": ".//{*}StudyUnit/{*}Abstract"},
@@ -714,7 +784,7 @@ class Mapper(Enum):
         "object_content_identifier_size": {
             "path": ".//{*}StudyUnit/{*}PhysicalInstance/{*}DataFileIdentification/{*}SizeInBytes"
         },
-        "object_type": {"value": "StudyUnit"},
+        "object_type": {"path": ".//{*}StudyUnit/{*}KindOfData"},
     }
 
     XML_MAPPING_DDI_CODEBOOK = {
@@ -727,14 +797,26 @@ class Mapper(Enum):
             ]
         },
         "summary": {"path": "./{*}stdyDscr/{*}stdyInfo/{*}abstract"},
+        # distributor of the study first; docDscr/producer produced the DDI document
         "publisher": {
             "path": [
-                "./{*}docDscr/{*}citation/{*}prodStmt/{*}producer",
                 "./{*}stdyDscr/{*}citation/{*}distStmt/{*}distrbtr",
-                "./{*}stdyDscr/{*}citation/{*}distStmt/{*}distrbtr@@URI",
-            ]
+                "./{*}stdyDscr/{*}citation/{*}prodStmt/{*}producer",
+                "./{*}docDscr/{*}citation/{*}prodStmt/{*}producer",
+            ],
+            "first_match": True,
         },
-        "publication_date": {"path": "./{*}docDscr/{*}citation/{*}prodStmt/{*}prodDate@@date"},
+        # study citation first (distribution = publication, then production); docDscr describes the DDI document
+        "publication_date": {
+            "path": [
+                "./{*}stdyDscr/{*}citation/{*}distStmt/{*}distDate@@date",
+                "./{*}stdyDscr/{*}citation/{*}distStmt/{*}distDate",
+                "./{*}stdyDscr/{*}citation/{*}prodStmt/{*}prodDate@@date",
+                "./{*}stdyDscr/{*}citation/{*}prodStmt/{*}prodDate",
+                "./{*}docDscr/{*}citation/{*}prodStmt/{*}prodDate@@date",
+            ],
+            "first_match": True,
+        },
         "object_identifier": {
             "path": [
                 "./{*}stdyDscr/{*}dataAccs/{*}setAvail/{*}accsPlac@@URI",
@@ -765,41 +847,89 @@ class Mapper(Enum):
         "access_level": {
             "path": ["./{*}stdyDscr/{*}dataAccs/{*}setAvail/{*}avlStatus", "./{*}stdyDscr/{*}dataAccs/{*}useStmt/*"]
         },
-        "object_content_identifier_url": {"path": [".//{*}fileDscr@@URI", ".//{*}fileDscr/{*}fileTxt/{*}fileName"]},
+        # fileName is often just a file name, use it only if there is no URI
+        "object_content_identifier_url": {
+            "path": [".//{*}fileDscr@@URI", ".//{*}fileDscr/{*}fileTxt/{*}fileName"],
+            "first_match": True,
+        },
         "object_content_identifier_type": {"path": ".//{*}fileDscr/{*}fileTxt/{*}fileType"},
         "measured_variable": {"path": "./{*}dataDscr/{*}var@@name"},
-        "language": {"path": ["./{*}codeBook@@lang", "./{*}stdyDscr/{*}citation/{*}titlStmt/{*}titl@@xml:lang"]},
+        "language": {
+            "path": [
+                ".@@xml:lang",
+                "./{*}stdyDscr/{*}citation/{*}titlStmt/{*}titl@@xml:lang",
+                ".//{*}stdyInfo@@xml:lang",
+            ],
+            "first_match": True,
+        },
         # https://ddialliance.org/Specification/DDI-Codebook/2.1/DTD/Documentation/version2-1-all.html#2.0
-        # spatial_coverage_name: geogCover
-        # spatial_coverage_coordinates:geoBndBox
+        "coverage_spatial_name": {"path": "./{*}stdyDscr/{*}stdyInfo/{*}sumDscr/{*}geogCover"},
+        "coverage_spatial_coordinates": {"path": "./{*}stdyDscr/{*}stdyInfo/{*}sumDscr/{*}geoBndBox"},
+        # time period covered by the data (timePrd); the collection dates (collDate) only as fallback
+        "coverage_temporal_dates": {
+            "path": [
+                "./{*}stdyDscr/{*}stdyInfo/{*}sumDscr/{*}timePrd@@date",
+                "./{*}stdyDscr/{*}stdyInfo/{*}sumDscr/{*}collDate@@date",
+            ],
+            "first_match": True,
+        },
     }
+    # GCMD DIF 10.x (https://git.earthdata.nasa.gov/projects/EMFD/repos/dif-schemas), with DIF 9 fallbacks
     XML_MAPPING_DIF = {
-        "object_identifier": {"path": "./{*}Dataset_Citation/{*}Persistent_Identifier"},
-        "title": {"path": "./{*}Dataset_Citation/{*}Dataset_Title"},
+        "object_identifier": {"path": "./{*}Dataset_Citation/{*}Persistent_Identifier/{*}Identifier"},
+        "title": {"path": ["./{*}Dataset_Citation/{*}Dataset_Title", "./{*}Entry_Title"], "first_match": True},
         "publication_date": {"path": "./{*}Dataset_Citation/{*}Dataset_Release_Date"},
         "creator": {"path": "./{*}Dataset_Citation/{*}Dataset_Creator"},
-        "summary": {"path": "./{*}Summary/{*}Abstract"},
+        "summary": {"path": ["./{*}Summary/{*}Abstract", "./{*}Summary"], "first_match": True},
         "publisher": {
             "path": [
                 "./{*}Dataset_Citation/{*}Dataset_Publisher",
-                "./{*}Data_Center/{*}Data_Center_Name",
-                "./{*}Data_Center/{*}Data_Center_URL",
-                "./{*}Organization/{*}Organization_Name",
-                "./{*}Organization/{*}Organization_URL",
-            ]
+                "./{*}Organization[{*}Organization_Type='DISTRIBUTOR']/{*}Organization_Name/{*}Long_Name",
+                "./{*}Organization[{*}Organization_Type='DISTRIBUTOR']/{*}Organization_Name/{*}Short_Name",
+                "./{*}Data_Center/{*}Data_Center_Name/{*}Long_Name",
+                "./{*}Data_Center/{*}Data_Center_Name/{*}Short_Name",
+            ],
+            "first_match": True,
         },
         "keywords": {
             "path": [
                 "./{*}Science_Keywords/{*}Category",
                 "./{*}Science_Keywords/{*}Topic",
                 "./{*}Science_Keywords/{*}Term",
+                "./{*}Science_Keywords/{*}Variable_Level_1",
+                "./{*}Science_Keywords/{*}Variable_Level_2",
+                "./{*}Science_Keywords/{*}Variable_Level_3",
+                "./{*}Ancillary_Keyword",
+                # DIF 9
+                "./{*}Parameters/{*}Category",
+                "./{*}Parameters/{*}Topic",
+                "./{*}Parameters/{*}Term",
+                "./{*}Parameters/{*}Variable_Level_1",
+                "./{*}Keyword",
             ]
         },
-        # "object_content_identifier_url": {"path": "./{*}Distribution/{*}Distribution_Media"},
-        "object_content_identifier_size": {"path": "./{*}Distribution/{*}Distribution_Size"},
-        "object_content_identifier_type": {"path": "./{*}Distribution/{*}Distribution_Format"},
+        "language": {"path": "./{*}Dataset_Language"},
+        # DIF 10.3+: Use_Constraints/License_URL and License_Text; DIF 9 - 10.2: Use_Constraints is plain text
+        "license": {
+            "path": [
+                "./{*}Use_Constraints/{*}License_URL/{*}URL",
+                "./{*}Use_Constraints/{*}License_Text",
+                "./{*}Use_Constraints",
+            ],
+            "first_match": True,
+        },
+        "access_level": {
+            "path": ["./{*}Access_Constraints/{*}Description", "./{*}Access_Constraints"],
+            "first_match": True,
+        },
+        # data links: Related_URL with URL_Content_Type/Type 'GET DATA'
+        "object_content_identifier": {
+            "path": "./{*}Related_URL/{*}URL_Content_Type[{*}Type='GET DATA']/..",
+            "subpath": {"url": "{*}URL", "type": "{*}Mime_Type"},
+        },
+        "object_size": {"path": "./{*}Distribution/{*}Distribution_Size"},
+        "object_format": {"path": "./{*}Distribution/{*}Distribution_Format"},
         "measured_variable": {"path": "./{*}Science_Keywords/{*}Detailed_Variable"},
-        "access_level": {"path": ["./{*}Access_Constraints", "./{*}Use_Constraints"]},
         "related_resource": {"path": "./{*}Related_URL/{*}URL"},
         "related_resource_type": {"path": "./{*}Related_URL/{*}Type"},
         "related_resource_hasVersion": {"path": "./{*}Dataset_Citation/{*}Version"},
@@ -831,6 +961,10 @@ class Mapper(Enum):
                 "./{*}identificationInfo//{*}citation/{*}CI_Citation/{*}citedResponsibleParty/{*}CI_ResponsibleParty/{*}individualName/",
                 "./{*}identificationInfo//{*}pointOfContact/{*}CI_Responsibility//{*}CI_RoleCode[@codeListValue='pointOfContact']/../../{*}party//{*}name",
                 "./{*}identificationInfo//{*}pointOfContact/{*}CI_Responsibility//{*}CI_RoleCode[@codeListValue='author']/../../{*}party//{*}name",
+                # ISO 19115-3: cited responsible parties with a creator role (CI_Individual or CI_Organisation)
+                "./{*}identificationInfo//{*}citation/{*}CI_Citation/{*}citedResponsibleParty/{*}CI_Responsibility/{*}role/{*}CI_RoleCode[@codeListValue='author']/../../{*}party/*/{*}name/{*}CharacterString",
+                "./{*}identificationInfo//{*}citation/{*}CI_Citation/{*}citedResponsibleParty/{*}CI_Responsibility/{*}role/{*}CI_RoleCode[@codeListValue='originator']/../../{*}party/*/{*}name/{*}CharacterString",
+                "./{*}identificationInfo//{*}citation/{*}CI_Citation/{*}citedResponsibleParty/{*}CI_Responsibility/{*}role/{*}CI_RoleCode[@codeListValue='principalInvestigator']/../../{*}party/*/{*}name/{*}CharacterString",
             ]
         },
         "summary": {"path": "./{*}identificationInfo//{*}abstract"},
@@ -854,6 +988,8 @@ class Mapper(Enum):
         "object_type": {
             "path": [
                 "./{*}hierarchyLevel/{*}MD_ScopeCode",
+                # ISO 19115-3
+                "./{*}metadataScope/{*}MD_MetadataScope/{*}resourceScope/{*}MD_ScopeCode@@codeListValue",
                 "./{*}identificationInfo//{*}spatialRepresentationType/{*}MD_SpatialRepresentationTypeCode",
             ]
         },
@@ -864,13 +1000,14 @@ class Mapper(Enum):
             ],
             "subpath": [
                 {
-                    "url": "{*}linkage/{*}URL",
+                    # ISO 19139: linkage/gmd:URL, ISO 19115-3: linkage/gco:CharacterString
+                    "url": "{*}linkage/*",
                     # https: // wiki.esipfed.org / Documenting_Online_Resources in INSPIRE compatible records this looks different and a controlled vocab is used
                     "type": "{*}applicationProfile/{*}Anchor@@xlink:href",
                     "service": "{*}protocol/{*}Anchor@@xlink:href",
                 },
                 {
-                    "url": "{*}linkage/{*}URL",
+                    "url": "{*}linkage/*",
                     "type": "{*}applicationProfile/{*}Anchor@@xlink:href",
                     "service": "{*}protocol/{*}Anchor@@xlink:href",
                 },
@@ -911,17 +1048,34 @@ class Mapper(Enum):
                 "./{*}identificationInfo//{*}aggregationInfo/{*}MD_AggregateInformation/{*}associationType/{*}DS_AssociationTypeCode@@codeListValue",
             ]
         },
-        "language": {"path": "./{*}language/{*}LanguageCode@@codeListValue"},
+        # resource language first (19139: identificationInfo/language, 19115-3: identificationInfo/defaultLocale),
+        # then the metadata language (19139: language, 19115-3: defaultLocale)
+        "language": {
+            "path": [
+                "./{*}identificationInfo//{*}defaultLocale/{*}PT_Locale/{*}language/{*}LanguageCode@@codeListValue",
+                "./{*}identificationInfo//{*}language/{*}LanguageCode@@codeListValue",
+                "./{*}language/{*}LanguageCode@@codeListValue",
+                "./{*}defaultLocale/{*}PT_Locale/{*}language/{*}LanguageCode@@codeListValue",
+            ],
+            "first_match": True,
+        },
         "coverage_spatial_coordinates": {
             "path": [
                 "./{*}identificationInfo//{*}geographicElement/{*}EX_GeographicBoundingBox",
-                "./{*}identificationInfo//{*}geographicElement/{*}gmd:EX_BoundingPolygon",
+                "./{*}identificationInfo//{*}geographicElement/{*}EX_BoundingPolygon",
             ]
         },
+        # ISO 19139: gmd:EX_GeographicDescription/gmd:geographicIdentifier/gmd:MD_Identifier/gmd:code
+        # ISO 19115-3: gex:EX_GeographicDescription/gex:geographicIdentifier/mcc:MD_Identifier/mcc:code
         "coverage_spatial_name": {
+            "path": "./{*}identificationInfo//{*}geographicElement/{*}EX_GeographicDescription"
+            "/{*}geographicIdentifier/{*}MD_Identifier/{*}code"
+        },
+        # temporal extent (gml:TimePeriod with begin/end position, or a single gml:TimeInstant)
+        "coverage_temporal_dates": {
             "path": [
-                "./{*}identificationInfo//{*}geographicElement/{*}geographicIdentifier/{*}MD_Identifier/{*}code",
-                "./{*}identificationInfo//{*}geographicElement/{*}geographicIdentifier/{*}MD_Identifier/{*}code",
+                "./{*}identificationInfo//{*}temporalElement/{*}EX_TemporalExtent/{*}extent/{*}TimePeriod",
+                "./{*}identificationInfo//{*}temporalElement/{*}EX_TemporalExtent/{*}extent/{*}TimeInstant",
             ]
         },
         # "./{*}identificationInfo//{*}geographicElement//{*}posList"]
@@ -933,8 +1087,12 @@ class Mapper(Enum):
             "path": ["./{*}archdesc/{*}did/{*}unittitle", "./{*}eadheader/{*}filedesc/{*}titlestmt/{*}titleproper"]
         },
         "publication_date": {"path": ["./{*}archdesc/{*}did/{*}unitdate"]},
+        # EAD 2002: the creators are given in did/origination
         "creator": {
             "path": [
+                "./{*}archdesc/{*}did/{*}origination/{*}persname",
+                "./{*}archdesc/{*}did/{*}origination/{*}corpname",
+                "./{*}archdesc/{*}did/{*}origination/{*}famname",
                 "./{*}archdesc/{*}did/{*}corpname[@role='creator']",
                 "./{*}archdesc/{*}did/{*}persname[@role='creator']",
                 "./{*}archdesc/{*}did/{*}famname[@role='creator']",
@@ -942,44 +1100,116 @@ class Mapper(Enum):
         },
         "summary": {"path": "./{*}archdesc/{*}did/{*}abstract"},
         "publisher": {"path": "./{*}eadheader/{*}filedesc/{*}publicationstmt/{*}publisher"},
-        "object_identifier": {"path": "./{*}eadid"},
+        "object_identifier": {
+            "path": ["./{*}eadheader/{*}eadid@@url", "./{*}eadheader/{*}eadid", "./{*}eadid"],
+            "first_match": True,
+        },
         "keywords": {
             "path": [
                 ".//{*}subject",
             ]
         },
-        "language": {"path": "./{*}eadheader/{*}profiledesc/{*}language"},
+        # language of the described material (langmaterial); langusage is the language of the finding aid
+        "language": {
+            "path": [
+                "./{*}archdesc/{*}did/{*}langmaterial/{*}language@@langcode",
+                "./{*}archdesc/{*}did/{*}langmaterial/{*}language",
+                "./{*}eadheader/{*}profiledesc/{*}langusage/{*}language@@langcode",
+                "./{*}eadheader/{*}profiledesc/{*}langusage/{*}language",
+            ],
+            "first_match": True,
+        },
         "license": {"path": "./{*}archdesc//{*}userestrict"},
         "access_level": {"path": "./{*}archdesc//{*}accessrestrict"},
         "object_type": {"path": "./{*}archdesc@@level"},
-        "object_content_identifier_url": {"path": ["./{*}archdesc//{*}daoloc@@href", "./{*}archdesc//{*}dao@@href"]},
-        "object_content_identifier_type": {"path": ["./{*}archdesc//{*}dao@@linkrole"]},
+        # EAD 2002 XSD uses xlink attributes, the DTD version plain href/linkrole
+        "object_content_identifier_url": {
+            "path": [
+                "./{*}archdesc//{*}dao@@xlink:href",
+                "./{*}archdesc//{*}daoloc@@xlink:href",
+                "./{*}archdesc//{*}dao@@href",
+                "./{*}archdesc//{*}daoloc@@href",
+            ],
+            "first_match": True,
+        },
+        "object_content_identifier_type": {
+            "path": ["./{*}archdesc//{*}dao@@xlink:role", "./{*}archdesc//{*}dao@@linkrole"],
+            "first_match": True,
+        },
     }
     XML_MAPPING_TEI = {
         "title": {"path": ["./{*}teiHeader/{*}fileDesc/{*}titleStmt/{*}title"]},
         "creator": {"path": "./{*}teiHeader/{*}fileDesc/{*}titleStmt/{*}author"},
         "publisher": {"path": "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}publisher"},
         "publication_date": {"path": "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}date"},
+        "object_identifier": {
+            "path": [
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}idno[@type='DOI']",
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}idno[@type='doi']",
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}idno[@type='handle']",
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}idno[@type='URI']",
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}idno[@type='URL']",
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}idno",
+            ],
+            "first_match": True,
+        },
+        # TEI P5: keywords/term (current), keywords/list/item (deprecated form)
         "keywords": {
             "path": [
-                "./{*}teiHeader/{*}encodingDesc//{*}category/{*}catDesc",
+                "./{*}teiHeader/{*}profileDesc/{*}textClass/{*}keywords/{*}term",
                 "./{*}teiHeader/{*}profileDesc//{*}keywords/{*}list/{*}item",
+                "./{*}teiHeader/{*}encodingDesc//{*}category/{*}catDesc",
             ]
         },
-        "summary": {"path": "./{*}teiHeader/{*}fileDesc/{*}notesStmt/{*}note"},
-        "license": {"path": "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}availability/{*}licence"},
+        "summary": {
+            "path": ["./{*}teiHeader/{*}profileDesc/{*}abstract", "./{*}teiHeader/{*}fileDesc/{*}notesStmt/{*}note"],
+            "first_match": True,
+        },
+        "language": {
+            "path": [
+                "./{*}teiHeader/{*}profileDesc/{*}langUsage/{*}language@@ident",
+                "./{*}teiHeader/{*}profileDesc/{*}langUsage/{*}language",
+                "./{*}text@@xml:lang",
+                ".@@xml:lang",
+            ],
+            "first_match": True,
+        },
+        "license": {
+            "path": [
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}availability/{*}licence@@target",
+                "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}availability/{*}licence",
+            ],
+            "first_match": True,
+        },
         "access_level": {"path": "./{*}teiHeader/{*}fileDesc/{*}publicationStmt/{*}availability@@status"},
         "object_type": {"value": "EncodedText"},
     }
     XML_MAPPING_SPASE = {
         "title": {"path": "./*/{*}ResourceHeader/{*}ResourceName"},
-        "description": {"path": "./*/{*}ResourceHeader/{*}Description"},
+        "summary": {"path": "./*/{*}ResourceHeader/{*}Description"},
+        "creator": {"path": "./*/{*}ResourceHeader/{*}PublicationInfo/{*}Authors"},
+        "publication_date": {
+            "path": [
+                "./*/{*}ResourceHeader/{*}PublicationInfo/{*}PublicationDate",
+                "./*/{*}ResourceHeader/{*}ReleaseDate",
+            ],
+            "first_match": True,
+        },
         "keywords": {"path": ".//{*}Keyword"},
         # "object_type":{"element":"./*[{*}ResourceID]"},
         "object_type": {"path": "./*/{*}ResourceType"},
         "object_identifier": {"path": "./*/{*}ResourceHeader/{*}DOI"},
-        "publisher": {"path": "./*/{*}NamingAuthority"},
-        "license": {"path": "./*/{*}AccessInformation/{*}RightsList/{*}Rights/{*}RightsURI"},
+        "publisher": {
+            "path": ["./*/{*}ResourceHeader/{*}PublicationInfo/{*}PublishedBy", "./*/{*}NamingAuthority"],
+            "first_match": True,
+        },
+        # SPASE >= 2.8.0: RightsList/Rights/RightsURI; SPASE 2.7.0: lowercase rightsList/rights (licence title)
+        "license": {
+            "path": [
+                "./*/{*}AccessInformation/{*}RightsList/{*}Rights/{*}RightsURI",
+                "./*/{*}AccessInformation/{*}rightsList/{*}rights",
+            ]
+        },
         "related_resource": {"path": "./*/{*}ResourceHeader/{*}Association/{*}AssociationID"},
         "related_resource_type": {"path": "./*/{*}ResourceHeader/{*}Association/{*}AssociationType"},
         "access_level": {"path": "./*/{*}AccessInformation/{*}AccessRights"},
