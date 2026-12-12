@@ -51,17 +51,24 @@ def _contained(matches, depth=0):
     return members
 
 
-def _identify(data, filename=None):
+def _identify(data, filename=None, **kw):
     with _lock:
-        return FILE_MATCHER.identify(data, filename) or {}
+        return FILE_MATCHER.identify(data, filename, **kw) or {}
 
 
-def identify_file(data, filename=None):
+def identify_file(data, filename=None, tail=None, size=None):
     """MIME type of the data and the files enclosed in it (archives): (mime, [{"name", "type", "size"}]).
 
     The first HEAD_SIZE bytes are identified first; if s-uji finds a container (ZIP, GZIP, TAR, OLE2) there, the
     complete downloaded data is identified again, so that s-uji can list all enclosed files it contains
-    (a ZIP has its directory at the end; a ZIP cut off by the download limit is read through its local headers)."""
+    (a ZIP has its directory at the end; a ZIP cut off by the download limit is read through its local headers).
+
+    tail, size: the last bytes of a file of `size` bytes whose beginning is `data` (a download cut off by the size
+    limit plus the end fetched separately): s-uji then reads containers (ZIP, OLE2) through their directory at the
+    end and lists all enclosed files."""
+    if tail and size:
+        rec = _identify(data + tail, filename, size=size, head_len=len(data))
+        return _first_mime(rec), _contained(rec.get("details"))
     rec = _identify(data[:HEAD_SIZE], filename)
     if len(data) > HEAD_SIZE and _is_container(rec):
         rec = _identify(data, filename)
