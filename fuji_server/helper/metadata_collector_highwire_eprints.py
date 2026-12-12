@@ -67,12 +67,13 @@ class MetaDataCollectorHighwireEprints(MetaDataCollector):
                 hw_name_parts = str(meta_tag["name"]).split(".")
                 if len(hw_name_parts) == 1:
                     elem_name = hw_name_parts[0]
-                    if not "https://www.highwirepress.com/terms/" not in self.namespaces:
+                    if "https://www.highwirepress.com/terms/" not in self.namespaces:
                         self.namespaces.append("https://www.highwirepress.com/terms/")
                 elif len(hw_name_parts) == 2:
                     elem_name = hw_name_parts[1]
-                    if "http://purl.org/eprint/terms/" not in self.namespaces:
-                        self.namespaces.append("http://purl.org/eprint/terms/")
+                    # metadata_standards.yaml: eprints-meta-tags
+                    if "https://github.com/eprints/metatags" not in self.namespaces:
+                        self.namespaces.append("https://github.com/eprints/metatags")
                 else:
                     elem_name = None
                 if elem_name in flipped_hw:

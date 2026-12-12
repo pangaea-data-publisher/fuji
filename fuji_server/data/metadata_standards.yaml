@@ -1,14 +1,14 @@
 abcd-access-biological-collection-data:
   acronym: ABCD
   field_of_science:
-  - natural sciences
-  - biological sciences
-  - genetics
+  - geology
   - zoology
   - earth and related environmental sciences
-  - geology
+  - genetics
   - botany
+  - biological sciences
   - palaeontology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m1
@@ -30,6 +30,7 @@ abcd-access-biological-collection-data:
     value: https://abcd.tdwg.org/xml/ABCD_2.06.xsd
   - type: namespace
     value: http://www.tdwg.org/schemas/abcd/2.06
+  mappings:
   subject_areas:
   - Biological diversity
   - Botany
@@ -70,6 +71,7 @@ abcddna:
     value: http://www.dnabank-network.org/schemas/ABCDDNA/ABCDDNA.xsd
   - type: namespace
     value: http://www.dnabank-network.org/schemas/ABCDDNA
+  mappings:
   subject_areas:
   - Genetics
   title: ABCDDNA
@@ -83,8 +85,8 @@ abcddna:
 abcdefg-access-biological-collection-databases-extended-geosciences:
   acronym: ABCDEFG
   field_of_science:
-  - mineralogy
   - earth and related environmental sciences
+  - mineralogy
   - palaeontology
   - natural sciences
   identifier:
@@ -98,6 +100,7 @@ abcdefg-access-biological-collection-databases-extended-geosciences:
     value: http://www.geocase.eu/sites/geocase.biodiv.naturkundemuseum-berlin.de/documentation/abcdefg.xsd
   - type: namespace
     value: http://www.synthesys.info/ABCDEFG/1.0
+  mappings:
   subject_areas:
   - Earth sciences
   - Mineralogy
@@ -123,6 +126,7 @@ agls-metadata-profile:
     value: http://www.agls.gov.au
   - type: namespace
     value: http://www.agls.gov.au/agls/terms/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: AGLS Metadata Profile
@@ -135,9 +139,9 @@ agls-metadata-profile:
 agmes-agricultural-metadata-element-set:
   acronym: AgMES
   field_of_science:
+  - agricultural sciences
   - agriculture
   - animal and dairy science
-  - agricultural sciences
   - fisheries
   identifier:
   - type: local
@@ -150,6 +154,7 @@ agmes-agricultural-metadata-element-set:
     value: http://aims.fao.org/standards/agmes
   - type: namespace
     value: http://purl.org/agmes/1.1/
+  mappings:
   subject_areas:
   - Agricultural economics
   - Agriculture
@@ -168,9 +173,9 @@ agmes-agricultural-metadata-element-set:
 agris-application-profile:
   acronym: AGRIS
   field_of_science:
+  - agricultural sciences
   - agriculture
   - animal and dairy science
-  - agricultural sciences
   - fisheries
   identifier:
   - type: local
@@ -181,6 +186,7 @@ agris-application-profile:
     value: http://www.fao.org/docrep/008/ae909e/ae909e00.htm
   - type: namespace
     value: http://www.fao.org/agris
+  mappings:
   subject_areas:
   - Agricultural economics
   - Agriculture
@@ -209,6 +215,7 @@ amf-academic-metadata-format:
     value: http://amf.openlib.org
   - type: schema
     value: http://amf.openlib.org/2001/amf.xsd
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Academic Metadata Format
@@ -232,6 +239,7 @@ anzlic-metadata-profile:
     value: https://fairsharing.org/820
   - type: homepage
     value: https://www.anzlic.gov.au/resources/anzlic-metadata-profile
+  mappings:
   subject_areas:
   - Cartography
   - Geography
@@ -255,6 +263,7 @@ apple-core:
     value: https://fairsharing.org/726
   - type: homepage
     value: http://code.google.com/p/applecore/wiki/Introduction
+  mappings:
   subject_areas:
   - Botany
   title: Apple Core
@@ -266,8 +275,8 @@ apple-core:
 ariadne-dataset-catalogue-model:
   acronym: ACDM
   field_of_science:
-  - humanities
   - archaeology
+  - humanities
   identifier:
   - type: local
     value: fuji:m19
@@ -293,6 +302,7 @@ ariadne-dataset-catalogue-model:
     value: http://ariadne-registry.dcu.gr/schema-definition
   - type: homepage
     value: http://ariadne-registry.dcu.gr/
+  mappings:
   subject_areas:
   - Archaeology
   title: ARIADNE Dataset Catalogue Model (ACDM)
@@ -312,8 +322,8 @@ ariadne-dataset-catalogue-model:
 asset-description-metadata-schema-adms:
   acronym: ADMS
   field_of_science:
-  - social sciences
   - political sciences
+  - social sciences
   identifier:
   - type: local
     value: msc:m48
@@ -323,6 +333,7 @@ asset-description-metadata-schema-adms:
     value: http://www.w3.org/TR/vocab-adms/
   - type: namespace
     value: http://www.w3.org/ns/adms#
+  mappings:
   subject_areas:
   - Social policy
   title: Asset Description Metadata Schema (ADMS)
@@ -347,6 +358,7 @@ atom-syndication-format:
     value: http://www.w3.org/2005/Atom
   - type: homepage
     value: https://datatracker.ietf.org/wg/atompub/about/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: The Atom Syndication Format
@@ -373,6 +385,7 @@ avm-astronomy-visualization-metadata:
     value: http://www.virtualastronomy.org/avm_metadata.php
   - type: namespace
     value: http://www.communicatingastronomy.org/avm/1.0/
+  mappings:
   subject_areas:
   - Astronomy
   title: AVM (Astronomy Visualization Metadata)
@@ -400,6 +413,7 @@ bibtex-format:
     value: http://lindat.mff.cuni.cz/ns/experimental/bibtex
   - type: namespace
     value: http://repository.clarin.dk/ns/experimental/bibtex
+  mappings:
   subject_areas:
   title: BibTeX
   urls:
@@ -412,8 +426,8 @@ bibtex-format:
 bioschemas:
   acronym: bioschemas
   field_of_science:
-  - biological sciences
   - medical and health sciences
+  - biological sciences
   identifier:
   - type: local
     value: fuji:m51
@@ -425,6 +439,7 @@ bioschemas:
     value: https://bioschemas.org/profiles/Dataset/1.0-RELEASE
   - type: homepage
     value: https://bioschemas.org/
+  mappings:
   subject_areas:
   - Biomedical Sciences
   title: Bioschemas Profiles
@@ -437,9 +452,9 @@ bioschemas:
 carare-metadata-schema:
   acronym: CARARE
   field_of_science:
-  - humanities
   - architectural design
   - archaeology
+  - humanities
   - history
   identifier:
   - type: local
@@ -452,6 +467,7 @@ carare-metadata-schema:
     value: http://www.carare.eu/carareSchema
   - type: schema
     value: https://pro.carare.eu/lib/exe/fetch.php?media=support:carare-v1_0_6_1.xsd
+  mappings:
   subject_areas:
   - Archaeology
   - Architecture
@@ -483,6 +499,7 @@ cdwa-lite-schema:
     value: http://www.getty.edu/CDWA/CDWALite/CDWALite-xsd-public-v1-1.xsd
   - type: schema
     value: http://www.getty.edu/CDWA/CDWALite/CDWALite-xsd-public-v1-0.xsd
+  mappings:
   subject_areas:
   - Humanities
   - Cultural heritage
@@ -498,16 +515,16 @@ cdwa-lite-schema:
 cedar-template-model:
   acronym: CEDAR
   field_of_science:
-  - natural sciences
-  - agricultural sciences
-  - earth and related environmental sciences
   - public administration
   - engineering and technology
-  - clinical medicine
-  - medical and health sciences
-  - social sciences
   - agriculture
+  - earth and related environmental sciences
+  - social sciences
+  - medical and health sciences
+  - agricultural sciences
   - medical engineering
+  - clinical medicine
+  - natural sciences
   identifier:
   - type: local
     value: msc:m94
@@ -515,6 +532,7 @@ cedar-template-model:
     value: https://doi.org/10.25504/FAIRsharing.V527H4
   - type: homepage
     value: https://more.metadatacenter.org/tools-training/outreach/cedar-template-model
+  mappings:
   subject_areas:
   - Administration
   - Agricultural research
@@ -554,6 +572,7 @@ cerif:
     value: http://www.eurocris.org/ontologies/cerif/1.3#
   - type: namespace
     value: https://www.openaire.eu/cerif-profile/1.1/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: CERIF (Common European Research Information Format)
@@ -576,11 +595,11 @@ cerif:
 cessda-mli-council-european-social-science-data-archives-minimum-level-inf:
   acronym:
   field_of_science:
-  - economics
-  - sociology
-  - social sciences
   - demography
+  - economics
   - social geography
+  - social sciences
+  - sociology
   identifier:
   - type: local
     value: msc:m50
@@ -588,6 +607,7 @@ cessda-mli-council-european-social-science-data-archives-minimum-level-inf:
     value: https://fairsharing.org/4272
   - type: homepage
     value: http://www.cessda.org/sharing/managing/3/
+  mappings:
   subject_areas:
   - Demography
   - Economics
@@ -602,9 +622,9 @@ cessda-mli-council-european-social-science-data-archives-minimum-level-inf:
 cf-climate-and-forecast-metadata-conventions:
   acronym: CF
   field_of_science:
+  - climatology
   - meteorology
   - oceanography
-  - climatology
   - natural sciences
   identifier:
   - type: local
@@ -615,6 +635,7 @@ cf-climate-and-forecast-metadata-conventions:
     value: http://www.dcc.ac.uk/resources/metadata-standards/cf-climate-and-forecast-metadata-conventions
   - type: homepage
     value: http://cfconventions.org/
+  mappings:
   subject_areas:
   - Climatology
   - Meteorology
@@ -645,6 +666,7 @@ chardm-astronomical-dataset-characterisation:
     value: https://www.ivoa.net/documents/cover/CharacterisationDM-20070530.html
   - type: schema
     value: http://www.ivoa.net/xml/Characterisation/Characterisation-v1.11.xsd
+  mappings:
   subject_areas:
   title: CharDM, Data Model for Astronomical DataSet Characterisation
   urls:
@@ -655,11 +677,11 @@ chardm-astronomical-dataset-characterisation:
 cif-crystallographic-information-framework:
   acronym: CIF
   field_of_science:
-  - natural sciences
   - materials engineering
-  - engineering and technology
   - crystallography
+  - natural sciences
   - chemical sciences
+  - engineering and technology
   identifier:
   - type: local
     value: msc:m6
@@ -669,6 +691,7 @@ cif-crystallographic-information-framework:
     value: http://www.dcc.ac.uk/resources/metadata-standards/cif-crystallographic-information-framework
   - type: homepage
     value: http://www.iucr.org/resources/cif
+  mappings:
   subject_areas:
   - Chemistry
   - Crystallography
@@ -699,6 +722,7 @@ cim-common-information-model:
     value: https://earthsystemcog.org/projects/es-doc-models/cim
   - type: schema
     value: https://github.com/ES-DOC/esdoc-cim/blob/v1.10.0/cim.xsd
+  mappings:
   subject_areas:
   - Climatology
   title: CIM (Common Information Model)
@@ -716,8 +740,8 @@ cim-common-information-model:
 clarivate-data-citation-index-schema:
   acronym: dci
   field_of_science:
-  - humanities
   - library sciences
+  - humanities
   identifier:
   - type: local
     value: fuji:m39
@@ -725,6 +749,7 @@ clarivate-data-citation-index-schema:
     value: https://clarivate.com/products/web-of-science/web-science-form/data-citation-index/
   - type: homepage
     value: https://clarivate.com/products/scientific-and-academic-research/research-discovery-and-workflow-solutions/webofscience-platform/data-citation-index/
+  mappings:
   subject_areas:
   - Bibliographic standards
   title: Clarivate Data Citation Index Schema
@@ -735,9 +760,9 @@ clarivate-data-citation-index-schema:
 cmd-component-metadata:
   acronym: CMDI
   field_of_science:
+  - languages and literature
   - linguistics
   - humanities
-  - languages and literature
   identifier:
   - type: local
     value: fuji:m6
@@ -761,6 +786,8 @@ cmd-component-metadata:
     value: http://www.clarin.eu/cmd/1/profiles/clarin.eu:cr1:p_1290431694484
   - type: schema
     value: https://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/1.x/profiles/clarin.eu:cr1:p_1290431694484/xsd
+  mappings:
+  - XML_MAPPING_CMD
   subject_areas:
   - Linguistics
   - Languages
@@ -781,9 +808,9 @@ cmd-component-metadata:
 coards-conventions:
   acronym:
   field_of_science:
+  - climatology
   - meteorology
   - oceanography
-  - climatology
   - natural sciences
   identifier:
   - type: local
@@ -792,6 +819,7 @@ coards-conventions:
     value: https://doi.org/10.25504/FAIRsharing.9614ca
   - type: homepage
     value: http://ferret.wrc.noaa.gov/noaa_coop/coop_cdf_profile.html
+  mappings:
   subject_areas:
   - Climatology
   - Meteorology
@@ -803,7 +831,7 @@ coards-conventions:
   - http://ferret.wrc.noaa.gov/noaa_coop/coop_cdf_profile.html
   - msc:m5
 croissant:
-  acronym: bioschemas
+  acronym: Croissant
   field_of_science:
   - machine learning
   - artificial intelligence
@@ -818,6 +846,7 @@ croissant:
     value: https://mlcommons.org/working-groups/data/croissant/
   - type: homepage
     value: https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html
+  mappings:
   subject_areas:
   - Artificial intelligence
   title: Croissant Format Specification
@@ -862,6 +891,7 @@ crossref-schema:
     value: http://www.crossref.org/schema/5.3.1
   - type: schema
     value: https://data.crossref.org/schemas/crossref5.3.1.xsd
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Crossref Schema
@@ -884,13 +914,13 @@ crossref-schema:
 cruise-summary-reports:
   acronym: CSR
   field_of_science:
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - earth and related environmental sciences
-  - meteorology
   - oceanography
+  - climatology
+  - earth and related environmental sciences
+  - hydrology
+  - glaciology
+  - meteorology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m52
@@ -904,6 +934,7 @@ cruise-summary-reports:
     value: http://schemas.seadatanet.org/Standards-Software/Metadata-formats/SDN_CSR_ISO19139_5.2.0.xsd
   - type: schema
     value: http://schemas.seadatanet.org/StandardsSoftware/Metadata-formats/SDN2_CSR_ISO19139_5.0.0.xsd
+  mappings:
   subject_areas:
   - Climatology
   - Earth sciences
@@ -923,11 +954,11 @@ cruise-summary-reports:
 csdgm-extensions-remote-sensing-metadata:
   acronym: CSDGM
   field_of_science:
+  - oceanography
   - climatology
-  - natural sciences
   - hydrology
   - meteorology
-  - oceanography
+  - natural sciences
   identifier:
   - type: local
     value: msc:m53
@@ -935,6 +966,7 @@ csdgm-extensions-remote-sensing-metadata:
     value: https://fairsharing.org/1445
   - type: homepage
     value: http://www.fgdc.gov/standards/projects/FGDC-standards-projects/csdgm_rs_ex/MetadataRemoteSensingExtens.pdf
+  mappings:
   subject_areas:
   - Climatology
   - Hydrology
@@ -946,15 +978,38 @@ csdgm-extensions-remote-sensing-metadata:
   - https://fairsharing.org/1445
   - http://www.fgdc.gov/standards/projects/FGDC-standards-projects/csdgm_rs_ex/MetadataRemoteSensingExtens.pdf
   - msc:m17
+csl-json:
+  acronym: CSL-JSON
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m54
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.pwk71v
+  - type: homepage
+    value: https://github.com/citation-style-language/schema
+  - type: namespace
+    value: https://citationstyles.org/
+  mappings:
+  - CSL_JSON_MAPPING
+  subject_areas:
+  - Multidisciplinary
+  title: Citation Style Language JSON Schema
+  urls:
+  - fuji:m54
+  - https://doi.org/10.25504/FAIRsharing.pwk71v
+  - https://github.com/citation-style-language/schema
+  - https://citationstyles.org/
 csmd-cclrc-core-scientific-metadata-model:
   acronym: CSMD
   field_of_science:
-  - natural sciences
   - materials engineering
   - biochemistry
-  - engineering and technology
   - crystallography
+  - natural sciences
   - chemical sciences
+  - engineering and technology
   identifier:
   - type: local
     value: msc:m8
@@ -968,6 +1023,7 @@ csmd-cclrc-core-scientific-metadata-model:
     value: http://www.purl.org/net/CSMD/4.0#
   - type: namespace
     value: http://www.escience.clrc.ac.uk/schemas/scientific
+  mappings:
   subject_areas:
   - Biochemistry
   - Chemistry
@@ -986,8 +1042,8 @@ csmd-cclrc-core-scientific-metadata-model:
 csw-catalogue-schema:
   acronym: CSW
   field_of_science:
-  - cartography
   - earth and related environmental sciences
+  - cartography
   - natural sciences
   identifier:
   - type: local
@@ -1004,6 +1060,7 @@ csw-catalogue-schema:
     value: http://schemas.opengis.net/cat/csw/3.0/cswAll.xsd
   - type: homepage
     value: https://www.ogc.org/standard/cat/
+  mappings:
   subject_areas:
   - Cartography
   - Earth sciences
@@ -1019,9 +1076,9 @@ csw-catalogue-schema:
 dara-metadata-schema:
   acronym: da|ra
   field_of_science:
-  - sociology
-  - social sciences
   - political sciences
+  - social sciences
+  - sociology
   identifier:
   - type: local
     value: fuji:m10
@@ -1037,6 +1094,7 @@ dara-metadata-schema:
     value: http://www.da-ra.de/fileadmin/media/da-ra.de/Technik/dara_v3.1_de_en_18112014.xsd
   - type: homepage
     value: https://www.da-ra.de/downloads#metadata
+  mappings:
   subject_areas:
   - Social policy
   - Sociology
@@ -1053,17 +1111,17 @@ dara-metadata-schema:
 darwin-core:
   acronym: DwC
   field_of_science:
-  - physical geography
-  - natural sciences
-  - biological sciences
+  - oceanography
+  - ecology
   - zoology
   - earth and related environmental sciences
-  - palaeontology
+  - physical geography
   - botany
-  - ecology
+  - biological sciences
   - marine biology
+  - palaeontology
   - cartography
-  - oceanography
+  - natural sciences
   identifier:
   - type: local
     value: msc:m9
@@ -1079,6 +1137,7 @@ darwin-core:
     value: http://rs.tdwg.org/dwc/iri/
   - type: schema
     value: http://rs.tdwg.org/dwc/xsd/tdwg_dwc_simple.xsd
+  mappings:
   subject_areas:
   - Biogeography
   - Biological diversity
@@ -1121,6 +1180,7 @@ darwin-core-geospatial-extension:
     value: https://doi.org/10.25504/FAIRsharing.76c06d
   - type: homepage
     value: http://wiki.tdwg.org/twiki/bin/view/DarwinCore/GeospatialExtension
+  mappings:
   subject_areas:
   - Biogeography
   - Cartography
@@ -1142,6 +1202,7 @@ data-package:
     value: https://doi.org/10.25504/FAIRsharing.3b861d
   - type: homepage
     value: https://frictionlessdata.io/data-packages/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Data Package
@@ -1203,6 +1264,9 @@ datacite-metadata-schema:
     value: http://schema.datacite.org/meta/kernel-2.1/metadata.xsd
   - type: namespace
     value: http://datacite.org/schema
+  mappings:
+  - DATACITE_JSON_MAPPING
+  - XML_MAPPING_DATACITE
   subject_areas:
   - Multidisciplinary
   title: DataCite Metadata Schema
@@ -1262,8 +1326,8 @@ datacite-metadata-schema:
 dats-data-tag-suite:
   acronym: DATS
   field_of_science:
-  - biological sciences
   - medical and health sciences
+  - biological sciences
   identifier:
   - type: local
     value: fuji:m50
@@ -1273,6 +1337,7 @@ dats-data-tag-suite:
     value: https://w3id.org/dats/context/sdo/dataset_sdo_context.jsonld
   - type: homepage
     value: https://github.com/biocaddie/WG3-MetadataSpecifications
+  mappings:
   subject_areas:
   - Biomedical Sciences
   title: DATS - Data Tag Suite
@@ -1298,6 +1363,7 @@ dcat-data-catalog-vocabulary:
     value: https://www.w3.org/2017/dxwg/wiki/Main_Page
   - type: namespace
     value: http://www.w3.org/ns/dcat#
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: DCAT (Data Catalog Vocabulary)
@@ -1316,19 +1382,19 @@ dcat-data-catalog-vocabulary:
 ddi-data-documentation-initiative:
   acronym: DDI
   field_of_science:
-  - public health
-  - economics
-  - law
-  - natural sciences
-  - statistics and probability
-  - humanities
-  - sociology
-  - medical and health sciences
-  - social sciences
   - demography
+  - statistics and probability
+  - economics
+  - humanities
   - social geography
+  - sociology
+  - social sciences
   - history
+  - medical and health sciences
   - political sciences
+  - law
+  - public health
+  - natural sciences
   identifier:
   - type: local
     value: msc:m13
@@ -1382,6 +1448,9 @@ ddi-data-documentation-initiative:
     value: urn:ddi.org:4
   - type: schema
     value: https://ddi-cdi-resources.bitbucket.io/2024-03-12/encoding/xml-schema/ddi-cdi.xsd
+  mappings:
+  - XML_MAPPING_DDI_STUDYUNIT
+  - XML_MAPPING_DDI_CODEBOOK
   subject_areas:
   - Demography
   - Economics
@@ -1443,6 +1512,7 @@ didl-digital-item-declaration-language:
     value: urn:mpeg:mpeg21:2002:02-DIDL-NS
   - type: homepage
     value: https://www.iso.org/standard/35366.html
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Digital Item Declaration Language (DIDL)
@@ -1455,17 +1525,17 @@ didl-digital-item-declaration-language:
 dif-directory-interchange-format:
   acronym: DIF
   field_of_science:
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - agricultural sciences
-  - biochemistry
-  - meteorology
-  - ecology
-  - marine biology
-  - agriculture
   - oceanography
+  - ecology
+  - climatology
+  - agriculture
+  - biochemistry
+  - hydrology
+  - glaciology
+  - meteorology
+  - agricultural sciences
+  - marine biology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m14
@@ -1487,6 +1557,8 @@ dif-directory-interchange-format:
     value: http://gcmd.gsfc.nasa.gov/Aboutus/xml/dif
   - type: schema
     value: http://gcmd.gsfc.nasa.gov/Aboutus/xml/dif/dif_v9.4.xsd
+  mappings:
+  - XML_MAPPING_DIF
   subject_areas:
   - Agriculture
   - Biochemistry
@@ -1526,6 +1598,7 @@ dim-dspace-intermediate-format:
     value: http://www.dspace.org/xmlns/dspace/dim
   - type: homepage
     value: https://wiki.lyrasis.org/display/DSPACE/
+  mappings:
   subject_areas:
   title: DSpace Intermediate Metadata Format
   urls:
@@ -1549,6 +1622,7 @@ dryad-metadata-application-profile:
     value: http://datadryad.org/profile/v3/dryad.xsd
   - type: schema
     value: http://ils.unc.edu/mrc/dryad/version1_0/dryad_1_0.xsd
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Dryad Metadata Application Profile
@@ -1597,6 +1671,9 @@ dublin-core:
     value: http://purl.org/dc/terms/
   - type: namespace
     value: http://purl.org/dc/dcmitype/
+  mappings:
+  - DC_MAPPING
+  - XML_MAPPING_DUBLIN_CORE
   subject_areas:
   - Multidisciplinary
   title: Dublin Core
@@ -1658,6 +1735,7 @@ dublin-core-qualified:
     value: http://oai.base-search.net/base_dc
   - type: schema
     value: http://oai.base-search.net/base_dc/base_dc.xsd
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Qualified Dublin Core
@@ -1691,6 +1769,7 @@ dwc-germplasm:
     value: http://purl.org/germplasm#
   - type: namespace
     value: http://purl.org/germplasm/germplasmTerm#
+  mappings:
   subject_areas:
   - Botany
   title: DwC Germplasm
@@ -1719,6 +1798,8 @@ ead-encoded-archival-description:
     value: http://ead3.archivists.org/schema
   - type: namespace
     value: http://ead3.archivists.org/schema/
+  mappings:
+  - XML_MAPPING_EAD
   subject_areas:
   - History
   title: EAD (Encoded Archival Description)
@@ -1756,6 +1837,7 @@ ebank-uk-metadata-application-profile:
     value: http://naca.central.cranfield.ac.uk/ethos-oai/2.0/uketd_dc.xsd
   - type: namespace
     value: http://naca.central.cranfield.ac.uk/ethos-oai/uketd_dc/
+  mappings:
   subject_areas:
   - Crystallography
   title: eBank UK Metadata Application Profile
@@ -1783,6 +1865,7 @@ edm-europeana-data-model:
     value: http://www.europeana.eu/schemas/edm
   - type: namespace
     value: http://www.europeana.eu/schemas/ese/
+  mappings:
   subject_areas:
   - Humanities
   - Cultural heritage
@@ -1797,16 +1880,16 @@ edm-europeana-data-model:
 edmed-metadata-profile:
   acronym:
   field_of_science:
-  - hydrogeology
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - soil sciences
-  - meteorology
-  - ecology
-  - environmental sciences
   - oceanography
+  - ecology
+  - soil sciences
+  - climatology
+  - hydrogeology
+  - hydrology
+  - environmental sciences
+  - glaciology
+  - meteorology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m58
@@ -1816,6 +1899,7 @@ edmed-metadata-profile:
     value: https://www.bodc.ac.uk/data/information_and_inventories/edmed/
   - type: schema
     value: EDMED_sdn_V1.2.xsd
+  mappings:
   subject_areas:
   - Climatology
   - Ecology
@@ -1850,6 +1934,7 @@ emblem-metadata-schema:
     value: http://diglib.hab.de/rules/schema/emblem/emblem-1-3.xsd
   - type: schema
     value: http://diglib.hab.de/rules/schema/emblem/emblem-1-2.xsd
+  mappings:
   subject_areas:
   - Humanities
   title: Emblem XML-Schema
@@ -1863,11 +1948,11 @@ emblem-metadata-schema:
 eml-ecological-metadata-language:
   acronym: EML
   field_of_science:
-  - natural sciences
-  - biological sciences
+  - ecology
   - zoology
   - botany
-  - ecology
+  - biological sciences
+  - natural sciences
   identifier:
   - type: local
     value: msc:m16
@@ -1893,6 +1978,8 @@ eml-ecological-metadata-language:
     value: https://eml.ecoinformatics.org/eml-2.2.1
   - type: schema
     value: https://eml.ecoinformatics.org/schema/eml_xsd
+  mappings:
+  - XML_MAPPING_EML
   subject_areas:
   - Biological diversity
   - Botany
@@ -1933,6 +2020,7 @@ epicur-metadata-schema:
     value: https://files.dnb.de/Web/xepicur.xsd
   - type: homepage
     value: https://wiki.dnb.de/display/URNSERVDOK/xepicur+-+XML-Datentransferformat+zur+Verwaltung+von+URN
+  mappings:
   subject_areas:
   title: xepicur
   urls:
@@ -1941,6 +2029,26 @@ epicur-metadata-schema:
   - urn:nbn:de:1111-2004033116
   - ' https://files.dnb.de/Web/xepicur.xsd'
   - https://wiki.dnb.de/display/URNSERVDOK/xepicur+-+XML-Datentransferformat+zur+Verwaltung+von+URN
+eprints-meta-tags:
+  acronym: EPrints-Meta
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m55
+  - type: homepage
+    value: http://wiki.eprints.org/w/Category:EPrints_Metadata_Fields
+  - type: namespace
+    value: https://github.com/eprints/metatags
+  mappings:
+  - EPRINTS_MAPPING
+  subject_areas:
+  - Multidisciplinary
+  title: EPrints Meta Tags
+  urls:
+  - fuji:m55
+  - http://wiki.eprints.org/w/Category:EPrints_Metadata_Fields
+  - https://github.com/eprints/metatags
 eprints-xml:
   acronym: EPrints
   field_of_science:
@@ -1952,6 +2060,8 @@ eprints-xml:
     value: http://eprints.org/ep2/data/2.0
   - type: homepage
     value: https://wiki.eprints.org/w/XML_Export_Format
+  mappings:
+  - EPRINTS_MAPPING
   subject_areas:
   - Multidisciplinary
   title: EPrints XML
@@ -1984,6 +2094,7 @@ etdms-metadata-schema:
     value: http://www.ndltd.org/standards/metadata/etdms/1.0/etdms.xsd
   - type: namespace
     value: http://www.ndltd.org/standards/metadata/etdms/1-0/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: ETD-MS an Interoperability Metadata Standard for Electronic Theses and Dissertations
@@ -2006,6 +2117,7 @@ eurisco-descriptors:
     value: msc:m85
   - type: homepage
     value: https://www.ecpgr.cgiar.org/resources/germplasm-databases/eurisco-catalogue
+  mappings:
   subject_areas:
   title: EURISCO Descriptors
   urls:
@@ -2015,8 +2127,8 @@ eurisco-descriptors:
 fdsn-seismograph:
   acronym:
   field_of_science:
-  - geophysics
   - earth and related environmental sciences
+  - geophysics
   - natural sciences
   identifier:
   - type: local
@@ -2027,6 +2139,7 @@ fdsn-seismograph:
     value: http://www.fdsn.org/xml/station/1
   - type: homepage
     value: http://www.fdsn.org/xml/station/
+  mappings:
   subject_areas:
   - Earth sciences
   - Geophysics
@@ -2047,6 +2160,7 @@ fgdccsdgm-biological-data-profile:
     value: msc:m59
   - type: homepage
     value: http://www.fgdc.gov/standards/projects/FGDC-standards-projects/metadata/biometadata/biodatap.pdf
+  mappings:
   subject_areas:
   - Biogeography
   title: FGDC/CSDGM Biological Data Profile
@@ -2057,17 +2171,17 @@ fgdccsdgm-biological-data-profile:
 fgdccsdgm-federal-geographic-data-committee-content-standard-digital-ge:
   acronym: fgdc
   field_of_science:
-  - physical geography
-  - climatology
-  - natural sciences
-  - hydrology
-  - biochemistry
-  - meteorology
-  - marine biology
-  - social sciences
-  - cartography
-  - social geography
   - oceanography
+  - climatology
+  - marine biology
+  - biochemistry
+  - hydrology
+  - social geography
+  - social sciences
+  - meteorology
+  - physical geography
+  - cartography
+  - natural sciences
   identifier:
   - type: local
     value: msc:m17
@@ -2085,6 +2199,7 @@ fgdccsdgm-federal-geographic-data-committee-content-standard-digital-ge:
     value: https://www.fgdc.gov/schemas/metadata/
   - type: namespace
     value: http://www.fgdc.gov/metadata/csdgm/index_html
+  mappings:
   subject_areas:
   - Biochemistry
   - Cartography
@@ -2112,8 +2227,8 @@ fgdccsdgm-federal-geographic-data-committee-content-standard-digital-ge:
 fhir-fast-healthcare-interoperability-resources:
   acronym: FHIR
   field_of_science:
-  - clinical medicine
   - medical and health sciences
+  - clinical medicine
   identifier:
   - type: local
     value: fuji:m47
@@ -2123,6 +2238,7 @@ fhir-fast-healthcare-interoperability-resources:
     value: https://hl7.org/fhir/
   - type: namespace
     value: http://hl7.org/fhir
+  mappings:
   subject_areas:
   - Clinical medicine
   title: Fast Healthcare Interoperability Resources
@@ -2134,8 +2250,8 @@ fhir-fast-healthcare-interoperability-resources:
 fits-flexible-image-transport-system:
   acronym:
   field_of_science:
-  - astrophysics
   - astronomy
+  - astrophysics
   - natural sciences
   identifier:
   - type: local
@@ -2146,6 +2262,7 @@ fits-flexible-image-transport-system:
     value: http://www.dcc.ac.uk/resources/metadata-standards/fits-flexible-image-transport-system
   - type: homepage
     value: http://fits.gsfc.nasa.gov/fits_standard.html
+  mappings:
   subject_areas:
   - Astronomy
   - Astrophysics
@@ -2167,14 +2284,15 @@ fits-flexible-image-transport-system:
 fits-world-coordinate-system-wcs:
   acronym:
   field_of_science:
-  - astrophysics
   - astronomy
+  - astrophysics
   - natural sciences
   identifier:
   - type: local
     value: msc:m60
   - type: homepage
     value: http://fits.gsfc.nasa.gov/fits_wcs.html
+  mappings:
   subject_areas:
   - Astronomy
   - Astrophysics
@@ -2187,16 +2305,17 @@ fits-world-coordinate-system-wcs:
 gbif-metadata-profile:
   acronym:
   field_of_science:
-  - natural sciences
-  - biological sciences
+  - ecology
   - zoology
   - botany
-  - ecology
+  - biological sciences
+  - natural sciences
   identifier:
   - type: local
     value: msc:m61
   - type: homepage
     value: http://rs.gbif.org/schema/eml-gbif-profile/
+  mappings:
   subject_areas:
   - Biogeography
   - Biological diversity
@@ -2222,6 +2341,7 @@ genome-metadata:
     value: http://www.dcc.ac.uk/resources/metadata-standards/genome-metadata
   - type: homepage
     value: http://enews.patricbrc.org/faqs/genome-metadata-faqs/
+  mappings:
   subject_areas:
   - Genetics
   title: Genome Metadata
@@ -2241,6 +2361,7 @@ geodcat:
     value: http://data.europa.eu/930/
   - type: homepage
     value: https://semiceu.github.io/GeoDCAT-AP/drafts/latest/
+  mappings:
   subject_areas:
   - Earth sciences
   title: GeoDCAT-AP
@@ -2251,8 +2372,8 @@ geodcat:
 geodesyml:
   acronym: GeodesyML
   field_of_science:
-  - geophysics
   - earth and related environmental sciences
+  - geophysics
   - natural sciences
   identifier:
   - type: local
@@ -2263,6 +2384,7 @@ geodesyml:
     value: urn:xml-gov-au:icsm:egeodesy:0.5
   - type: homepage
     value: http://www.geodesyml.org/
+  mappings:
   subject_areas:
   - Earth sciences
   - Geophysics
@@ -2288,6 +2410,7 @@ georss-encoding-standard:
     value: http://www.georss.org/georss/
   - type: namespace
     value: http://schemas.opengis.net/georss/1.0/
+  mappings:
   subject_areas:
   - Earth sciences
   title: GeoRSS
@@ -2301,15 +2424,16 @@ gesmests-generic-statistical-message-time-series:
   acronym:
   field_of_science:
   - economics
-  - natural sciences
-  - statistics and probability
   - social sciences
   - political sciences
+  - statistics and probability
+  - natural sciences
   identifier:
   - type: local
     value: msc:m62
   - type: homepage
     value: http://www.ecb.int/stats/services/sdmx/html/index.en.html
+  mappings:
   subject_areas:
   - Economics
   - Social policy
@@ -2322,8 +2446,8 @@ gesmests-generic-statistical-message-time-series:
 gsim-generic-statistical-information-model:
   acronym:
   field_of_science:
-  - natural sciences
   - statistics and probability
+  - natural sciences
   identifier:
   - type: local
     value: msc:m63
@@ -2331,6 +2455,7 @@ gsim-generic-statistical-information-model:
     value: https://doi.org/10.25504/FAIRsharing.22bb25
   - type: homepage
     value: http://www1.unece.org/stat/platform/display/metis/Generic+Statistical+Information+Model
+  mappings:
   subject_areas:
   - Statistics
   title: GSIM (Generic Statistical Information Model)
@@ -2339,6 +2464,22 @@ gsim-generic-statistical-information-model:
   - https://doi.org/10.25504/FAIRsharing.22bb25
   - http://www1.unece.org/stat/platform/display/metis/Generic+Statistical+Information+Model
   - msc:m13
+highwire:
+  acronym: HIGHWIRE
+  field_of_science: []
+  identifier:
+  - type: local
+    value: fuji:m53
+  - type: namespace
+    value: https://www.highwirepress.com/terms/
+  mappings:
+  - HIGHWIRE_MAPPING
+  subject_areas:
+  title: Highwire Meta Tags
+  urls:
+  - fuji:m53
+  - https://www.highwirepress.com/terms/
+  - https://scholar.google.com/intl/en/scholar/inclusion.html#indexing
 hispid-herbarium-information-standards-and-protocols-interchange-data:
   acronym:
   field_of_science:
@@ -2351,6 +2492,7 @@ hispid-herbarium-information-standards-and-protocols-interchange-data:
     value: https://doi.org/10.25504/FAIRsharing.y49yj6
   - type: homepage
     value: http://www.rbg.vic.gov.au/wiki/hiscom/index.php/HISPID_5
+  mappings:
   subject_areas:
   - Botany
   title: HISPID (Herbarium Information Standards and Protocols for Interchange of Data)
@@ -2371,6 +2513,7 @@ idf-international-doi-foundation-metadata-kernel:
     value: https://www.doi.org/doi_schemas/DOIMetadataKernel.xsd
   - type: namespace
     value: http://www.doi.org/2010/DOISchema
+  mappings:
   subject_areas:
   title: IDF (International DOI Foundation) Metadata Kernel
   urls:
@@ -2396,6 +2539,7 @@ imdi-metadata-schema:
     value: https://www.mpi.nl/IMDI/Schema/IMDI_3.0.xsd
   - type: homepage
     value: https://archive.mpi.nl/forums/t/imdi-metadata-information/2933
+  mappings:
   subject_areas:
   - Humanities
   - Linguistics
@@ -2417,6 +2561,7 @@ impex-data-model:
     value: msc:m65
   - type: homepage
     value: http://meetingorganizer.copernicus.org/EPSC2012/EPSC2012-360.pdf
+  mappings:
   subject_areas:
   - Astronomical systems
   - Astronomy
@@ -2429,16 +2574,16 @@ impex-data-model:
 inspire-metadata-regulation:
   acronym:
   field_of_science:
-  - physical geography
-  - hydrogeology
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - earth and related environmental sciences
-  - meteorology
-  - cartography
   - oceanography
+  - climatology
+  - hydrogeology
+  - earth and related environmental sciences
+  - hydrology
+  - glaciology
+  - meteorology
+  - physical geography
+  - cartography
+  - natural sciences
   identifier:
   - type: local
     value: msc:m66
@@ -2450,6 +2595,7 @@ inspire-metadata-regulation:
     value: http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
   - type: namespace
     value: http://inspire.ec.europa.eu/schemas/common/1.0/network.xsd
+  mappings:
   subject_areas:
   - Cartography
   - Climatology
@@ -2479,6 +2625,7 @@ international-virtual-observatory-alliance-technical-specifications:
     value: msc:m20
   - type: homepage
     value: http://ivoa.net/documents/
+  mappings:
   subject_areas:
   - Astronomy
   title: International Virtual Observatory Alliance Technical Specifications
@@ -2492,15 +2639,15 @@ international-virtual-observatory-alliance-technical-specifications:
 isa-tab:
   acronym:
   field_of_science:
-  - natural sciences
-  - molecular biology
-  - biological sciences
-  - genetics
-  - biochemistry
-  - engineering and technology
-  - biophysics
-  - cell metabolism
   - cell biology
+  - biochemistry
+  - genetics
+  - natural sciences
+  - cell metabolism
+  - biological sciences
+  - molecular biology
+  - biophysics
+  - engineering and technology
   identifier:
   - type: local
     value: msc:m21
@@ -2508,6 +2655,7 @@ isa-tab:
     value: http://www.dcc.ac.uk/resources/metadata-standards/isa-tab
   - type: homepage
     value: http://isatab.sourceforge.net/format.html
+  mappings:
   subject_areas:
   - Biochemicals
   - Biochemistry
@@ -2532,8 +2680,8 @@ isa-tab-nano:
   field_of_science:
   - biological sciences
   - biochemistry
-  - natural sciences
   - engineering and technology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m67
@@ -2541,6 +2689,7 @@ isa-tab-nano:
     value: https://doi.org/10.25504/FAIRsharing.njqq5b
   - type: homepage
     value: https://wiki.nci.nih.gov/display/ICR/ISA-TAB-Nano#ISA-TAB-Nano-title
+  mappings:
   subject_areas:
   - Biochemicals
   - Biotechnology
@@ -2553,8 +2702,8 @@ isa-tab-nano:
 isaconfig-dixa:
   acronym:
   field_of_science:
-  - toxicology
   - genetics
+  - toxicology
   - medical and health sciences
   - natural sciences
   identifier:
@@ -2562,6 +2711,7 @@ isaconfig-dixa:
     value: msc:m68
   - type: homepage
     value: https://bitbucket.org/kanterae/isaconfig-dixa
+  mappings:
   subject_areas:
   - Genetics
   - Toxicology
@@ -2573,17 +2723,17 @@ isaconfig-dixa:
 iso-19115:
   acronym: ISO19115
   field_of_science:
-  - physical geography
-  - hydrogeology
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - earth and related environmental sciences
-  - geology
-  - meteorology
-  - cartography
   - oceanography
+  - geology
+  - climatology
+  - hydrogeology
+  - earth and related environmental sciences
+  - hydrology
+  - glaciology
+  - meteorology
+  - physical geography
+  - cartography
+  - natural sciences
   identifier:
   - type: local
     value: msc:m22
@@ -2605,6 +2755,8 @@ iso-19115:
     value: http://standards.iso.org/iso/19115/-3/mdb/2.0
   - type: namespace
     value: http://bluenet3.antcrc.utas.edu.au/mcp
+  mappings:
+  - XML_MAPPING_GCMD_ISO
   subject_areas:
   - Cartography
   - Climatology
@@ -2642,17 +2794,17 @@ iso-19115:
 iso-19115-2-imagery-and-gridded-data:
   acronym:
   field_of_science:
-  - physical geography
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - earth and related environmental sciences
-  - meteorology
-  - social sciences
-  - cartography
-  - social geography
   - oceanography
+  - climatology
+  - earth and related environmental sciences
+  - hydrology
+  - social geography
+  - glaciology
+  - social sciences
+  - meteorology
+  - physical geography
+  - cartography
+  - natural sciences
   identifier:
   - type: local
     value: msc:m69
@@ -2660,6 +2812,7 @@ iso-19115-2-imagery-and-gridded-data:
     value: https://doi.org/10.25504/FAIRsharing.a6b18c
   - type: homepage
     value: http://www.iso.org/iso/catalogue_detail.htm?csnumber=39229
+  mappings:
   subject_areas:
   - Cartography
   - Climatology
@@ -2690,6 +2843,7 @@ iso-19115-north-american-profile:
     value: https://doi.org/10.25504/FAIRsharing.b4af3c
   - type: homepage
     value: http://www.fgdc.gov/standards/projects/incits-l1-standards-projects/NAP-Metadata
+  mappings:
   subject_areas:
   - Cartography
   - Geography
@@ -2703,17 +2857,17 @@ iso-19115-north-american-profile:
 iso-19136:
   acronym:
   field_of_science:
-  - physical geography
-  - hydrogeology
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - earth and related environmental sciences
-  - geology
-  - meteorology
-  - cartography
   - oceanography
+  - geology
+  - climatology
+  - hydrogeology
+  - earth and related environmental sciences
+  - hydrology
+  - glaciology
+  - meteorology
+  - physical geography
+  - cartography
+  - natural sciences
   identifier:
   - type: local
     value: fuji:m3
@@ -2727,6 +2881,8 @@ iso-19136:
     value: http://www.opengis.net/gml/3.2
   - type: namespace
     value: http://schemas.opengis.net/gml/3.2.1/gml.xsd
+  mappings:
+  - XML_MAPPING_GCMD_ISO
   subject_areas:
   - Cartography
   - Climatology
@@ -2766,6 +2922,7 @@ ivoa-registry-metdata:
     value: http://www.ivoa.net/xml/RegistryInterface/v1.0
   - type: homepage
     value: https://www.ivoa.net/Documents/cover/RDFVORegistry-20070920.html
+  mappings:
   subject_areas:
   - Astronomy
   title: IVOA Registry Interfaces
@@ -2780,8 +2937,8 @@ ivoa-registry-metdata:
 jats-schema:
   acronym: jats
   field_of_science:
-  - humanities
   - library sciences
+  - humanities
   identifier:
   - type: local
     value: fuji:m41
@@ -2795,6 +2952,7 @@ jats-schema:
     value: https://jats.nlm.nih.gov/publishing/1.0/xsd/JATS-journalpublishing1.xsd
   - type: namespace
     value: http://jats.nlm.nih.gov/publishing/1.0
+  mappings:
   subject_areas:
   - Bibliographic standards
   - Information/library standards
@@ -2827,6 +2985,7 @@ lido-lightweight-information-describing-objects:
     value: http://www.lido-schema.org
   - type: homepage
     value: http://www.lido-schema.org
+  mappings:
   subject_areas:
   - Humanities
   - Cultural heritage
@@ -2861,6 +3020,7 @@ lom-higher-education-schema:
     value: http://www.rdn.ac.uk/oai/lom/lom.xsd
   - type: schema
     value: https://w3id.org/kim/hs-oer-lom-profil/latest/schemas/hs-oer-lom.xsd
+  mappings:
   subject_areas:
   title: Learning Object Metadata (LOM)
   urls:
@@ -2884,6 +3044,7 @@ mage-tab:
     value: https://fairsharing.org/4680
   - type: homepage
     value: https://psidev.info/magetab
+  mappings:
   subject_areas:
   title: MAGE-TAB
   urls:
@@ -2893,9 +3054,9 @@ mage-tab:
 marc-machine-readable-cataloging:
   acronym: MARC
   field_of_science:
-  - humanities
-  - library sciences
   - sciences
+  - library sciences
+  - humanities
   identifier:
   - type: local
     value: msc:m88
@@ -2911,6 +3072,7 @@ marc-machine-readable-cataloging:
     value: http://www.loc.gov/MARC21/slim
   - type: namespace
     value: http://www.ddb.de/professionell/MARC21/plus
+  mappings:
   subject_areas:
   - Multidisciplinary
   - Bibliographic standards
@@ -2930,13 +3092,13 @@ marc-machine-readable-cataloging:
 marine-community-profile:
   acronym: AODN
   field_of_science:
-  - glaciology
-  - climatology
-  - natural sciences
-  - hydrology
-  - earth and related environmental sciences
-  - meteorology
   - oceanography
+  - climatology
+  - earth and related environmental sciences
+  - hydrology
+  - glaciology
+  - meteorology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m71
@@ -2950,6 +3112,7 @@ marine-community-profile:
     value: http://schemas.aodn.org.au
   - type: schema
     value: http://schemas.aodn.org.au/mcp-2.0/schema.xsd
+  mappings:
   subject_areas:
   - Climatology
   - Earth sciences
@@ -2983,6 +3146,7 @@ metashare-metadata:
     value: http://www.ilsp.gr/META-XMLSchema
   - type: namespace
     value: http://w3id.org/meta-share/meta-share/
+  mappings:
   subject_areas:
   - Humanities
   - Linguistics
@@ -3012,6 +3176,8 @@ mets-metadata-encoding-and-transmission-standard:
     value: https://www.loc.gov/standards/mets/profile_docs/mets.profile.v2-0.xsd
   - type: homepage
     value: https://www.loc.gov/standards/mets/mets-profiles.html
+  mappings:
+  - XML_MAPPING_METS
   subject_areas:
   - Multidisciplinary
   title: METS - Metadata Encoding and Transmission Standard
@@ -3026,16 +3192,16 @@ mets-metadata-encoding-and-transmission-standard:
 mibbi-minimum-information-biological-and-biomedical-investigations:
   acronym:
   field_of_science:
-  - natural sciences
-  - biological sciences
-  - genetics
-  - biochemistry
-  - engineering and technology
   - proteins
-  - cell metabolism
-  - computer and information sciences
-  - environmental sciences
   - cell biology
+  - biochemistry
+  - environmental sciences
+  - genetics
+  - natural sciences
+  - cell metabolism
+  - biological sciences
+  - computer and information sciences
+  - engineering and technology
   identifier:
   - type: local
     value: msc:m23
@@ -3045,6 +3211,7 @@ mibbi-minimum-information-biological-and-biomedical-investigations:
     value: http://www.dcc.ac.uk/resources/metadata-standards/mibbi-minimum-information-biological-and-biomedical-investigations
   - type: homepage
     value: http://mibbi.sourceforge.net/portal.shtml
+  mappings:
   subject_areas:
   - Biochemistry
   - Biology
@@ -3071,9 +3238,9 @@ mibbi-minimum-information-biological-and-biomedical-investigations:
 midas-heritage:
   acronym: MIDAS
   field_of_science:
-  - humanities
   - architectural design
   - archaeology
+  - humanities
   - history
   identifier:
   - type: local
@@ -3086,6 +3253,7 @@ midas-heritage:
     value: http://www.english-heritage.org.uk/publications/midas-heritage/
   - type: namespace
     value: http://www.heritage-standards.org/midas/schema/1.0
+  mappings:
   subject_areas:
   - Archaeology
   - Architecture
@@ -3105,8 +3273,8 @@ midas-heritage:
 mods-metadata-object-description-schema:
   acronym: MODS
   field_of_science:
-  - humanities
   - library sciences
+  - humanities
   identifier:
   - type: local
     value: msc:m97
@@ -3118,6 +3286,8 @@ mods-metadata-object-description-schema:
     value: http://www.loc.gov/mods/v3
   - type: namespace
     value: http://www.loc.gov/mods/
+  mappings:
+  - XML_MAPPING_MODS
   subject_areas:
   - Bibliographic standards
   - Information/library standards
@@ -3153,6 +3323,7 @@ museumdat-schema:
     value: http://museum.zib.de/museumdat/museumdat-v1.0.xsd
   - type: homepage
     value: http://museum.zib.de/museumdat/
+  mappings:
   subject_areas:
   - Humanities
   - Cultural heritage
@@ -3170,6 +3341,7 @@ netcdf-attribute-convention-for-dataset-discovery:
     value: msc:m89
   - type: homepage
     value: https://wiki.esipfed.org/Category:Attribute_Conventions_Dataset_Discovery
+  mappings:
   subject_areas:
   title: NetCDF Attribute Convention for Dataset Discovery
   urls:
@@ -3186,11 +3358,12 @@ nexml:
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.knrb06
   - type: homepage
-    value: http://www.nexusformat.org/
+    value: http://www.nexml.org/
   - type: namespace
     value: http://www.nexml.org/2009
   - type: schema
     value: http://www.nexml.org/2009 ../xsd/nexml.xsd
+  mappings:
   subject_areas:
   - Biology
   title: NeXML
@@ -3198,17 +3371,17 @@ nexml:
   - fuji:m45
   - https://doi.org/10.25504/FAIRsharing.knrb06
   - http://download.nexusformat.org/doc/html/ref_doc.html
-  - http://www.nexusformat.org/
+  - http://www.nexml.org/
   - http://www.nexml.org/2009
   - http://www.nexml.org/2009 ../xsd/nexml.xsd
 nexus:
   acronym:
   field_of_science:
-  - natural sciences
   - materials engineering
-  - engineering and technology
   - crystallography
+  - natural sciences
   - chemical sciences
+  - engineering and technology
   identifier:
   - type: local
     value: msc:m25
@@ -3216,6 +3389,7 @@ nexus:
     value: https://doi.org/10.25504/FAIRsharing.eq2pdx
   - type: homepage
     value: http://www.nexusformat.org/
+  mappings:
   subject_areas:
   - Chemistry
   - Crystallography
@@ -3246,6 +3420,7 @@ oai-dublin-core-schema:
     value: http://www.openarchives.org/OAI/2.0/oai_dc
   - type: homepage
     value: http://www.openarchives.org/OAI/openarchivesprotocol.html#dublincore
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Open Archive Initiative Dublin Core (OAI DC)
@@ -3261,10 +3436,10 @@ oai-ore-open-archives-initiative-object-reuse-and-exchange:
   acronym: OAI-ORE
   field_of_science:
   - anthropology
-  - humanities
   - social sciences
-  - sciences
   - history
+  - sciences
+  - humanities
   identifier:
   - type: local
     value: msc:m26
@@ -3276,6 +3451,7 @@ oai-ore-open-archives-initiative-object-reuse-and-exchange:
     value: http://www.openarchives.org/ore/toc
   - type: namespace
     value: http://www.openarchives.org/ore/terms/
+  mappings:
   subject_areas:
   - Anthropology
   - History
@@ -3303,6 +3479,7 @@ oai-rdf-schema:
     value: https://api.aiscr.cz/schema/oai_rdf/
   - type: homepage
     value: http://www.openarchives.org/OAI/2.0/rdf/
+  mappings:
   subject_areas:
   title: OAI-RDF Schema
   urls:
@@ -3325,6 +3502,7 @@ observ-om:
     value: http://www.dcc.ac.uk/resources/metadata-standards/observ-om
   - type: homepage
     value: http://www.molgenis.org/wiki/ObservStart
+  mappings:
   subject_areas:
   - Biology
   title: Observ-OM
@@ -3341,12 +3519,12 @@ observ-om:
 observations-and-measurements:
   acronym:
   field_of_science:
-  - natural sciences
   - geology
-  - meteorology
-  - engineering and technology
   - remote sensing
+  - natural sciences
+  - meteorology
   - chemical sciences
+  - engineering and technology
   identifier:
   - type: local
     value: msc:m28
@@ -3364,6 +3542,7 @@ observations-and-measurements:
     value: https://schemas.opengis.net/om/1.0.0/observation.xsd
   - type: namespace
     value: http://www.opengis.net/om/1.0
+  mappings:
   subject_areas:
   - Chemistry
   - Geology
@@ -3388,9 +3567,12 @@ odam-datapackage:
   field_of_science: []
   identifier:
   - type: registry
-    value: 10.25504/FAIRsharing.ld9wne
+    value: https://doi.org/10.25504/FAIRsharing.ld9wne
+  - type: local
+    value: fuji:m56
   - type: homepage
     value:
+  mappings:
   subject_areas:
   - biochemistry
   - molecular-biology
@@ -3399,7 +3581,8 @@ odam-datapackage:
   - bioengineering
   title: ODAM Structural Metadata
   urls:
-  - 10.25504/FAIRsharing.ld9wne
+  - https://doi.org/10.25504/FAIRsharing.ld9wne
+  - fuji:m56
   - https://inrae.github.io/ODAM/data-preparation/url
 olac-metadata:
   acronym: OLAC
@@ -3417,6 +3600,7 @@ olac-metadata:
     value: http://www.language-archives.org/OLAC/1.1/olac.xsd
   - type: homepage
     value: http://www.language-archives.org/OLAC
+  mappings:
   subject_areas:
   - Humanities
   - Linguistics
@@ -3430,15 +3614,15 @@ olac-metadata:
 ome-tiff-open-microscopy-environment-tiff:
   acronym:
   field_of_science:
-  - natural sciences
+  - cell biology
+  - plant protection
   - zoology
-  - agricultural sciences
-  - botany
+  - physiology
   - veterinary sciences
   - medical and health sciences
-  - plant protection
-  - physiology
-  - cell biology
+  - botany
+  - agricultural sciences
+  - natural sciences
   identifier:
   - type: local
     value: msc:m73
@@ -3446,6 +3630,7 @@ ome-tiff-open-microscopy-environment-tiff:
     value: https://doi.org/10.25504/FAIRsharing.cq8tg2
   - type: homepage
     value: http://www.openmicroscopy.org/site/support/file-formats/ome-tiff
+  mappings:
   subject_areas:
   - Animal diseases
   - Cell biology
@@ -3462,15 +3647,15 @@ ome-tiff-open-microscopy-environment-tiff:
 ome-xml-open-microscopy-environment-xml:
   acronym:
   field_of_science:
-  - natural sciences
+  - cell biology
+  - plant protection
   - zoology
-  - agricultural sciences
-  - botany
+  - physiology
   - veterinary sciences
   - medical and health sciences
-  - plant protection
-  - physiology
-  - cell biology
+  - botany
+  - agricultural sciences
+  - natural sciences
   identifier:
   - type: local
     value: msc:m29
@@ -3524,6 +3709,7 @@ ome-xml-open-microscopy-environment-xml:
     value: http://www.openmicroscopy.org/Schemas/OME/2008-02/index.html
   - type: schema
     value: http://www.openmicroscopy.org/Schemas/OME/2007-06/index.html
+  mappings:
   subject_areas:
   - Animal diseases
   - Cell biology
@@ -3565,8 +3751,8 @@ ome-xml-open-microscopy-environment-xml:
 onix-metadata-schema:
   acronym: onix
   field_of_science:
-  - humanities
   - library sciences
+  - humanities
   identifier:
   - type: local
     value: fuji:m42
@@ -3578,6 +3764,7 @@ onix-metadata-schema:
     value: http://www.editeur.org/onix/2.1/short
   - type: schema
     value: http://www.editeur.org/onix/2.1/short/ONIX_BookProduct_Release2.1_short
+  mappings:
   subject_areas:
   - Bibliographic standards
   - Information/library standards
@@ -3608,6 +3795,7 @@ openaire-guidelines:
     value: oai_openaire
   - type: namespace
     value: https://openaire.eu
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: OpenAIRE Guidelines
@@ -3638,6 +3826,7 @@ openaire-research-graph:
     value: https://www.openaire.eu/schema/1.0/oaf-1.0.xsd
   - type: homepage
     value: https://graph.openaire.eu/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: OpenAIRE Research Graph
@@ -3658,6 +3847,8 @@ opengraph:
     value: https://ogp.me
   - type: namespace
     value: https://ogp.me/ns#
+  mappings:
+  - OG_MAPPING
   subject_areas:
   title: The Open Graph protocol metadata format
   urls:
@@ -3676,6 +3867,7 @@ opensearch:
     value: http://a9.com/-/spec/opensearch/1.1/
   - type: homepage
     value: https://github.com/dewitt/opensearch
+  mappings:
   subject_areas:
   title: OpenSearch
   urls:
@@ -3698,6 +3890,7 @@ openurl-contextobject:
     value: info:ofi/fmt:kev:mtx:ctx
   - type: homepage
     value: https://www.oclc.org/research/activities/registry.html
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: The OpenURL ContextObject Format
@@ -3711,13 +3904,13 @@ openurl-contextobject:
 pdbx-mmcif:
   acronym:
   field_of_science:
-  - natural sciences
-  - biological sciences
-  - physical sciences
-  - computer and information sciences
   - crystallography
+  - physical sciences
   - chemical sciences
+  - biological sciences
+  - computer and information sciences
   - molecular biology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m30
@@ -3725,6 +3918,7 @@ pdbx-mmcif:
     value: https://doi.org/10.25504/FAIRsharing.fd28en
   - type: homepage
     value: http://mmcif.wwpdb.org/
+  mappings:
   subject_areas:
   - Biology
   - Chemistry
@@ -3757,6 +3951,7 @@ pica-metadata-schema:
     value: http://www.oclcpica.org/xml/picaplus.xsd
   - type: homepage
     value: http://www.oclcpica.org
+  mappings:
   subject_areas:
   title: OCLC PICA XML
   urls:
@@ -3793,6 +3988,7 @@ premis:
     value: https://www.loc.gov/standards/premis/v1/PREMIS-v1-1.xsd
   - type: namespace
     value: http://www.loc.gov/standards/premis/v1
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: PREMIS
@@ -3843,6 +4039,7 @@ prism-publishing-industry-standard-metadata:
     value: http://prismstandard.org/namespaces/basic/3.0/
   - type: namespace
     value: http://prismstandard.org/namespaces/pim/1.2/
+  mappings:
   subject_areas:
   title: PRISM Publishing Requirements for Industry Standard Metadata
   urls:
@@ -3863,8 +4060,8 @@ prism-publishing-industry-standard-metadata:
 protocol-data-element-definitions:
   acronym:
   field_of_science:
-  - clinical medicine
   - medical and health sciences
+  - clinical medicine
   identifier:
   - type: local
     value: msc:m32
@@ -3882,6 +4079,7 @@ protocol-data-element-definitions:
     value: https://prsinfo.clinicaltrials.gov/RRSUploadSchema.xsd
   - type: namespace
     value: http://clinicaltrials.gov/rrs
+  mappings:
   subject_areas:
   - Clinical medicine
   title: Protocol Data Element Definitions
@@ -3913,6 +4111,7 @@ prov:
     value: http://www.w3.org/ns/prov.xsd
   - type: namespace
     value: http://www.w3.org/ns/prov#
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: PROV
@@ -3929,8 +4128,8 @@ prov:
 quakeml:
   acronym: QuakeML
   field_of_science:
-  - geophysics
   - earth and related environmental sciences
+  - geophysics
   - natural sciences
   identifier:
   - type: local
@@ -3949,6 +4148,7 @@ quakeml:
     value: http://quakeml.org/xmlns/quakeml/1.0
   - type: homepage
     value: https://quake.ethz.ch/quakeml
+  mappings:
   subject_areas:
   - Earth sciences
   - Geophysics
@@ -3980,6 +4180,7 @@ qudex-qualitative-data-exchange-format:
     value: https://dam.data-archive.ac.uk/standards/qudex_v03_01.xsd
   - type: namespace
     value: http://www.data-archive.ac.uk/dext/schema/draft
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: QuDEx (Qualitative Data Exchange Format)
@@ -3995,8 +4196,8 @@ qudex-qualitative-data-exchange-format:
 rdf-data-cube-vocabulary:
   acronym:
   field_of_science:
-  - natural sciences
   - statistics and probability
+  - natural sciences
   identifier:
   - type: local
     value: msc:m35
@@ -4008,6 +4209,7 @@ rdf-data-cube-vocabulary:
     value: http://www.w3.org/TR/vocab-data-cube/
   - type: namespace
     value: http://purl.org/linked-data/cube#
+  mappings:
   subject_areas:
   - Statistics
   title: RDF Data Cube Vocabulary
@@ -4032,6 +4234,7 @@ resource-metadata-virtual-observatory:
     value: https://doi.org/10.25504/FAIRsharing.qSULus
   - type: homepage
     value: http://www.ivoa.net/documents/latest/RM.html
+  mappings:
   subject_areas:
   - Astronomy
   title: Resource Metadata for the Virtual Observatory
@@ -4058,6 +4261,7 @@ rif-cs-registry-interchange-format-collections-and-services:
     value: http://ands.org.au/standards/rif-cs/registryObjects
   - type: namespace
     value: https://ands.org.au/standards/rif-cs/registryObjects
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: RIF-CS (Registry Interchange Format – Collections and Services)
@@ -4087,6 +4291,7 @@ rioxx-metadata-application-profile:
     value: https://www.rioxx.net/schema/v2.0/rioxxterms/
   - type: namespace
     value: http://docs.rioxx.net/schema/v1.0/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: RIOXX Metadata Application Profile
@@ -4114,6 +4319,7 @@ ro-crate:
     value: https://w3id.org/ro/crate/1.0/context
   - type: namespace
     value: https://w3id.org/ro/crate/0.2/context
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: RO-Crate
@@ -4140,6 +4346,8 @@ schemaorg:
     value: http://schema.org
   - type: homepage
     value: https://schema.org/docs/schemas.html
+  mappings:
+  - SCHEMAORG_MAPPING
   subject_areas:
   - Multidisciplinary
   title: Schema.org
@@ -4166,8 +4374,9 @@ scholix-metadata-schema:
     value: https://github.com/scholix/schema/blob/master/xsd/v3/schema.xsd
   - type: schema
     value: https://github.com/scholix/schema/blob/master/xsd/v1/scholix.xsd
+  mappings:
   subject_areas:
-  title:
+  title: Scholix Metadata Schema
   urls:
   - fuji:m28
   - https://doi.org/10.25504/FAIRsharing.B0d5Kn
@@ -4178,8 +4387,8 @@ scholix-metadata-schema:
 sdac:
   acronym:
   field_of_science:
-  - astrophysics
   - astronomy
+  - astrophysics
   - natural sciences
   identifier:
   - type: local
@@ -4188,6 +4397,7 @@ sdac:
     value: https://doi.org/10.25504/FAIRsharing.zcjkc7
   - type: homepage
     value: http://cds.u-strasbg.fr/doc/catstd.htx
+  mappings:
   subject_areas:
   - Astronomy
   - Astrophysics
@@ -4202,13 +4412,13 @@ sdac:
 sdmx-statistical-data-and-metadata-exchange:
   acronym:
   field_of_science:
-  - economics
-  - natural sciences
-  - statistics and probability
-  - social sciences
   - demography
+  - economics
   - social geography
+  - social sciences
   - political sciences
+  - statistics and probability
+  - natural sciences
   identifier:
   - type: local
     value: msc:m38
@@ -4230,6 +4440,7 @@ sdmx-statistical-data-and-metadata-exchange:
     value: http://www.sdmx.org/resources/sdmxml/schemas/v3_0/data
   - type: namespace
     value: http://www.sdmx.org/resources/sdmxml/
+  mappings:
   subject_areas:
   - Demography
   - Economics
@@ -4255,8 +4466,8 @@ shoreline-metadata-profile:
   acronym:
   field_of_science:
   - oceanography
-  - natural sciences
   - hydrology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m75
@@ -4264,6 +4475,7 @@ shoreline-metadata-profile:
     value: https://doi.org/10.25504/FAIRsharing.22041b
   - type: homepage
     value: http://www.fgdc.gov/standards/projects/FGDC-standards-projects/metadata/shoreline-metadata/
+  mappings:
   subject_areas:
   - Hydrology
   - Oceanography
@@ -4284,6 +4496,7 @@ snrnasm-isa-tab:
     value: msc:m76
   - type: homepage
     value: http://snrnasm.bio.unc.edu
+  mappings:
   subject_areas:
   - Biochemistry
   - Cell biology
@@ -4354,6 +4567,8 @@ spase-data-model:
     value: https://spase-group.org/data/schema/spase-2.4.2.xsd
   - type: schema
     value: https://spase-group.org/data/schema/spase-2.5.0.xsd
+  mappings:
+  - XML_MAPPING_SPASE
   subject_areas:
   - Astronomical systems
   - Astronomy
@@ -4410,6 +4625,7 @@ tabular-data-package:
     value: https://doi.org/10.25504/FAIRsharing.082881
   - type: homepage
     value: http://frictionlessdata.io/guides/tabular-data-package/
+  mappings:
   subject_areas:
   - Multidisciplinary
   title: Tabular Data Package
@@ -4421,8 +4637,8 @@ tabular-data-package:
 tei-text-encoding-initiative-guidelines:
   acronym: TEI
   field_of_science:
-  - humanities
   - languages and literature
+  - humanities
   - history
   identifier:
   - type: local
@@ -4433,6 +4649,8 @@ tei-text-encoding-initiative-guidelines:
     value: http://www.tei-c.org/Guidelines/P5/
   - type: namespace
     value: http://www.tei-c.org/ns/1.0
+  mappings:
+  - XML_MAPPING_TEI
   subject_areas:
   - History
   - Languages
@@ -4461,6 +4679,7 @@ tidcc-towards-international-data-commons-crystallography:
     value: https://fairsharing.org/208
   - type: homepage
     value: http://wiki.ecrystals.chem.soton.ac.uk/images/9/9d/ECrystals-WP4-PM-Final.pdf
+  mappings:
   subject_areas:
   - Crystallography
   title: TIDCC (Towards an International Data Commons for Crystallography)
@@ -4480,6 +4699,7 @@ uk-agmap-academic-geospatial-metadata-application-profile:
     value: msc:m79
   - type: homepage
     value: http://www.gogeo.ac.uk/gogeo/metadata/agmap.htm
+  mappings:
   subject_areas:
   - Cartography
   - Geography
@@ -4502,6 +4722,7 @@ uk-gemini:
     value: https://doi.org/10.25504/FAIRsharing.b49fab
   - type: homepage
     value: http://www.agi.org.uk/uk-gemini/
+  mappings:
   subject_areas:
   - Cartography
   - Geography
@@ -4515,16 +4736,16 @@ uk-gemini:
 ukeof:
   acronym:
   field_of_science:
-  - climatology
-  - natural sciences
-  - biological sciences
-  - hydrology
-  - soil sciences
   - geology
-  - meteorology
-  - engineering and technology
   - ecology
+  - soil sciences
+  - climatology
+  - hydrology
   - remote sensing
+  - meteorology
+  - biological sciences
+  - engineering and technology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m40
@@ -4538,6 +4759,7 @@ ukeof:
     value: https://www.ukeof.org.uk/schema/1/UKEOF_v1.0.xsd
   - type: namespace
     value: http://www.ukeof.org.uk/schema/1
+  mappings:
   subject_areas:
   - Biogeography
   - Biological diversity
@@ -4573,6 +4795,7 @@ usgin-iso-profile:
     value: https://doi.org/10.25504/FAIRsharing.c82136
   - type: homepage
     value: http://repository.stategeothermaldata.org/repository/resource/98ddf901b9782a25982e01af3b0bda50/
+  mappings:
   subject_areas:
   - Earth sciences
   title: USGIN (US Geoscience Information Network) Metadata Profile
@@ -4598,6 +4821,7 @@ varioml:
     value: http://www.ncbi.nlm.nih.gov/pubmed/23031277
   - type: namespace
     value: http://varioml.org/xml/1.0
+  mappings:
   subject_areas:
   - Genetics
   title: VarioML
@@ -4610,8 +4834,8 @@ varioml:
 waterml:
   acronym:
   field_of_science:
-  - natural sciences
   - hydrology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m83
@@ -4623,6 +4847,7 @@ waterml:
     value: https://schemas.opengis.net/waterml/2.0/waterml2.xsd
   - type: namespace
     value: http://www.opengis.net/waterml/2.0
+  mappings:
   subject_areas:
   - Hydrology
   title: WaterML
@@ -4645,6 +4870,7 @@ wmo-core-metadata-profile:
     value: https://doi.org/10.25504/FAIRsharing.5e7bdc
   - type: homepage
     value: https://wis.wmo.int/2012/metadata/
+  mappings:
   subject_areas:
   - Meteorology
   title: WMO Core Metadata Profile
@@ -4656,9 +4882,9 @@ wmo-core-metadata-profile:
 xmetadiss-schema:
   acronym: xmetadiss
   field_of_science:
-  - humanities
-  - library sciences
   - sciences
+  - library sciences
+  - humanities
   identifier:
   - type: local
     value: fuji:m43
@@ -4670,6 +4896,7 @@ xmetadiss-schema:
     value: http://www.d-nb.de/standards/xMetaDiss/
   - type: homepage
     value: http://www.d-nb.de/standards/xMetaDiss/
+  mappings:
   subject_areas:
   - Multidisciplinary
   - Bibliographic standards
@@ -4692,6 +4919,7 @@ xoai-metadata-format:
     value: https://github.com/DSpace/xoai
   - type: namespace
     value: http://www.lyncode.com/xoai
+  mappings:
   subject_areas:
   title: XOAI, a DSPACE Metadata Format
   urls:

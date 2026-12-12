@@ -95,6 +95,7 @@ class MetaDataCollectorXML(MetaDataCollector):
         xml_metadata = None
         xml_mapping = None
         metatree = None
+        envelope_namespaces = []
         envelope_metadata = {}
 
         XSI = "http://www.w3.org/2001/XMLSchema-instance"
@@ -140,6 +141,8 @@ class MetaDataCollectorXML(MetaDataCollector):
                             "FsF-F2-01M : Found METS type XML envelope, unpacking all 'xmlData' elements for further processing"
                         )
                         envelope_metadata = self.get_mapped_xml_metadata(tree, Mapper.XML_MAPPING_METS.value)
+                        # unlike the other envelopes METS is itself a metadata standard (files, structure)
+                        envelope_namespaces = self.get_record_namespaces(tree)
                         metatree = tree.find(".//{*}dmdSec/{*}mdWrap/{*}xmlData/*")
                     elif root_element.endswith("}GetRecordsResponse"):
                         self.logger.info(
@@ -179,15 +182,16 @@ class MetaDataCollectorXML(MetaDataCollector):
                     )
                     root_namespace = None
                     nsmatch = re.match(r"^\{(.+)\}(.+)$", metatree.tag)
-                    schema_locations = set(metatree.xpath("//*/@xsi:schemaLocation", namespaces={"xsi": XSI}))
+                    # only the unpacked record counts, not an envelope around it (OAI-PMH, CSW, DIDL ...):
+                    # its namespaces and schema locations are not those of the metadata standard
+                    schema_locations = set(
+                        metatree.xpath("descendant-or-self::*/@xsi:schemaLocation", namespaces={"xsi": XSI})
+                    )
                     for schema_location in schema_locations:
-                        self.namespaces.extend(re.split(r"\s", re.sub(r"\s+", r" ", schema_location)))
-                        # self.namespaces = re.split('\s', schema_location)
-                    element_namespaces = set(metatree.xpath("//namespace::*"))
-                    for el_ns in element_namespaces:
-                        if len(el_ns) == 2:
-                            if el_ns[1] not in self.namespaces:
-                                self.namespaces.append(el_ns[1])
+                        self.namespaces.extend(re.split(r"\s", re.sub(r"\s+", r" ", schema_location.strip())))
+                    for el_ns in self.get_record_namespaces(metatree) + envelope_namespaces:
+                        if el_ns not in self.namespaces:
+                            self.namespaces.append(el_ns)
                     if nsmatch:
                         root_namespace = nsmatch[1]
                         root_element = nsmatch[2]
@@ -334,6 +338,29 @@ class MetaDataCollectorXML(MetaDataCollector):
             subtrees = []
             self.logger.debug(f"FsF-F2-01M : XML XPATH error -: {e} {pathdef[0]}")
         return subtrees, attribute
+
+    @staticmethod
+    def get_record_namespaces(record):
+        """Namespaces of an XML record: those its elements and attributes use plus those declared
+        within it. Namespaces declared only on an envelope around the record are left out."""
+        namespaces = []
+
+        def add(uri):
+            if uri and uri not in namespaces:
+                namespaces.append(uri)
+
+        for el in record.iter():
+            if not isinstance(el.tag, str):
+                continue
+            add(etree.QName(el).namespace)
+            for attr in el.attrib:
+                add(etree.QName(attr).namespace)
+            parent = el.getparent()
+            inherited = parent.nsmap if parent is not None else {}
+            for prefix, uri in el.nsmap.items():
+                if inherited.get(prefix) != uri:
+                    add(uri)
+        return namespaces
 
     def get_mapped_xml_metadata(self, tree, mapping):
         """Get the mapped XML metadata.
