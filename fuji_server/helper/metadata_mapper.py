@@ -324,6 +324,26 @@ class Mapper(Enum):
     )
     #'related_resources: relatedIdentifiers[*].[relatedIdentifier,relationType]}'
 
+    # CSL-JSON (citeproc JSON), e.g. from doi.org via content negotiation (DataCite and Crossref flavour).
+    # Post-processing in MetaDataCollectorCSL: DOI -> https://doi.org/..., names from family/given/literal,
+    # date-parts -> ISO date, JATS markup removed from the abstract, comma separated "keyword" split,
+    # CSL type -> resource type.
+    CSL_JSON_MAPPING = (
+        "{object_identifier: [DOI, URL, resource.primary.URL, id][?@], "
+        "title: title, "
+        "creator: author[*].{literal: literal, family: family, given: given}, "
+        "contributor: [editor, contributor][?@][].{literal: literal, family: family, given: given}, "
+        "publisher: publisher, "
+        'publication_date: (issued || published)."date-parts"[0], '
+        "summary: abstract, "
+        "keywords: [keyword, categories, subject][?@], "
+        "language: language, "
+        "object_type: type, "
+        "license: [license[*].URL, copyright][?@][], "
+        "object_content_identifier: link[?\"intended-application\" != 'similarity-checking'].{url: URL, "
+        'type: "content-type"}}'
+    )
+
     PROVENANCE_MAPPING = {
         "contributor": "prov:wasAttributedTo",
         "creator": "prov:wasAttributedTo",

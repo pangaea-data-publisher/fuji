@@ -12,12 +12,17 @@ agencies (DataCite, Crossref, mEDRA, JaLC, KISTI). The content differs a little 
   ``abstract`` as JATS XML, ``resource.primary.URL`` (landing page)
 
 https://citeproc-js.readthedocs.io/en/latest/csl-json/markup.html
+
+The fields are read with Mapper.CSL_JSON_MAPPING; this collector only converts the values.
 """
 
 import json
 import re
 
+import jmespath
+
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataSources
+from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.request_helper import AcceptTypes
 
 
@@ -44,8 +49,8 @@ class MetaDataCollectorCSL(MetaDataCollector):
     # keys that only CSL-JSON items have: at least one of them besides "type"
     CSL_KEYS = ("issued", "author", "DOI", "container-title", "citation-key", "title")
 
-    def __init__(self, pid_url=None, loggerinst=None):
-        super().__init__(logger=loggerinst)
+    def __init__(self, mapping=Mapper.CSL_JSON_MAPPING, pid_url=None, loggerinst=None):
+        super().__init__(logger=loggerinst, mapping=mapping)
         self.pid_url = pid_url
         self.accept_type = AcceptTypes.csl_json
 
@@ -98,47 +103,37 @@ class MetaDataCollectorCSL(MetaDataCollector):
         return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(text))).strip() or None
 
     def map_item(self, item):
-        """CSL-JSON item -> F-UJI metadata dict."""
-        metadata = {}
-        doi = item.get("DOI")
+        """CSL-JSON item -> F-UJI metadata dict: Mapper.CSL_JSON_MAPPING, then the conversions JMESPath cannot do."""
+        metadata = jmespath.search(self.metadata_mapping.value, item) or {}
         identifiers = []
-        if doi:
-            identifiers.append(doi if str(doi).startswith("http") else "https://doi.org/" + str(doi).strip())
-        landing = (
-            (item.get("resource") or {}).get("primary", {}).get("URL")
-            if isinstance(item.get("resource"), dict)
-            else None
-        )
-        for url in (item.get("URL"), landing, item.get("id")):
-            if isinstance(url, str) and url.startswith("http") and url not in identifiers:
-                identifiers.append(url)
-        metadata["object_identifier"] = identifiers or None
-        metadata["title"] = self._first(item.get("title"))
-        metadata["creator"] = [n for n in (self.name_of(a) for a in self._as_list(item.get("author"))) if n] or None
-        metadata["contributor"] = [
-            n for n in (self.name_of(a) for k in ("editor", "contributor") for a in self._as_list(item.get(k))) if n
-        ] or None
-        metadata["publisher"] = self._first(item.get("publisher"))
-        metadata["publication_date"] = self.date_of(item.get("issued") or item.get("published"))
-        metadata["summary"] = self.strip_markup(item.get("abstract"))
+        for identifier in metadata.get("object_identifier") or []:
+            identifier = str(identifier).strip()
+            if identifier.startswith("10."):  # the DOI field holds the bare DOI
+                identifier = "https://doi.org/" + identifier
+            if identifier.startswith("http") and identifier not in identifiers:
+                identifiers.append(identifier)
+        metadata["object_identifier"] = identifiers
+        metadata["title"] = self._first(metadata.get("title"))
+        for role in ("creator", "contributor"):
+            metadata[role] = [n for n in (self.name_of(p) for p in self._as_list(metadata.get(role))) if n]
+        parts = metadata.get("publication_date")
+        metadata["publication_date"] = self.date_of({"date-parts": [parts]}) if isinstance(parts, list) else None
+        metadata["summary"] = self.strip_markup(metadata.get("summary"))
         keywords = []
-        for value in self._as_list(item.get("keyword")):
-            keywords.extend(k.strip() for k in str(value).split(",") if k.strip())  # CSL: one comma-separated string
-        for key in ("categories", "subject"):
-            keywords.extend(str(k).strip() for k in self._as_list(item.get(key)) if str(k).strip())
-        metadata["keywords"] = list(dict.fromkeys(keywords)) or None
-        metadata["language"] = item.get("language") or None
-        csl_type = str(item.get("type") or "")
+        for value in metadata.get("keywords") or []:
+            if isinstance(value, list):  # categories (DataCite), subject (Crossref)
+                keywords.extend(str(k).strip() for k in value if str(k).strip())
+            else:  # CSL "keyword": one comma separated string
+                keywords.extend(k.strip() for k in str(value).split(",") if k.strip())
+        metadata["keywords"] = list(dict.fromkeys(keywords))
+        csl_type = str(metadata.get("object_type") or "")
         metadata["object_type"] = self.CSL_TYPES.get(csl_type, csl_type or None)
-        licenses = [lic.get("URL") for lic in self._as_list(item.get("license")) if isinstance(lic, dict)]
-        licenses += [c for c in self._as_list(item.get("copyright")) if isinstance(c, str)]
-        metadata["license"] = [lic for lic in licenses if lic] or None
-        # Crossref: links to the content (full text, data) with their type; similarity checking copies excluded
-        contents = []
-        for link in self._as_list(item.get("link")):
-            if isinstance(link, dict) and link.get("URL") and link.get("intended-application") != "similarity-checking":
-                contents.append({"url": link["URL"], "type": link.get("content-type") or None, "size": None})
-        metadata["object_content_identifier"] = contents or None
+        metadata["license"] = [lic for lic in metadata.get("license") or [] if isinstance(lic, str) and lic]
+        metadata["object_content_identifier"] = [
+            dict(content, size=None)
+            for content in metadata.get("object_content_identifier") or []
+            if content.get("url")
+        ]
         return {k: v for k, v in metadata.items() if v not in (None, [], "")}
 
     async def parse_metadata(self):

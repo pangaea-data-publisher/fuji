@@ -1387,7 +1387,9 @@ class MetadataHarvester:
         return [(functools.partial(self._fetch_csl, csl_target_url), self._merge_csl)]
 
     async def _fetch_csl(self, csl_target_url):
-        csl_collector = MetaDataCollectorCSL(loggerinst=self.logger, pid_url=csl_target_url)
+        csl_collector = MetaDataCollectorCSL(
+            mapping=Mapper.CSL_JSON_MAPPING, loggerinst=self.logger, pid_url=csl_target_url
+        )
         self.share_auth_token(csl_collector)
         source_csl, csl_dict = await csl_collector.parse_metadata()
         return csl_target_url, csl_collector, source_csl, csl_dict
