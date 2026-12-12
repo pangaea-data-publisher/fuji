@@ -28,6 +28,7 @@ from fuji_server.helper.compatibility_helper import CompatibiltyHelper
 # from fuji_server.controllers.fair_check import ME
 from fuji_server.helper.identifier_helper import IdentifierHelper
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataOfferingMethods, MetadataSources
+from fuji_server.helper.metadata_collector_csl import MetaDataCollectorCSL
 from fuji_server.helper.metadata_collector_datacite import MetaDataCollectorDatacite
 from fuji_server.helper.metadata_collector_dublincore import MetaDataCollectorDublinCore
 from fuji_server.helper.metadata_collector_highwire_eprints import MetaDataCollectorHighwireEprints
@@ -1366,6 +1367,52 @@ class MetadataHarvester:
     async def retrieve_metadata_external_datacite(self):
         await self._run_jobs(self._jobs_datacite())
 
+    # ---------- CSL-JSON (content negotiation; doi.org answers for DataCite, Crossref, mEDRA, JaLC, KISTI DOIs)
+
+    def _jobs_csl(self):
+        if not self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION):
+            self.logger.info(
+                self.ch.get_metric("metadata_properties")
+                + " : Skipped disabled harvesting method -: "
+                + str(MetadataSources.CSL_JSON_NEGOTIATED.value.get("label"))
+            )
+            return []
+        # the same target as for DataCite JSON: the PID URL (DOI resolver) if allowed, else the landing page
+        if self.use_datacite is True and self.pid_url:
+            csl_target_url = self.pid_url
+        else:
+            csl_target_url = self.landing_url
+        if not csl_target_url:
+            return []
+        return [(functools.partial(self._fetch_csl, csl_target_url), self._merge_csl)]
+
+    async def _fetch_csl(self, csl_target_url):
+        csl_collector = MetaDataCollectorCSL(loggerinst=self.logger, pid_url=csl_target_url)
+        self.share_auth_token(csl_collector)
+        source_csl, csl_dict = await csl_collector.parse_metadata()
+        return csl_target_url, csl_collector, source_csl, csl_dict
+
+    async def _merge_csl(self, csl_target_url, csl_collector, source_csl, csl_dict):
+        csl_dict = self.exclude_null(csl_dict)
+        if csl_dict:
+            self.add_metadata_source(source_csl)
+            self.logger.log(
+                self.LOG_SUCCESS,
+                self.ch.get_metric("metadata_properties") + " : Found CSL-JSON metadata -: " + str(csl_dict.keys()),
+            )
+            self.namespace_uri.extend(csl_collector.getNamespaces())
+            await self.merge_metadata(
+                csl_dict,
+                csl_target_url,
+                source_csl,
+                csl_collector.metadata_format,
+                csl_collector.getContentType(),
+                "https://citationstyles.org/",
+                csl_collector.getNamespaces(),
+            )
+        else:
+            self.logger.info(self.ch.get_metric("metadata_properties") + " : CSL-JSON metadata UNAVAILABLE")
+
     def get_connected_metadata_links(self):
         connected_metadata_links = []
         # get all links which lead to metadata are given by signposting, typed links, guessing or in html href
@@ -1604,6 +1651,7 @@ class MetadataHarvester:
                         + self._jobs_schemaorg_negotiated(target_url_list)
                         + self._jobs_rdf_negotiated(target_url_list)
                         + self._jobs_datacite()
+                        + self._jobs_csl()
                     )
                     if not repeat_mode:
                         jobs += self._jobs_linked_metadata() + self._jobs_oai_ore()

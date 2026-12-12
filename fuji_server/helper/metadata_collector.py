@@ -130,6 +130,12 @@ class MetadataSources(enum.Enum):
         "acronym": "datacite-negotiated",
         "format": MetadataFormats.JSON,
     }
+    CSL_JSON_NEGOTIATED = {
+        "method": MetadataOfferingMethods.CONTENT_NEGOTIATION,
+        "label": "CSL-JSON (Negotiated)",
+        "acronym": "csl-negotiated",
+        "format": MetadataFormats.JSON,
+    }
     RDF_NEGOTIATED = {
         "method": MetadataOfferingMethods.CONTENT_NEGOTIATION,
         "label": "Linked Data (RDF)",
