@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
+import copy
 import hashlib
 import io
 import json
@@ -421,7 +422,9 @@ class FAIRCheck:
 
     async def harvest_all_data(self):
         if self.metadata_merged.get("object_content_identifier"):
-            data_links = self.metadata_merged.get("object_content_identifier")  # [: self.FILES_LIMIT]
+            # a copy: the data harvester adds "trust" and converts "size" in the entries, the merged
+            # metadata must stay as harvested
+            data_links = copy.deepcopy(self.metadata_merged.get("object_content_identifier"))  # [: self.FILES_LIMIT]
             data_harvester = DataHarvester(
                 data_links,
                 self.logger,

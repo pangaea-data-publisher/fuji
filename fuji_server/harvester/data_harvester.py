@@ -341,6 +341,8 @@ class DataHarvester:
         if isinstance(urldict, dict):
             fileinfo = {
                 "url": urldict.get("url"),
+                # the data link is the identifier of the data (read as "pid" by the PID evaluator)
+                "pid": urldict.get("url"),
                 "claimed_size": urldict.get("size"),
                 "claimed_type": urldict.get("type"),
                 "claimed_service": urldict.get("service"),

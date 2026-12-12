@@ -1173,7 +1173,11 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     if dtype:
                         dtype = MetaDataCollector.normalize_media_type(dtype)
                     schema_metadata["object_content_identifier"].append(
-                        {"url": str(durl), "type": dtype, "size": str(dsize)}
+                        {
+                            "url": str(durl) if durl else None,
+                            "type": dtype,
+                            "size": str(dsize) if dsize is not None else None,
+                        }
                     )
 
             potential_action = list(graph.objects(creative_work, SMA.potentialAction)) + list(
@@ -1365,8 +1369,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
                             durl = str(dist)
                         else:
                             extdist = list(distgraph[: RDF.type : DCAT.Distribution])
-                            durl = distgraph.value(extdist[0], DCAT.accessURL) or distgraph.value(
-                                extdist[0], DCAT.downloadURL
+                            # downloadURL is the file; accessURL is often the landing page (DCAT-AP)
+                            durl = distgraph.value(extdist[0], DCAT.downloadURL) or distgraph.value(
+                                extdist[0], DCAT.accessURL
                             )
                             dsize = distgraph.value(extdist[0], DCAT.byteSize)
                             dtype = (
@@ -1389,6 +1394,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                         dtype = graph.value(dcat_service, DCTERMS.conformsTo)
                         dservice = graph.value(dcat_service, DCAT.endpointDescription)
                 else:
+                    # downloadURL is the file; accessURL is often the landing page (DCAT-AP)
                     durl = graph.value(dist, DCAT.downloadURL) or graph.value(dist, DCAT.accessURL)
 
                     # taking only one just to check if licence is available and not yet set
@@ -1409,7 +1415,12 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     if dtype:
                         dtype = MetaDataCollector.normalize_media_type(dtype)
                     dcat_metadata["object_content_identifier"].append(
-                        {"url": str(durl), "type": dtype, "size": str(dsize), "service": str(dservice)}
+                        {
+                            "url": str(durl) if durl else None,
+                            "type": dtype,
+                            "size": str(dsize) if dsize is not None else None,
+                            "service": str(dservice) if dservice is not None else None,
+                        }
                     )
 
             if dcat_metadata["object_content_identifier"]:
