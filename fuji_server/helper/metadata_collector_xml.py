@@ -160,6 +160,17 @@ class MetaDataCollectorXML(MetaDataCollector):
                         self.logger.info("FsF-F2-01M : Found HTML document not XML based on root tag")
                     else:
                         metatree = tree
+                    # oai_datacite (DataCite's OAI-PMH format), also inside an OAI-PMH response: the DataCite
+                    # record is in its payload element
+                    if (
+                        metatree is not None
+                        and isinstance(metatree.tag, str)
+                        and metatree.tag.endswith("}oai_datacite")
+                    ):
+                        self.logger.info(
+                            "FsF-F2-01M : Found oai_datacite type XML envelope, unpacking 'payload' element for further processing"
+                        )
+                        metatree = metatree.find("{*}payload/*")
                 except Exception as e:
                     self.logger.info("FsF-F2-01M : XML parsing failed -: E: " + str(e))
                 if metatree is not None and root_element.lower() != "html":
