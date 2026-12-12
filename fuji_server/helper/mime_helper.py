@@ -32,7 +32,7 @@ def _contained(matches, depth=0):
     """Files in a container as reported by s-uji: the container match in the record's "details" has a "contains"
     list of the matches of the enclosed files ({"file", "size", "mime", "puid", ...}; a generic ZIP, GZIP or TAR,
     for which no container signature matched). Nested containers are followed.
-    Returns [{"name", "type", "size"}]; type is the preferred MIME type (as identifiers[0] of a record)."""
+    Returns [{"name", "type", "size", "method"}]; type is the preferred MIME type (as identifiers[0] of a record)."""
     members = []
     for match in matches or []:
         for child in (match.get("contains") or []) if isinstance(match, dict) else []:
@@ -43,7 +43,12 @@ def _contained(matches, depth=0):
                 {
                     "name": child.get("file") or None,
                     "type": ids[0]["value"] if ids else None,
-                    "size": child.get("size"),
+                    # size given by the container (ZIP directory, TAR header), else the number of bytes read
+                    "size": child.get("entry_size", child.get("size")),
+                    # how s-uji identified the file: "signature", "xml-root", "container" (proven by the content) or
+                    # "extension", "extension-glob", "extension-refine", "text", "empty", "none" (only from
+                    # the name, plain text or no format found)
+                    "method": child.get("method"),
                 }
             )
             if depth < 5:

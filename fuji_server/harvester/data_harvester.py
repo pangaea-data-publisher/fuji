@@ -278,6 +278,7 @@ class DataHarvester:
                 url = self.expand_url(url)
             # print("Downloading.. ", url)
             response = None
+            tail_fetcher = None
             redirect_status_list = []
             # the token only goes to allowed hosts, also after redirects
             auth_header = None
@@ -301,6 +302,11 @@ class DataHarvester:
                 request = urllib.request.Request(url, headers=header)
                 response = opener.open(request, timeout=timeout)
                 redirect_status_list = redirect_handler.status_list
+
+                def tail_fetcher(nbytes):
+                    """The last nbytes of the file (HTTP range request): (bytes, total size) or (None, None)."""
+                    return self._fetch_tail(opener, url, header, nbytes, timeout)
+
             except urllib.error.HTTPError as e:
                 self.logger.warning(f"FsF-F3-01M : Content identifier inaccessible -: {url}, HTTPError code {e.code} ")
                 self.logger.warning(f"FsF-R1-01MD : Content identifier inaccessible -: {url}, HTTPError code {e.code} ")
@@ -326,7 +332,7 @@ class DataHarvester:
                 self.logger.warning("FsF-R1.3-02D : Content identifier inaccessible -:" + url + " E: " + str(e))
                 redirect_status_list = redirect_handler.status_list
             try:
-                self.set_data_info(urldict, response, redirect_status_list)
+                self.set_data_info(urldict, response, redirect_status_list, tail_fetcher=tail_fetcher)
             finally:
                 if response is not None:
                     try:
@@ -334,7 +340,31 @@ class DataHarvester:
                     except Exception:
                         pass
 
-    def set_data_info(self, urldict, response, redirect_status_list=None):
+    def _fetch_tail(self, opener, url, header, nbytes, timeout):
+        """Range request for the last nbytes of a data file: (bytes, total size) or (None, None) if the server
+        does not answer with 206 Partial Content (the full file is never downloaded)."""
+        response = None
+        try:
+            request = urllib.request.Request(url, headers=dict(header, Range=f"bytes=-{nbytes}"))
+            response = opener.open(request, timeout=timeout)
+            content_range = response.headers.get("Content-Range") or ""
+            match = re.match(r"bytes\s+(\d+)-(\d+)/(\d+)", content_range)
+            if response.getcode() != 206 or not match:
+                self.logger.info(f"FsF-R1-01MD : Server does not support range requests, end of file not read -: {url}")
+                return None, None
+            tail, _ = self._read_limited(response)
+            return tail, int(match.group(3))
+        except Exception as e:
+            self.logger.info(f"FsF-R1-01MD : Could not read the end of the data file -: {url} ({e})")
+            return None, None
+        finally:
+            if response is not None:
+                try:
+                    response.close()
+                except Exception:
+                    pass
+
+    def set_data_info(self, urldict, response, redirect_status_list=None, tail_fetcher=None):
         if redirect_status_list is None:
             redirect_status_list = []
         fileinfo = {}
@@ -394,9 +424,26 @@ class DataHarvester:
                 if fileinfo.get("header_content_size"):
                     if fileinfo["content_size"] < fileinfo["header_content_size"]:
                         fileinfo["truncated"] = True
+                tail, total_size = None, None
+                if (
+                    fileinfo["truncated"]
+                    and tail_fetcher is not None
+                    and content[:4] in (b"PK\x03\x04", b"\xd0\xcf\x11\xe0")
+                ):
+                    # ZIP and OLE2 have their directory at the end: read the end of the file as well, so that the
+                    # files enclosed in a large archive can be listed (see FsF-R1-01MD, FsF-R1.3-02D)
+                    tail, total_size = tail_fetcher(self.max_download_size)
+                    if tail and total_size and total_size <= len(content) + len(tail):
+                        # head and tail overlap: the complete file is known
+                        content = content + tail[len(content) - (total_size - len(tail)) :]
+                        tail, total_size = None, None
+                    if tail:
+                        fileinfo["tail_size"] = len(tail)
                 if fileinfo["content_size"] > 0:
                     fileinfo.update(
-                        self.identify_content(file_buffer_object.getvalue(), urldict.get("url"), header_content_type)
+                        self.identify_content(
+                            content, urldict.get("url"), header_content_type, tail=tail, total_size=total_size
+                        )
                     )
             else:
                 if len(fileinfo["status_list"]) > 0:
@@ -404,7 +451,7 @@ class DataHarvester:
             self.data[urldict.get("url")] = fileinfo
         return fileinfo
 
-    def identify_content(self, content, url, header_content_type=None):
+    def identify_content(self, content, url, header_content_type=None, tail=None, total_size=None):
         """File type identification with s-uji and text extraction for text formats (formerly Apache Tika).
         The keys tika_content_type and test_data_content_text are kept for the evaluators.
 
@@ -416,7 +463,7 @@ class DataHarvester:
         detected = None
         members = []
         try:
-            detected, members = identify_file(content, filename)
+            detected, members = identify_file(content, filename, tail=tail, size=total_size)
         except Exception as e:
             self.logger.warning(f"FsF-R1-01MD : File type identification failed -: {url} ({e})")
         content_types = [detected] if detected else []
