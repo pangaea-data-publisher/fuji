@@ -165,6 +165,64 @@ class MetadataHarvester:
         except Exception as e:
             self.logger.debug(f"Could not add metadata source -: {e}")
 
+    # licence documents (rights fields often carry the licence URL, e.g. dc:rights, DataCite rightsList)
+    LICENSE_URL_PATTERN = re.compile(
+        r"^https?://(www\.)?(creativecommons\.org/(licenses|licences|publicdomain)/|opendatacommons\.org/licenses/"
+        r"|opensource\.org/licenses?/|spdx\.org/licenses/|gnu\.org/licenses/)",
+        re.IGNORECASE,
+    )
+    # access rights vocabularies (OpenAIRE / info:eu-repo, COAR, EU access-right authority table)
+    ACCESS_RIGHTS_PATTERN = re.compile(
+        r"^(info:eu-repo/semantics/\w+Access$|https?://purl\.org/coar/access_right/"
+        r"|https?://publications\.europa\.eu/resource/authority/access-right/)",
+        re.IGNORECASE,
+    )
+
+    @classmethod
+    def is_license_value(cls, value):
+        if not isinstance(value, str):
+            return False
+        value = value.strip()
+        if cls.LICENSE_URL_PATTERN.match(value):
+            return True
+        # URLs of the SPDX licence list (seeAlso), only if the list is loaded already
+        for licence in Preprocessor.all_licenses or []:
+            if value.rstrip("/") in [str(u).rstrip("/") for u in licence.get("seeAlso") or []]:
+                return True
+        return False
+
+    @classmethod
+    def is_access_rights_value(cls, value):
+        return isinstance(value, str) and bool(cls.ACCESS_RIGHTS_PATTERN.match(value.strip()))
+
+    @classmethod
+    def classify_rights(cls, metadict):
+        """Move licence URLs found in rights/access level fields to 'license' and access rights terms found in
+        'license' to 'access_level' (both fields are filled from the same rights elements in many formats)."""
+        if not isinstance(metadict, dict):
+            return metadict
+
+        def as_list(value):
+            if value in (None, ""):
+                return []
+            return list(value) if isinstance(value, (list, tuple)) else [value]
+
+        licenses = as_list(metadict.get("license"))
+        access_levels = as_list(metadict.get("access_level"))
+        if not licenses and not access_levels:
+            return metadict
+        moved_licenses = [v for v in access_levels if cls.is_license_value(v)]
+        moved_access = [v for v in licenses if cls.is_access_rights_value(v)]
+        if not moved_licenses and not moved_access:
+            return metadict
+        new_licenses = [v for v in licenses if v not in moved_access]
+        new_licenses += [v for v in moved_licenses if v not in new_licenses]
+        new_access = [v for v in access_levels if v not in moved_licenses]
+        new_access += [v for v in moved_access if v not in new_access]
+        metadict["license"] = new_licenses or None
+        metadict["access_level"] = new_access or None
+        return metadict
+
     async def merge_metadata(self, metadict, url, method, format, mimetype, schema="", namespaces=None):
         try:
             offering_method = None
@@ -190,6 +248,7 @@ class MetadataHarvester:
                         + str(metadata_standard)
                     )
             if isinstance(metadict, dict) and allow_merge is True:
+                self.classify_rights(metadict)
                 # self.metadata_sources.append((method_source, 'negotiated'))
                 for r in metadict.keys():
                     if r in self.reference_elements or r == "datacite_client":

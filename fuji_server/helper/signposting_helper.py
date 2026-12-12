@@ -32,6 +32,9 @@ class SignpostingHelper:
         "service-desc",
         "service-meta",
     ]
+    # typed links (not signposting) which lead to metadata if their type is a metadata format
+    typed_metadata_relation_types = ["meta", "alternate meta", "metadata", "alternate"]
+    metadata_type_markers = ["xml", "rdf", "json", "turtle", "n3", "n-triples"]
 
     def __init__(self, metric_version=0, logger_inst=None):
         """logger_inst: assessment logger - messages logged to the module logger do not appear in the report"""
@@ -171,7 +174,16 @@ class SignpostingHelper:
             }
             if anchor_match:
                 signposting_link_dict["anchor"] = anchor_match[1]
-            if signposting_link_dict.get("url") and signposting_link_dict.get("rel") in self.signposting_relation_types:
+            if not signposting_link_dict.get("url"):
+                continue
+            if signposting_link_dict.get("rel") in self.signposting_relation_types:
+                found_signposting_links.append(signposting_link_dict)
+            elif signposting_link_dict.get("rel", "").lower() in self.typed_metadata_relation_types and any(
+                t in signposting_link_dict.get("type", "").lower() for t in self.metadata_type_markers
+            ):
+                # RFC 8288 typed link to a metadata representation, e.g. rel="alternate" type="application/ld+json"
+                signposting_link_dict["rel"] = signposting_link_dict["rel"].lower()
+                signposting_link_dict["source"] = MetadataOfferingMethods.TYPED_LINKS.name
                 found_signposting_links.append(signposting_link_dict)
         return found_signposting_links
 

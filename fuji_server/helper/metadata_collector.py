@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: MIT
 import enum
 import logging
+import re
 
 from urlextract import URLExtract
 
@@ -350,12 +351,28 @@ class MetaDataCollector:
         self.auth_token = authtoken
         self.auth_token_type = authtokentype
 
+    IANA_MEDIA_TYPE_URL = re.compile(
+        r"^https?://(www\.)?iana\.org/assignments/media-types/([\w.+-]+/[\w.+-]+)/?$", re.IGNORECASE
+    )
+
+    @classmethod
+    def normalize_media_type(cls, value):
+        """IANA media type URLs (https://www.iana.org/assignments/media-types/text/csv) -> 'text/csv'.
+        Other values (also URLs of other registries) are returned unchanged."""
+        value = str(value).strip()
+        match = cls.IANA_MEDIA_TYPE_URL.match(value)
+        return match.group(2) if match else value
+
     def exclude_null(self, dt):
         # each value is cleaned only once - calling exclude_null twice per level (as before)
         # doubled the work on every nesting level (2^depth)
         if isinstance(dt, dict):
             cleaned = {}
             for k, v in dt.items():
+                if k == "coordinates" and isinstance(v, list):
+                    # coordinates: order matters, 0.0 and repeated values are valid
+                    cleaned[k] = v
+                    continue
                 if v:
                     cv = self.exclude_null(v)
                     if cv:
@@ -369,7 +386,8 @@ class MetaDataCollector:
                     if cv:
                         cleaned.append(cv)
             try:
-                return list(set(cleaned))
+                # remove duplicates, keep the order
+                return list(dict.fromkeys(cleaned))
             except TypeError:  # unhashable items (dicts, lists)
                 return cleaned
         elif isinstance(dt, str):

@@ -1389,7 +1389,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                         dtype = graph.value(dcat_service, DCTERMS.conformsTo)
                         dservice = graph.value(dcat_service, DCAT.endpointDescription)
                 else:
-                    durl = graph.value(dist, DCAT.accessURL) or graph.value(dist, DCAT.downloadURL)
+                    durl = graph.value(dist, DCAT.downloadURL) or graph.value(dist, DCAT.accessURL)
 
                     # taking only one just to check if licence is available and not yet set
                     if not dcat_metadata.get("license"):

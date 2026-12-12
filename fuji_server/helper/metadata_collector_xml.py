@@ -7,9 +7,13 @@ import re
 from idutils import is_url, is_urn
 from lxml import etree
 
+from fuji_server.helper.coverage_helper import CoverageHelper
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataOfferingMethods
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.request_helper import AcceptTypes
+
+# mapped properties whose XML elements are kept for the coverage parsing
+COVERAGE_TREE_PROPERTIES = ["coverage_spatial_coordinates", "coverage_temporal_dates"]
 
 
 class MetaDataCollectorXML(MetaDataCollector):
@@ -247,8 +251,25 @@ class MetaDataCollectorXML(MetaDataCollector):
 
         if envelope_metadata and xml_metadata:
             for envelope_key, envelope_values in envelope_metadata.items():
-                if envelope_key not in xml_metadata:
+                if not xml_metadata.get(envelope_key):
                     xml_metadata[envelope_key] = envelope_values
+                elif envelope_key == "object_content_identifier" and isinstance(envelope_values, list):
+                    # data links of the envelope (METS fileSec: URL and MIMETYPE) complete those of the
+                    # wrapped record (e.g. MODS location/url without type)
+                    contents = xml_metadata[envelope_key]
+                    contents = contents if isinstance(contents, list) else [contents]
+                    by_url = {c.get("url"): c for c in contents if isinstance(c, dict)}
+                    for envelope_content in envelope_values:
+                        if not isinstance(envelope_content, dict):
+                            continue
+                        known = by_url.get(envelope_content.get("url"))
+                        if known is None:
+                            contents.append(envelope_content)
+                        else:
+                            for k, v in envelope_content.items():
+                                if v and not known.get(k):
+                                    known[k] = v
+                    xml_metadata[envelope_key] = contents
 
         # delete empty properties
         if xml_metadata:
@@ -320,6 +341,7 @@ class MetaDataCollectorXML(MetaDataCollector):
             a dictionary of mapped XML metadata
         """
         res = dict()
+        coverage_trees = {}
         # make sure related_resources are not listed in the mapping dict instead related_resource_Reltype has to be used
         res["related_resources"] = []
         for prop in mapping:
@@ -384,6 +406,9 @@ class MetaDataCollectorXML(MetaDataCollector):
                         else:
                             del propcontent[found_before:]
                             res[prop] = self.get_tree_property_list(propcontent) if propcontent else []
+            # coverage is parsed from the elements themselves (the meaning of a value depends on its element name)
+            if prop in COVERAGE_TREE_PROPERTIES:
+                coverage_trees[prop] = list(propcontent)
 
         # related resources
         for kres, vres in res.items():
@@ -402,7 +427,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                                     reltype = res["related_resource_type"][ri]
                             relres = re.sub(r"[\n\t]*", "", str(relres)).strip()
                         if relres and reltype:
-                            res["related_resources"].append({"related_resource": relres, "resource_type": reltype})
+                            res["related_resources"].append({"related_resource": relres, "relation_type": reltype})
                         ri += 1
         # publisher
         if res.get("publisher_name") or res.get("publisher_url"):
@@ -459,48 +484,46 @@ class MetaDataCollectorXML(MetaDataCollector):
             res.pop("object_content_identifier_size", None)
             res.pop("object_content_identifier_url", None)
             res.pop("object_content_identifier_service", None)
-        if res.get("coverage_temporal_dates") or res.get("coverage_temporal_name"):
-            res["coverage_temporal"] = []
-            if not isinstance(res.get("coverage_temporal_dates"), list):
-                res["coverage_temporal_dates"] = (
-                    [res["coverage_temporal_dates"]] if res.get("coverage_temporal_dates") else []
-                )
-            ci = 0
-            for _temporal_info in res["coverage_temporal_dates"] or res.get("coverage_temporal_name"):
-                temporal_dates = None
-                temporal_name = None
-                if res.get("coverage_temporal_dates"):
-                    if ci < len(res["coverage_temporal_dates"]):
-                        temporal_dates = res["coverage_temporal_dates"][ci]
-                if res.get("coverage_temporal_name"):
-                    if ci < len(res["coverage_temporal_name"]):
-                        temporal_name = res["coverage_temporal_name"][ci]
-                res["coverage_temporal"].append({"dates": temporal_dates, "name": temporal_name})
-                ci += 1
+        # coverage, harmonised by the CoverageHelper (see there for the format)
+        temporal_entries = []
+        for content in coverage_trees.get("coverage_temporal_dates", []):
+            temporal_entries.append(CoverageHelper.temporal_from_xml(content["tree"], content.get("attribute")))
+        temporal_entries = CoverageHelper.merge_periods(temporal_entries)
+        temporal_names = res.get("coverage_temporal_name") or []
+        if not isinstance(temporal_names, list):
+            temporal_names = [temporal_names]
+        for ci, temporal_name in enumerate(temporal_names):
+            if not temporal_name:
+                continue
+            if ci < len(temporal_entries):
+                temporal_entries[ci].setdefault("name", str(temporal_name).strip())
+            else:
+                temporal_entries.append({"name": str(temporal_name).strip()})
+        if temporal_entries:
+            res["coverage_temporal"] = temporal_entries
         res.pop("coverage_temporal_dates", None)
         res.pop("coverage_temporal_name", None)
 
-        if res.get("coverage_spatial_coordinates") or res.get("coverage_spatial_name"):
-            res["coverage_spatial"] = []
-            if not isinstance(res.get("coverage_spatial_coordinates"), list):
-                res["coverage_spatial_coordinates"] = (
-                    [res["coverage_spatial_coordinates"]] if res.get("coverage_spatial_coordinates") else []
-                )
-            ci = 0
-            for _spatial_info in res["coverage_spatial_coordinates"] or res.get("coverage_spatial_name"):
-                spatial_coordinates = None
-                spatial_name = None
-                if res.get("coverage_spatial_coordinates"):
-                    if ci < len(res["coverage_spatial_coordinates"]):
-                        spatial_coordinates = res["coverage_spatial_coordinates"][ci]
-                if res.get("coverage_spatial_name"):
-                    if ci < len(res["coverage_spatial_name"]):
-                        spatial_name = res["coverage_spatial_name"][ci]
-                res["coverage_spatial"].append(
-                    {"coordinates": str(spatial_coordinates).split(" "), "name": spatial_name}
-                )
-                ci += 1
-            res.pop("coverage_spatial_coordinates", None)
-            res.pop("coverage_spatial_name", None)
+        spatial_coordinates = [
+            CoverageHelper.spatial_from_xml(content["tree"])
+            for content in coverage_trees.get("coverage_spatial_coordinates", [])
+        ]
+        spatial_coordinates = [c for c in spatial_coordinates if c]
+        spatial_names = res.get("coverage_spatial_name") or []
+        if not isinstance(spatial_names, list):
+            spatial_names = [spatial_names]
+        spatial_names = [str(n).strip() for n in spatial_names if n and str(n).strip()]
+        spatial_entries = []
+        for ci in range(max(len(spatial_coordinates), len(spatial_names))):
+            entry = CoverageHelper.spatial_entry(
+                spatial_coordinates[ci] if ci < len(spatial_coordinates) else None,
+                spatial_names[ci] if ci < len(spatial_names) else None,
+            )
+            if entry:
+                spatial_entries.append(entry)
+        if spatial_entries:
+            res["coverage_spatial"] = spatial_entries
+        res.pop("coverage_spatial_coordinates", None)
+        res.pop("coverage_spatial_name", None)
 
         return res
