@@ -29,6 +29,9 @@ from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 
+# Croissant, schema.org extension for ML datasets (mlcommons.org)
+CROISSANT = Namespace("http://mlcommons.org/croissant/")
+
 # upper limit of remote DCAT distribution descriptions retrieved per graph
 MAX_REMOTE_DCAT_DISTRIBUTIONS = 10
 DCAT_NS = Namespace("http://www.w3.org/ns/dcat#")
@@ -1036,6 +1039,24 @@ class MetaDataCollectorRdf(MetaDataCollector):
         return None
 
     @staticmethod
+    def get_croissant_field_names(graph, creative_work):
+        """Croissant (http://mlcommons.org/croissant/): names of the cr:field (and cr:subField) of the
+        cr:recordSet of the dataset; the @id if a field has no name."""
+        names = []
+        fields = []
+        for record_set in graph.objects(creative_work, CROISSANT.recordSet):
+            for field in graph.objects(record_set, CROISSANT.field):
+                fields.append(field)
+                fields.extend(graph.objects(field, CROISSANT.subField))
+        for field in fields:
+            name = graph.value(field, SDO.name) or graph.value(field, Namespace("http://schema.org/").name)
+            if not name and isinstance(field, rdflib.term.URIRef):
+                name = str(field).rstrip("/").split("/")[-1]
+            if name and str(name) not in names:
+                names.append(str(name))
+        return names
+
+    @staticmethod
     def get_csvw_column_names(graph, creative_work):
         """Names (csvw:name, else csvw:titles) of the columns of CSVW tables linked by schema:mainEntity or
         schema:about, or of tables the dataset itself describes."""
@@ -1147,7 +1168,16 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     distribution.append(haspart)
 
             schema_metadata["object_content_identifier"] = []
+            # Croissant (mlcommons.org): a cr:FileSet describes files inside an archive (glob "includes"); it has
+            # no URL of its own and is no data link, its encodingFormat is the format of the enclosed files
+            croissant_formats = []
             for dist in distribution:
+                if (dist, RDF.type, CROISSANT.FileSet) in graph:
+                    for fileset_format in list(graph.objects(dist, SMA.encodingFormat)) + list(
+                        graph.objects(dist, SDO.encodingFormat)
+                    ):
+                        croissant_formats.append(MetaDataCollector.normalize_media_type(fileset_format))
+                    continue
                 durl = (
                     graph.value(dist, SMA.contentUrl)
                     or graph.value(dist, SMA.url)
@@ -1230,6 +1260,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     object_format = MetaDataCollector.normalize_media_type(object_format)
                     if object_format not in object_formats:
                         object_formats.append(object_format)
+            for object_format in croissant_formats:
+                if object_format not in object_formats:
+                    object_formats.append(object_format)
             if object_formats:
                 schema_metadata["object_format"] = object_formats
 
@@ -1272,6 +1305,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
             # CSVW table schema of the dataset (mainEntity / about a csvw:Table): column names (#331)
             if not schema_metadata["measured_variable"]:
                 schema_metadata["measured_variable"] = self.get_csvw_column_names(graph, creative_work)
+            # Croissant: names of the fields of the record sets (the variables of the data)
+            if not schema_metadata["measured_variable"]:
+                schema_metadata["measured_variable"] = self.get_croissant_field_names(graph, creative_work)
 
             # two routes to API services provided by repositories
             # 1) via the schema.org/DataCatalog 'offers' property
