@@ -14,6 +14,7 @@ import os
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib
 import urllib.error
@@ -40,6 +41,9 @@ HTTP_MAX_WORKERS = int(os.environ.get("FUJI_HTTP_MAX_WORKERS", "32"))
 # socket operation only, so a server trickling data could otherwise keep a thread busy for minutes.
 HTTP_BODY_READ_DEADLINE = float(os.environ.get("FUJI_HTTP_BODY_READ_DEADLINE", "30"))
 _HTTP_READ_CHUNK = 64 * 1024
+# request memo: how long a request waits for an identical request (same URL, Accept, credentials)
+# which is already running, before it sends its own
+REQUEST_MEMO_WAIT = float(os.environ.get("FUJI_REQUEST_MEMO_WAIT", "60"))
 # HTTP 429: one retry after Retry-After seconds, capped (the default if the header is missing or a date)
 RATE_LIMIT_MAX_WAIT = float(os.environ.get("FUJI_RATE_LIMIT_MAX_WAIT", "5"))
 RATE_LIMIT_DEFAULT_WAIT = 2.0
@@ -76,6 +80,63 @@ class RequestContext:
         # documents retrieved during this assessment, used to infer the origin of later requests:
         # list of (final url, Link header, body bytes) - bodies are references, not copies
         self.documents = []
+        # request memo: (URL, Accept, Authorization, max size) -> _MemoEntry, see RequestHelper._request_content_sync
+        self.request_memo = {}
+        self.memo_lock = threading.Lock()
+
+
+class _MemoEntry:
+    """One request of the request memo. The request which created the entry ("owner") completes it with a
+    snapshot of its response; identical requests wait for it instead of sending their own.
+    An alias entry stands for an intermediate redirect target of the owner's request (e.g. the landing page
+    a PID redirects to): it is completed with the part of the response from that target onward."""
+
+    def __init__(self, request_url, accept, primary=None, chain_offset=0):
+        self.request_url = request_url
+        self.accept = accept
+        self.event = threading.Event()
+        self.snapshot = None  # dict, None: no reusable response (error, timeout ...)
+        self.primary = primary  # alias: the entry of the request that passes through this target
+        self.chain_offset = chain_offset  # alias: number of redirects up to and including this target
+        self.aliases = []
+        self.waiting_for = None  # primary entry this entry's request is currently waiting for
+
+    def complete(self, snapshot):
+        self.snapshot = snapshot
+        self.event.set()
+        for alias in self.aliases:
+            alias_snapshot = None
+            if snapshot:
+                # the redirects may have changed after the alias was created (e.g. by a retry)
+                passed = (snapshot.get("redirect_list") or [])[alias.chain_offset - 1 : alias.chain_offset]
+                if [str(u).split("#")[0] for u in passed] == [alias.request_url]:
+                    alias_snapshot = _cut_snapshot(snapshot, alias.chain_offset)
+            alias.complete(alias_snapshot)
+
+
+class _MemoHit(BaseException):
+    """Raised in the redirect handler when the redirect target has already been (or is being) requested
+    with the same Accept header; BaseException, so that no 'except Exception' in between swallows it."""
+
+    def __init__(self, snapshot):
+        super().__init__()
+        self.snapshot = snapshot
+
+
+def _cut_snapshot(snapshot, offset):
+    """Snapshot of the part of a response from its offset-th redirect target onward."""
+    cut = dict(snapshot)
+    for key in ("redirect_list", "redirect_status_list", "status_list"):
+        cut[key] = list(snapshot.get(key) or [])[offset:]
+    cut["redirect_url"] = cut["redirect_list"][-1] if cut["redirect_list"] else snapshot.get("url")
+    cut["request_url"] = (
+        (snapshot.get("redirect_list") or [None])[offset - 1] if offset else snapshot.get("request_url")
+    )
+    return cut
+
+
+def _memo_key(url, accept, auth, max_size):
+    return (str(url).split("#")[0], accept, auth, max_size)
 
 
 @contextlib.contextmanager
@@ -164,6 +225,7 @@ class FUJIHTTPRedirectHandler(urllib.request.HTTPRedirectHandler):
         self.status_list = []
         self.auth_header = auth_header
         self.auth_hosts = auth_hosts
+        self.on_redirect = None  # callback(new_request, fp, new_url), see RequestHelper._memo_on_redirect
 
     def redirect_request(self, req, fp, code, msg, hdrs, newurl):
         self.redirect_url = newurl
@@ -171,15 +233,17 @@ class FUJIHTTPRedirectHandler(urllib.request.HTTPRedirectHandler):
         self.redirect_status_list.append((newurl, code))
         self.status_list.append(code)
         new_req = super().redirect_request(req, fp, code, msg, hdrs, newurl)
-        if new_req is None or not self.auth_header:
-            return new_req
-        # urllib copies all headers to the redirected request, including Authorization.
-        # Credentials only go to allowed hosts and never over a downgraded (https -> http) connection;
-        # a redirect from e.g. doi.org to an allowed repository host gets them added.
-        if self._auth_allowed(req, newurl):
-            new_req.add_header("Authorization", self.auth_header)
-        else:
-            new_req.remove_header("Authorization")
+        if new_req is not None and self.auth_header:
+            # urllib copies all headers to the redirected request, including Authorization.
+            # Credentials only go to allowed hosts and never over a downgraded (https -> http) connection;
+            # a redirect from e.g. doi.org to an allowed repository host gets them added.
+            if self._auth_allowed(req, newurl):
+                new_req.add_header("Authorization", self.auth_header)
+            else:
+                new_req.remove_header("Authorization")
+        if new_req is not None and self.on_redirect is not None:
+            # request memo: may raise _MemoHit if the target has been requested already
+            self.on_redirect(new_req, fp, newurl)
         return new_req
 
     def _auth_allowed(self, req, new_url):
@@ -371,6 +435,7 @@ class RequestHelper:
             "accept": None,
             "status": None,
             "from_cache": False,
+            "deduplicated": None,  # response of an identical request taken over: {"request_url", "accept"}
             "duration_s": None,
             "read_timeout": False,
             "user_agent_retry": False,
@@ -784,13 +849,203 @@ class RequestHelper:
                 "%s : Retry with browser-like User-Agent failed -: %s, %s", metric_id, e, self.request_url
             )
 
-    def _request_content_sync(self, metric_id="", ignore_html=True, check_antibot=False):
+    # ---------- request memo
+    # Within one assessment the same URL is often requested several times with the same Accept header:
+    # content negotiation on the PID redirects to the landing page, which is a target of its own, the PID
+    # check is repeated, typed links point to the landing page ... The memo key (URL, Accept, Authorization,
+    # max size) is known BEFORE sending - unlike the content cache (final URL, Content-Type), which only
+    # saves downloading the body. Identical requests wait for the running one and take over its response;
+    # a request whose redirect reaches a target already requested with the same Accept header stops there
+    # and takes over that response (keeping its own redirects, e.g. PID resolver -> landing page).
 
-        # async def request_content(self, metric_id="", ignore_html=True):
+    def _memo_auth(self, url):
+        """Authorization header value which is sent to url (None: none)"""
+        auth_header = self._auth_header()
+        if not auth_header:
+            return None
+        auth_hosts = self._auth_hosts()
+        if auth_hosts is None or _hostname(url) in auth_hosts:
+            return auth_header
+        return None
+
+    def _memo_acquire(self, memo_ctx, key):
+        """-> (entry, is_owner)"""
+        with memo_ctx.memo_lock:
+            entry = memo_ctx.request_memo.get(key)
+            if entry is None:
+                entry = _MemoEntry(key[0], key[1])
+                memo_ctx.request_memo[key] = entry
+                return entry, True
+            return entry, False
+
+    @staticmethod
+    def _memo_primary(entry):
+        while entry is not None and entry.primary is not None:
+            entry = entry.primary
+        return entry
+
+    def _memo_wait(self, memo_ctx, entry, own_entry=None):
+        """Wait for entry, return its snapshot or None. A wait which would close a cycle
+        (the other request waits - directly or indirectly - for this one) is not started."""
+        if entry.event.is_set():
+            return entry.snapshot
+        own_primary = self._memo_primary(own_entry)
+        with memo_ctx.memo_lock:
+            other = self._memo_primary(entry)
+            seen = set()
+            while other is not None and id(other) not in seen:
+                if other is own_primary:
+                    return None
+                seen.add(id(other))
+                other = self._memo_primary(other.waiting_for)
+            if own_primary is not None:
+                own_primary.waiting_for = entry
+        try:
+            entry.event.wait(REQUEST_MEMO_WAIT)
+        finally:
+            if own_primary is not None:
+                own_primary.waiting_for = None
+        return entry.snapshot if entry.event.is_set() else None
+
+    def _memo_on_redirect(self, new_req, fp, newurl):
+        memo_ctx = _request_context.get()
+        if memo_ctx is None:
+            return
+        own = self._memo_entry
+        key = _memo_key(newurl, self.accept_type, new_req.get_header("Authorization"), self.max_content_size)
+        with memo_ctx.memo_lock:
+            entry = memo_ctx.request_memo.get(key)
+            if entry is None:
+                if own is not None:
+                    # this request now stands for the redirect target too
+                    alias = _MemoEntry(
+                        key[0],
+                        key[1],
+                        primary=own,
+                        chain_offset=len(self._redirect_handler.redirect_list),
+                    )
+                    own.aliases.append(alias)
+                    memo_ctx.request_memo[key] = alias
+                return
+            if self._memo_primary(entry) is own and own is not None:
+                return  # redirect loop back to a URL of this request
+        snapshot = self._memo_wait(memo_ctx, entry, own)
+        if snapshot is not None:
+            try:
+                fp.read()
+                fp.close()
+            except Exception as e:
+                self.logger.debug("%s : closing redirect response failed -: %s", self.metric_id, e)
+            raise _MemoHit(snapshot)
+
+    def _memo_snapshot(self):
+        r = self.response
+        if r.status is None or not (100 <= r.status < 500) or r.status in (408, 429) or self._read_timed_out:
+            return None  # errors may be transient: no reuse
+        return {
+            "request_url": self.request_url,
+            "accept": self.accept_type,
+            "url": r.url,
+            "status": r.status,
+            "headers": r.headers,
+            "content": r.content,
+            "content_type": r.content_type,
+            "content_size": r.content_size,
+            "truncated": r.truncated,
+            "redirect_url": r.redirect_url,
+            "redirect_list": list(r.redirect_list or []),
+            "redirect_status_list": list(r.redirect_status_list or []),
+            "status_list": list(r.status_list or []),
+            "tls_verified": self.route_log.get("tls_verified"),
+        }
+
+    def _apply_snapshot(self, snapshot, own_redirects=None):
+        """Take over a memo response. own_redirects: (redirect_list, redirect_status_list, status_list)
+        of this request up to the point where it met the memo entry."""
+        r = self.response
+        r.url = snapshot["url"]
+        r.status = snapshot["status"]
+        r.headers = snapshot["headers"]
+        r.content = snapshot["content"]
+        r.content_type = snapshot["content_type"]
+        r.content_size = snapshot["content_size"]
+        r.truncated = snapshot["truncated"]
+        own_list, own_status_list, own_codes = own_redirects or ([], [], [])
+        r.redirect_list = list(own_list) + list(snapshot["redirect_list"])
+        r.redirect_status_list = list(own_status_list) + list(snapshot["redirect_status_list"])
+        r.status_list = list(own_codes) + list(snapshot["status_list"])
+        r.redirect_url = r.redirect_list[-1] if r.redirect_list else snapshot["redirect_url"]
+        self.route_log["content_type"] = r.content_type
+        self.route_log["redirect_url"] = r.redirect_url
+        self.route_log["tls_verified"] = snapshot.get("tls_verified")
+        self.route_log["deduplicated"] = {"request_url": snapshot.get("request_url"), "accept": snapshot.get("accept")}
+        self.logger.info(
+            "%s : Using response of an identical request (not sent again) -: %s as %s, from %s",
+            self.metric_id,
+            self.request_url,
+            self.accept_type,
+            snapshot.get("request_url"),
+        )
+
+    def _request_content_sync(self, metric_id="", ignore_html=True, check_antibot=False):
         self.metric_id = metric_id
-        tp_response = None
         t_start = time.perf_counter()
         self.route_log["accept"] = self.accept_type
+        self._read_timed_out = False
+        self._memo_entry = None
+        self._redirect_handler = None
+        if self.request_url is None:
+            return
+        memo_ctx = _request_context.get()
+        entry = None
+        if memo_ctx is not None:
+            key = _memo_key(
+                self.request_url, self.accept_type, self._memo_auth(self.request_url), self.max_content_size
+            )
+            entry, is_owner = self._memo_acquire(memo_ctx, key)
+            if not is_owner:
+                snapshot = self._memo_wait(memo_ctx, entry)
+                entry = None
+                if snapshot is not None:
+                    self._apply_snapshot(snapshot)
+                    self._finish_request(metric_id, check_antibot, t_start)
+                    return
+                # no reusable response (error or still running): send an own request, without memo entry
+            self._memo_entry = entry
+        snapshot = None
+        try:
+            try:
+                self._send_request_sync(metric_id)
+            except _MemoHit as hit:
+                rh = self._redirect_handler
+                own = (rh.redirect_list, rh.redirect_status_list, rh.status_list) if rh is not None else None
+                self._apply_snapshot(hit.snapshot, own)
+            snapshot = self._memo_snapshot()
+        finally:
+            if entry is not None:
+                entry.complete(snapshot)
+                # entries without a reusable response are removed: later identical requests send their own
+                with memo_ctx.memo_lock:
+                    for k in [
+                        k
+                        for k, v in memo_ctx.request_memo.items()
+                        if v.event.is_set() and v.snapshot is None and self._memo_primary(v) is entry
+                    ]:
+                        del memo_ctx.request_memo[k]
+        self._finish_request(metric_id, check_antibot, t_start)
+
+    def _finish_request(self, metric_id, check_antibot, t_start):
+        # check if anti-robot software is in place
+        # (a 403 response has already been checked; a successful retry is checked again)
+        if check_antibot:
+            self._check_antibot(metric_id)
+        self.route_log["status"] = self.response.status
+        self.route_log["duration_s"] = round(time.perf_counter() - t_start, 3)
+        if self.route_log_db is not None:
+            self.route_log_db.append(self.route_log)
+
+    def _send_request_sync(self, metric_id=""):
+        tp_response = None
         if self.request_url is not None:
             try:
                 self.logger.info(f"{metric_id} : Retrieving page -: {self.request_url} as {self.accept_type}")
@@ -799,6 +1054,8 @@ class RequestHelper:
                 auth_header = self._auth_header()
                 auth_hosts = self._auth_hosts()
                 redirect_handler = FUJIHTTPRedirectHandler(auth_header=auth_header, auth_hosts=auth_hosts)
+                redirect_handler.on_redirect = self._memo_on_redirect
+                self._redirect_handler = redirect_handler
                 opener = urllib.request.build_opener(
                     urllib.request.HTTPCookieProcessor(cookiejar),
                     https_handler,
@@ -968,16 +1225,6 @@ class RequestHelper:
                 self.logger.warning(f"{metric_id} : RequestException -: {e.reason} : {self.request_url}")
             except Exception as e:
                 self.logger.warning(f"{metric_id} : Request Failed -: {e!s} : {self.request_url}")
-
-            # check if anti-robot software is in place
-            # (a 403 response has already been checked; a successful retry is checked again)
-            if check_antibot:
-                self._check_antibot(metric_id)
-
-            self.route_log["status"] = self.response.status
-            self.route_log["duration_s"] = round(time.perf_counter() - t_start, 3)
-            if self.route_log_db is not None:
-                self.route_log_db.append(self.route_log)
 
     async def render_page(self, metric_id=""):
         self.logger.warning(f"{metric_id} : Trying to render JS generated page using a headless browser")
