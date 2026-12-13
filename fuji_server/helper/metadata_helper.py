@@ -3,19 +3,41 @@
 # SPDX-License-Identifier: MIT
 
 from rapidfuzz import fuzz, process
-from tldextract import extract
 
+from fuji_server.helper.namespace_matcher import NamespaceMatcher
 from fuji_server.helper.preprocessor import Preprocessor
+
+# identifier types of metadata_standards.yaml which are compared as prefix:
+# URIs below a namespace or schema location belong to the same standard (versions, sub-namespaces)
+PREFIX_IDENTIFIER_TYPES = ("namespace", "schema")
+
+
+def build_standards_matcher(standards):
+    """NamespaceMatcher for metadata_standards.yaml: all 'urls' match exactly (homepages, registry
+    entries ...), identifiers of type namespace and schema also as prefix."""
+    matcher = NamespaceMatcher()
+    for standard_id, standard in standards.items():
+        for identifier in standard.get("identifier") or []:
+            if identifier.get("type") in PREFIX_IDENTIFIER_TYPES:
+                matcher.add(identifier.get("value"), standard_id, prefix=True)
+        for url in standard.get("urls") or []:
+            matcher.add(url, standard_id)
+    return matcher
 
 
 class MetadataHelper:
+    # built once per metadata standards dict (Preprocessor keeps it for the lifetime of the process)
+    _matcher_cache = (None, None)
+
     def __init__(self):
         self.metadata_unmerged = []
 
         self.COMMUNITY_METADATA_STANDARDS = Preprocessor.get_metadata_standards()
-        self.COMMUNITY_METADATA_STANDARDS_URIS = {
-            u.strip().strip("#/"): k for k, v in self.COMMUNITY_METADATA_STANDARDS.items() for u in v.get("urls")
-        }
+        cached_standards, matcher = MetadataHelper._matcher_cache
+        if cached_standards is not self.COMMUNITY_METADATA_STANDARDS or matcher is None:
+            matcher = build_standards_matcher(self.COMMUNITY_METADATA_STANDARDS or {})
+            MetadataHelper._matcher_cache = (self.COMMUNITY_METADATA_STANDARDS, matcher)
+        self.standards_matcher = matcher
         self.COMMUNITY_METADATA_STANDARDS_NAMES = {
             k: v.get("title") for k, v in self.COMMUNITY_METADATA_STANDARDS.items()
         }
@@ -28,30 +50,15 @@ class MetadataHelper:
             found = highest[2]
         return found
 
+    def match_metadatastandard_by_uri(self, value):
+        """NamespaceMatch (value: id of the metadata standard, rule: exact/prefix/pattern) or None"""
+        if not value:
+            return None
+        return self.standards_matcher.match(str(value))
+
     def lookup_metadatastandard_by_uri(self, value):
-        metadata_standard_id = None
-        if value:
-            value = str(value).strip().strip("#/")
-            # try to find it as direct match using http or https as prefix
-            if value.startswith("http") or value.startswith("ftp"):
-                value = value.replace("s://", "://")
-                metadata_standard_id = self.COMMUNITY_METADATA_STANDARDS_URIS.get(value)
-                if not metadata_standard_id:
-                    metadata_standard_id = self.COMMUNITY_METADATA_STANDARDS_URIS.get(value.replace("://", "s://"))
-            if not metadata_standard_id:
-                # fuzzy as fall back
-                try:
-                    match = process.extractOne(value, self.COMMUNITY_METADATA_STANDARDS_URIS.keys())
-                    if extract(str(value)).domain == extract(str(match[0])).domain:
-                        req_similarity = 90
-                        if "w3.org/ns" in value:
-                            req_similarity = 95
-                        if match[1] > req_similarity:
-                            metadata_standard_id = list(self.COMMUNITY_METADATA_STANDARDS_URIS.values())[match[2]]
-                except Exception as e:
-                    print("METADATA STANDARD LOOKUP ERROR: ", str(e))
-                    pass
-        return metadata_standard_id
+        match = self.match_metadatastandard_by_uri(value)
+        return match.value if match else None
 
     def get_metadata_standard_info(self, metadata_standard_id):
         metadata_standard_info = {}

@@ -152,9 +152,6 @@ class MetadataHarvester:
             if isinstance(allowed_metadata_standards, list):
                 self.allowed_metadata_standards = allowed_metadata_standards
         self.COMMUNITY_METADATA_STANDARDS = Preprocessor.get_metadata_standards()
-        self.COMMUNITY_METADATA_STANDARDS_URIS = {
-            u.strip().strip("#/"): k for k, v in self.COMMUNITY_METADATA_STANDARDS.items() for u in v.get("urls")
-        }
         self.COMMUNITY_METADATA_STANDARDS_NAMES = {
             k: v.get("title") for k, v in self.COMMUNITY_METADATA_STANDARDS.items()
         }

@@ -2472,6 +2472,8 @@ highwire:
     value: fuji:m53
   - type: namespace
     value: https://www.highwirepress.com/terms/
+  - type: homepage
+    value: https://scholar.google.com/intl/en/scholar/inclusion.html#indexing
   mappings:
   - HIGHWIRE_MAPPING
   subject_areas:
@@ -2743,8 +2745,12 @@ iso-19115:
     value: http://www.dcc.ac.uk/resources/metadata-standards/iso-19115
   - type: homepage
     value: http://www.iso.org/iso/catalogue_detail.htm?csnumber=53798
-  - type: namespace
+  - type: schema
     value: http://www.isotc211.org/2005/gmd/gmd.xsd
+  - type: schema
+    value: http://schemas.opengis.net/iso/19139/20070417/gmd/gmd.xsd
+  - type: schema
+    value: https://schemas.isotc211.org/19115/-3/mdb/2.0/mdb.xsd
   - type: namespace
     value: http://www.isotc211.org/2005/gmd
   - type: namespace
@@ -2777,6 +2783,8 @@ iso-19115:
   - http://standards.iso.org/iso/19115/-3/
   - http://www.iso.org/iso/catalogue_detail.htm?csnumber=53798
   - http://www.isotc211.org/2005/gmd/gmd.xsd
+  - http://schemas.opengis.net/iso/19139/20070417/gmd/gmd.xsd
+  - https://schemas.isotc211.org/19115/-3/mdb/2.0/mdb.xsd
   - http://www.isotc211.org/2005/gmd
   - http://standards.iso.org/iso/19115/-3/mds/2.0
   - http://standards.iso.org/iso/19115/-3/mds/1.0
@@ -2812,6 +2820,10 @@ iso-19115-2-imagery-and-gridded-data:
     value: https://doi.org/10.25504/FAIRsharing.a6b18c
   - type: homepage
     value: http://www.iso.org/iso/catalogue_detail.htm?csnumber=39229
+  - type: namespace
+    value: http://www.isotc211.org/2005/gmi
+  - type: namespace
+    value: http://standards.iso.org/iso/19115/-2/gmi/1.0
   mappings:
   subject_areas:
   - Cartography
@@ -2829,6 +2841,8 @@ iso-19115-2-imagery-and-gridded-data:
   - msc:m69
   - https://doi.org/10.25504/FAIRsharing.a6b18c
   - http://www.iso.org/iso/catalogue_detail.htm?csnumber=39229
+  - http://www.isotc211.org/2005/gmi
+  - http://standards.iso.org/iso/19115/-2/gmi/1.0
   - msc:m22
 iso-19115-north-american-profile:
   acronym:
@@ -3362,7 +3376,7 @@ nexml:
   - type: namespace
     value: http://www.nexml.org/2009
   - type: schema
-    value: http://www.nexml.org/2009 ../xsd/nexml.xsd
+    value: http://www.nexml.org/2009/nexml.xsd
   mappings:
   subject_areas:
   - Biology
@@ -3370,10 +3384,9 @@ nexml:
   urls:
   - fuji:m45
   - https://doi.org/10.25504/FAIRsharing.knrb06
-  - http://download.nexusformat.org/doc/html/ref_doc.html
   - http://www.nexml.org/
   - http://www.nexml.org/2009
-  - http://www.nexml.org/2009 ../xsd/nexml.xsd
+  - http://www.nexml.org/2009/nexml.xsd
 nexus:
   acronym:
   field_of_science:
@@ -3571,7 +3584,7 @@ odam-datapackage:
   - type: local
     value: fuji:m56
   - type: homepage
-    value:
+    value: https://inrae.github.io/ODAM/data-preparation/url
   mappings:
   subject_areas:
   - biochemistry
@@ -3941,7 +3954,7 @@ pica-metadata-schema:
   identifier:
   - type: local
     value: fuji:m37
-  - type: local
+  - type: registry
     value: https://fairsharing.org/4688
   - type: namespace
     value: info:srw/schema/5/picaXML-v1.0

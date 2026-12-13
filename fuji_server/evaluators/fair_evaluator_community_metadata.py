@@ -366,19 +366,21 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
         return test_status
 
     def get_metadata_standards_info(self, uri, source):
-        standard_found = self.metadata_helper.lookup_metadatastandard_by_uri(uri)
-        if standard_found:
-            metadata_info = self.metadata_helper.get_metadata_standard_info(standard_found)
+        match = self.metadata_helper.match_metadatastandard_by_uri(uri)
+        if match:
+            metadata_info = self.metadata_helper.get_metadata_standard_info(match.value)
+            # rule: exact, prefix (URI below a registered namespace or schema location) or pattern
+            how = match.rule if match.rule == "exact" else f"{match.rule} {match.matched}"
             if metadata_info.get("type") == "generic":
                 self.logger.info(
-                    "FsF-R1.3-01M : Found non-disciplinary standard (but RDA listed) -: via {}:  {} - {}".format(
-                        str(source), metadata_info.get("name"), uri
+                    "FsF-R1.3-01M : Found non-disciplinary standard (but RDA listed) -: via {}:  {} - {} ({})".format(
+                        str(source), metadata_info.get("name"), uri, how
                     )
                 )
             else:
                 self.logger.info(
-                    "FsF-R1.3-01M : Found disciplinary standard -: via {} : {} - {}".format(
-                        str(source), metadata_info.get("name"), uri
+                    "FsF-R1.3-01M : Found disciplinary standard -: via {} : {} - {} ({})".format(
+                        str(source), metadata_info.get("name"), uri, how
                     )
                 )
             metadata_info["uri"] = uri
