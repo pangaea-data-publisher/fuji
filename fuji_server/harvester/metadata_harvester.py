@@ -426,8 +426,6 @@ class MetadataHarvester:
             return False
 
     def check_pidtest_repeat(self):
-        if not self.repeat_pid_check:
-            self.repeat_pid_check = False
         if self.related_resources:
             for relation in self.related_resources:
                 try:
@@ -498,11 +496,12 @@ class MetadataHarvester:
                             + str(signposting_pid)
                         )
                     signidhelper = IdentifierHelper(signposting_pid, self.logger)
-                    if self.metadata_merged.get("object_identifier"):
-                        if isinstance(self.metadata_merged.get("object_identifier"), list):
-                            self.metadata_merged["object_identifier"].append(signposting_pid)
-                    else:
-                        self.metadata_merged["object_identifier"] = [signposting_pid]
+                    object_identifier = self.metadata_merged.get("object_identifier") or []
+                    if not isinstance(object_identifier, list):
+                        object_identifier = [object_identifier]
+                    if signposting_pid not in object_identifier:
+                        object_identifier.append(signposting_pid)
+                    self.metadata_merged["object_identifier"] = object_identifier
                     if (
                         signidhelper.identifier_url not in self.pid_collector
                         and signidhelper.is_persistent
@@ -655,6 +654,7 @@ class MetadataHarvester:
 
     async def download_and_init_content(self):
         response_status = None
+        requestHelper = None
         try:
             self.logger.info(
                 self.ch.get_metric("metadata_properties") + " : Trying to resolve input URL -: " + str(self.id)
@@ -720,7 +720,8 @@ class MetadataHarvester:
                 # always add status list!
                 if self.pid_url in self.pid_collector:
                     self.pid_collector[self.pid_url]["status_list"] = requestHelper.response.status_list
-                if requestHelper.response.redirect_url and requestHelper.response.status in [200, 202, 203]:
+                # 203: a proxy modified the response, the content is still a representation of the resource
+                if requestHelper.response.redirect_url and requestHelper.response.status in [200, 203]:
                     self.isLandingPageAccessible = True
                     self.landing_url = requestHelper.response.redirect_url
                     if self.pid_url in self.pid_collector:
@@ -729,6 +730,19 @@ class MetadataHarvester:
                 elif requestHelper.response.redirect_url and requestHelper.response.status in [410]:
                     # eventually a tombstone page
                     self.landing_url = requestHelper.response.redirect_url
+                elif requestHelper.response.redirect_url and requestHelper.response.status in [202]:
+                    # 202: nothing delivered yet; for landing pages this is mostly an anti-bot challenge
+                    self.logger.warning(
+                        self.ch.get_metric("pid")
+                        + " : Landing page not delivered (202 Accepted, possibly an anti-bot challenge) -: "
+                        + str(requestHelper.response.redirect_url)
+                    )
+                elif requestHelper.response.redirect_url and requestHelper.response.status in [401, 402, 403]:
+                    self.logger.warning(
+                        self.ch.get_metric("pid")
+                        + " : Resource inaccessible, identifier returned http status code -: "
+                        + str(requestHelper.response.status)
+                    )
                 else:
                     self.logger.error(
                         self.ch.get_metric("metadata_properties")
@@ -752,7 +766,7 @@ class MetadataHarvester:
             self.logger.error(self.ch.get_metric("metadata_properties") + " : Resource inaccessible -: E:" + str(e))
         if self.landing_url:
             if self.landing_url not in ["https://datacite.org/invalid.html"]:
-                if response_status == 200:
+                if response_status in [200, 203]:
                     up = urlparse(self.landing_url)
                     upp = extract(self.landing_url)
                     self.landing_origin = f"{up.scheme}://{up.netloc}"
@@ -792,12 +806,6 @@ class MetadataHarvester:
                     self.landing_content_type = requestHelper.response.content_type
                     self.landing_redirect_list = requestHelper.response.redirect_list
                     self.landing_redirect_status_list = requestHelper.response.redirect_status_list
-                elif response_status in [401, 402, 403]:
-                    self.logger.warning(
-                        self.ch.get_metric("pid")
-                        + " : Resource inaccessible, identifier returned http status code -: "
-                        + str(response_status)
-                    )
                 elif response_status in [410]:
                     # in case these are tombstone pages ...
                     self.landing_content_type = requestHelper.response.content_type
@@ -819,20 +827,21 @@ class MetadataHarvester:
                     self.ch.get_metric("pid") + " : Invalid DOI, identifier resolved to -: " + str(self.landing_url)
                 )
                 self.landing_url = None
-        try:
-            if requestHelper.response.redirect_list:
-                self.landing_redirect_list = requestHelper.response.redirect_list
-                self.landing_redirect_status_list = requestHelper.response.redirect_status_list
-        except:
-            pass
+                self.isLandingPageAccessible = False
+        response = getattr(requestHelper, "response", None)
+        if response is not None and response.redirect_list:
+            self.landing_redirect_list = response.redirect_list
+            self.landing_redirect_status_list = response.redirect_status_list
 
     async def retrieve_metadata_embedded(self):
         # print('EMBEDDED #############')
         # ======= RETRIEVE METADATA FROM LANDING PAGE =======
         await self.download_and_init_content()
+        # signposting (Link header, linkset) and typed links are read first and for every landing page,
+        # also for non HTML ones - signposting is defined on the HTTP level
+        await self.set_typed_links()
 
         if self.landing_url and self.is_html_page:
-            # set typed and signposting links if content could be identified
             if (
                 self.is_harvesting_method_allowed(MetadataOfferingMethods.RDFA)
                 or self.is_harvesting_method_allowed(MetadataOfferingMethods.MICRODATA)
@@ -971,21 +980,26 @@ class MetadataHarvester:
                 )
 
             ############## end of embedded metadata content harvesting
-            await self.set_typed_links()
         else:
             # we do not handle non HTML here since this content is discovered via content negotiation
             self.logger.warning(
                 self.ch.get_metric("metadata_properties")
                 + " : Skipped EMBEDDED metadata identification, no landing page URL or HTML content could be determined"
             )
+        # data and licence links from signposting / typed links only complete the embedded metadata
+        self.apply_typed_links()
         self.check_pidtest_repeat()
 
     async def set_typed_links(self):
-        if self.landing_url and self.is_html_page:
+        """Read the signposting links (Link header, linkset) and the typed links of the HTML head."""
+        if self.landing_url:
             await self.signposting_helper.set_all_typed_and_signposting_links(
                 self.landing_url, self.pid_url, self.landing_html, self.landing_headers
             )
 
+    def apply_typed_links(self):
+        """Data links (rel=item), licence links and OpenSearch links found by set_typed_links()."""
+        if self.landing_url:
             if self.is_harvesting_method_allowed(
                 MetadataOfferingMethods.TYPED_LINKS
             ) or self.is_harvesting_method_allowed(MetadataOfferingMethods.SIGNPOSTING):
@@ -995,23 +1009,16 @@ class MetadataHarvester:
                     + " : Trying to identify Typed Links to data items in html page"
                 )
 
-                data_sign_links = self.signposting_helper.get_links("item", origin="header")
-                if data_sign_links:
-                    self.logger.info(
-                        "FsF-F3-01M : Found data links in response header (signposting) -: " + str(len(data_sign_links))
-                    )
+                # links of the response header (signposting) are preferred to those of the HTML head
+                data_links = self.signposting_helper.get_links("item", "header")
+                origin = "response header (signposting)"
+                if not data_links:
+                    data_links = self.signposting_helper.get_links("item", "content")
+                    origin = "HTML head (link rel=item)"
+                if data_links:
+                    self.logger.info("FsF-F3-01M : Found data links in " + origin + " -: " + str(len(data_links)))
                     if self.metadata_merged.get("object_content_identifier") is None:
-                        self.metadata_merged["object_content_identifier"] = data_sign_links
-                # ========= retrieve signposting or typed data object links =========
-                # data_meta_links = self.get_html_typed_links(rel="item")
-                data_meta_links = self.signposting_helper.get_links("item", ["content", "header"])
-
-                if data_meta_links:
-                    self.logger.info(
-                        "FsF-F3-01M : Found data links in HTML head (link rel=item) -: " + str(len(data_meta_links))
-                    )
-                    if self.metadata_merged.get("object_content_identifier") is None:
-                        self.metadata_merged["object_content_identifier"] = data_meta_links
+                        self.metadata_merged["object_content_identifier"] = data_links
                 # ========= licence links (signposting / typed links rel=license) =========
                 license_links = [
                     lk.get("url")
@@ -1093,14 +1100,10 @@ class MetadataHarvester:
             + str(targeturl)
         )
         neg_rdf_collector = MetaDataCollectorRdf(loggerinst=self.logger, target_url=targeturl, source=source)
-        neg_rdf_collector.set_auth_token(self.auth_token, self.auth_token_type)
+        # the target may be the PID resolver: share_auth_token() restricts the token to the repository hosts
+        self.share_auth_token(neg_rdf_collector)
+        # the origin URL is a target of its own (unless excluded on purpose, e.g. a DOI with use_datacite=False)
         source_rdf, rdf_dict = await neg_rdf_collector.parse_metadata()
-        # in case F-UJI was redirected and the landing page content negotiation doesnt return anything try the origin URL
-        if not rdf_dict and self.origin_url is not None and self.origin_url != targeturl:
-            # new collector: the failed attempt's content type / resolved URL must not be reused
-            neg_rdf_collector = MetaDataCollectorRdf(loggerinst=self.logger, target_url=self.origin_url, source=source)
-            neg_rdf_collector.set_auth_token(self.auth_token, self.auth_token_type)
-            source_rdf, rdf_dict = await neg_rdf_collector.parse_metadata()
         return targeturl, neg_rdf_collector, source_rdf, rdf_dict
 
     async def _merge_rdf_negotiated(self, targeturl, neg_rdf_collector, source_rdf, rdf_dict):
@@ -1211,44 +1214,39 @@ class MetadataHarvester:
             target_url=target_url,
             link_type=MetadataOfferingMethods.CONTENT_NEGOTIATION,
         )
-        negotiated_xml_collector.set_auth_token(self.auth_token, self.auth_token_type)
+        self.share_auth_token(negotiated_xml_collector)
         source_neg_xml, metadata_neg_dict = await negotiated_xml_collector.parse_metadata()
-        return negotiated_xml_collector, source_neg_xml, metadata_neg_dict
+        return target_url, negotiated_xml_collector, source_neg_xml, metadata_neg_dict
 
-    async def _merge_xml_negotiated(self, negotiated_xml_collector, source_neg_xml, metadata_neg_dict):
+    async def _merge_xml_negotiated(self, target_url, negotiated_xml_collector, source_neg_xml, metadata_neg_dict):
         neg_namespace = "unknown xml"
         metadata_neg_dict = self.exclude_null(metadata_neg_dict)
-        if len(negotiated_xml_collector.getNamespaces()) > 0:
-            self.namespace_uri.extend(negotiated_xml_collector.getNamespaces())
-            neg_namespace = negotiated_xml_collector.getNamespaces()[0]
+        namespaces = negotiated_xml_collector.getNamespaces()
+        if namespaces:
+            self.namespace_uri.extend(namespaces)
+            neg_namespace = namespaces[0]
         self.linked_namespace_uri.update(negotiated_xml_collector.getLinkedNamespaces())
-        if metadata_neg_dict:
-            self.add_metadata_source(source_neg_xml)
+        # also XML without recognized data is recorded (its namespaces identify the metadata standard)
+        if metadata_neg_dict or namespaces:
+            if metadata_neg_dict:
+                self.add_metadata_source(source_neg_xml)
+            # the URL actually requested (the PID or the landing page), not always the landing page
             await self.merge_metadata(
-                metadata_neg_dict,
-                self.landing_url,
+                metadata_neg_dict or {},
+                target_url,
                 source_neg_xml,
                 negotiated_xml_collector.metadata_format,
                 negotiated_xml_collector.getContentType(),
                 neg_namespace,
+                namespaces,
             )
-            self.logger.log(
-                self.LOG_SUCCESS,
-                self.ch.get_metric("metadata_properties")
-                + " : Found XML metadata through content negotiation-: "
-                + str(metadata_neg_dict.keys()),
-            )
-            self.namespace_uri.extend(negotiated_xml_collector.getNamespaces())
-        # also add found xml namespaces without recognized data
-        elif len(negotiated_xml_collector.getNamespaces()) > 0:
-            await self.merge_metadata(
-                {},
-                self.landing_url,
-                source_neg_xml,
-                negotiated_xml_collector.metadata_format,
-                negotiated_xml_collector.getContentType(),
-                neg_namespace,
-            )
+            if metadata_neg_dict:
+                self.logger.log(
+                    self.LOG_SUCCESS,
+                    self.ch.get_metric("metadata_properties")
+                    + " : Found XML metadata through content negotiation-: "
+                    + str(metadata_neg_dict.keys()),
+                )
 
     async def retrieve_metadata_external_xml_negotiated(self, target_url_list=()):
         await self._run_jobs(self._jobs_xml_negotiated(target_url_list))
@@ -1593,7 +1591,7 @@ class MetadataHarvester:
                 linked_xml_collector.metadata_format,
                 linked_xml_collector.getContentType(),
                 lkd_namespace,
-                [],
+                linked_xml_collector.getNamespaces(),
             )
             self.logger.log(
                 self.LOG_SUCCESS,
@@ -1658,13 +1656,18 @@ class MetadataHarvester:
                     if not repeat_mode:
                         jobs += self._jobs_linked_metadata() + self._jobs_oai_ore()
                     await self._run_jobs(jobs)
+            else:
+                self.logger.warning(
+                    self.ch.get_metric("metadata_properties")
+                    + " : Skipped EXTERNAL metadata identification, neither a PID nor a landing page URL could be determined"
+                )
 
             # Now if an identifier has been detected in the metadata, potentially check for persistent identifier has to be repeated..
             self.check_pidtest_repeat()
         else:
             self.logger.warning(
                 self.ch.get_metric("metadata_properties")
-                + " : Skipped EXTERNAL metadata identification, no landing page URL or HTML content could be determined"
+                + " : Skipped EXTERNAL metadata identification, content negotiation, typed links and signposting are disabled"
             )
 
     def sort_link_list(self, linklist):
