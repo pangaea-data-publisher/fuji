@@ -899,11 +899,8 @@ class RequestHelper:
                                 metric_id, self.request_url, self.accept_type, str(e.code)
                             )
                         )
-                        try:
-                            tp_response = e  # so take the error response as response instead
-                            self._set_response_object(tp_response)
-                        except Exception as e:
-                            self.logger.warning("%s : Could not use 410 response content -: %s", metric_id, e)
+                        # the error response is already taken as response (_set_response_object(e) above);
+                        # setting it again read the consumed body (empty) and dropped the redirects
                     else:
                         self.logger.warning(
                             "{} : Request failed, status code -: {}, {} - {}".format(

@@ -144,6 +144,7 @@ class FAIRCheck:
         self.metadata_sources = []
         self.isDebug = test_debug
         self.isLandingPageAccessible = None
+        self.landing_page_state = None
         self.metadata_merged = {}
         self.metadata_unmerged = []
         self.content_identifier = {}
@@ -466,6 +467,7 @@ class FAIRCheck:
         self.pid_scheme = self.metadata_harvester.pid_scheme
         self.pid_collector.update(self.metadata_harvester.pid_collector)
         self.isLandingPageAccessible = self.metadata_harvester.isLandingPageAccessible
+        self.landing_page_state = self.metadata_harvester.landing_page_state
 
     async def retrieve_metadata_external(self, target_url=None, repeat_mode=False):
         await self.metadata_harvester.retrieve_metadata_external(target_url, repeat_mode=repeat_mode)

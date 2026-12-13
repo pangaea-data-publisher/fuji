@@ -27,7 +27,12 @@ from fuji_server.helper.compatibility_helper import CompatibiltyHelper
 
 # from fuji_server.controllers.fair_check import ME
 from fuji_server.helper.identifier_helper import IdentifierHelper
-from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataOfferingMethods, MetadataSources
+from fuji_server.helper.metadata_collector import (
+    MetaDataCollector,
+    MetadataFormats,
+    MetadataOfferingMethods,
+    MetadataSources,
+)
 from fuji_server.helper.metadata_collector_csl import MetaDataCollectorCSL
 from fuji_server.helper.metadata_collector_datacite import MetaDataCollectorDatacite
 from fuji_server.helper.metadata_collector_dublincore import MetaDataCollectorDublinCore
@@ -53,6 +58,17 @@ warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 # maximum number of metadata sources (collectors) retrieved concurrently per harvester call
 MAX_PARALLEL_METADATA_REQUESTS = int(os.environ.get("FUJI_MAX_PARALLEL_METADATA_REQUESTS", "6"))
+
+
+class LandingPageState(enum.Enum):
+    """What the response to the (resolved) input URL is, see MetadataHarvester.classify_landing_response()."""
+
+    ACCESSIBLE = "accessible"  # 200, 203: the landing page
+    TOMBSTONE = "tombstone"  # 410: the resource is gone, the page may still describe it
+    NOT_DELIVERED = "not_delivered"  # 202: nothing delivered yet, mostly an anti-bot challenge
+    AUTH_REQUIRED = "auth_required"  # 401, 402, 403
+    INVALID_PID = "invalid_pid"  # the PID resolves to a placeholder of the PID system
+    ERROR = "error"  # no response, 404, 5xx ...
 
 
 class MetadataHarvester:
@@ -98,6 +114,7 @@ class MetadataHarvester:
         self.landing_origin = None
         self.landing_domain = None
         self.landing_page_status = None
+        self.landing_page_state = None
         self.isLandingPageAccessible = False
         self.landing_redirect_list = []  # urlsvisited during redirects
         self.landing_redirect_status_list = []  # list with stati
@@ -278,6 +295,13 @@ class MetadataHarvester:
                                 newpublisher.append(publisherentry)
                             metadict[r] = newpublisher
 
+                        if r == "object_identifier" and isinstance(self.metadata_merged.get(r), str):
+                            self.metadata_merged[r] = [self.metadata_merged[r]]
+                        if r == "object_content_identifier" and self.metadata_merged.get(r):
+                            self.metadata_merged[r] = self.merge_content_identifiers(
+                                self.metadata_merged[r], metadict[r]
+                            )
+                            continue
                         if self.metadata_merged.get(r):
                             msimilarity = 0
                             if isinstance(self.metadata_merged[r], str) and self.metadata_merged[r] != metadict[r]:
@@ -385,6 +409,27 @@ class MetadataHarvester:
                 f"{self.ch.get_metric('metadata_properties')} : Metadata merge error -: {e} ({format}, {mimetype}, {schema})"
             )
 
+    @staticmethod
+    def merge_content_identifiers(merged, new):
+        """Data links of several sources, merged by URL: a link already known is completed with the details
+        (type, size ...) it lacks, a new link is added."""
+        merged = [dict(e) if isinstance(e, dict) else e for e in (merged if isinstance(merged, list) else [merged])]
+        by_url = {e.get("url"): e for e in merged if isinstance(e, dict) and e.get("url")}
+        for entry in new if isinstance(new, list) else [new]:
+            if isinstance(entry, dict) and entry.get("url"):
+                known = by_url.get(entry["url"])
+                if known is None:
+                    entry = dict(entry)
+                    merged.append(entry)
+                    by_url[entry["url"]] = entry
+                else:
+                    for key, value in entry.items():
+                        if value not in (None, "", []) and known.get(key) in (None, "", []):
+                            known[key] = value
+            elif entry not in merged:
+                merged.append(entry)
+        return merged
+
     def exclude_null(self, dt):
         # identical to MetaDataCollector.exclude_null (each value is cleaned once, not twice per level)
         return MetaDataCollector.exclude_null(self, dt)
@@ -477,42 +522,21 @@ class MetadataHarvester:
                         self.pid_scheme, self.pid_url = next(iter(found_pids.items()))
 
     async def get_signposting_object_identifier(self):
-        # check if there is a cite-as signposting link
-        signposting_pid_link_list = self.signposting_helper.get_links("cite-as")
-
-        if signposting_pid_link_list:
-            for signposting_pid_link in signposting_pid_link_list:
-                signposting_pid = signposting_pid_link.get("url")
-                if signposting_pid:
-                    self.logger.info(
+        """cite-as PIDs are merged with the other signposting values (merge_typed_links); only reported here."""
+        for signposting_pid_link in self.signposting_helper.get_links("cite-as", ["header", "linkset", "content"]):
+            signposting_pid = signposting_pid_link.get("url")
+            if signposting_pid:
+                self.logger.info(
+                    self.ch.get_metric("pid")
+                    + " : Found object identifier (cite-as) in signposting links -:"
+                    + str(signposting_pid)
+                )
+                if not signposting_pid_link.get("type"):
+                    self.logger.warning(
                         self.ch.get_metric("pid")
-                        + " : Found object identifier (cite-as) in signposting links -:"
+                        + " : Found cite-as signposting links has no type attribute-:"
                         + str(signposting_pid)
                     )
-                    if not signposting_pid_link.get("type"):
-                        self.logger.warning(
-                            self.ch.get_metric("pid")
-                            + " : Found cite-as signposting links has no type attribute-:"
-                            + str(signposting_pid)
-                        )
-                    signidhelper = IdentifierHelper(signposting_pid, self.logger)
-                    object_identifier = self.metadata_merged.get("object_identifier") or []
-                    if not isinstance(object_identifier, list):
-                        object_identifier = [object_identifier]
-                    if signposting_pid not in object_identifier:
-                        object_identifier.append(signposting_pid)
-                    self.metadata_merged["object_identifier"] = object_identifier
-                    if (
-                        signidhelper.identifier_url not in self.pid_collector
-                        and signidhelper.is_persistent
-                        and signidhelper.preferred_schema in self.valid_pid_types
-                    ):
-                        signpid_record = await signidhelper.get_identifier_info(self.pid_collector, self.resolve_pids)
-                        self.pid_collector[signidhelper.identifier_url] = signpid_record
-                        resolves_to_landing_domain = self.check_if_pid_resolves_to_landing_page(
-                            signidhelper.identifier_url
-                        )
-                        self.pid_collector[signidhelper.identifier_url]["verified"] = resolves_to_landing_domain
 
     def raise_warning_if_javascript_page(self, response_content):
         # check if javascript generated content only:
@@ -653,7 +677,6 @@ class MetadataHarvester:
         return extracted
 
     async def download_and_init_content(self):
-        response_status = None
         requestHelper = None
         try:
             self.logger.info(
@@ -708,53 +731,14 @@ class MetadataHarvester:
                         await requestHelper.content_negotiate(
                             self.ch.get_metric("pid"), ignore_html=False, check_antibot=True
                         )
-                if "html" not in str(requestHelper.response.content_type):
-                    self.logger.info(
-                        self.ch.get_metric("metadata_properties")
-                        + " :Content type is "
-                        + str(requestHelper.response.content_type)
-                        + ", therefore skipping Embedded metadata (microdata, RDFa) tests"
-                    )
-                else:
-                    self.is_html_page = True
+                response = requestHelper.response
                 # always add status list!
                 if self.pid_url in self.pid_collector:
-                    self.pid_collector[self.pid_url]["status_list"] = requestHelper.response.status_list
-                # 203: a proxy modified the response, the content is still a representation of the resource
-                if requestHelper.response.redirect_url and requestHelper.response.status in [200, 203]:
-                    self.isLandingPageAccessible = True
-                    self.landing_url = requestHelper.response.redirect_url
-                    if self.pid_url in self.pid_collector:
-                        self.pid_collector[self.pid_url]["verified"] = True
-                        self.pid_collector[self.pid_url]["resolved_url"] = self.landing_url
-                elif requestHelper.response.redirect_url and requestHelper.response.status in [410]:
-                    # eventually a tombstone page
-                    self.landing_url = requestHelper.response.redirect_url
-                elif requestHelper.response.redirect_url and requestHelper.response.status in [202]:
-                    # 202: nothing delivered yet; for landing pages this is mostly an anti-bot challenge
-                    self.logger.warning(
-                        self.ch.get_metric("pid")
-                        + " : Landing page not delivered (202 Accepted, possibly an anti-bot challenge) -: "
-                        + str(requestHelper.response.redirect_url)
-                    )
-                elif requestHelper.response.redirect_url and requestHelper.response.status in [401, 402, 403]:
-                    self.logger.warning(
-                        self.ch.get_metric("pid")
-                        + " : Resource inaccessible, identifier returned http status code -: "
-                        + str(requestHelper.response.status)
-                    )
-                else:
-                    self.logger.error(
-                        self.ch.get_metric("metadata_properties")
-                        + " : Resource inaccessible. "
-                        + str(input_url)
-                        + str(requestHelper.response.redirect_url)
-                        + " Could not resolve input URL, status -: "
-                        + (str(requestHelper.response.status))
-                    )
-                self.redirect_url = requestHelper.response.redirect_url
-                response_status = requestHelper.response.status
-                self.landing_page_status = response_status
+                    self.pid_collector[self.pid_url]["status_list"] = response.status_list
+                self.redirect_url = response.redirect_url
+                self.landing_page_status = response.status
+                self.landing_page_state = self.classify_landing_response(response)
+                await self.init_landing_page(requestHelper, input_url)
             else:
                 self.logger.warning(
                     self.ch.get_metric("metadata_properties")
@@ -764,74 +748,129 @@ class MetadataHarvester:
         except Exception as e:
             self.logger.debug("Landing page retrieval traceback", exc_info=True)
             self.logger.error(self.ch.get_metric("metadata_properties") + " : Resource inaccessible -: E:" + str(e))
-        if self.landing_url:
-            if self.landing_url not in ["https://datacite.org/invalid.html"]:
-                if response_status in [200, 203]:
-                    up = urlparse(self.landing_url)
-                    upp = extract(self.landing_url)
-                    self.landing_origin = f"{up.scheme}://{up.netloc}"
-                    self.landing_domain = upp.domain + "." + upp.suffix
-                    # all Link headers, not only the first one
-                    self.landing_headers = requestHelper.response.headers_dict
-                    rendered_html = ""
-                    if self.is_html_page:
-                        # str, decoded with the charset of the page (rendered HTML is str as well)
-                        self.landing_html = requestHelper.response.text
-
-                        # check if page was JS generated, if so use a headless browser and replace the html to investigate
-                        if (
-                            self.raise_warning_if_javascript_page(requestHelper.response.content)
-                            and self.use_headless_browser
-                        ):
-                            ## waiting for the headless browser response and its rendered html
-                            rendered_html = await requestHelper.render_page(
-                                metric_id=self.ch.get_metric("metadata_properties")
-                            )
-                            if not rendered_html:
-                                self.logger.warning(
-                                    self.ch.get_metric("metadata_properties")
-                                    + " : Headless browser returned no rendered HTML"
-                                )
-                            else:
-                                render_ratio = round(100 - (len(self.landing_html) / len(rendered_html) * 100), 2)
-                                if render_ratio > 10:
-                                    self.logger.warning(
-                                        self.ch.get_metric("metadata_properties")
-                                        + " : The HTML code generated by JS accounts for more than -: "
-                                        + str(render_ratio)
-                                        + "% "
-                                    )
-                                # only replace the downloaded HTML if rendering produced something
-                                self.landing_html = rendered_html
-                    self.landing_content_type = requestHelper.response.content_type
-                    self.landing_redirect_list = requestHelper.response.redirect_list
-                    self.landing_redirect_status_list = requestHelper.response.redirect_status_list
-                elif response_status in [410]:
-                    # in case these are tombstone pages ...
-                    self.landing_content_type = requestHelper.response.content_type
-                    self.landing_redirect_list = requestHelper.response.redirect_list
-                    self.landing_redirect_status_list = requestHelper.response.redirect_status_list
-                    self.logger.warning(
-                        self.ch.get_metric("pid")
-                        + " : Resource GONE, potential tombstone page, identifier returned http status code -: "
-                        + str(response_status)
-                    )
-                else:
-                    self.logger.warning(
-                        self.ch.get_metric("pid")
-                        + " : Resource inaccessible, identifier returned http status code -: "
-                        + str(response_status)
-                    )
-            else:
-                self.logger.warning(
-                    self.ch.get_metric("pid") + " : Invalid DOI, identifier resolved to -: " + str(self.landing_url)
-                )
-                self.landing_url = None
-                self.isLandingPageAccessible = False
         response = getattr(requestHelper, "response", None)
         if response is not None and response.redirect_list:
             self.landing_redirect_list = response.redirect_list
             self.landing_redirect_status_list = response.redirect_status_list
+
+    # PID targets of a PID system for PIDs without a valid target
+    INVALID_PID_TARGETS = ["https://datacite.org/invalid.html"]
+
+    def classify_landing_response(self, response):
+        """The state of the response to the (resolved) input URL, the only place where status codes are
+        interpreted."""
+        url = getattr(response, "redirect_url", None)
+        status = getattr(response, "status", None)
+        if not url or status is None:
+            return LandingPageState.ERROR
+        if url in self.INVALID_PID_TARGETS:
+            return LandingPageState.INVALID_PID
+        if status in (200, 203):  # 203: modified by a proxy, still a representation of the resource
+            return LandingPageState.ACCESSIBLE
+        if status == 202:
+            return LandingPageState.NOT_DELIVERED
+        if status == 410:
+            return LandingPageState.TOMBSTONE
+        if status in (401, 402, 403):
+            return LandingPageState.AUTH_REQUIRED
+        return LandingPageState.ERROR
+
+    def log_landing_page_state(self, response, input_url):
+        state = self.landing_page_state
+        status = str(getattr(response, "status", None))
+        url = str(getattr(response, "redirect_url", None))
+        if state is LandingPageState.TOMBSTONE:
+            self.logger.warning(
+                self.ch.get_metric("pid")
+                + " : Resource GONE, potential tombstone page, identifier returned http status code -: "
+                + status
+            )
+        elif state is LandingPageState.NOT_DELIVERED:
+            self.logger.warning(
+                self.ch.get_metric("pid")
+                + " : Landing page not delivered (202 Accepted, possibly an anti-bot challenge) -: "
+                + url
+            )
+        elif state is LandingPageState.AUTH_REQUIRED:
+            self.logger.warning(
+                self.ch.get_metric("pid")
+                + " : Resource inaccessible, identifier returned http status code -: "
+                + status
+            )
+        elif state is LandingPageState.INVALID_PID:
+            self.logger.warning(self.ch.get_metric("pid") + " : Invalid DOI, identifier resolved to -: " + url)
+        elif state is LandingPageState.ERROR:
+            self.logger.error(
+                self.ch.get_metric("metadata_properties")
+                + " : Resource inaccessible. "
+                + str(input_url)
+                + url
+                + " Could not resolve input URL, status -: "
+                + status
+            )
+
+    async def init_landing_page(self, requestHelper, input_url):
+        """Set the landing page from the response according to its state: an accessible page and a tombstone
+        page (whose metadata and Link header remain readable, FAIR A2) are used, all other responses are not."""
+        response = requestHelper.response
+        state = self.landing_page_state
+        self.log_landing_page_state(response, input_url)
+        if state is LandingPageState.INVALID_PID and self.pid_url in self.pid_collector:
+            # registered in the PID system (it redirected), but to a placeholder
+            self.pid_collector[self.pid_url]["resolved_url"] = response.redirect_url
+        if state not in (LandingPageState.ACCESSIBLE, LandingPageState.TOMBSTONE):
+            return
+        self.landing_url = response.redirect_url
+        self.landing_content_type = response.content_type
+        # all Link headers, not only the first one
+        self.landing_headers = response.headers_dict
+        up = urlparse(self.landing_url)
+        upp = extract(self.landing_url)
+        self.landing_origin = f"{up.scheme}://{up.netloc}"
+        self.landing_domain = upp.domain + "." + upp.suffix
+        if "html" in str(response.content_type):
+            self.is_html_page = True
+            # str, decoded with the charset of the page (rendered HTML is str as well)
+            self.landing_html = response.text
+        else:
+            self.logger.info(
+                self.ch.get_metric("metadata_properties")
+                + " :Content type is "
+                + str(response.content_type)
+                + ", therefore skipping Embedded metadata (microdata, RDFa) tests"
+            )
+        if state is not LandingPageState.ACCESSIBLE:
+            return
+        self.isLandingPageAccessible = True
+        if self.pid_url in self.pid_collector:
+            self.pid_collector[self.pid_url]["verified"] = True
+            self.pid_collector[self.pid_url]["resolved_url"] = self.landing_url
+        if requestHelper.route_log.get("antibot"):
+            # only reported: the detection may be wrong, the page is still evaluated
+            self.logger.warning(
+                self.ch.get_metric("metadata_properties")
+                + " : Landing page may be an anti-bot challenge, metadata may be missing -: "
+                + str(requestHelper.route_log.get("antibot_provider"))
+            )
+        # check if page was JS generated, if so use a headless browser and replace the html to investigate
+        if self.is_html_page and self.raise_warning_if_javascript_page(response.content) and self.use_headless_browser:
+            ## waiting for the headless browser response and its rendered html
+            rendered_html = await requestHelper.render_page(metric_id=self.ch.get_metric("metadata_properties"))
+            if not rendered_html:
+                self.logger.warning(
+                    self.ch.get_metric("metadata_properties") + " : Headless browser returned no rendered HTML"
+                )
+            else:
+                render_ratio = round(100 - (len(self.landing_html) / len(rendered_html) * 100), 2)
+                if render_ratio > 10:
+                    self.logger.warning(
+                        self.ch.get_metric("metadata_properties")
+                        + " : The HTML code generated by JS accounts for more than -: "
+                        + str(render_ratio)
+                        + "% "
+                    )
+                # only replace the downloaded HTML if rendering produced something
+                self.landing_html = rendered_html
 
     async def retrieve_metadata_embedded(self):
         # print('EMBEDDED #############')
@@ -987,7 +1026,7 @@ class MetadataHarvester:
                 + " : Skipped EMBEDDED metadata identification, no landing page URL or HTML content could be determined"
             )
         # data and licence links from signposting / typed links only complete the embedded metadata
-        self.apply_typed_links()
+        await self.merge_typed_links()
         self.check_pidtest_repeat()
 
     async def set_typed_links(self):
@@ -997,55 +1036,71 @@ class MetadataHarvester:
                 self.landing_url, self.pid_url, self.landing_html, self.landing_headers
             )
 
-    def apply_typed_links(self):
-        """Data links (rel=item), licence links and OpenSearch links found by set_typed_links()."""
-        if self.landing_url:
-            if self.is_harvesting_method_allowed(
-                MetadataOfferingMethods.TYPED_LINKS
-            ) or self.is_harvesting_method_allowed(MetadataOfferingMethods.SIGNPOSTING):
-                # ========= retrieve signposting data links
+    # values given by the links themselves; source per origin of the link
+    TYPED_LINK_ORIGINS = (
+        (MetadataSources.SIGNPOSTING_LINKS, MetadataOfferingMethods.SIGNPOSTING, ["header", "linkset"]),
+        (MetadataSources.TYPED_LINKS, MetadataOfferingMethods.TYPED_LINKS, ["content"]),
+    )
+
+    def get_typed_link_values(self, origins):
+        """Metadata given by signposting / typed links: cite-as (object identifier), item (data links) and
+        license."""
+        sp = self.signposting_helper
+        values = {
+            "object_identifier": [lk.get("url") for lk in sp.get_links("cite-as", origins) if lk.get("url")],
+            "object_content_identifier": [
+                {"url": lk.get("url"), "type": lk.get("type")} for lk in sp.get_links("item", origins) if lk.get("url")
+            ],
+            "license": [lk.get("url") for lk in sp.get_links("license", origins) if lk.get("url")],
+        }
+        return {k: list(dict.fromkeys(v)) if k != "object_content_identifier" else v for k, v in values.items() if v}
+
+    async def merge_typed_links(self):
+        """Values of signposting links (Link header, linkset) and typed links (HTML head) are merged like
+        any other metadata source (after the embedded metadata, which keep precedence for single values)."""
+        if not self.landing_url:
+            return
+        for source, method, origins in self.TYPED_LINK_ORIGINS:
+            if not self.is_harvesting_method_allowed(method):
                 self.logger.info(
                     self.ch.get_metric("metadata_properties")
-                    + " : Trying to identify Typed Links to data items in html page"
+                    + " : Skipped disabled harvesting method -: "
+                    + str(source.value.get("label"))
                 )
-
-                # links of the response header (signposting) are preferred to those of the HTML head
-                data_links = self.signposting_helper.get_links("item", "header")
-                origin = "response header (signposting)"
-                if not data_links:
-                    data_links = self.signposting_helper.get_links("item", "content")
-                    origin = "HTML head (link rel=item)"
-                if data_links:
-                    self.logger.info("FsF-F3-01M : Found data links in " + origin + " -: " + str(len(data_links)))
-                    if self.metadata_merged.get("object_content_identifier") is None:
-                        self.metadata_merged["object_content_identifier"] = data_links
-                # ========= licence links (signposting / typed links rel=license) =========
-                license_links = [
-                    lk.get("url")
-                    for lk in self.signposting_helper.get_links("license", ["header", "linkset", "content"])
-                    if lk.get("url")
-                ]
-                if license_links and not self.metadata_merged.get("license"):
-                    self.logger.info(
-                        "FsF-R1.1-01M : Found licence link(s) in signposting or typed links (rel=license) -: "
-                        + str(license_links)
-                    )
-                    self.metadata_merged["license"] = list(dict.fromkeys(license_links))
-                # self.metadata_sources.append((MetaDataCollector.Sources.TYPED_LINK.value,'linked'))
-            else:
-                self.logger.warning(
-                    self.ch.get_metric("metadata_properties") + " :Skipping typed or signposting link collection"
+                continue
+            links_dict = self.get_typed_link_values(origins)
+            if not links_dict:
+                continue
+            if links_dict.get("object_content_identifier"):
+                self.logger.info(
+                    "FsF-F3-01M : Found data links in "
+                    + str(source.value.get("label"))
+                    + " -: "
+                    + str(len(links_dict["object_content_identifier"]))
                 )
-
-            # ======== retrieve OpenSearch links
-            # search_links = self.get_html_typed_links(rel="search")
-            search_links = self.signposting_helper.get_links("search", "content")
-            for search in search_links:
-                if search.get("type") in ["application/opensearchdescription+xml"]:
-                    self.logger.info(
-                        "FsF-R1.3-01M : Found OpenSearch link in HTML head (link rel=search) -: " + str(search["url"])
-                    )
-                    self.namespace_uri.append("http://a9.com/-/spec/opensearch/1.1/")
+            if links_dict.get("license"):
+                self.logger.info(
+                    "FsF-R1.1-01M : Found licence link(s) in "
+                    + str(source.value.get("label"))
+                    + " (rel=license) -: "
+                    + str(links_dict["license"])
+                )
+            self.add_metadata_source(source)
+            await self.merge_metadata(
+                links_dict,
+                self.landing_url,
+                source,
+                MetadataFormats.LINKS,
+                "application/linkset" if source is MetadataSources.SIGNPOSTING_LINKS else "text/html",
+                "https://signposting.org/" if source is MetadataSources.SIGNPOSTING_LINKS else "",
+            )
+        # ======== OpenSearch links
+        for search in self.signposting_helper.get_links("search", "content"):
+            if search.get("type") in ["application/opensearchdescription+xml"]:
+                self.logger.info(
+                    "FsF-R1.3-01M : Found OpenSearch link in HTML head (link rel=search) -: " + str(search["url"])
+                )
+                self.namespace_uri.append("http://a9.com/-/spec/opensearch/1.1/")
 
     # ================= EXTERNAL metadata: parallel retrieval, ordered merging =================
     # Every external source is split into a fetch step (network: collector.parse_metadata) and a

@@ -33,6 +33,8 @@ class MetadataFormats(enum.Enum):
     JSONLD = {"label": "JSON-LD", "acronym": "json-ld"}
     MICRODATA = {"label": "MICRODATA", "acronym": "microdata"}
     TEXT = {"label": "Text", "acronym": "text"}
+    # values of signposting links (HTTP Link header, linkset) and typed links (HTML head)
+    LINKS = {"label": "HTTP Link", "acronym": "links"}
 
     def acronym(self):
         return self.value.get("acronym")
@@ -167,10 +169,18 @@ class MetadataSources(enum.Enum):
         "format": MetadataFormats.JSONLD,
     }
     # TYPED_LINK = 'Typed Links'
+    # values given by the links themselves (cite-as, item, license), not metadata documents linked by them
     SIGNPOSTING_LINKS = {
         "method": MetadataOfferingMethods.SIGNPOSTING,
         "label": "Signposting Typed Links",
         "acronym": "signposting-linked",
+        "format": MetadataFormats.LINKS,
+    }
+    TYPED_LINKS = {
+        "method": MetadataOfferingMethods.TYPED_LINKS,
+        "label": "Typed Links (HTML head)",
+        "acronym": "type-linked",
+        "format": MetadataFormats.LINKS,
     }
     RDF_SIGNPOSTING_LINKS = {
         "method": MetadataOfferingMethods.SIGNPOSTING,
