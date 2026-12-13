@@ -3,15 +3,16 @@
 # SPDX-License-Identifier: MIT
 import json
 import logging
-import re
 from pathlib import Path
 
 from tldextract import extract
 
+from fuji_server.helper.namespace_matcher import NamespaceMatcher
+
 logger = logging.getLogger(__name__)
 
-
-logger = logging.getLogger(__name__)
+# matchers per linked vocab index: id(index) -> (index, term matcher, namespace matcher, size of index)
+_MATCHER_CACHE = {}
 
 
 class LinkedVocabHelper:
@@ -128,65 +129,46 @@ class LinkedVocabHelper:
                                         pass
                                 self.add_linked_vocab_index_entry(rk, d)
 
-    def get_overlap(self, s1, s2):
-        result = ""
-        for char in s1:
-            if char in s2 and char not in result:
-                result += char
-        return len(result)
+    def _matchers(self):
+        """(term matcher, namespace matcher) for the index, built once per index."""
+        index = self.linked_vocab_index
+        # the index may be filled after a first lookup (the default argument {} is filled by
+        # set_linked_vocab_index), so its size is part of the check
+        cached = _MATCHER_CACHE.get(id(index))
+        if cached is not None and cached[0] is index and cached[3] == len(index):
+            return cached[1], cached[2]
+        term_matcher, namespace_matcher = NamespaceMatcher(), NamespaceMatcher()
+        for subdomains in index.values():
+            for entries in subdomains.values():
+                for entry in entries:
+                    namespace = entry.get("namespace")
+                    if not namespace:
+                        continue
+                    # text after '$1' in uri_format (e.g. '$1.htm'), the index keeps it in 'pattern'
+                    pattern = str(entry.get("pattern") or "")
+                    suffix = pattern.split("$1", 1)[1] if "$1" in pattern else ""
+                    # a term: namespace + local id, the id has to match the registry pattern (if given)
+                    term_matcher.add(namespace + "$1" + suffix, entry, regex=entry.get("regex"))
+                    term_matcher.add(namespace, entry)
+                    # a namespace: the registered namespace or below it; namespace IRIs are looked up
+                    # without trailing '/', '#' or ':' (e.g. http://identifiers.org/mp/MP:)
+                    namespace_matcher.add(namespace, entry, prefix=True)
+                    if namespace.endswith(":"):
+                        namespace_matcher.add(namespace.rstrip(":"), entry, prefix=True)
+        _MATCHER_CACHE[id(index)] = (index, term_matcher, namespace_matcher, len(index))
+        return term_matcher, namespace_matcher
 
     def get_linked_vocab_by_iri(self, IRI, isnamespaceIRI=False, firstonly=True):
+        """Index entry (dict with prefix, name, namespace, subjects ...) of the vocabulary IRI belongs to, or None.
+        isnamespaceIRI=False: IRI is a term (namespace + local id matching the registry pattern, or the namespace)
+        isnamespaceIRI=True: IRI is a namespace (the registered namespace or a path below it)
+        If several vocabularies match, the one with the longest namespace wins (firstonly: kept for compatibility)."""
+        if not IRI or not isinstance(IRI, str):
+            return None
         IRI = IRI.strip()
+        term_matcher, namespace_matcher = self._matchers()
         if isnamespaceIRI:
-            IRI = IRI.rstrip("/#/:")
-        iri_parts = self.split_iri(IRI)
-        onto_match = []
-        final_onto_match = None
-        tested_patterns = []
-        iri_domain = iri_parts.get("domain")
-        if self.linked_vocab_index.get(iri_domain):
-            if self.linked_vocab_index[iri_domain].get(iri_parts.get("subdomain")):
-                for reg_res in self.linked_vocab_index[iri_domain][iri_parts.get("subdomain")]:
-                    # full match
-                    if reg_res.get("namespace") == IRI:
-                        onto_match.append({"score": len(iri_parts.get("path")), "match": reg_res})
-                    else:
-                        # print(reg_res.get('pattern').replace('$1',''), iri_parts.get('path'))
-                        if reg_res.get("pattern"):
-                            pattern_check = False
-                            if isnamespaceIRI:
-                                # print(reg_res.get('pattern').split('$1')[0].rstrip('/#') , iri_parts.get('path').rstrip('/#'))
-                                if reg_res.get("pattern").split("$1")[0].rstrip("/#") in iri_parts.get("path").rstrip(
-                                    "/#"
-                                ):
-                                    pattern_check = True
-                            else:
-                                if reg_res.get("pattern").split("$1")[0] in iri_parts.get("path"):
-                                    pattern_check = True
-                            if pattern_check:
-                                if reg_res.get("regex"):
-                                    comb_regex = reg_res.get("regex").lstrip("^").rstrip("$")
-                                else:
-                                    if "?" in reg_res.get("pattern"):
-                                        reg_res["pattern"] = reg_res.get("pattern").replace("?", r"\?")
-                                    comb_regex = reg_res.get("pattern").split("$1")[0].rstrip("/#")
-
-                                if comb_regex not in tested_patterns:
-                                    tested_patterns.append(comb_regex)
-                                    comb_match = re.search(comb_regex, iri_parts.get("path"))
-                                    score = self.get_overlap(
-                                        iri_parts.get("path"), reg_res.get("pattern").split("$1")[0]
-                                    )
-                                if comb_match:
-                                    # if len(comb_match.groups()) > 0:
-                                    #    if comb_match[1]:
-                                    #        print('++++++',comb_match[1],reg_res.get('namespace'))
-                                    #        reg_res['namespace'] = IRI.split(comb_match[1])[0] + comb_match[1]
-                                    onto_match.append({"score": score, "match": reg_res})
-            maxscore = 0
-            if onto_match:
-                for ont_m in onto_match:
-                    if ont_m["score"] >= maxscore:
-                        final_onto_match = ont_m["match"]
-
-        return final_onto_match
+            match = namespace_matcher.match(IRI.rstrip("/#:"))
+        else:
+            match = term_matcher.match(IRI)
+        return match.value if match else None
