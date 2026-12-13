@@ -211,6 +211,12 @@ class MetadataSources(enum.Enum):
         return self.value.get("label")
 
 
+# levels of evidence for a metadata standard, see MetaDataCollector.standard_evidence
+EVIDENCE_DECLARED = "declared"
+EVIDENCE_ROOT = "root"
+EVIDENCE_SECONDARY = "secondary"
+
+
 class MetaDataCollector:
     """
     A class to collect a metadata from different metadata sources.
@@ -270,6 +276,10 @@ class MetaDataCollector:
         self.response = None
         # namespaces used in the declaration parts
         self.namespaces = []
+        # evidence for metadata standards (FsF-R1.3-01M): [(uri, level)], level is one of
+        # EVIDENCE_DECLARED (conformsTo, profile ...), EVIDENCE_ROOT (determines the document: root element,
+        # JSON-LD context, type of the main entity) or EVIDENCE_SECONDARY (used within the document)
+        self.standard_evidence = []
         # namespaces recognized in lonked URIs
         self.linked_namespaces = {}
         self._content_type = None
@@ -329,12 +339,38 @@ class MetaDataCollector:
         await request_helper.content_negotiate(metric_id, initiator=initiator)
         self.response = request_helper.response
         if self.response.status == 200 and self.response.content:
+            # Content-Type: application/ld+json; profile="https://w3id.org/ro/crate/1.1" declares the standard
+            self.add_standard_evidence(self.content_type_profiles(self.response.headers), EVIDENCE_DECLARED)
             return self.response
         self.logger.info(f"{metric_id} : No metadata received from -: {url}, status -: {self.response.status}")
         return None
 
     def getNamespaces(self):
         return self.namespaces
+
+    @staticmethod
+    def content_type_profiles(headers):
+        """URIs of the profile parameter of the Content-Type header (RFC 6906, space separated)."""
+        try:
+            content_type = str(headers.get("Content-Type") or "") if headers is not None else ""
+        except (AttributeError, TypeError):
+            return []
+        profiles = []
+        for value in re.findall(r';\s*profile\s*=\s*(?:"([^"]*)"|([^;\s]+))', content_type, re.IGNORECASE):
+            profiles.extend((value[0] or value[1]).split())
+        return profiles
+
+    def add_standard_evidence(self, uris, level):
+        """Add namespace or schema URIs as evidence of the given level (no duplicates, first level wins)."""
+        known = {u for u, _level in self.standard_evidence}
+        for uri in uris if isinstance(uris, (list, tuple, set)) else [uris]:
+            uri = str(uri).strip() if uri is not None else ""
+            if uri and uri not in known:
+                self.standard_evidence.append((uri, level))
+                known.add(uri)
+
+    def get_standard_evidence(self):
+        return list(self.standard_evidence)
 
     def getLinkedNamespaces(self):
         return self.linked_namespaces

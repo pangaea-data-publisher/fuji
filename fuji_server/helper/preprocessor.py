@@ -70,6 +70,9 @@ class Preprocessor:
     remote_log_path = None
     verify_pids = False
     max_content_size = 5000000
+    # FsF-R1.3-01M: also count metadata standards whose namespaces are only used within a document
+    # (e.g. Dublin Core terms in DCAT, GML in ISO 19139), see server.ini metadata_standards_secondary_evidence
+    metadata_standards_secondary_evidence = False
     google_custom_search_id = None
     google_custom_search_api_key = None
     doi_prefixes = {}
@@ -96,6 +99,10 @@ class Preprocessor:
     @classmethod
     def set_max_content_size(cls, size):
         cls.max_content_size = int(size)
+
+    @classmethod
+    def set_metadata_standards_secondary_evidence(cls, value):
+        cls.metadata_standards_secondary_evidence = str(value).strip().lower() in ("true", "1", "yes", "on")
 
     @classmethod
     def set_remote_log_info(cls, host, path):

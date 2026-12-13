@@ -5,10 +5,12 @@
 from tldextract import extract
 
 from fuji_server.evaluators.fair_evaluator import FAIREvaluator
+from fuji_server.helper.metadata_collector import EVIDENCE_DECLARED, EVIDENCE_ROOT, EVIDENCE_SECONDARY
 from fuji_server.helper.metadata_helper import MetadataHelper
 from fuji_server.helper.metadata_provider_csw import OGCCSWMetadataProvider
 from fuji_server.helper.metadata_provider_oai import OAIMetadataProvider
 from fuji_server.helper.metadata_provider_sparql import SPARQLMetadataProvider
+from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.models.community_endorsed_standard import CommunityEndorsedStandard
 from fuji_server.models.community_endorsed_standard_output_inner import CommunityEndorsedStandardOutputInner
 
@@ -61,19 +63,62 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
         else:
             return False
 
+    EVIDENCE_ORDER = {EVIDENCE_DECLARED: 0, EVIDENCE_ROOT: 1, EVIDENCE_SECONDARY: 2}
+
+    def collect_standard_evidence(self):
+        """[(uri, level, document url)] of all harvested documents, declared before root before secondary.
+        Namespaces which are in no document (e.g. added by the harvester itself) count as secondary."""
+        evidence, seen = [], set()
+        for document in self.fuji.metadata_unmerged or []:
+            for entry in document.get("standard_evidence") or []:
+                if isinstance(entry, dict) and entry.get("uri"):
+                    evidence.append((str(entry["uri"]), entry.get("level"), document.get("url")))
+        covered = {uri for uri, _level, _url in evidence}
+        for uri in sorted({str(ns) for ns in self.fuji.namespace_uri or [] if isinstance(ns, str)} - covered):
+            evidence.append((uri, EVIDENCE_SECONDARY, None))
+        evidence.sort(key=lambda e: self.EVIDENCE_ORDER.get(e[1], len(self.EVIDENCE_ORDER)))
+        result = []
+        for uri, level, url in evidence:
+            if uri not in seen:
+                seen.add(uri)
+                result.append((uri, level, url))
+        return result
+
     def retrieve_metadata_standards_from_namespaces(self):
+        """Metadata standards identified by the evidence in the harvested documents: declared (conformsTo,
+        profile) and root (root element, JSON-LD context, type of the main entity) always count; secondary
+        evidence (namespaces only used within a document) only if enabled in server.ini
+        (metadata_standards_secondary_evidence)."""
+        count_secondary = Preprocessor.metadata_standards_secondary_evidence
         nsstandards = []
-        if self.fuji.namespace_uri:
+        not_counted = {}  # standard name -> uri, found only by secondary evidence
+        evidence = self.collect_standard_evidence()
+        if evidence:
             self.logger.info(
-                f"FsF-R1.3-01M : Namespaces included in the metadata -: {list(set(self.fuji.namespace_uri))}"
+                "FsF-R1.3-01M : Namespaces and schemas included in the metadata -: {}".format(
+                    [f"{uri} ({level})" for uri, level, _url in evidence]
+                )
             )
-            for nsuri in list(set(self.fuji.namespace_uri)):
-                sinfo = self.get_metadata_standards_info(nsuri, "ns")
-                if sinfo:
-                    self.found_metadata_standards.append(sinfo)
-                    if sinfo.get("type") == "disciplinary":
-                        if sinfo.get("name") not in nsstandards:
-                            nsstandards.append(sinfo.get("name"))
+        for uri, level, url in evidence:
+            if level == EVIDENCE_SECONDARY and not count_secondary:
+                match = self.metadata_helper.match_metadatastandard_by_uri(uri)
+                if match:
+                    name = self.metadata_helper.get_metadata_standard_info(match.value).get("name")
+                    not_counted.setdefault(name, uri)
+                continue
+            sinfo = self.get_metadata_standards_info(uri, "ns", level=level, document=url)
+            if sinfo:
+                self.found_metadata_standards.append(sinfo)
+                if sinfo.get("type") == "disciplinary" and sinfo.get("name") not in nsstandards:
+                    nsstandards.append(sinfo.get("name"))
+        found_names = {s.get("name") for s in self.found_metadata_standards}
+        not_counted = {name: uri for name, uri in not_counted.items() if name not in found_names}
+        if not_counted:
+            self.logger.info(
+                "FsF-R1.3-01M : Metadata standards only used within the documents (secondary, not counted) -: {}".format(
+                    [f"{name} - {uri}" for name, uri in not_counted.items()]
+                )
+            )
         if nsstandards:
             self.logger.info(
                 "{} : Found metadata standards that are given as namespaces -: {}".format(
@@ -365,12 +410,15 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                 test_status = True
         return test_status
 
-    def get_metadata_standards_info(self, uri, source):
+    def get_metadata_standards_info(self, uri, source, level=None, document=None):
         match = self.metadata_helper.match_metadatastandard_by_uri(uri)
         if match:
             metadata_info = self.metadata_helper.get_metadata_standard_info(match.value)
             # rule: exact, prefix (URI below a registered namespace or schema location) or pattern
             how = match.rule if match.rule == "exact" else f"{match.rule} {match.matched}"
+            if level:
+                # evidence level and the document it was found in
+                how = f"{how}, {level}" + (f" in {document}" if document else "")
             if metadata_info.get("type") == "generic":
                 self.logger.info(
                     "FsF-R1.3-01M : Found non-disciplinary standard (but RDA listed) -: via {}:  {} - {} ({})".format(
@@ -385,6 +433,8 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                 )
             metadata_info["uri"] = uri
             metadata_info["source"] = source
+            if level:
+                metadata_info["evidence"] = level
             return metadata_info
         else:
             return {}

@@ -28,6 +28,8 @@ from fuji_server.helper.compatibility_helper import CompatibiltyHelper
 # from fuji_server.controllers.fair_check import ME
 from fuji_server.helper.identifier_helper import IdentifierHelper
 from fuji_server.helper.metadata_collector import (
+    EVIDENCE_DECLARED,
+    EVIDENCE_ROOT,
     MetaDataCollector,
     MetadataFormats,
     MetadataOfferingMethods,
@@ -238,7 +240,30 @@ class MetadataHarvester:
         metadict["access_level"] = new_access or None
         return metadict
 
-    async def merge_metadata(self, metadict, url, method, format, mimetype, schema="", namespaces=None):
+    @staticmethod
+    def standard_evidence_of(schema, namespaces, evidence=None):
+        """Evidence for metadata standards of one document: [{"uri", "level"}]. Collectors which do not
+        distinguish (evidence=None) state the format of the document: schema and namespaces count as root.
+        Collectors which do, determine the root evidence themselves (the schema argument is sometimes only
+        a default, e.g. schema.org for any JSON-LD)."""
+        result, known = [], set()
+
+        def add(uri, level):
+            uri = str(uri).strip() if uri is not None else ""
+            if uri and uri not in known:
+                known.add(uri)
+                result.append({"uri": uri, "level": level})
+
+        if evidence is None:
+            add(schema, EVIDENCE_ROOT)
+            for ns in namespaces:
+                add(ns, EVIDENCE_ROOT)
+        else:
+            for uri, level in evidence:
+                add(uri, level)
+        return result
+
+    async def merge_metadata(self, metadict, url, method, format, mimetype, schema="", namespaces=None, evidence=None):
         try:
             offering_method = None
             if namespaces is None:
@@ -395,6 +420,8 @@ class MetadataHarvester:
                         "schema": schema,
                         "metadata": metadict2,
                         "namespaces": namespaces,
+                        # evidence for metadata standards (FsF-R1.3-01M), see standard_evidence_of
+                        "standard_evidence": self.standard_evidence_of(schema, namespaces, evidence),
                     }
                 )
 
@@ -938,6 +965,7 @@ class MetadataHarvester:
                             "application/ld+json",
                             "http://schema.org",
                             schemaorg_collector_embedded.namespaces,
+                            evidence=schemaorg_collector_embedded.get_standard_evidence(),
                         )
                         self.logger.log(
                             self.LOG_SUCCESS,
@@ -1039,6 +1067,14 @@ class MetadataHarvester:
         (MetadataSources.TYPED_LINKS, MetadataOfferingMethods.TYPED_LINKS, ["content"]),
     )
 
+    @staticmethod
+    def link_profiles(link, key="profile"):
+        """Profile URIs of a typed link (profile attribute, space separated), or its URL (key="url")."""
+        value = link.get(key) if isinstance(link, dict) else None
+        if not value:
+            return []
+        return [p for p in (value if isinstance(value, list) else str(value).split()) if p]
+
     def get_typed_link_values(self, origins):
         """Metadata given by signposting / typed links: cite-as (object identifier), item (data links) and
         license."""
@@ -1066,7 +1102,11 @@ class MetadataHarvester:
                 )
                 continue
             links_dict = self.get_typed_link_values(origins)
-            if not links_dict:
+            # rel="profile" (RFC 6906): the landing page states the profile (standard) it follows
+            profiles = [
+                p for lk in self.signposting_helper.get_links("profile", origins) for p in self.link_profiles(lk, "url")
+            ]
+            if not links_dict and not profiles:
                 continue
             if links_dict.get("object_content_identifier"):
                 self.logger.info(
@@ -1082,14 +1122,24 @@ class MetadataHarvester:
                     + " (rel=license) -: "
                     + str(links_dict["license"])
                 )
-            self.add_metadata_source(source)
+            if links_dict:
+                self.add_metadata_source(source)
+            if profiles:
+                self.logger.info(
+                    "FsF-R1.3-01M : Found profile link(s) in "
+                    + str(source.value.get("label"))
+                    + " (rel=profile) -: "
+                    + str(profiles)
+                )
+            schema = "https://signposting.org/" if source is MetadataSources.SIGNPOSTING_LINKS else ""
             await self.merge_metadata(
                 links_dict,
                 self.landing_url,
                 source,
                 MetadataFormats.LINKS,
                 "application/linkset" if source is MetadataSources.SIGNPOSTING_LINKS else "text/html",
-                "https://signposting.org/" if source is MetadataSources.SIGNPOSTING_LINKS else "",
+                schema,
+                evidence=[(p, EVIDENCE_DECLARED) for p in profiles] + ([(schema, EVIDENCE_ROOT)] if schema else []),
             )
         # ======== OpenSearch links
         for search in self.signposting_helper.get_links("search", "content"):
@@ -1175,6 +1225,7 @@ class MetadataHarvester:
                 neg_rdf_collector.getContentType(),
                 neg_rdf_collector.main_entity_format,
                 neg_rdf_collector.getNamespaces(),
+                evidence=neg_rdf_collector.get_standard_evidence(),
             )
         else:
             self.logger.info(self.ch.get_metric("metadata_properties") + " : Linked Data metadata UNAVAILABLE")
@@ -1227,6 +1278,7 @@ class MetadataHarvester:
                 "application/ld+json",
                 "http://www.schema.org",
                 schemaorg_collector_negotiated.namespaces,
+                evidence=schemaorg_collector_negotiated.get_standard_evidence(),
             )
             self.logger.log(
                 self.LOG_SUCCESS,
@@ -1291,6 +1343,7 @@ class MetadataHarvester:
                 negotiated_xml_collector.getContentType(),
                 neg_namespace,
                 namespaces,
+                evidence=negotiated_xml_collector.get_standard_evidence(),
             )
             if metadata_neg_dict:
                 self.logger.log(
@@ -1579,6 +1632,8 @@ class MetadataHarvester:
             source=source,
             pref_mime_type=metadata_link["type"],
         )
+        # the profile attribute of the link declares the standard of the linked document
+        typed_rdf_collector.add_standard_evidence(self.link_profiles(metadata_link), EVIDENCE_DECLARED)
         self.share_auth_token(typed_rdf_collector)
         source_rdf, rdf_dict = await typed_rdf_collector.parse_metadata()
         return metadata_link, typed_rdf_collector, source_rdf, rdf_dict
@@ -1602,6 +1657,7 @@ class MetadataHarvester:
                 typed_rdf_collector.getContentType(),
                 typed_rdf_collector.main_entity_format,
                 typed_rdf_collector.getNamespaces(),
+                evidence=typed_rdf_collector.get_standard_evidence(),
             )
         else:
             self.logger.info(self.ch.get_metric("metadata_properties") + " : Linked Data metadata UNAVAILABLE")
@@ -1618,6 +1674,7 @@ class MetadataHarvester:
             link_type=link_type,
             pref_mime_type=metadata_link.get("type"),
         )
+        linked_xml_collector.add_standard_evidence(self.link_profiles(metadata_link), EVIDENCE_DECLARED)
         self.share_auth_token(linked_xml_collector)
         source_linked_xml, linked_xml_dict = await linked_xml_collector.parse_metadata()
         return metadata_link, linked_xml_collector, source_linked_xml, linked_xml_dict
@@ -1644,6 +1701,7 @@ class MetadataHarvester:
                 linked_xml_collector.getContentType(),
                 lkd_namespace,
                 linked_xml_collector.getNamespaces(),
+                evidence=linked_xml_collector.get_standard_evidence(),
             )
             self.logger.log(
                 self.LOG_SUCCESS,
@@ -1661,6 +1719,7 @@ class MetadataHarvester:
                 linked_xml_collector.getContentType(),
                 lkd_namespace,
                 linked_xml_collector.getNamespaces(),
+                evidence=linked_xml_collector.get_standard_evidence(),
             )
 
     async def retrieve_metadata_external_linked_metadata(self):
@@ -1889,6 +1948,7 @@ class MetadataHarvester:
                     rdfa_collector.getContentType(),
                     rdfa_collector.main_entity_format,
                     rdfa_collector.getNamespaces(),
+                    evidence=rdfa_collector.get_standard_evidence(),
                 )
         except Exception as e:
             self.logger.info(

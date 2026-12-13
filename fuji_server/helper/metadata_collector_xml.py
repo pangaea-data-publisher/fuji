@@ -8,7 +8,13 @@ from idutils import is_url, is_urn
 from lxml import etree
 
 from fuji_server.helper.coverage_helper import CoverageHelper
-from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataOfferingMethods
+from fuji_server.helper.metadata_collector import (
+    EVIDENCE_ROOT,
+    EVIDENCE_SECONDARY,
+    MetaDataCollector,
+    MetadataFormats,
+    MetadataOfferingMethods,
+)
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.request_helper import AcceptTypes
 
@@ -96,6 +102,7 @@ class MetaDataCollectorXML(MetaDataCollector):
         xml_mapping = None
         metatree = None
         envelope_namespaces = []
+        envelope_root_namespace = None  # envelope which is itself a metadata standard (METS)
         envelope_metadata = {}
 
         XSI = "http://www.w3.org/2001/XMLSchema-instance"
@@ -143,6 +150,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                         envelope_metadata = self.get_mapped_xml_metadata(tree, Mapper.XML_MAPPING_METS.value)
                         # unlike the other envelopes METS is itself a metadata standard (files, structure)
                         envelope_namespaces = self.get_record_namespaces(tree)
+                        envelope_root_namespace = tree.tag[1:].split("}", 1)[0] if tree.tag.startswith("{") else None
                         metatree = tree.find(".//{*}dmdSec/{*}mdWrap/{*}xmlData/*")
                     elif root_element.endswith("}GetRecordsResponse"):
                         self.logger.info(
@@ -197,6 +205,8 @@ class MetaDataCollectorXML(MetaDataCollector):
                         root_element = nsmatch[2]
                         # put the root namespace at the start f list
                         self.namespaces.insert(0, root_namespace)
+                    # namespaces added by the format detection below determine the document (root evidence)
+                    detected_from = len(self.namespaces)
                     if root_element == "codeBook":
                         xml_mapping = Mapper.XML_MAPPING_DDI_CODEBOOK.value
                         self.logger.info("FsF-F2-01M : Identified DDI codeBook XML based on root tag")
@@ -252,6 +262,9 @@ class MetaDataCollectorXML(MetaDataCollector):
                         if "datacite.org/schema" in root_namespace:
                             xml_mapping = Mapper.XML_MAPPING_DATACITE.value
                             self.logger.info("FsF-F2-01M : Identified DataCite XML based on namespace")
+                    self.set_xml_standard_evidence(
+                        [root_namespace, envelope_root_namespace, *self.namespaces[detected_from:]], schema_locations
+                    )
                     # print('XML Details: ',(self.target_url,root_namespace, root_element, type(root_element),xml_mapping))
                     linkeduris = self.getAllURIs(metatree)
                     self.setLinkedNamespaces(linkeduris)
@@ -295,6 +308,19 @@ class MetaDataCollectorXML(MetaDataCollector):
         else:
             self.logger.info("FsF-F2-01M : Could not identify metadata properties in XML")
         return source_name, xml_metadata
+
+    def set_xml_standard_evidence(self, root_namespaces, schema_locations):
+        """root: namespace of the record's root element, of an envelope which is itself a standard (METS),
+        namespaces of the detected format, and the schema locations given for these namespaces;
+        secondary: all other namespaces and schema locations of the record."""
+        root = [ns for ns in root_namespaces if ns]
+        for schema_location in schema_locations:
+            pairs = re.split(r"\s+", schema_location.strip())
+            for ns, location in zip(pairs[0::2], pairs[1::2]):
+                if ns in root:
+                    root.append(location)
+        self.add_standard_evidence(root, EVIDENCE_ROOT)
+        self.add_standard_evidence(self.namespaces, EVIDENCE_SECONDARY)
 
     def get_tree_property_list(self, propcontent):
         res = []

@@ -32,6 +32,8 @@ class SignpostingHelper:
         "service-desc",
         "service-meta",
     ]
+    # typed links (not signposting) which declare the profile (standard) of the landing page (RFC 6906)
+    profile_relation_types = ["profile"]
     # typed links (not signposting) which lead to metadata if their type is a metadata format
     typed_metadata_relation_types = ["meta", "alternate meta", "metadata", "alternate"]
     metadata_type_markers = ["xml", "rdf", "json", "turtle", "n3", "n-triples"]
@@ -116,6 +118,7 @@ class SignpostingHelper:
                             "linkset",
                             "license",
                             "api-catalog",
+                            "profile",
                         ]:
                             if rel in self.signposting_relation_types:
                                 source = MetadataOfferingMethods.SIGNPOSTING.name
@@ -178,6 +181,10 @@ class SignpostingHelper:
                 continue
             if signposting_link_dict.get("rel") in self.signposting_relation_types:
                 found_signposting_links.append(signposting_link_dict)
+            elif signposting_link_dict.get("rel", "").lower() in self.profile_relation_types:
+                signposting_link_dict["rel"] = signposting_link_dict["rel"].lower()
+                signposting_link_dict["source"] = MetadataOfferingMethods.TYPED_LINKS.name
+                found_signposting_links.append(signposting_link_dict)
             elif signposting_link_dict.get("rel", "").lower() in self.typed_metadata_relation_types and any(
                 t in signposting_link_dict.get("type", "").lower() for t in self.metadata_type_markers
             ):
@@ -217,7 +224,10 @@ class SignpostingHelper:
                                     if not isinstance(links, list):
                                         links = [links]
                                     for link in links:
-                                        if linktype in self.signposting_relation_types:
+                                        if (
+                                            linktype in self.signposting_relation_types
+                                            or linktype in self.profile_relation_types
+                                        ):
                                             self.typed_links.append(
                                                 {
                                                     "url": link.get("href"),
@@ -306,6 +316,7 @@ class SignpostingHelper:
         for typed_link in self.typed_links:
             if typed_link.get("rel") in rel and typed_link.get("origin") in origin:
                 if not allkeys:
-                    typed_link = {tlkey: typed_link[tlkey] for tlkey in ["url", "type", "source"]}
+                    # the profile declares the standard of the linked document (FsF-R1.3-01M)
+                    typed_link = {tlkey: typed_link.get(tlkey) for tlkey in ["url", "type", "source", "profile"]}
                 datalinks.append(typed_link)
         return datalinks

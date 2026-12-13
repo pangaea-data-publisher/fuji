@@ -37,6 +37,9 @@ def main(config):
     preproc.retrieve_metadata_standards()
     preproc.set_remote_log_info(config["SERVICE"].get("remote_log_host"), config["SERVICE"].get("remote_log_path"))
     preproc.set_max_content_size(config["SERVICE"]["max_content_size"])
+    preproc.set_metadata_standards_secondary_evidence(
+        config["SERVICE"].get("metadata_standards_secondary_evidence", "false")
+    )
 
     # --- Log preprocessing info ---
     logger.info(f"Total SPDX licenses : {preproc.get_total_licenses()}")

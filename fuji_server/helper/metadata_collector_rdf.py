@@ -24,13 +24,22 @@ from rdflib.namespace import (
 
 from fuji_server.helper.coverage_helper import CoverageHelper
 from fuji_server.helper.identifier_helper import IdentifierHelper
-from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats, MetadataSources
+from fuji_server.helper.metadata_collector import (
+    EVIDENCE_DECLARED,
+    EVIDENCE_ROOT,
+    EVIDENCE_SECONDARY,
+    MetaDataCollector,
+    MetadataFormats,
+    MetadataSources,
+)
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 
 # Croissant, schema.org extension for ML datasets (mlcommons.org)
 CROISSANT = Namespace("http://mlcommons.org/croissant/")
+# schema.org with http (rdflib's SDO is https)
+SCHEMA_HTTP = Namespace("http://schema.org/")
 
 # upper limit of remote DCAT distribution descriptions retrieved per graph
 MAX_REMOTE_DCAT_DISTRIBUTIONS = 10
@@ -137,6 +146,10 @@ class MetaDataCollectorRdf(MetaDataCollector):
         if self.source_name == MetadataSources.RDFA_EMBEDDED:
             self.metadata_format = MetadataFormats.RDFA
         self.json_ld_content = json_ld_content
+        # JSON-LD @context: context URLs and @vocab (root evidence), prefix mappings (secondary evidence)
+        self.jsonld_context_root = []
+        self.jsonld_context_terms = []
+        self._main_entity_cache = (None, None)  # (graph, result of get_main_entity)
         # self.rdf_graph = rdf_graph
         self.accept_type = AcceptTypes.rdf
         self.pref_mime_type = pref_mime_type
@@ -240,6 +253,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                         "FsF-F2-01M : Could not find DCAT, schema.org or SKOS/OWL metadata, continuing with generic SPARQL"
                     )
                     rdf_metadata = self.get_sparqled_metadata(rdf_response_graph)
+                self.set_rdf_standard_evidence(rdf_response_graph, graph_namespaces)
             else:
                 self.logger.info(f"FsF-F2-01M : Expected RDF Graph but received -: {self.content_type}")
         return rdf_metadata
@@ -344,6 +358,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                                 self.namespaces.extend(j_ctx.values())
                                     elif isinstance(json_.get("@context"), str):
                                         self.namespaces.append(str(json_.get("@context")))
+                                    self.set_jsonld_context_evidence(json_.get("@context"))
                                     # pre check for invalid reverse
                                     if isinstance(json_.get("@reverse"), list):
                                         json_valid = False
@@ -899,7 +914,64 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 self.logger.info("FsF-F2-01M : Could not parse Ontology RDF")
         return ont_metadata
 
+    def set_jsonld_context_evidence(self, context):
+        """Context URLs (strings) and @vocab determine the document; prefix mappings are vocabularies used in it."""
+        for ctx in context if isinstance(context, list) else [context]:
+            if isinstance(ctx, str):
+                self.jsonld_context_root.append(ctx)
+            elif isinstance(ctx, dict):
+                for key, value in ctx.items():
+                    if key == "@vocab" and isinstance(value, str):
+                        self.jsonld_context_root.append(value)
+                    elif isinstance(value, str) and not key.startswith("@") and is_url(value):
+                        self.jsonld_context_terms.append(value)
+
+    @staticmethod
+    def _namespace_of(uri):
+        uri = str(uri)
+        if "#" in uri:
+            return uri.rsplit("#", 1)[0] + "#"
+        return uri.rsplit("/", 1)[0] + "/"
+
+    def set_rdf_standard_evidence(self, graph, graph_namespaces):
+        """declared: conformsTo of the main entity and of nodes about it (e.g. the RO-Crate metadata descriptor);
+        root: JSON-LD context URLs and @vocab, namespaces of the main entity's types (all types if there is
+        no main entity); secondary: namespaces of predicates and types used in the graph, JSON-LD prefixes.
+        Namespaces of values (licenses, ORCIDs ...) are no evidence."""
+        try:
+            main_item, _types, type_uris = self.get_main_entity(graph)
+            declared = []
+            if main_item is not None:
+                describing = {main_item}
+                for about in (SDO.about, SCHEMA_HTTP.about):
+                    describing.update(graph.subjects(about, main_item))
+                for node in describing:
+                    for conforms in (DCTERMS.conformsTo, SDO.conformsTo, SCHEMA_HTTP.conformsTo):
+                        for value in graph.objects(node, conforms):
+                            if isinstance(value, rdflib.term.URIRef) or is_url(str(value)):
+                                declared.append(str(value))
+                            else:
+                                # conformsTo given as node, e.g. {"@id": ...} with a URL as schema:url
+                                declared.extend(str(u) for u in graph.objects(value, SDO.url))
+            else:
+                type_uris = list(graph.objects(None, RDF.type))
+            self.add_standard_evidence(declared, EVIDENCE_DECLARED)
+            self.add_standard_evidence(self.jsonld_context_root, EVIDENCE_ROOT)
+            self.add_standard_evidence([self._namespace_of(t) for t in type_uris or []], EVIDENCE_ROOT)
+            self.add_standard_evidence([str(ns) for ns in (graph_namespaces or {}).values()], EVIDENCE_SECONDARY)
+            self.add_standard_evidence(self.jsonld_context_terms, EVIDENCE_SECONDARY)
+        except Exception as e:
+            self.logger.info(f"FsF-R1.3-01M : Could not determine metadata standard evidence in RDF -: {e}")
+
     def get_main_entity(self, graph):
+        cached_graph, cached = self._main_entity_cache
+        if cached_graph is graph and cached is not None:
+            return cached
+        result = self._get_main_entity(graph)
+        self._main_entity_cache = (graph, result)
+        return result
+
+    def _get_main_entity(self, graph):
         main_entity_item, main_entity_type, main_entity_namespace = None, None, None
         # Finding the main entity of the graph
         graph_entity_list = []
