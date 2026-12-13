@@ -24,7 +24,6 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
 
     def __init__(self, fuji_instance):
         FAIREvaluator.__init__(self, fuji_instance)
-        # self.set_metric("FsF-R1-01MD")
         if self.fuji.metric_helper.get_metric_version() >= 0.8:
             metric = "FsF-R1-01M"
         else:
@@ -116,8 +115,6 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                 + " : The evaluated resource does not identify itself as a “dataset” so F-UJI may not be the right tool for this type of resource "
             )
 
-        # else:
-        #    self.logger.warning(self.metric_identifier + " : NO resource type specified ")
         return test_result
 
     def testMinimalInformationAboutDataContentAvailable(self):
@@ -450,9 +447,6 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
         )
         self.output = DataContentMetadataOutput()
         test_status = "fail"
-        """self.logger.info(
-            self.metric_identifier + f" : Object landing page accessible status -: {self.fuji.isLandingPageAccessible}"
-        )"""
 
         if self.testMinimalInformationAboutDataContentAvailable():
             test_status = "pass"
@@ -474,7 +468,6 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                     if self.testVariablesMatchMetadata(test_data_content_url):
                         test_status = "pass"
                     # if self.subtestServiceProtocolServiceEndpointGiven(test_data_content_url):
-                    #    test_status = "pass"
             else:
                 self.logger.warning(
                     self.metric_identifier

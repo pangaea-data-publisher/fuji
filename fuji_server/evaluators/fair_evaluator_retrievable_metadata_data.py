@@ -17,7 +17,6 @@ class FAIREvaluatorMetadataDataRetrievable(FAIREvaluator):
         test_status = False
         if self.isTestDefined(self.metric_identifier + "-1"):
             test_score = self.getTestConfigScore(self.metric_identifier + "-1")
-            # print(self.fuji.landing_url, self.fuji.origin_url, self.fuji.pid_url)
             visited_urls = []
             for meta in self.fuji.metadata_unmerged:
                 # here retrievable means: page was resolved and some metadata is there
@@ -50,7 +49,6 @@ class FAIREvaluatorMetadataDataRetrievable(FAIREvaluator):
                     self.metric_identifier + " : Found retrievable metadata using the given identifier",
                 )
                 self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
-                # self.output.guid = self.fuji.id
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-1").metric_test_maturity_config
                 self.score.earned += test_score
             else:
@@ -63,10 +61,8 @@ class FAIREvaluatorMetadataDataRetrievable(FAIREvaluator):
         test_status = False
         if self.isTestDefined(self.metric_identifier + "-2"):
             test_score = self.getTestConfigScore(self.metric_identifier + "-2")
-            # print(self.fuji.landing_url, self.fuji.origin_url, self.fuji.pid_url)
             # for meta in self.fuji.metadata_unmerged:
             for meta in self.fuji.content_identifier.values():
-                # print('DATA INFO :  ',meta)
                 # here retrievable means: page was resolved and some metadata is there
                 if meta.get("scheme") and meta.get("status_code"):
                     if str(meta.get("status_code")).startswith("20"):
@@ -89,7 +85,6 @@ class FAIREvaluatorMetadataDataRetrievable(FAIREvaluator):
                     self.metric_identifier + " : Found retrievable data using the given identifier",
                 )
                 self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
-                # self.output.guid = self.fuji.id
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
                 self.score.earned += test_score
             else:

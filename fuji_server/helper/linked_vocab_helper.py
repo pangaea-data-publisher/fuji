@@ -19,8 +19,9 @@ class LinkedVocabHelper:
     fuji_server_dir = Path(__file__).parent.parent  # project_root
     linked_vocabs_dir = fuji_server_dir / "data/linked_vocabs"
 
-    def __init__(self, linked_vocab_index={}):
-        self.linked_vocab_index = linked_vocab_index
+    def __init__(self, linked_vocab_index=None):
+        # a new dict per helper unless an index is given (formerly a shared default dict {})
+        self.linked_vocab_index = linked_vocab_index if linked_vocab_index is not None else {}
         self.linked_vocab_dict = {}
         self.namespaces = []
         self.ignore_prefixes = ["orcid", "doi", "isni", "ror", "wikipedia", "github", "arxiv"]
@@ -158,11 +159,11 @@ class LinkedVocabHelper:
         _MATCHER_CACHE[id(index)] = (index, term_matcher, namespace_matcher, len(index))
         return term_matcher, namespace_matcher
 
-    def get_linked_vocab_by_iri(self, IRI, isnamespaceIRI=False, firstonly=True):
+    def get_linked_vocab_by_iri(self, IRI, isnamespaceIRI=False):
         """Index entry (dict with prefix, name, namespace, subjects ...) of the vocabulary IRI belongs to, or None.
         isnamespaceIRI=False: IRI is a term (namespace + local id matching the registry pattern, or the namespace)
         isnamespaceIRI=True: IRI is a namespace (the registered namespace or a path below it)
-        If several vocabularies match, the one with the longest namespace wins (firstonly: kept for compatibility)."""
+        If several vocabularies match, the one with the longest namespace wins."""
         if not IRI or not isinstance(IRI, str):
             return None
         IRI = IRI.strip()

@@ -65,7 +65,6 @@ class SPARQLMetadataProvider(MetadataProvider):
                 )
             else:
                 rdf_graph = response.convert()  # rdflib.graph.ConjunctiveGraph
-                # print(rdf_graph.serialize(format='xml'))
                 # https://www.w3.org/TR/sparql11-protocol/#query-success
                 # The response body of a successful query operation with a 2XX response is either:
                 # a SPARQL Results Document in XML, JSON, or CSV/TSV format (for SPARQL Query forms SELECT and ASK); or

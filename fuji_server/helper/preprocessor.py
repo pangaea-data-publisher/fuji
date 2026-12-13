@@ -2,10 +2,8 @@
 #
 # SPDX-License-Identifier: MIT
 import logging
-import mimetypes
 import time
 from pathlib import Path
-from urllib.parse import urlparse
 
 import requests
 
@@ -19,24 +17,18 @@ class Preprocessor:
 
     all_metrics_list = []
     formatted_specification = {}
-    bool_string = {"true": True, "false": False}
     total_metrics = 0
     total_licenses = 0
     METRIC_YML_PATH = None
     SPDX_URL = "https://raw.github.com/spdx/license-list-data/master/json/licenses.json"
     DATACITE_API_REPO = "https://api.datacite.org/repositories"
     RE3DATA_API = "https://re3data.org/api/beta/repositories"
-    LOV_API = None
-    LOD_CLOUDNET = None
-    BIOPORTAL_API = None
-    BIOPORTAL_KEY = None
 
     schema_org_context = []
     schema_org_creativeworks = []
     all_licenses = []
     license_names = []
     metadata_standards = {}  # key=subject,value =[standards name]
-    metadata_standards_uris = {}  # some additional namespace uris and all uris from above as key
     all_file_formats = {}
     science_file_formats = {}
     long_term_file_formats = {}
@@ -49,8 +41,6 @@ class Preprocessor:
     standard_protocols = {}
     resource_types = []
     identifiers_org_data = {}
-    google_data_dois = []
-    google_data_urls = []
     fuji_server_dir = Path(__file__).parent.parent  # project_root
     data_dir = fuji_server_dir / "data"
     header = {"Accept": "application/json"}
@@ -68,13 +58,13 @@ class Preprocessor:
     metric_specification = None
     remote_log_host = None
     remote_log_path = None
-    verify_pids = False
     max_content_size = 5000000
     # FsF-R1.3-01M: also count metadata standards whose namespaces are only used within a document
     # (e.g. Dublin Core terms in DCAT, GML in ISO 19139), see server.ini metadata_standards_secondary_evidence
     metadata_standards_secondary_evidence = False
     google_custom_search_id = None
     google_custom_search_api_key = None
+    google_web_search_enabled = False
     doi_prefixes = {}
     browser = None
 
@@ -84,51 +74,42 @@ class Preprocessor:
         return cls._instance
 
     @classmethod
-    def set_mime_types(cls):
-        try:
-            mimes = requests.get("https://raw.githubusercontent.com/jshttp/mime-db/master/db.json").json()
-            for mime_type, mime_data in mimes.items():
-                if mime_data.get("extensions"):
-                    for ext in mime_data.get("extensions"):
-                        # if '.' + ext not in mimetypes.types_map:
-                        mimetypes.add_type(mime_type, "." + ext, strict=True)
-            print("MIME TYPES: ", len(mimetypes.types_map))
-        except Exception:
-            cls.logger.warning("Loading additional mime types failed, will continue with standard set")
-
-    @classmethod
     def set_max_content_size(cls, size):
         cls.max_content_size = int(size)
 
+    @staticmethod
+    def as_bool(value, default=False):
+        """Boolean of a config value (true/false, yes/no, on/off, 1/0); default if empty or unknown."""
+        text = str(value).strip().lower() if value is not None else ""
+        if text in ("true", "yes", "on", "1"):
+            return True
+        if text in ("false", "no", "off", "0"):
+            return False
+        return default
+
     @classmethod
     def set_metadata_standards_secondary_evidence(cls, value):
-        cls.metadata_standards_secondary_evidence = str(value).strip().lower() in ("true", "1", "yes", "on")
+        cls.metadata_standards_secondary_evidence = cls.as_bool(value)
 
     @classmethod
     def set_remote_log_info(cls, host, path):
         if host:
             try:
-                request = requests.get("http://" + host + path)
+                request = requests.get("http://" + host + path, timeout=10)
                 if request.status_code == 200:
                     cls.remote_log_host = host
                     cls.remote_log_path = path
                 else:
                     cls.logger.warning("Remote Logging not possible, URL response: " + str(request.status_code))
-            except Exception:
-                cls.logger.warning("Remote Logging not possible ,please correct : " + str(host) + " " + str(path))
-
-    @classmethod
-    def set_verify_pids(cls, verify):
-        # if str(verify).lower in self.bool_string:
-        cls.verify_pids = cls.bool_string.get(str(verify).lower)
-        # cls.verify_pids = verify
+            except requests.exceptions.RequestException:
+                cls.logger.warning("Remote Logging not possible, please correct : " + str(host) + " " + str(path))
 
     @classmethod
     def set_google_custom_search_info(cls, search_id, api_key, web_search):
         if api_key:
             cls.google_custom_search_id = search_id
             cls.google_custom_search_api_key = api_key
-            cls.google_web_search_enabled = web_search
+            cls.google_web_search_enabled = cls.as_bool(web_search)
 
     @classmethod
     def get_identifiers_org_data(cls):
@@ -158,7 +139,7 @@ class Preprocessor:
     def retrieve_resource_types(cls):
         ns = []
         ns_file_path = cls.data_dir / "ResourceTypes.txt"
-        with open(ns_file_path) as f:
+        with open(ns_file_path, encoding="utf-8") as f:
             ns = [line.lower().rstrip() for line in f]
         if ns:
             cls.resource_types = ns
@@ -167,7 +148,7 @@ class Preprocessor:
     def retrieve_schema_org_context(cls):
         data = {}
         std_uri_path = cls.data_dir / "jsonldcontext.yaml"
-        with open(std_uri_path) as f:
+        with open(std_uri_path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
         if data:
             for context, schemadict in data.get("@context").items():
@@ -183,11 +164,11 @@ class Preprocessor:
     def retrieve_schema_org_creativeworks(cls, include_bioschemas=True):
         data = []
         cw_path = cls.data_dir / "creativeworktypes.txt"
-        with open(cw_path) as f:
+        with open(cw_path, encoding="utf-8") as f:
             data = f.read().splitlines()
         if include_bioschemas:
             bs_path = cls.data_dir / "bioschemastypes.txt"
-            with open(bs_path) as f:
+            with open(bs_path, encoding="utf-8") as f:
                 bdata = f.read().splitlines()
                 data.extend(bdata)
         cls.schema_org_creativeworks = [item.lower() for item in data]
@@ -215,43 +196,31 @@ class Preprocessor:
     @classmethod
     def retrieve_metrics_yaml(cls, yaml_metric_path):
         cls.METRIC_YML_PATH = yaml_metric_path
-        # cls.data_files_limit = limit
-        # cls.metric_specification = specification_uri
-        stream = open(cls.METRIC_YML_PATH, encoding="utf8")
         try:
-            specification = yaml.load(stream, Loader=yaml.FullLoader)
+            with open(cls.METRIC_YML_PATH, encoding="utf-8") as stream:
+                specification = yaml.load(stream, Loader=yaml.FullLoader)
         except yaml.YAMLError as e:
             cls.logger.error(e)
+            return
         cls.all_metrics_list = specification["metrics"]
         cls.total_metrics = len(cls.all_metrics_list)
-
-        # expected output format of http://localhost:1071/uji/api/v1/metrics
-        # unwanted_keys = ['question_type']
+        # output format of http://localhost:1071/uji/api/v1/metrics
         cls.formatted_specification["total"] = cls.total_metrics
-        # temp_list = []
-        # for dictm in cls.all_metrics_list:
-        # temp_dict = {k: v for k, v in dictm.items() if k not in unwanted_keys}
-        # temp_list.append(dictm)
-        # cls.formatted_specification['metrics'] = temp_list
         cls.formatted_specification["metrics"] = cls.all_metrics_list
 
     @classmethod
     def retrieve_datacite_re3repos(cls):
-        # retrieve all client id and re3data doi from datacite
-        isDebugMode = True
+        # retrieve all client id and re3data doi from datacite; the local copy is updated once a day
         re3dict_path = cls.data_dir / "repodois.yaml"
-        repolistdate = re3dict_path.stat().st_mtime
         try:
-            # update once a day
-            if time.time() - repolistdate >= 86400:
-                isDebugMode = False
-        except:
-            pass
-        if isDebugMode:
-            with open(re3dict_path) as f:
+            use_local_copy = time.time() - re3dict_path.stat().st_mtime < 86400
+        except OSError:
+            use_local_copy = False
+        if use_local_copy:
+            with open(re3dict_path, encoding="utf-8") as f:
                 cls.re3repositories = yaml.safe_load(f)
         else:
-            print("updating re3data dois")
+            cls.logger.info("updating re3data dois")
             p = {"query": "re3data_id:*"}
             try:
                 req = requests.get(cls.DATACITE_API_REPO, params=p, headers=cls.header, timeout=5)
@@ -259,27 +228,29 @@ class Preprocessor:
                 for r in raw["data"]:
                     cls.re3repositories[r["id"]] = r["attributes"]["re3data"]
                 while "next" in raw["links"]:
-                    response = requests.get(raw["links"]["next"]).json()
+                    response = requests.get(raw["links"]["next"], headers=cls.header, timeout=5).json()
                     for r in response["data"]:
                         cls.re3repositories[r["id"]] = r["attributes"]["re3data"]
                     raw["links"] = response["links"]
                 # fix wrong entry
                 cls.re3repositories["bl.imperial"] = "http://doi.org/10.17616/R3K64N"
-                with open(re3dict_path, "w") as f2:
+                with open(re3dict_path, "w", encoding="utf-8") as f2:
                     yaml.safe_dump(cls.re3repositories, f2)
-
-            except requests.exceptions.RequestException as e:
-                re3dict_path.touch()
-                print("Preprocessor Error: " + str(e))
-                cls.logger.error(e)
+            except (requests.exceptions.RequestException, ValueError, KeyError) as e:
+                # keep the local copy, retry tomorrow
+                cls.logger.error("Preprocessor Error: retrieving re3data dois failed -: %s", e)
+                if re3dict_path.exists():
+                    re3dict_path.touch()
+                    with open(re3dict_path, encoding="utf-8") as f:
+                        cls.re3repositories = yaml.safe_load(f)
 
     @classmethod
     def get_access_rights(cls):
-        data = None
-        path = cls.data_dir / "access_rights.yaml"
-        with path.open() as f:
-            data = yaml.safe_load(f)
-        return data
+        if not cls.access_rights:
+            path = cls.data_dir / "access_rights.yaml"
+            with path.open(encoding="utf-8") as f:
+                cls.access_rights = yaml.safe_load(f) or {}
+        return cls.access_rights
 
     @classmethod
     def retrieve_licenses(cls, isDebugMode):
@@ -288,19 +259,18 @@ class Preprocessor:
         # The repository can be found at https://github.com/spdx/license-list-data
         # https://spdx.org/spdx-license-list/license-list-overview
         if isDebugMode:  # use local file instead of downloading the file online
-            with open(path) as f:
+            with open(path, encoding="utf-8") as f:
                 data = yaml.safe_load(f)
         else:
-            # cls.SPDX_URL = license_path
             try:
-                r = requests.get(cls.SPDX_URL)
+                r = requests.get(cls.SPDX_URL, timeout=10)
                 try:
                     if r.status_code == 200:
                         resp = r.json()
                         data = resp["licenses"]
                         for d in data:
                             d["name"] = d["name"].lower()  # convert license name to lowercase
-                        with open(path, "w") as f:
+                        with open(path, "w", encoding="utf-8") as f:
                             yaml.safe_dump(data, f)
                 except yaml.YAMLError as exc1:
                     cls.logger.error(exc1)
@@ -320,30 +290,18 @@ class Preprocessor:
                         seeAlso.append(altURL)
                     if licenceurl.endswith("/legalcode"):
                         altURL = licenceurl.replace("/legalcode", "")
-                        seeAlso.append(altURL)
+                        if altURL not in seeAlso:
+                            seeAlso.append(altURL)
             cls.total_licenses = len(data)
             cls.license_names = [d["name"] for d in data if "name" in d]
-            # referenceNumber = [r['referenceNumber'] for r in data if 'referenceNumber' in r]
-            # seeAlso = [s['seeAlso'] for s in data if 'seeAlso' in s]
-            # cls.license_urls = dict(zip(referenceNumber, seeAlso))
-
-    @classmethod
-    def retrieve_metadata_standards_uris(cls):
-        data = {}
-        std_uri_path = cls.data_dir / "metadata_standards_uris.yaml"
-        with open(std_uri_path) as f:
-            data = yaml.safe_load(f)
-        if data:
-            cls.metadata_standards_uris = data
 
     @classmethod
     def retrieve_metadata_standards(cls):
-        # cls.retrieve_metadata_standards_uris()
         data = {}
         std_path = cls.data_dir / "metadata_standards.yaml"
-        # The original repository can be retrieved via https://rdamsc.bath.ac.uk/api/m
-        # or at https://github.com/rd-alliance/metadata-catalog-dev
-        with open(std_path) as f:
+        # generated from the metadata-schemes source files (originally the RDA Metadata Standards Catalog,
+        # https://github.com/rd-alliance/metadata-catalog-dev)
+        with open(std_path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
         if data:
             cls.metadata_standards = data
@@ -352,7 +310,7 @@ class Preprocessor:
     def retrieve_all_file_formats(cls):
         data = {}
         sci_file_path = cls.data_dir / "file_formats.yaml"
-        with open(sci_file_path) as f:
+        with open(sci_file_path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
         if data:
             cls.all_file_formats = data
@@ -406,7 +364,7 @@ class Preprocessor:
     def retrieve_standard_protocols(cls, isDebugMode):
         data = {}
         protocols_path = cls.data_dir / "standard_uri_protocols.yaml"
-        with open(protocols_path) as f:
+        with open(protocols_path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
         if data:
             cls.standard_protocols = data
@@ -415,8 +373,7 @@ class Preprocessor:
     def retrieve_default_namespaces(cls):
         ns = []
         ns_file_path = cls.data_dir / "default_namespaces.txt"
-        with open(ns_file_path) as f:
-            # ns = [line.split(':',1)[1].strip() for line in f]
+        with open(ns_file_path, encoding="utf-8") as f:
             ns = [line.rstrip().rstrip("/#") for line in f]
         if ns:
             cls.default_namespaces = ns
@@ -438,38 +395,13 @@ class Preprocessor:
     def retrieve_doi_prefixes(cls):
         data = {}
         prf_path = cls.data_dir / "doi_prefixes.tsv"
-        with open(prf_path) as f:
+        with open(prf_path, encoding="utf-8") as f:
             for line in f:
-                try:
-                    if "\t" in line:
-                        key, value = line.strip().split("\t")
-                        data[key] = value
-                except:
-                    pass
+                parts = line.strip().split("\t")
+                if len(parts) == 2:
+                    data[parts[0]] = parts[1]
         if data:
             cls.doi_prefixes = data
-
-    @staticmethod
-    def uri_validator(u):
-        try:
-            r = urlparse(u)
-            return all([r.scheme, r.netloc])
-        except:
-            return False
-
-    @classmethod
-    def isURIActive(cls, url):
-        isActive = False
-        if cls.uri_validator(url):
-            try:
-                r = requests.head(url)
-                if not (400 <= r.status_code < 600):
-                    isActive = True
-            except requests.exceptions.RequestException as e:
-                cls.logger.error(e)
-            except requests.exceptions.ConnectionError as e1:
-                cls.logger.error(e1)
-        return isActive
 
     @classmethod
     def get_licenses(cls):
@@ -485,9 +417,6 @@ class Preprocessor:
 
     @classmethod
     def getLinkedVocabs(cls):
-        # if not cls.linked_vocabs:
-        # cls.retrieve_linkedvocabs(cls.LOV_API, cls.LOD_CLOUDNET, cls.BIOPORTAL_API, cls.BIOPORTAL_KEY, True)
-        # cls.retrieve_linkedvocabs(cls.LOV_API, cls.LOD_CLOUDNET, True)
         return cls.linked_vocabs
 
     @classmethod
@@ -495,14 +424,6 @@ class Preprocessor:
         if not cls.default_namespaces:
             cls.retrieve_default_namespaces()
         return cls.default_namespaces
-
-    """@classmethod
-    def get_metrics(cls):
-        return cls.formatted_specification
-
-    @classmethod
-    def get_total_metrics(cls):
-        return cls.total_metrics"""
 
     @classmethod
     def get_total_licenses(cls):
@@ -516,12 +437,6 @@ class Preprocessor:
         for dictm in cls.all_metrics_list:
             new_dict[dictm["metric_identifier"]] = {k: v for k, v in dictm.items() if k in wanted_fields}
         return new_dict
-
-    @classmethod
-    def get_metadata_standards_uris(cls) -> object:
-        if not cls.metadata_standards_uris:
-            cls.retrieve_metadata_standards_uris()
-        return cls.metadata_standards_uris
 
     @classmethod
     def get_metadata_standards(cls) -> object:
@@ -564,6 +479,6 @@ class Preprocessor:
         prf_path = cls.data_dir / "doi_prefixes.tsv"
         if prefix not in cls.doi_prefixes:
             cls.doi_prefixes[prefix] = authority
-            with open(prf_path, "a+") as f:
+            with open(prf_path, "a+", encoding="utf-8") as f:
                 f.write("\n" + prefix + "\t" + authority)
         return True

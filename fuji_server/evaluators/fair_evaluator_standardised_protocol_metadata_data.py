@@ -97,7 +97,6 @@ class FAIREvaluatorStandardisedProtocolMetadata(FAIREvaluator):
                                 self.metadata_output.append(output_inner)
                                 break
                     if test_status:
-                        # self.data_output = {data_url_scheme: self.fuji.STANDARD_PROTOCOLS.get(data_url_scheme)}
                         self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                         self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-2")
                         self.score.earned += test_score

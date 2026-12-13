@@ -5,7 +5,6 @@
 import re
 import warnings
 
-# from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats

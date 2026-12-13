@@ -60,7 +60,6 @@ class FAIREvaluatorMetadataIdentifierIncluded(FAIREvaluator):
         )
         self.output = IdentifierIncludedOutput()
         contents = self.fuji.metadata_unmerged
-        # print(self.fuji.metadata_unmerged)
         self.result.test_status = "fail"
 
         if self.testMetadataUrlOrPIDAvailable(contents):

@@ -150,7 +150,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
         self.jsonld_context_root = []
         self.jsonld_context_terms = []
         self._main_entity_cache = (None, None)  # (graph, result of get_main_entity)
-        # self.rdf_graph = rdf_graph
         self.accept_type = AcceptTypes.rdf
         self.pref_mime_type = pref_mime_type
         # remote DCAT distribution descriptions, retrieved in parse_metadata() before the graph is evaluated:
@@ -224,7 +223,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 self.logger.info("FsF-F2-01M : Found RDF Graph which was sucessfully parsed")
                 self.logger.info("FsF-F2-01M : Trying to identify namespaces in RDF Graph")
                 graph_namespaces = self.set_namespaces(rdf_response_graph)
-                # self.getNamespacesfromIRIs(graph_text)
                 schema_metadata, dcat_metadata, skos_metadata = {}, {}, {}
                 if rdflib.term.URIRef("http://www.w3.org/ns/dcat#") in graph_namespaces.values():
                     self.logger.info("FsF-F2-01M : RDF Graph seems to contain DCAT metadata elements")
@@ -247,7 +245,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
                     )
                 except Exception as e:
                     self.logger.warning(f"FsF-F2-01M : Could not merge RDF metadata -: {e}")
-                # else:
                 if not rdf_metadata:
                     self.logger.info(
                         "FsF-F2-01M : Could not find DCAT, schema.org or SKOS/OWL metadata, continuing with generic SPARQL"
@@ -268,8 +265,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
         dict
             a dictionary of metadata in RDF graph
         """
-        # self.source_name = self.getEnumSourceNames().LINKED_DATA.value
-        # self.logger.info('FsF-F2-01M : Trying to request RDF metadata from -: {}'.format(self.source_name))
         rdf_metadata = dict()
         rdf_response_graph = None
         # if self.rdf_graph is None:
@@ -384,7 +379,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                 finally:
                                     warning_timer.cancel()
 
-                                # rdf_response_graph = jsonldgraph
                                 self.setLinkedNamespaces(self.getAllURIS(jsonldgraph))
 
                         except Exception as e:
@@ -398,7 +392,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
             ] or _is_rdf_xml(content_type, rdf_response):
                 self.metadata_format = MetadataFormats.RDF
                 # parse all other RDF formats (non JSON-LD schema.org)
-                # parseformat = re.search(r'[\/+]([a-z0-9]+)$', str(requestHelper.content_type))
                 format_dict = {
                     "text/ttl": "turtle",
                     "application/xhtml+xml": "rdfa",
@@ -665,7 +658,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
         ODLR = Namespace("http://www.w3.org/ns/odrl/2/")
         meta = dict()
         # default sparql
-        # meta = self.get_default_metadata(g)
         self.logger.info(
             "FsF-F2-01M : Trying to get some core domain agnostic (DCAT, DC, schema.org) metadata from RDF graph"
         )
@@ -1044,50 +1036,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
             )
         return main_entity_item, main_entity_type, main_entity_namespace
 
-    """def find_root_candidates(self, graph, allowed_types=["Dataset"]):
-        allowed_types = [at.lower() for at in allowed_types if isinstance(at, str)]
-        cand_creative_work = {}
-        object_types_dict = {}
-        graph_entity_list = []
-        try:
-            for root in rdflib.util.find_roots(graph, RDF.type):
-                # we have https and http as allowed schema.org namespace protocols
-                if "schema.org" in str(root):
-                    root_name = str(root).rsplit("/")[-1].strip()
-                elif "dcat" in str(root):
-                    root_name = str(root).rsplit("#")[-1].strip()
-                else:
-                    root_name = None
-                if root_name:
-                    if root_name.lower() in allowed_types:
-                        creative_works = list(graph[: RDF.type : root])
-                        # Finding the schema.org root
-                        creative_work_subjects = list(graph.subjects(object=creative_works[0]))
-                        # don't list yourself...
-                        creative_work_subjects = [crs for crs in creative_work_subjects if crs != creative_works[0]]
-                        # if type belongs to target URL there is no doubt this is the root
-                        if str(creative_works[0]) == graph.identifier:
-                            creative_work_subjects = []
-                        # give Datasets always a try
-                        if root_name.lower() == "dataset":
-                            # but should have some props
-                            if len(list(graph.objects(subject=creative_works[0]))) > 2:
-                                creative_work_subjects = []
-                        if len(creative_work_subjects) == 0:
-                            cand_creative_work[root_name] = creative_works[0]
-                            if object_types_dict.get(str(creative_works[0])):
-                                object_types_dict[str(creative_works[0])].append(root_name)
-                            else:
-                                object_types_dict[str(creative_works[0])] = [root_name]
-                        # root in case graph id = subject id, assuming this means: isabout
-                        # helps for ro crate
-                        elif graph.identifier in creative_work_subjects:
-                            cand_creative_work[root_name] = creative_works[0]
-        except Exception as ee:
-            print("ROOT IDENTIFICATION ERROR: ", ee)
-
-        return cand_creative_work, object_types_dict"""
-
     @staticmethod
     def _schemaorg_geo_coordinates(graph, node):
         """schema.org GeoCoordinates / GeoShape of a Place (or the node itself) -> [lon, lat] or [w, s, e, n].
@@ -1450,7 +1398,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
             if not datasets:
                 datasets = list(graph[: RDF.type : DCAT[dcat_root_type]])
         _table = list(graph[: RDF.type : CSVW.Column])  # TODO: not evaluated yet
-        # print("TABLE", len(table))
         if len(datasets) > 1:
             self.logger.info("FsF-F2-01M : Found more than one DCAT Dataset description, will use first one")
         if len(datasets) > 0:
@@ -1494,7 +1441,6 @@ class MetaDataCollectorRdf(MetaDataCollector):
                         self.logger.info(
                             "FsF-F2-01M : Failed to retrieve DCAT distributions from remote location -:" + str(dist)
                         )
-                        # print(e)
                         durl = str(dist)
                 elif graph.value(dist, DCAT.accessService):
                     for dcat_service in graph.objects(dist, DCAT.accessService):
@@ -1624,13 +1570,3 @@ class MetaDataCollectorRdf(MetaDataCollector):
         )
         name = graph.value(temporal, RDFS.label) or graph.value(temporal, SKOS.prefLabel)
         return CoverageHelper.temporal_entry(start, end, name)
-
-    def get_content_type(self):
-        """Get the content type.
-
-        Returns
-        ------
-        str
-            a string of content type
-        """
-        return self.content_type

@@ -162,7 +162,6 @@ class MetaDataCollectorDatacite(MetaDataCollector):
                                 dcite_metadata[key] = flat
                 except Exception as e:
                     self.logger.warning(f"FsF-F2-01M : Failed to extract Datacite JSON -: {e}")
-                    # self.logger.exception('Failed to extract Datacite JSON -: {}'.format(e))
         else:
             self.logger.warning("FsF-F2-01M : Skipped Datacite metadata retrieval, no PID URL detected")
 

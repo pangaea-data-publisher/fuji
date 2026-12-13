@@ -417,7 +417,6 @@ class RequestHelper:
         self.tokentype = None
         self.origin = origin
         self.route_log = self._new_route_log()
-        # print('REQUEST HELPER CACHE: ', len(self.checked_content))
 
     def _new_route_log(self, initiator=None, metric_id=None):
         # one log entry per request (a helper may be reused for several Accept types)
@@ -533,17 +532,6 @@ class RequestHelper:
 
     def addAcceptType(self, mime_type):
         self.accept_type = mime_type + "," + self.accept_type
-
-    def getAcceptType(self):
-        return self.accept_type
-
-    def setRequestUrl(self, url):
-        self.request_url = url
-
-    """def content_decode(self, content):
-        if isinstance(content, "str"):
-            pass
-        return True"""
 
     async def request_content(self, metric_id="", ignore_html=True, check_antibot=False, _initiator=None):
         # must run before the first await, while the caller's frame is still on the stack
@@ -1063,7 +1051,6 @@ class RequestHelper:
                     redirect_handler,
                 )
                 request_headers = {"Accept": self.accept_type, "User-Agent": self.user_agent}
-                # print('HEADERS: ',request_headers)
                 if auth_header:
                     if auth_hosts is None or _hostname(self.request_url) in auth_hosts:
                         request_headers["Authorization"] = auth_header
@@ -1215,7 +1202,6 @@ class RequestHelper:
                 # redirect logger messages to metadata collection metric
                 if metric_id == "FsF-F1-02D":
                     metric_id = "FsF-F2-01M"
-            # except requests.exceptions.SSLError as e:
             except urllib.error.HTTPError as e:
                 self.logger.warning(
                     f"{metric_id} : Content negotiation failed -: accept={self.accept_type}, status={e.code!s} "
@@ -1286,7 +1272,6 @@ class RequestHelper:
     def _detect_mime_type(self):
         mime_type = self.response.content_type
         if mime_type is None and self.response.url:
-            # print("RESPONS:", self.response.url, type(self.response.url))
             mime_type = mimetypes.guess_type(self.response.url, strict=True)[0]
         if mime_type is None:
             # quick check for the most obvious case before the file type identification

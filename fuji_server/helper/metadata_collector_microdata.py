@@ -58,7 +58,6 @@ class MetaDataCollectorMicroData(MetaDataCollector):
         self.content_type = "text/html"
         self.metadata_format = MetadataFormats.MICRODATA
         if self.source_metadata:
-            # print(self.source_metadata)
             if len(self.source_metadata) > 1:
                 try:
                     for sm in self.source_metadata:
@@ -100,7 +99,6 @@ class MetaDataCollectorMicroData(MetaDataCollector):
                 else:
                     self.logger.info("FsF-F2-01M : Failed to parse non schema.org type Microdata")
             except Exception as err:
-                # print(err.with_traceback())
                 self.logger.info(f"FsF-F2-01M : Failed to parse Microdata -: {err}")
         else:
             self.logger.info("FsF-F2-01M : Could not identify Microdata metadata")

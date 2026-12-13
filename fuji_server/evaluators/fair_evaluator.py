@@ -54,7 +54,6 @@ class FAIREvaluator:
         self.isDebug = self.fuji.isDebug
         self.fuji.count = self.fuji.count + 1
         self.logger = self.fuji.logger
-        # self.metric_regex = r"^FsF-[FAIR][0-9]?(\.[0-9])?-[0-9]+[MD]+(-[0-9]+[a-z]?)?|^FRSM-[0-9]+-[FAIR][0-9]?(\.[0-9])?(-[0-9]+)?"  # match FsF or FAIR4RS metric identifiers
 
     def set_maturity(self, maturity):
         if self.maturity < maturity:
@@ -99,9 +98,7 @@ class FAIREvaluator:
             await self.evaluate()
 
         if self.result:
-            # self.result.metric_identifier = self.metrics.get(self.result.metric_identifier).get('metric_identifier')
             res_dict = self.result.to_dict()
-            # res_dict['agnostic_metric_identifier'] = self.agnostic_identifier
             return res_dict
         else:
             return {}
@@ -125,17 +122,14 @@ class FAIREvaluator:
                 evaluation_criterium = FAIRResultEvaluationCriterium()
                 evaluation_criterium.metric_test_score = FAIRResultCommonScore()
                 evaluation_criterium.metric_test_requirements = []
-                # evaluation_criterium.metric_test_identifier = metric_test.get('metric_test_identifier')
                 evaluation_criterium.metric_test_status = "fail"
                 evaluation_criterium.metric_test_name = metric_test.get("metric_test_name")
                 evaluation_criterium.metric_test_target = metric_test.get("metric_test_target")
                 if metric_test.get("metric_test_requirements"):
                     for test_requirements in metric_test.get("metric_test_requirements"):
-                        # test_req = FAIRResultEvaluationCriteriumRequirements()
                         test_req = {}
                         test_req["modality"] = test_requirements.get("modality")
                         test_req["required"] = test_requirements.get("required")
-                        # testid = metric_test.get("agnostic_test_identifier")
                         test_req["tested_on"] = test_requirements.get("tested_on")
                         test_req["comment"] = test_requirements.get("comment")
                         if test_requirements.get("target"):

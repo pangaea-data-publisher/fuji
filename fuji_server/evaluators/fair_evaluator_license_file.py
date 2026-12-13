@@ -129,13 +129,11 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
         if "spdx.org/licenses" in u:
             ul = u.split("/")[-1].replace(".html", "")
         for item in self.fuji.SPDX_LICENSES:
-            # u = u.lower()
             # if any(u in v.lower() for v in item.values()):
             licenseId = item.get("licenseId")
             seeAlso = item.get("seeAlso")
             if any(u in v for v in seeAlso) or licenseId == ul:
                 self.logger.info("{} : Found SPDX license representation -: {}".format(metric_id, item["detailsUrl"]))
-                # html_url = '.html'.join(item['detailsUrl'].rsplit('.json', 1))
                 html_url = item["detailsUrl"].replace(".json", ".html")
                 isOsiApproved = item["isOsiApproved"]
                 id = item["licenseId"]
@@ -156,7 +154,6 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
                 sim_license = self.fuji.SPDX_LICENSE_NAMES[index_max]
                 found = next((item for item in self.fuji.SPDX_LICENSES if item["name"] == sim_license), None)
                 self.logger.info("{}: Found SPDX license representation -: {}".format(metric_id, found["detailsUrl"]))
-                # html_url = '.html'.join(found['detailsUrl'].rsplit('.json', 1))
                 html_url = found["detailsUrl"].replace(".json", ".html")
                 isOsiApproved = found["isOsiApproved"]
                 id = found["licenseId"]
@@ -412,7 +409,6 @@ class FAIREvaluatorLicenseFile(FAIREvaluator):
                         if artifact_id is not None and artifact_id.text == "license-maven-plugin":
                             found_license_plugin = True
                             # too strict
-                            # fail_on_missing_header = plugin.find("configuration/failOnMissingHeader", namespaces)
                             # if fail_on_missing_header is not None and fail_on_missing_header.text == "true":
                             test_status = True
                             self.logger.log(

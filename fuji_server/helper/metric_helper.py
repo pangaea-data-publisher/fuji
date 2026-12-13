@@ -28,7 +28,6 @@ class MetricHelper:
             self.logger = logging.getLogger()
         ym = re.match(r"(metrics_v)?([0-9]+\.[0-9]+)(_[a-z]+)?(\.yaml)?", metric_input_file_name)
         if ym:
-            # print(ym.groups())
             metric_file_name = ""
             self.metric_version = ym[2]
             if ym[3]:
@@ -63,7 +62,6 @@ class MetricHelper:
                 self.total_metrics = len(self.all_metrics_list)
                 print("NUMBER OF LOADED METRICS  ", self.total_metrics)
                 # expected output format of http://localhost:1071/uji/api/v1/metrics
-                # unwanted_keys = ['question_type']
                 self.formatted_specification["total"] = self.total_metrics
                 self.formatted_specification["metrics"] = self.all_metrics_list
             else:

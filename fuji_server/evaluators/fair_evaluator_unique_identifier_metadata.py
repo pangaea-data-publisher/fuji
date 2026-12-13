@@ -60,8 +60,6 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
                 #####
 
                 # if idhelper.is_persistent:
-                #    self.fuji.pid_scheme = found_id
-                #    self.fuji.pid_url = idhelper.identifier_url
                 self.logger.info(self.metric_identifier + f" : Finalized unique identifier scheme - {found_id}")
                 test_status = True
         return test_status

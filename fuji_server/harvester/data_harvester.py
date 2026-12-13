@@ -107,7 +107,6 @@ class DataHarvester:
     LOG_FAILURE = 35
 
     def __init__(self, data_links, logger, landing_page=None, auth_token=None, auth_token_type="Basic", metrics=None):
-        # self.user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; F-UJI)"
         self.user_agent = "F-UJI/4.0 (+https://github.com/pangaea-data-publisher/fuji)"
         self.logger = logger
         self.data_links = data_links
@@ -215,8 +214,6 @@ class DataHarvester:
                     url_trust = 0
                 if f.get("url") and (not urls_to_check.get(f.get("url")) or url_trust < f.get("trust")):
                     urls_to_check[f.get("url")] = f
-            # urls_to_check.extend([f.get('url') for f in ft[:self.max_number_per_mime]])
-            # urls = [f.get('url') for f in ft[:self.max_number_per_mime]]
         if urls_to_check:
             # hosts allowed to receive the auth token, taken here since the pool threads do not
             # run in the request_context of the assessment
@@ -272,11 +269,9 @@ class DataHarvester:
         timeout = timeout or self.timeout
         header = {"Accept": "*/*", "User-Agent": self.user_agent}
         url = urldict.get("url")
-        # print('URL: ', url)
         if url:
             if not is_url(url):
                 url = self.expand_url(url)
-            # print("Downloading.. ", url)
             response = None
             tail_fetcher = None
             redirect_status_list = []

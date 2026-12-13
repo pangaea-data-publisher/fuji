@@ -110,8 +110,6 @@ class MetaDataCollectorXML(MetaDataCollector):
 
         if self.link_type == MetadataOfferingMethods.TYPED_LINKS:
             source_name = self.getEnumSourceNames().XML_TYPED_LINKS
-        # elif self.link_type == 'guessed':
-        #    source_name = self.getEnumSourceNames().XML_GUESSED
         elif self.link_type == MetadataOfferingMethods.CONTENT_NEGOTIATION:
             source_name = self.getEnumSourceNames().XML_NEGOTIATED
         else:
@@ -265,7 +263,6 @@ class MetaDataCollectorXML(MetaDataCollector):
                     self.set_xml_standard_evidence(
                         [root_namespace, envelope_root_namespace, *self.namespaces[detected_from:]], schema_locations
                     )
-                    # print('XML Details: ',(self.target_url,root_namespace, root_element, type(root_element),xml_mapping))
                     linkeduris = self.getAllURIs(metatree)
                     self.setLinkedNamespaces(linkeduris)
                     if xml_mapping is None:
@@ -449,10 +446,8 @@ class MetaDataCollectorXML(MetaDataCollector):
                                 if not subsubtrees:
                                     subsubtrees = [etree.Element("none")]
                                     subattribute = None
-                                # print(prop+'_'+subprop,subsubtrees[0], ' -#- ',lxml.etree.tostring(subsubtrees[0], method="text", encoding="unicode"),' -#- ', subattribute)
                                 subpropcontent = [{"tree": subsubtrees[0], "attribute": subattribute}]
                                 if subpropcontent:
-                                    # print('SUBPROP: ',subprop, self.get_tree_property_list(subpropcontent))
                                     res[prop + "_" + subprop].extend(self.get_tree_property_list(subpropcontent))
                         else:
                             propcontent.append({"tree": subtree, "attribute": attribute})

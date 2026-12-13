@@ -310,12 +310,6 @@ class CoverageHelper:
             return cls.parse_temporal_text(element.text or "")
         return cls._temporal_from_leaves(cls._xml_leaves(element))
 
-    @classmethod
-    def temporal_from_dict(cls, obj):
-        if isinstance(obj, str):
-            return cls.parse_temporal_text(obj)
-        return cls._temporal_from_leaves(cls._json_leaves(obj))
-
     @staticmethod
     def merge_periods(entries):
         """Join a start-only entry with a directly following end-only entry (DDI timePrd event=start/end)."""

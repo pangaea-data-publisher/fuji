@@ -17,8 +17,6 @@ def checkUser(
 
     This is not save.
     """
-    # service_username = 'marvel'
-    # service_password = 'wonderwoman'
     if username in user_dict:
         if password == user_dict.get(username):
             return {"username": username, "password": user_dict.get(username)}

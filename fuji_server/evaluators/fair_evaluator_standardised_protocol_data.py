@@ -69,7 +69,6 @@ class FAIREvaluatorStandardisedProtocolData(FAIREvaluator):
                                 output_inner.found_in = data_url
                                 output_inner.target = "data"
                                 self.data_output.append(output_inner)
-                                # self.data_output = {data_url_scheme: self.fuji.STANDARD_PROTOCOLS.get(data_url_scheme)}
                                 self.setMetricTestResults(test_id, test_score, "pass")
                                 self.maturity = self.getTestConfigMaturity(test_id)
                                 test_status = True

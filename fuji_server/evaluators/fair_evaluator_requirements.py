@@ -375,7 +375,6 @@ class FAIREvaluatorRequirements(FAIREvaluator):
             test_score = self.getTestConfigScore(test_id)
             # test for build badge linking to Jenkins result
             # NOTE(km 28-2-24): stricter alternative requires the jenkins path to start with 'jenkins.'
-            # badge_regex = r"\[!\[.*?\]\((https?://jenkins\.[^)]+/buildStatus/icon\?.*?)\)\]\((https?://jenkins\.[^)]+/job/[^)]+)\)"
             badge_regex = r"\[!\[.*?\]\((https?://[^)]+/buildStatus/icon\?.*?)\)\]\((https?://[^)]+/job/[^)]+)\)"
             readme = self.fuji.github_data.get("README")
             if readme is not None:

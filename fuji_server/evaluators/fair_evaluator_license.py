@@ -50,7 +50,6 @@ class FAIREvaluatorLicense(FAIREvaluator):
             specified_licenses = [specified_licenses]
         if specified_licenses is not None and specified_licenses != []:
             for license in specified_licenses:
-                # print(license)
                 isurl = False
                 licence_valid = False
                 license_output = LicenseOutputInner()
@@ -62,7 +61,6 @@ class FAIREvaluatorLicense(FAIREvaluator):
                             spdx_osi = True
                             spdx_uri = license
                             spdx_id = generic_cc
-                            #    license = generic_cc
                         else:
                             spdx_uri, spdx_osi, spdx_id = self.lookup_license_by_url(license, self.metric_identifier)
                     else:  # maybe licence name
@@ -141,13 +139,11 @@ class FAIREvaluatorLicense(FAIREvaluator):
         if "spdx.org/licenses" in u:
             ul = u.split("/")[-1].replace(".html", "")
         for item in self.fuji.SPDX_LICENSES:
-            # u = u.lower()
             # if any(u in v.lower() for v in item.values()):
             licenseId = item.get("licenseId")
             seeAlso = item.get("seeAlso")
             if any(u in v for v in seeAlso) or licenseId == ul:
                 self.logger.info("{} : Found SPDX license representation -: {}".format(metric_id, item["detailsUrl"]))
-                # html_url = '.html'.join(item['detailsUrl'].rsplit('.json', 1))
                 html_url = item["detailsUrl"].replace(".json", ".html")
                 isOsiApproved = item["isOsiApproved"]
                 id = item["licenseId"]
@@ -168,7 +164,6 @@ class FAIREvaluatorLicense(FAIREvaluator):
                 sim_license = self.fuji.SPDX_LICENSE_NAMES[index_max]
                 found = next((item for item in self.fuji.SPDX_LICENSES if item["name"] == sim_license), None)
                 self.logger.info("{}: Found SPDX license representation -: {}".format(metric_id, found["detailsUrl"]))
-                # html_url = '.html'.join(found['detailsUrl'].rsplit('.json', 1))
                 html_url = found["detailsUrl"].replace(".json", ".html")
                 isOsiApproved = found["isOsiApproved"]
                 id = found["licenseId"]

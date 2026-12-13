@@ -85,7 +85,6 @@ class FAIREvaluatorSearchable(FAIREvaluator):
                     self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                     self.set_maturity(self.getTestConfigMaturity(self.metric_identifier + "-3"))
                     self.score.earned += test_score
-                    # standards_supported.append(self.fuji.self.metadata_service_type)
                     self.search_mechanisms.append(
                         OutputSearchMechanisms(mechanism="exchange standard", mechanism_info=standards_supported)
                     )

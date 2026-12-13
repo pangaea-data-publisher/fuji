@@ -44,10 +44,8 @@ class MetadataFormats(enum.Enum):
 
 
 class MetadataOfferingMethods(enum.Enum):
-    # HTML_EMBEDDING = {"label": "HTML Embedding", "acronym": "html_embedding"}
     META_TAGS = {"label": "HTML META Tags", "acronym": "meta_tag"}
     JSON_IN_HTML = {"label": "Embedded JSON-LD in HTML", "acronym": "json_in_html"}
-    # MICRODATA_RDFA = {"label": "Microdata and RDFa", "acronym": "microdata_rdfa"}
     MICRODATA = {"label": "Microdata", "acronym": "microdata"}
     RDFA = {"label": "RDFa", "acronym": "rdfa"}
     TYPED_LINKS = {"label": "Typed Links", "acronym": "typed_links"}
@@ -65,57 +63,38 @@ class MetadataOfferingMethods(enum.Enum):
 class MetadataSources(enum.Enum):
     """ "Enum class to enumerate metadata sources."""
 
-    @classmethod
-    def getSourcesbyMethod(cls, methods):
-        found_sources = []
-        if not isinstance(methods, list):
-            methods = [methods]
-        for method in methods:
-            if isinstance(method, str):
-                method = MetadataOfferingMethods[method]
-            for ms in MetadataSources:
-                if ms.value.get("method") == method:
-                    found_sources.append(ms)
-        return found_sources
-
     HIGHWIRE_EPRINTS_EMBEDDED = {
         "method": MetadataOfferingMethods.META_TAGS,
-        # "method": MetadataOfferingMethods.HTML_EMBEDDING,
         "label": "Embedded Highwire or Eprints",
         "acronym": "highwire-eprints-html",
         "format": MetadataFormats.HTML,
     }
     DUBLINCORE_EMBEDDED = {
         "method": MetadataOfferingMethods.META_TAGS,
-        # "method": MetadataOfferingMethods.HTML_EMBEDDING,
         "label": "Embedded DublinCore",
         "acronym": "dublincore-html",
         "format": MetadataFormats.XHTML,
     }
     OPENGRAPH_EMBEDDED = {
         "method": MetadataOfferingMethods.RDFA,
-        # "method": MetadataOfferingMethods.HTML_EMBEDDING,
         "label": "Embedded OpenGraph",
         "acronym": "opengraph-html",
         "format": MetadataFormats.RDFA,
     }  # OpenGraph is based on RDFa
     SCHEMAORG_EMBEDDED = {
         "method": MetadataOfferingMethods.JSON_IN_HTML,
-        # "method": MetadataOfferingMethods.HTML_EMBEDDING,
         "label": "Schema.org JSON-LD (Embedded)",
         "acronym": "schemaorg-html",
         "format": MetadataFormats.JSONLD,
     }
     RDFA_EMBEDDED = {
         "method": MetadataOfferingMethods.RDFA,
-        # "method": MetadataOfferingMethods.MICRODATA_RDFA,
         "label": "Embedded RDFa",
         "acronym": "rdfa-html",
         "format": MetadataFormats.RDFA,
     }
     MICRODATA_EMBEDDED = {
         "method": MetadataOfferingMethods.MICRODATA,
-        # "method": MetadataOfferingMethods.MICRODATA_RDFA,
         "label": "Embedded Microdata",
         "acronym": "microdata-html",
         "format": MetadataFormats.MICRODATA,
@@ -168,7 +147,6 @@ class MetadataSources(enum.Enum):
         "acronym": "schemaorg-type-linked",
         "format": MetadataFormats.JSONLD,
     }
-    # TYPED_LINK = 'Typed Links'
     # values given by the links themselves (cite-as, item, license), not metadata documents linked by them
     SIGNPOSTING_LINKS = {
         "method": MetadataOfferingMethods.SIGNPOSTING,
@@ -194,7 +172,6 @@ class MetadataSources(enum.Enum):
         "acronym": "xml-signposting-linked",
         "format": MetadataFormats.XML,
     }
-    # B2FIND = 'B2FIND Metadata Aggregator'
     XML_GUESSED = {"method": None, "label": "Guessed XML Link", "acronym": "xml-guessed", "format": MetadataFormats.XML}
     OAI_ORE = {"method": MetadataOfferingMethods.TYPED_LINKS, "label": "OAI-ORE", "format": MetadataFormats.XML}
 

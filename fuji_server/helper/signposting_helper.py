@@ -247,7 +247,6 @@ class SignpostingHelper:
                                 self.ch.get_metric("metadata_properties")
                                 + " : Found Signposting Linkset but none of the given anchors matches landing page or PID"
                             )
-                    # print(self.typed_links)
                 else:
                     validlinkset = False
                     if linkset_data:

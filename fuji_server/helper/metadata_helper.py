@@ -2,7 +2,6 @@
 #
 # SPDX-License-Identifier: MIT
 
-from rapidfuzz import fuzz, process
 
 from fuji_server.helper.namespace_matcher import NamespaceMatcher
 from fuji_server.helper.preprocessor import Preprocessor
@@ -41,14 +40,6 @@ class MetadataHelper:
         self.COMMUNITY_METADATA_STANDARDS_NAMES = {
             k: v.get("title") for k, v in self.COMMUNITY_METADATA_STANDARDS.items()
         }
-
-    def lookup_metadatastandard_by_name(self, value):
-        found = None
-        # get standard name with the highest matching percentage using fuzzywuzzy
-        highest = process.extractOne(value, self.COMMUNITY_METADATA_STANDARDS_NAMES, scorer=fuzz.token_sort_ratio)
-        if highest[1] > 80:
-            found = highest[2]
-        return found
 
     def match_metadatastandard_by_uri(self, value):
         """NamespaceMatch (value: id of the metadata standard, rule: exact/prefix/pattern) or None"""

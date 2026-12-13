@@ -243,7 +243,6 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                 stds = []
                 for sturi in repoHelper.getRe3MetadataStandards():
                     sinfo = self.get_metadata_standards_info(sturi, "re3data")
-                    # print('OAI URI ', sturi, sinfo)
                     if sinfo:
                         self.found_metadata_standards.append(sinfo)
                         if sinfo.get("name") not in stds:
@@ -444,8 +443,6 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
 
         self.retrieve_metadata_standards_from_namespaces()
         await self.retrieve_metadata_standards_from_apis()
-        # print('FOUND STANDARDS: ',self.found_metadata_standards)
-        # print('VALID STANDARDS: ',self.valid_metadata_standards)
         self.result = CommunityEndorsedStandard(
             id=self.metric_number, metric_identifier=self.metric_identifier, metric_name=self.metric_name
         )

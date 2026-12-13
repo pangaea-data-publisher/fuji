@@ -46,7 +46,6 @@ from fuji_server.evaluators.fair_evaluator_standardised_protocol_metadata_data i
     FAIREvaluatorStandardisedProtocolMetadata,
 )
 from fuji_server.evaluators.fair_evaluator_test_cases import FAIREvaluatorTestCases
-from fuji_server.evaluators.fair_evaluator_unique_identifier_data import FAIREvaluatorUniqueIdentifierData
 from fuji_server.evaluators.fair_evaluator_unique_identifier_metadata import FAIREvaluatorUniqueIdentifierMetadata
 from fuji_server.evaluators.fair_evaluator_unique_persistent_identifier_software import (
     FAIREvaluatorUniquePersistentIdentifierSoftware,
@@ -72,14 +71,10 @@ class FAIRCheck:
     METRIC_VERSION = None
     SPDX_LICENSES = None
     SPDX_LICENSE_NAMES = None
-    """COMMUNITY_METADATA_STANDARDS_NAMES = None
-    COMMUNITY_METADATA_STANDARDS_URIS = None
-    COMMUNITY_METADATA_STANDARDS = None"""
     SCIENCE_FILE_FORMATS = None
     LONG_TERM_FILE_FORMATS = None
     OPEN_FILE_FORMATS = None
     DEFAULT_NAMESPACES = None
-    # VOCAB_NAMESPACES = None
     ARCHIVE_MIMETYPES = Mapper.ARCHIVE_COMPRESS_MIMETYPES.value
     STANDARD_PROTOCOLS = None
     SCHEMA_ORG_CONTEXT = []
@@ -102,14 +97,12 @@ class FAIRCheck:
         metadata_service_type=None,
         use_datacite=True,
         use_github=False,
-        verify_pids=True,
         oaipmh_endpoint=None,
         metric_version=None,
         use_headless_browser=True,
     ):  # e.g. metrics_v0.5 regex: metrics_v([0-9]+\.[0-9]+)(_[a-z]+)?
         uid_bytes = uid.encode("utf-8")
         self.test_id = hashlib.sha1(uid_bytes).hexdigest()
-        # str(base64.urlsafe_b64encode(uid_bytes), "utf-8") # an id we can use for caching etc
         if isinstance(uid, str):
             uid = uid.strip()
         self.id = self.input_id = uid
@@ -156,7 +149,6 @@ class FAIRCheck:
             Mapper.REFERENCE_METADATA_LIST.value.copy()
         )  # all metadata elements required for FUJI metrics
         self.related_resources = []
-        # self.test_data_content_text = None# a helper to check metadata against content
         self.rdf_graph = None
 
         self.rdf_collector = None
@@ -186,14 +178,8 @@ class FAIRCheck:
                     method="POST",
                 )
                 self.webformatter = logging.Formatter("%(levelname)s - %(message)s \r\n")
-        """self.verify_pids = Preprocessor.verify_pids
-        if not self.verify_pids:
-            self.logger.warning(
-                "FsF-F1-02D : Verification of PIDs is disabled in the config file, the evaluation result may be misleading"
-            )"""
         self.count = 0
         FAIRCheck.load_predata()
-        # self.extruct = None
         self.extruct_result = {}
         self.lov_helper = LinkedVocabHelper(self.LINKED_VOCAB_INDEX)
         self.auth_token = None
@@ -201,7 +187,6 @@ class FAIRCheck:
 
         self.pid_collector = {}
         if not metric_version:
-            # metric_version = "metrics_v0.5"
             metric_version = "metrics_v0.8"
             self.logger.warning("FsF-F1-02 : Metrics version not given, therefore loading default metrics v0.8")
         self.metric_helper = MetricHelper(metric_version)
@@ -251,10 +236,6 @@ class FAIRCheck:
         cls.FILES_LIMIT = Preprocessor.data_files_limit
         if not cls.SPDX_LICENSES:
             cls.SPDX_LICENSES, cls.SPDX_LICENSE_NAMES = Preprocessor.get_licenses()
-        """if not cls.COMMUNITY_METADATA_STANDARDS:
-            cls.COMMUNITY_METADATA_STANDARDS = Preprocessor.get_metadata_standards()
-            cls.COMMUNITY_METADATA_STANDARDS_URIS = {u.strip().strip('#/') : k for k, v in cls.COMMUNITY_METADATA_STANDARDS.items() for u in v.get('urls')}
-            cls.COMMUNITY_METADATA_STANDARDS_NAMES = {k: v.get('title') for k,v in cls.COMMUNITY_METADATA_STANDARDS.items()}"""
 
         if not cls.SCIENCE_FILE_FORMATS:
             cls.SCIENCE_FILE_FORMATS = Preprocessor.get_science_file_formats()
@@ -265,7 +246,6 @@ class FAIRCheck:
         if not cls.DEFAULT_NAMESPACES:
             cls.DEFAULT_NAMESPACES = Preprocessor.getDefaultNamespaces()
         # if not cls.VOCAB_NAMESPACES:
-        #    cls.VOCAB_NAMESPACES = Preprocessor.getLinkedVocabs()
         if not cls.STANDARD_PROTOCOLS:
             cls.STANDARD_PROTOCOLS = Preprocessor.get_standard_protocols()
         if not cls.SCHEMA_ORG_CONTEXT:
@@ -279,11 +259,8 @@ class FAIRCheck:
         if not cls.ACCESS_RIGHTS:
             cls.ACCESS_RIGHTS = Preprocessor.get_access_rights()
         # TODO: change this
-        # Preprocessor.set_mime_types()
 
         # not needed locally ... but init class variable
-        # Preprocessor.get_google_data_dois()
-        # Preprocessor.get_google_data_urls()
 
     @staticmethod
     def uri_validator(u):  # TODO integrate into request_helper.py
@@ -307,7 +284,6 @@ class FAIRCheck:
     def clean_metadata(self):
         # replace nasty "None" strings by real  None
         try:
-            # print(self.metadata_merged)
             nonerepdict = json.dumps(self.metadata_merged).replace('"None"', "null")
             self.metadata_merged = json.loads(nonerepdict)
         except Exception as e:
@@ -346,7 +322,6 @@ class FAIRCheck:
                     and self.metadata_merged.get("object_size")
                     and len(self.metadata_merged["object_content_identifier"]) == 1
                 ):
-                    # c["size"] = self.metadata_merged.get("object_size")
                     self.metadata_merged["object_content_identifier"][oi]["size"] = self.metadata_merged.get(
                         "object_size"
                     )
@@ -392,7 +367,6 @@ class FAIRCheck:
             )
         )
         # detect api and standards
-        # self.retrieve_apis_standards()
         # remove duplicates
         if self.namespace_uri:
             self.namespace_uri = [
@@ -451,8 +425,6 @@ class FAIRCheck:
 
     async def retrieve_metadata_embedded(self):
         await self.metadata_harvester.retrieve_metadata_embedded()
-        # self.metadata_unmerged.extend(self.metadata_harvester.metadata_unmerged)
-        # self.metadata_merged.update(self.metadata_harvester.metadata_merged)
         self.repeat_pid_check = self.metadata_harvester.repeat_pid_check
         self.namespace_uri.extend(self.metadata_harvester.namespace_uri)
         self.metadata_sources.extend(self.metadata_harvester.metadata_sources)
@@ -471,8 +443,6 @@ class FAIRCheck:
 
     async def retrieve_metadata_external(self, target_url=None, repeat_mode=False):
         await self.metadata_harvester.retrieve_metadata_external(target_url, repeat_mode=repeat_mode)
-        # self.metadata_unmerged.extend(self.metadata_harvester.metadata_unmerged)
-        # self.metadata_merged.update(self.metadata_harvester.metadata_merged)
         self.repeat_pid_check = self.metadata_harvester.repeat_pid_check
         self.namespace_uri.extend(self.metadata_harvester.namespace_uri)
         self.metadata_sources.extend(self.metadata_harvester.metadata_sources)
@@ -495,17 +465,9 @@ class FAIRCheck:
         unique_identifier_check = FAIREvaluatorUniqueIdentifierMetadata(self)
         return await unique_identifier_check.getResult()
 
-    async def check_unique_content_identifier(self):
-        unique_identifier_check = FAIREvaluatorUniqueIdentifierData(self)
-        return await unique_identifier_check.getResult()
-
     async def check_persistent_metadata_identifier(self):
         persistent_identifier_check = FAIREvaluatorPersistentIdentifierMetadataData(self)
         return await persistent_identifier_check.getResult()
-
-    """def check_persistent_data_identifier(self):
-        persistent_identifier_check = FAIREvaluatorPersistentIdentifierData(self)
-        return persistent_identifier_check.getResult()"""
 
     async def check_unique_persistent_metadata_identifier(self):
         return await self.check_unique_metadata_identifier(), await self.check_persistent_metadata_identifier()
@@ -538,7 +500,7 @@ class FAIRCheck:
         test_cases_check = FAIREvaluatorTestCases(self)
         return await test_cases_check.getResult()
 
-    async def check_minimal_metatadata(self, include_embedded=True):
+    async def check_minimal_metatadata(self):
         core_metadata_check = FAIREvaluatorCoreMetadata(self)
         return await core_metadata_check.getResult()
 
@@ -619,23 +581,6 @@ class FAIRCheck:
         standardised_protocol_has_auth = FAIREvaluatorStandardisedProtocolAuthentication(self)
         return await standardised_protocol_has_auth.getResult()
 
-    """def raise_warning_if_javascript_page(self, response_content):
-        # check if javascript generated content only:
-        try:
-            soup = BeautifulSoup(response_content, features="html.parser")
-            script_content = soup.find_all("script")
-            for script in soup(["script", "style", "title", "noscript"]):
-                script.extract()
-
-            text_content = soup.get_text(strip=True)
-            if (len(str(script_content)) > len(str(text_content))) and len(text_content) <= 150:
-                self.logger.warning(
-                    "FsF-F1-02D : Landing page seems to be JavaScript generated, could not detect enough content"
-                )
-        except Exception:
-            pass
-"""
-
     def get_log_messages_dict(self):
         logger_messages = {}
         self.logger_message_stream.seek(0)
@@ -677,7 +622,6 @@ class FAIRCheck:
                     fair_principle = metric_match[1]
                     fair_category = metric_match[2]
                     earned_maturity = res_v["maturity"]
-                    # earned_maturity = [k for k, v in maturity_dict.items() if v == res_v['maturity']][0]
                     summary_dict["fair_category"].append(fair_category)
                     summary_dict["fair_principle"].append(fair_principle)
                     # An easter egg for Mustapha
@@ -751,30 +695,7 @@ class FAIRCheck:
         summary["status_passed"]["FAIR"] = int(sf["status"].sum())
         return summary
 
-    def set_repository_uris(self):
-        if self.landing_origin:
-            self.repository_urls.append(self.landing_origin)
-            if self.metadata_merged.get("publisher"):
-                if not isinstance(self.metadata_merged.get("publisher"), list):
-                    self.metadata_merged["publisher"] = [self.metadata_merged.get("publisher")]
-                for publisher_url in self.metadata_merged.get("publisher"):
-                    if self.uri_validator(publisher_url):
-                        if self.landing_domain in publisher_url and publisher_url.count("/") <= 3:
-                            self.repository_urls.append(publisher_url)
-        if self.repository_urls:
-            self.repository_urls = list(set(self.repository_urls))
-        # print("REPOSITORY URIS: ", self.repository_urls)
-
-    async def set_repository_info(self):
-        self.set_repository_uris()
-        if self.repository_urls:
-            for repo_uri in self.repository_urls:
-                repoharvester = MetadataHarvester(repo_uri, metric_version=self.metric_helper.get_metric_version())
-                repoharvester.allowed_harvesting_methods = ["json_in_html", "rdfa", "signposting", "typed_links"]
-                await repoharvester.retrieve_metadata_embedded()
-                await repoharvester.retrieve_metadata_external()
-                # TODO: make something useful with the repo info
-                # print(repoharvester.metadata_merged)
+        # TODO: make something useful with the repo info
 
     async def assess(self, metric_id=None):
         # the main method which actually performs all metric assessments and returns the FAIR assessment result
@@ -786,9 +707,7 @@ class FAIRCheck:
         license_result = await self.check_license()
         license_file_result = await self.check_license_file()
         related_resources_result = await self.check_relatedresources()
-        # print('F-UJI checks: searchable')
         check_searchable_result = await self.check_searchable()
-        # print('F-UJI checks: data content')
         await self.harvest_all_data()
         uid_result, pid_result = await self.check_unique_persistent_metadata_identifier()
         content_identifier_included_result = await self.check_data_identifier_included_in_metadata()
@@ -877,7 +796,6 @@ class FAIRCheck:
 
     def enable_remote_logging(self, allow_remote_logging):
         remote_log_host, remote_log_path = Preprocessor.remote_log_host, Preprocessor.remote_log_path
-        # print(remote_log_host, remote_log_path)
         if remote_log_host and remote_log_path and allow_remote_logging:
             logger.info("Remote logging enabled")
             if self.weblogger:

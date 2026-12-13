@@ -40,6 +40,11 @@ def main(config):
     preproc.set_metadata_standards_secondary_evidence(
         config["SERVICE"].get("metadata_standards_secondary_evidence", "false")
     )
+    preproc.set_google_custom_search_info(
+        config["SERVICE"].get("google_custom_search_id"),
+        config["SERVICE"].get("google_custom_search_api_key"),
+        config["SERVICE"].get("google_web_search_enabled"),
+    )
 
     # --- Log preprocessing info ---
     logger.info(f"Total SPDX licenses : {preproc.get_total_licenses()}")
@@ -52,10 +57,8 @@ def main(config):
     async_app = create_app(config)
 
     # --- Set up Flask-Limiter ---
-    # Limiter(get_remote_address, app=async_app, default_limits=[str(config["SERVICE"]["rate_limit"])])
 
     # --- Wrap WSGI app to ASGI for Uvicorn ---
-    # asgi_app = WsgiToAsgi(flask_app)
 
     # --- Run Uvicorn programmatically ---
     uvicorn.run(

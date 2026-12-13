@@ -24,8 +24,6 @@ from rapidfuzz import fuzz
 from tldextract import extract
 
 from fuji_server.helper.compatibility_helper import CompatibiltyHelper
-
-# from fuji_server.controllers.fair_check import ME
 from fuji_server.helper.identifier_helper import IdentifierHelper
 from fuji_server.helper.metadata_collector import (
     EVIDENCE_DECLARED,
@@ -99,7 +97,6 @@ class MetadataHarvester:
 
         uid_bytes = uid.encode("utf-8")
         self.test_id = hashlib.sha1(uid_bytes).hexdigest()
-        # str(base64.urlsafe_b64encode(uid_bytes), "utf-8") # an id we can use for caching etc
         if isinstance(uid, str):
             uid = uid.strip()
         self.id = self.input_id = uid
@@ -176,7 +173,6 @@ class MetadataHarvester:
             return False
 
     def add_metadata_source(self, source):
-        # print(source.value)
         try:
             self.metadata_sources.append((source.name, source.value.get("method")))
         except Exception as e:
@@ -208,14 +204,93 @@ class MetadataHarvester:
                 return True
         return False
 
+    # Creative Commons licences given as short form or name (CC BY 4.0, CC-BY-NC-SA, CC0, Creative Commons Zero ...)
+    CC_TEXT_PATTERN = re.compile(
+        r"^(cc[ _-]?0|cc[ _-]?by(?:[ _-](?:sa|nc|nd))*)(?:[ _-]?v?(\d\.\d))?(?:[ _-]?(?:international|intl|igo))?$"
+        r"|^creative commons (?:attribution|zero|cc0)\b",
+        re.IGNORECASE,
+    )
+    # Creative Commons licence URLs: .../licenses/by-nc/4.0/, .../publicdomain/zero/1.0/
+    CC_URL_PATTERN = re.compile(
+        r"^https?://(?:www\.)?creativecommons\.org/(?:licen[cs]es/([a-z-]+)|publicdomain/(zero))/(\d\.\d)",
+        re.IGNORECASE,
+    )
+    _license_index = (None, {})  # (SPDX licence list, {normalised name or id: licenseId})
+
+    @staticmethod
+    def _normalise_licence_text(value):
+        return re.sub(r"\s+", " ", str(value)).strip().strip(".").lower()
+
+    @classmethod
+    def _spdx_index(cls):
+        licenses = Preprocessor.all_licenses
+        if not licenses:
+            licenses, _names = Preprocessor.get_licenses()
+        cached, index = cls._license_index
+        if cached is not licenses:
+            index = {}
+            for licence in licenses or []:
+                for key in (licence.get("name"), licence.get("licenseId")):
+                    if key:
+                        index.setdefault(cls._normalise_licence_text(key), licence.get("licenseId"))
+            cls._license_index = (licenses, index)
+        return index
+
+    @classmethod
+    def license_key(cls, value):
+        """SPDX id (or CC-... id) of a licence given as URL or text, None if it is not clearly a licence."""
+        if not isinstance(value, str) or not value.strip():
+            return None
+        value = value.strip()
+        match = cls.CC_URL_PATTERN.match(value)
+        if match:
+            kind = "CC0" if match[2] else "CC-" + match[1].upper()
+            return f"{kind}-{match[3]}"
+        if "://" in value:
+            ul = value.rstrip("/")
+            if "spdx.org/licenses/" in ul:
+                return ul.rsplit("/", 1)[-1].replace(".html", "") or None
+            for licence in Preprocessor.all_licenses or []:
+                if ul in [str(u).rstrip("/") for u in licence.get("seeAlso") or []]:
+                    return licence.get("licenseId")
+            return None
+        index = cls._spdx_index()
+        # "Creative Commons Attribution 4.0 International (CC-BY-4.0)": the text or the part in brackets
+        candidates = [value]
+        bracket = re.match(r"^(.*?)\s*\(([^()]+)\)\s*$", value)
+        if bracket:
+            candidates += [bracket[1], bracket[2]]
+        for candidate in candidates:
+            key = index.get(cls._normalise_licence_text(candidate))
+            if key:
+                return key
+        for candidate in candidates:
+            match = cls.CC_TEXT_PATTERN.match(cls._normalise_licence_text(candidate))
+            if match:
+                if not match[1]:
+                    return "CC"  # Creative Commons Attribution/Zero ... without SPDX name: a CC licence
+                tokens = re.split(r"[ _-]+", match[1].upper())  # CC BY NC SA, CCBY, CC0, CC 0
+                if tokens[0] == "CCBY":
+                    tokens = ["CC", "BY", *tokens[1:]]
+                short = "CC0" if tokens in (["CC0"], ["CC", "0"]) else "-".join(tokens)
+                return f"{short}-{match[2]}" if match[2] else short
+        return None
+
+    @classmethod
+    def is_license_text(cls, value):
+        """A rights text which is clearly a licence (SPDX name or id, Creative Commons short form or name)."""
+        return isinstance(value, str) and "://" not in value and cls.license_key(value) is not None
+
     @classmethod
     def is_access_rights_value(cls, value):
         return isinstance(value, str) and bool(cls.ACCESS_RIGHTS_PATTERN.match(value.strip()))
 
     @classmethod
     def classify_rights(cls, metadict):
-        """Move licence URLs found in rights/access level fields to 'license' and access rights terms found in
-        'license' to 'access_level' (both fields are filled from the same rights elements in many formats)."""
+        """Move licences found in rights/access level fields to 'license' (licence URLs and rights texts which
+        clearly name a licence) and access rights terms found in 'license' to 'access_level' (both fields are
+        filled from the same rights elements in many formats). A licence text is not added to 'license' if the
+        same licence is there as URL already."""
         if not isinstance(metadict, dict):
             return metadict
 
@@ -228,12 +303,18 @@ class MetadataHarvester:
         access_levels = as_list(metadict.get("access_level"))
         if not licenses and not access_levels:
             return metadict
-        moved_licenses = [v for v in access_levels if cls.is_license_value(v)]
+        moved_licenses = [v for v in access_levels if cls.is_license_value(v) or cls.is_license_text(v)]
         moved_access = [v for v in licenses if cls.is_access_rights_value(v)]
         if not moved_licenses and not moved_access:
             return metadict
         new_licenses = [v for v in licenses if v not in moved_access]
-        new_licenses += [v for v in moved_licenses if v not in new_licenses]
+        for value in moved_licenses:
+            if value in new_licenses:
+                continue
+            key = cls.license_key(value) if cls.is_license_text(value) else None
+            if key and any(cls.license_key(v) == key for v in new_licenses if isinstance(v, str) and "://" in v):
+                continue  # the same licence is given as URL already
+            new_licenses.append(value)
         new_access = [v for v in access_levels if v not in moved_licenses]
         new_access += [v for v in moved_access if v not in new_access]
         metadict["license"] = new_licenses or None
@@ -289,7 +370,6 @@ class MetadataHarvester:
                     )
             if isinstance(metadict, dict) and allow_merge is True:
                 self.classify_rights(metadict)
-                # self.metadata_sources.append((method_source, 'negotiated'))
                 for r in metadict.keys():
                     if r in self.reference_elements or r == "datacite_client":
                         # enforce lists
@@ -359,8 +439,6 @@ class MetadataHarvester:
                                         self.metadata_merged[r] = metadict[r]
                         else:
                             self.metadata_merged[r] = metadict[r]
-                        # self.reference_elements.pop(r)
-                        # self.reference_elements.remove(r)
                 if metadict.get("object_identifier"):
                     if not isinstance(metadict.get("object_identifier"), list):
                         metadict["object_identifier"] = [metadict.get("object_identifier")]
@@ -463,10 +541,7 @@ class MetadataHarvester:
             candidate_landing_url = self.pid_collector[pid_url].get("resolved_url")
             if candidate_landing_url and self.landing_url:
                 candidate_landing_url_parts = extract(candidate_landing_url)
-                # print(candidate_landing_url_parts )
-                # landing_url_parts = extract(self.landing_url)
                 input_id_domain = candidate_landing_url_parts.domain + "." + candidate_landing_url_parts.suffix
-                # landing_domain = landing_url_parts.domain + "." + landing_url_parts.suffix
                 if self.landing_domain != input_id_domain:
                     self.logger.warning(
                         self.ch.get_metric("pid")
@@ -528,7 +603,6 @@ class MetadataHarvester:
                     if idhelper.is_persistent and validated:
                         found_pids[found_id_scheme] = idhelper.get_identifier_url()
                 if len(found_pids) >= 1 and self.repeat_pid_check is False:
-                    # print(found_pids, next(iter(found_pids.items())))
                     self.logger.info(
                         self.ch.get_metric("metadata_properties")
                         + " : Found object identifier in metadata, repeating PID check for "
@@ -682,8 +756,6 @@ class MetadataHarvester:
                             self.landing_url,
                         )
 
-                # extracted = extruct.extract(extruct_target, syntaxes=syntaxes, encoding="utf-8")
-
             except Exception as e:
                 extracted = {}
                 self.logger.warning(
@@ -733,7 +805,6 @@ class MetadataHarvester:
                 self.origin_url = input_url
                 requestHelper = RequestHelper(input_url, self.logger)
                 requestHelper.setAuthToken(self.auth_token, self.auth_token_type)
-                # requestHelper.setAcceptType(AcceptTypes.html_xml)  # request
                 requestHelper.setAcceptType(AcceptTypes.default)  # request
                 # content_negotiate() returns the response, the content is read from requestHelper.response
                 await requestHelper.content_negotiate(self.ch.get_metric("pid"), ignore_html=False, check_antibot=True)
@@ -897,7 +968,6 @@ class MetadataHarvester:
                 self.landing_html = rendered_html
 
     async def retrieve_metadata_embedded(self):
-        # print('EMBEDDED #############')
         # ======= RETRIEVE METADATA FROM LANDING PAGE =======
         await self.download_and_init_content()
         # signposting (Link header, linkset) and typed links are read first and for every landing page,
@@ -917,13 +987,11 @@ class MetadataHarvester:
                     + str(self.landing_url)
                 )
                 # test if content is html otherwise skip embedded tests
-                # print(self.landing_content_type)
                 if "html" in str(self.landing_content_type):
                     # ========= retrieve schema.org (embedded, or from via content-negotiation if pid provided) =========
                     extruct_metadata = self.retrieve_metadata_embedded_extruct()
                     # if extruct_metadata:
                     ext_meta = extruct_metadata.get("json-ld")
-                    # print('EXT META:  ',ext_meta)
                     # comment the line below if jmespath handling of embedded json-ld is preferred, otherwise json-ls always will be handles as graph
                     ext_meta = json.dumps(ext_meta)
                     # shallow @id cleaning https://metadata.bgs.ac.uk/geonetwork/srv/api/records/6abc401d-250a-5469-e054-002128a47908 has  "@id":"not available":
@@ -935,7 +1003,6 @@ class MetadataHarvester:
                                 ext_meta = ext_meta.replace(juri, rjuri)
                     except:
                         pass
-                    # print('EXT META',ext_meta)
                     self.logger.info(
                         self.ch.get_metric("metadata_properties")
                         + " : Trying to retrieve schema.org JSON-LD metadata from html page"
@@ -952,10 +1019,8 @@ class MetadataHarvester:
                     if schemaorg_dict:
                         self.namespace_uri.extend(schemaorg_collector_embedded.namespaces)
                         self.linked_namespace_uri.update(schemaorg_collector_embedded.getLinkedNamespaces())
-                        # self.metadata_sources.append((source_schemaorg.name, source_schemaorg.value.get('method')))
                         self.add_metadata_source(source_schemaorg)
                         # if schemaorg_dict.get("related_resources"):
-                        #    self.related_resources.extend(schemaorg_dict.get("related_resources"))
                         # add object type for future reference
                         await self.merge_metadata(
                             schemaorg_dict,
@@ -1005,7 +1070,6 @@ class MetadataHarvester:
                     opengraph_dict = self.exclude_null(opengraph_dict)
                     if opengraph_dict:
                         self.namespace_uri.extend(opengraph_collector.namespaces)
-                        # self.metadata_sources.append((source_opengraph, 'embedded'))
                         self.add_metadata_source(source_opengraph)
                         await self.merge_metadata(
                             opengraph_dict,
@@ -1356,20 +1420,6 @@ class MetadataHarvester:
     async def retrieve_metadata_external_xml_negotiated(self, target_url_list=()):
         await self._run_jobs(self._jobs_xml_negotiated(target_url_list))
 
-    """
-    def retrieve_metadata_external_georss(self):
-        # ========= retrieve atom, GeoRSS links
-        feed_links = self.get_html_typed_links(rel='alternate')
-        for feed in feed_links:
-            if feed.get('type') in ['application/rss+xml']:
-                self.logger.info(
-                    'FsF-R1.3-01M : Found atom/rss/georss feed link in HTML head (link rel=alternate) -: ' +
-                    str(feed.get('url')))
-                #feed_helper = RSSAtomMetadataProvider(self.logger, feed['url'], 'FsF-R1.3-01M')
-                #feed_helper.getMetadataStandards()
-                #self.namespace_uri.extend(feed_helper.getNamespaces())
-    """
-
     # ---------- OAI ORE (typed links)
 
     def _jobs_oai_ore(self):
@@ -1409,9 +1459,6 @@ class MetadataHarvester:
                 "http://www.openarchives.org/ore/terms",
                 ore_atom_collector.getNamespaces(),
             )
-
-    async def retrieve_metadata_external_oai_ore(self):
-        await self._run_jobs(self._jobs_oai_ore())
 
     # ---------- DataCite JSON (content negotiation)
 
@@ -1545,13 +1592,11 @@ class MetadataHarvester:
             if signposting_html_links:
                 connected_metadata_links.extend(signposting_html_links)
             # if signposting_typeset_links:
-            #    connected_metadata_links.extend(signposting_typeset_links)
             if self.is_harvesting_method_allowed(MetadataOfferingMethods.TYPED_LINKS):
                 # typed links in the HTML head and in the HTTP Link header (e.g. rel="alternate" to JSON-LD)
                 html_typed_links = self.signposting_helper.get_links(
                     ["meta", "alternate meta", "metadata", "alternate"], ["content", "header"], False
                 )
-                # html_typed_links = self.get_html_typed_links(["meta", "alternate meta", "metadata", "alternate"], False)
                 if html_typed_links:
                     connected_metadata_links.extend(html_typed_links)
         return connected_metadata_links
@@ -1722,9 +1767,6 @@ class MetadataHarvester:
                 evidence=linked_xml_collector.get_standard_evidence(),
             )
 
-    async def retrieve_metadata_external_linked_metadata(self):
-        await self._run_jobs(self._jobs_linked_metadata())
-
     async def retrieve_metadata_external(self, target_url=None, repeat_mode=False):
         if (
             self.is_harvesting_method_allowed(MetadataOfferingMethods.CONTENT_NEGOTIATION)
@@ -1835,11 +1877,8 @@ class MetadataHarvester:
         hw_dict = self.exclude_null(hw_dict)
         if hw_dict:
             self.namespace_uri.extend(hw_collector.namespaces)
-            # not_null_dc = [k for k, v in dc_dict.items() if v is not None]
             self.add_metadata_source(source_hw)
-            # self.metadata_sources.append((source_hw, 'embedded'))
             # if hw_dict.get("related_resources"):
-            #    self.related_resources.extend(hw_dict.get("related_resources"))
             await self.merge_metadata(
                 hw_dict,
                 self.landing_url,
@@ -1870,7 +1909,6 @@ class MetadataHarvester:
         )
         source_micro, micro_dict = microdata_collector.parse_metadata()
         if micro_dict:
-            # self.metadata_sources.append((source_micro, 'embedded'))
             self.add_metadata_source(source_micro)
             self.namespace_uri.extend(microdata_collector.getNamespaces())
             micro_dict = self.exclude_null(micro_dict)
@@ -1956,19 +1994,3 @@ class MetadataHarvester:
                 + " : RDFa metadata parsing exception, probably no RDFa embedded in HTML -:"
                 + str(e)
             )
-
-
-"""
-import asyncio
-url_to_test='https://doi.org/10.17989/encsr580tqs'
-async def main(url_to_test):
-    oa_harvester = MetadataHarvester(url_to_test, use_datacite=False, use_headless_browser=False, resolve_pids = False)
-    print(url_to_test)
-    await oa_harvester.retrieve_metadata_embedded()
-    if oa_harvester.landing_redirect_status_list:
-        # print(oa_harvester.landing_redirect_status_list)
-        status_list = [lps[1] for lps in oa_harvester.landing_redirect_status_list]
-        redirect_list = [rps for rps in oa_harvester.landing_redirect_list]
-    print(oa_harvester.metadata_unmerged)
-if __name__ == "__main__":
-    asyncio.run(main(url_to_test))"""

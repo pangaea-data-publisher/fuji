@@ -168,7 +168,6 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
             id=self.metric_number, metric_identifier=self.metric_identifier, metric_name=self.metric_name
         )
 
-        # outputs = []
         test_status = "fail"
         # remove duplicates and default namespaces
         if len(self.fuji.namespace_uri) > 0:

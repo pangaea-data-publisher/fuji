@@ -80,7 +80,6 @@ class FAIREvaluatorFormalMetadata(FAIREvaluator):
                     self.score.earned = test_score
                 else:
                     self.score.earned += test_score
-                # self.score.earned += test_score
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-1")
                 self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
 
@@ -142,12 +141,6 @@ class FAIREvaluatorFormalMetadata(FAIREvaluator):
             else:
                 self.logger.info(f"{self.metric_identifier} : NO RDF metadata available through content negotiation")
                 # 2c. try to retrieve via sparql endpoint (if available)
-                # self.logger.info('{0} : Check if SPARQL endpoint is available'.format(formal_meta_identifier))
-                # self.sparql_endpoint = 'http://data.archaeologydataservice.ac.uk/sparql/repositories/archives' #test endpoint
-                # self.sparql_endpoint = 'http://data.archaeologydataservice.ac.uk/query/' #test web sparql form
-                # self.pid_url = 'http://data.archaeologydataservice.ac.uk/10.5284/1000011' #test uri
-                # self.sparql_endpoint = 'https://meta.icos-cp.eu/sparqlclient/' #test endpoint
-                # self.pid_url = 'https://meta.icos-cp.eu/objects/9ri1elaogsTv9LQFLNTfDNXm' #test uri
                 if self.fuji.sparql_endpoint:
                     self.logger.info(f"{self.metric_identifier} : SPARQL endpoint found -: {self.fuji.sparql_endpoint}")
                     sparql_provider = SPARQLMetadataProvider(
@@ -158,7 +151,6 @@ class FAIREvaluatorFormalMetadata(FAIREvaluator):
                     else:
                         url_to_sparql = self.fuji.pid_url
                     query = "DESCRIBE <" + str(url_to_sparql) + ">"
-                    # query = "CONSTRUCT {{?dataURI ?property ?value}} where {{ VALUES ?dataURI {{ <"+str(url_to_sparql)+"> }} ?dataURI ?property ?value }}"
                     self.logger.info(f"{self.metric_identifier} : Executing SPARQL -: {query}")
                     rdfgraph, contenttype = sparql_provider.getMetadata(query)
                     if rdfgraph:
@@ -188,7 +180,6 @@ class FAIREvaluatorFormalMetadata(FAIREvaluator):
                     self.score.earned = test_score
                 else:
                     self.score.earned += test_score
-                # self.score.earned += self.getTestConfigScore(self.metric_identifier + "-2")
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-2")
                 self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
 

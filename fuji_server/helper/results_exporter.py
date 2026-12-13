@@ -59,7 +59,6 @@ class FAIRResultsMapper:
 
     def getFAIRTestingResourceVocabularyRDF(self, rdf_mime):
         if self.result:
-            # assessed_dataset_uri = self.result.request.get("object_identifier")
             summary_scores_percent = self.result.summary.get("score_percent")
             self.g.add((self.result_uri, RDF.type, FTR.BenchmarkScore))
             self.g.add((self.result_uri, PROV.value, Literal(summary_scores_percent["FAIR"], datatype=XSD.float)))
@@ -70,14 +69,8 @@ class FAIRResultsMapper:
 
             for metric_result in self.result.results:
                 metric_string = str(metric_result.get("metric_identifier")).replace(".", "_")
-                # print(metric_result)
-                # metric_result_log = metric_result.get("test_debug")
-                # metric_result_id = self.FRSC[metric_string]
                 metric_identifier = self.FMET[metric_string]
-                # metric_passed_or_failed = metric_result.get("test_status") + "ed"
-                # metric_fair_maturity = self.maturity_levels.get(round(float(metric_result.get("maturity")), 0))
                 for metric_test_string, metric_test_result in metric_result.get("metric_tests").items():
-                    # metric_test_result_id = self.FRSC[metric_test_string]
                     metric_test_identifier = self.FMET[metric_test_string]
                     test_result_identifier = BNode()
 
@@ -91,7 +84,7 @@ class FAIRResultsMapper:
                     self.g.add((metric_test_identifier, DCTERMS.title, Literal(metric_test_name)))
 
                     # TODO: fix this...
-                    # print(metric_test_result)
+                    print(metric_test_result)
                     metric_test_score = metric_test_result.get("metric_test_score")
                     metric_test_status = metric_test_result.get("metric_test_status")
                     metric_test_requirements = metric_test_result.get("metric_test_requirements")
@@ -124,7 +117,6 @@ class FAIRResultsMapper:
                             log_string += " Found: " + str(metric_test_facts)
                         self.g.add((metric_test_identifier, PROV.value, Literal(metric_test_status)))
                         self.g.add((metric_test_identifier, FTR.log, Literal(log_string)))
-                        # self.g.add((metric_test_identifier, FTR.status, Literal(metric_test_status)))
 
             rdf = self.g.serialize(format=self.allowed_serialisations.get(rdf_mime))
             return rdf
@@ -227,7 +219,6 @@ class FAIRResultsMapper:
 
                 for metric_result in self.result.results:
                     metric_string = str(metric_result.get("metric_identifier")).replace(".", "_")
-                    # print(metric_result)
                     metric_result_log = metric_result.get("test_debug")
                     print(metric_result_log)
                     metric_result_id = self.FRSC[metric_string]
@@ -268,7 +259,6 @@ class FAIRResultsMapper:
                         self.g.add((metric_result_id, OA.motivatedBy, DQV.qualityAssessment))
                         self.g.add((metric_result_id, OA.bodyValue, Literal(metric_fair_maturity)))
                         metric_earl_node = BNode()
-                        # metric_earl_node = URIRef(FRSC[metric_string + '_earl_result'])
                         self.g.add((metric_earl_node, RDF.type, EARL.outcome))
                         self.g.add((metric_earl_node, EARL.result, EARL[metric_passed_or_failed]))
                         self.g.add((metric_result_id, EARL.result, metric_earl_node))

@@ -90,7 +90,6 @@ async def assess_by_id(body):
             results = await ft.assess()
 
         debug_messages = ft.get_log_messages_dict()
-        # ft.logger_message_stream.flush()
         summary = ft.get_assessment_summary(results)
         for res_k, res_v in enumerate(results):
             if ft.isDebug:
@@ -109,7 +108,6 @@ async def assess_by_id(body):
         resolved_url = ft.landing_url
         if not resolved_url:
             resolved_url = "not defined"
-        # metric_version = os.path.basename(Preprocessor.METRIC_YML_PATH)
         totalmetrics = len(results)
         request = body
         if ft.pid_url:

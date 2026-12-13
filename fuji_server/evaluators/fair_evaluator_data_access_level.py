@@ -27,11 +27,8 @@ class FAIREvaluatorDataAccessLevel(FAIREvaluator):
         FAIREvaluator.__init__(self, fuji_instance)
         # if self.fuji.metric_helper.get_metric_version() < 0.8:
         self.set_metric("FsF-A1-01M")
-        # else:
-        #    self.set_metric('FsF-R1.1-02M')
         self.access_details = {}
         self.access_level = None
-        # self.access_rights_dict = self.fuji.ACCESS_RIGHTS
         self.lower_case_access_dict = {
             k.get("id").lower(): k.get("access_condition")
             for ak, av in self.fuji.ACCESS_RIGHTS.items()
@@ -49,7 +46,6 @@ class FAIREvaluatorDataAccessLevel(FAIREvaluator):
                 for k in av.get("members")
             }
         )
-        # self.lower_case_access_dict = dict((k.lower(), v) for k, v in Mapper.ACCESS_RIGHT_CODES.value.items())
 
     def excludeLicences(self, access_rights):
         licence_evaluator = FAIREvaluatorLicense(self.fuji)

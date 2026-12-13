@@ -52,7 +52,6 @@ class MetaDataCollectorOpenGraph(MetaDataCollector):
         ext_meta = None
         if self.source_metadata:
             self.metadata_format = MetadataFormats.RDFA
-            # self.logger.info('FsF-F2-01M : Trying to extract OpenGraph metadata from html page')
             self.source_name = self.getEnumSourceNames().OPENGRAPH_EMBEDDED
             properties = (
                 self.source_metadata[0].get("properties") if isinstance(self.source_metadata[0], dict) else None
@@ -65,8 +64,5 @@ class MetaDataCollectorOpenGraph(MetaDataCollector):
             if len(og_metadata) > 0:
                 self.logger.info("FsF-F2-01M : Found OpenGraph metadata-: " + str(og_metadata.keys()))
                 self.namespaces.append("http://ogp.me/ns#")
-            # else:
-            #    self.logger.info('FsF-F2-01M : Non-metadata OpenGraph properties -:'+str(ext_meta))
-            # self.logger.info('FsF-F2-01M : Could not identify OpenGraph metadata')
 
         return self.source_name, og_metadata

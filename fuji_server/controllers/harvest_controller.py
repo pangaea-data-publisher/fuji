@@ -20,7 +20,6 @@ def harvest_by_id(body=None):
     :rtype: HarvestResults
     """
     if connexion.request.content_type == "application/json":
-        # body = Harvest.from_dict(connexion.request.get_json())
         identifier = body.get("object_identifier")
         auth_token = body.get("auth_token")
         auth_token_type = body.get("auth_token_type")

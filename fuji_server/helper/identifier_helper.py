@@ -100,7 +100,6 @@ class IdentifierHelper:
                 # workaround to identify nbn urns given together with standard resolver urls:
                 self.check_resolver_urn(self.identifier)
                 # workaround to resolve lsids:
-                # idutils.LANDING_URLS['lsid'] ='http://www.lsid.info/resolver/?lsid={pid}'
                 # workaround to recognize https purls and arks
                 if "/purl.archive.org/" in self.identifier:
                     self.identifier = self.identifier.replace("/purl.archive.org/", "/purl.org/")
@@ -151,9 +150,6 @@ class IdentifierHelper:
                                 self.preferred_schema = found_prefix
                                 self.identifier_url = "https://identifiers.org/" + str(self.identifier)
 
-                                """self.identifier_url = str(
-                                    self.IDENTIFIERS_ORG_DATA[found_prefix]["url_pattern"]
-                                ).replace("{$id}", found_suffix)"""
                                 self.normalized_id = found_prefix.lower() + ":" + found_suffix
 
                 # idutils check
@@ -176,13 +172,11 @@ class IdentifierHelper:
                                     self.identifier_schemes.append(
                                         self.identifier_schemes.pop(self.identifier_schemes.index("url"))
                                     )
-                                    # self.identifier_schemes.remove('url')
                             self.preferred_schema = self.identifier_schemes[0]
                             if not self.normalized_id:
                                 self.normalized_id = normalize_pid(self.identifier, self.preferred_schema)
                             if not self.identifier_url:
                                 self.identifier_url = self.to_url(self.identifier, self.preferred_schema)
-                            # print('IDURL ',self.identifier_url, self.preferred_schema)
                 if (
                     self.preferred_schema in self.VALID_PIDS
                     or self.preferred_schema in self.IDENTIFIERS_ORG_DATA.keys()
@@ -212,7 +206,7 @@ class IdentifierHelper:
         except Exception:
             return False
 
-    def verify_handle(self, val, includeparams=True):
+    def verify_handle(self, val):
         # additional checks for handles since the syntax is very generic
         try:
             # see: https://www.icann.org/en/system/files/files/octo-002-14oct19-en.pdf :
@@ -221,7 +215,6 @@ class IdentifierHelper:
             # names are usually not included in handle prefixes. To date, except for a few special (and
             # primarily administrative) cases, prefixes contain only digits.
             # Therefore:
-            # handle_regexp = re.compile(r"(hdl:\s*|(?:https?://)?hdl\.handle\.net/)?([^/.]+(?:\.[^/.]+)*)/(.+)$")
             handle_regexp = re.compile(
                 r"(hdl:\s*|(?:https?://)?hdl\.handle\.net/)?([0-9]+(?:\.[0-9]+)*)/(.+)$", flags=re.I
             )
@@ -278,12 +271,6 @@ class IdentifierHelper:
             # already resolved; pid collector entries carry "resolved_url" (there is no "landing_page" key)
             known = pid_collector[candidate_pid] or {}
             return known.get("resolved_url"), known.get("status_list")
-
-    def get_preferred_schema(self):
-        return self.preferred_schema
-
-    def get_identifier_schemes(self):
-        return self.identifier_schemes
 
     def get_identifier_url(self):
         return self.identifier_url

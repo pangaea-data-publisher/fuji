@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2020 PANGAEA (https://www.pangaea.de/)
 #
 # SPDX-License-Identifier: MIT
-# import traceback
 
 from idutils import is_doi, normalize_pid
 from lxml import etree
@@ -20,15 +19,12 @@ class RepositoryHelper:
         self.client_id = client_id
         self.logger = logger
         self.landing_page_url = landingpage
-        # self.pid_scheme = pidscheme
         self.re3metadata_raw = None
         self.repository_name = None
         self.repository_url = None
         self.repourls = []  # from merged metadata
         self.repo_apis = {}
         self.repo_standards = []
-        # self.logger = logging.getLogger(logger)
-        # print(__name__)
 
     async def lookup_re3data(self):
         if self.client_id:  # and self.pid_scheme:
@@ -66,7 +62,6 @@ class RepositoryHelper:
                                 self.re3metadata_raw = q2.response.content
                             self.parseRe3data()
                 except Exception as e:
-                    # traceback.print_exc()
                     self.logger.warning(
                         "FsF-R1.3-01M : Malformed or none re3data (DOI-based) record received: E: " + str(e)
                     )
@@ -76,8 +71,6 @@ class RepositoryHelper:
     def parseRe3data(self):
         if self.re3metadata_raw:
             root = etree.fromstring(self.re3metadata_raw)
-            # print(self.re3metadata_raw)
-            # ns = {k: v for k, v in root.nsmap.items() if k}
             name = root.xpath("//r3d:repositoryName", namespaces=RepositoryHelper.ns)
             url = root.xpath("//r3d:repositoryURL", namespaces=RepositoryHelper.ns)
             re3id = root.xpath("//r3d:re3data.orgIdentifier", namespaces=RepositoryHelper.ns)
@@ -121,7 +114,6 @@ class RepositoryHelper:
                 )
 
             # now verify against repo urls claimed in publisher property of merged metadata
-            # print('REPOURLS: ',self.repourls)
             if not repo_domain_verified:
                 for repourl in self.repourls:
                     ext = extract(repourl)
@@ -135,14 +127,12 @@ class RepositoryHelper:
                         break
 
             if repo_domain_verified:
-                # apis = root.xpath("//r3d:api", namespaces=RepositoryHelper.ns)
                 for a in apis:
                     apiType = a.attrib["apiType"]
                     if apiType in RepositoryHelper.RE3DATA_APITYPES:
                         self.repo_apis[a.attrib["apiType"]] = a.text
                 standards = root.xpath("//r3d:metadataStandard/r3d:metadataStandardURL", namespaces=RepositoryHelper.ns)
                 self.repo_standards = [s.text for s in standards]
-                # print('#### ', self.repo_standards)
             else:
                 self.logger.warning(
                     "FsF-R1.3-01M : Domain names listed in re3data metadata record does not match landing page or re3dataid, therefore re3data metadata will be ignored -: "
@@ -158,6 +148,3 @@ class RepositoryHelper:
 
     def getRe3MetadataAPIs(self):
         return self.repo_apis
-
-    def getRepoNameURL(self):
-        return self.repository_name, self.repository_url

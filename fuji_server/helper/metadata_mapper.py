@@ -55,7 +55,6 @@ class Mapper(Enum):
         "measured_variable": {"label": "Measured Variable", "sameAs": "https://schema.org/variableMeasured"},
         "contributor": {"label": "Contributor", "sameAs": "http://purl.org/dc/terms/contributor"},
         "license": {"label": "License", "sameAs": "http://purl.org/dc/terms/license"},
-        #'file_format_only':{'label':'File Format','sameAs':'http://purl.org/dc/terms/format'},
         "object_type": {"label": "Object Type", "sameAs": "http://purl.org/dc/terms/type"},
         "datacite_client": {"label": "DataCite Client ID", "sameAs": None},
         "modified_date": {"label": "Date Modified", "sameAs": "http://purl.org/dc/terms/modified"},
@@ -188,7 +187,6 @@ class Mapper(Enum):
         "modified_date": "modified",
         "created_date": "created",
         "license": "license",
-        #'file_format_only' : 'format',
         "access_level": ["rights", "accessRights"],
         "right_holder": "rightsHolder",
         "date_available": "available",
@@ -259,7 +257,6 @@ class Mapper(Enum):
         "potentialAction[*].{url: (target || url), type: target.additionalType, service: target.urlTemplate}),"
         "language: inLanguage.name || inLanguage.alternateName || inLanguage}"
     )
-    # 'related_resources: [{related_resource: isPartOf, relation_type: \'isPartOf\'}, {related_resource: isBasedOn, relation_type: \'isBasedOn\'}], ' \
 
     # schema.org Microdata as extracted by extruct: {"type": ..., "id": <itemid>, "properties": {...}};
     # nested items (Person, Organization, DataDownload, ...) again have "type" and "properties",
@@ -322,7 +319,6 @@ class Mapper(Enum):
         "polygon: (geoLocationPolygons || geoLocationPolygon), name: geoLocationPlace}, "
         "coverage_temporal: dates[?dateType == 'Collected'].{dates: date, name: dateInformation}}"
     )
-    #'related_resources: relatedIdentifiers[*].[relatedIdentifier,relationType]}'
 
     # CSL-JSON (citeproc JSON), e.g. from doi.org via content negotiation (DataCite and Crossref flavour).
     # Post-processing in MetaDataCollectorCSL: DOI -> https://doi.org/..., names from family/given/literal,
@@ -708,7 +704,6 @@ class Mapper(Enum):
         "object_content_identifier_url": {
             "path": [
                 "./{*}Resources/{*}ResourceProxyList/{*}ResourceProxy[{*}ResourceType='Resource']/{*}ResourceRef",
-                # ".//{*}Components/*[1]/MediaFile@@cmd:ref"
             ]
         },
         "object_content_identifier_type": {
@@ -762,36 +757,6 @@ class Mapper(Enum):
             "path": ["./{*}Resources/{*}ResourceProxyList/{*}ResourceProxy[{*}ResourceType='Metadata']/{*}ResourceRef"]
         },
     }
-    """
-    local standard? dda.dk/metadata/1.0.0 see: http://dda.dk/search-technical-information/schema/MetaDataSchema.xsd
-    XML_MAPPING_DDA_DK_STUDY ={
-        'object_identifier': {
-            'path': './{*}PIDs/{*}PID/{*}ID'
-        },
-        'title': {
-            'path': './{*}Titles/{*}Title'
-        },
-        'creator':{
-            'path': './{*}PrincipalInvestigators/{*}PrincipalInvestigator'
-        },
-        'publication_date': {
-            'path': './{*}StudyPublicationDate'
-        },
-        'access_level': {
-            'path':'./{*}Access/{*}Condition'
-        },
-        'publisher': {
-            'path': './{*}Archive'
-        },
-        'summary': {
-            'path':"./{*}StudyDescriptions/{*}StudyDescription[{*}Type='Abstract']"
-        },
-        'keywords': {
-            'path':['./{*}TopicalCoverage/{*}Subjects/{*}Subject', './{*}TopicalCoverage/{*}Keywords/{*}Keyword']
-        }
-
-    }
-    """
     XML_MAPPING_DDI_STUDYUNIT = {
         "title": {"path": ".//{*}StudyUnit/{*}Citation/{*}Title"},
         "creator": {"path": ".//{*}StudyUnit/{*}Citation/{*}Creator"},
@@ -1074,7 +1039,6 @@ class Mapper(Enum):
         "license": {
             "path": [
                 "./{*}identificationInfo//{*}resourceConstraints/{*}MD_LegalConstraints/{*}useConstraints/{*}MD_RestrictionCode[@codeListValue='license']",
-                #'./{*}identificationInfo//{*}resourceConstraints/{*}MD_LegalConstraints/{*}useConstraints/{*}MD_RestrictionCode@@codeListValue',
                 "./{*}identificationInfo//{*}resourceConstraints/{*}otherConstraints/{*}CharacterString",
                 "./{*}identificationInfo//{*}resourceConstraints/{*}MD_LegalConstraints/{*}otherConstraints/{*}Anchor",
                 "./{*}identificationInfo//{*}resourceConstraints/{*}MD_LegalConstraints/{*}otherConstraints/{*}Anchor@@xlink:href",
@@ -1240,7 +1204,6 @@ class Mapper(Enum):
             "first_match": True,
         },
         "keywords": {"path": ".//{*}Keyword"},
-        # "object_type":{"element":"./*[{*}ResourceID]"},
         "object_type": {"path": "./*/{*}ResourceType"},
         "object_identifier": {"path": "./*/{*}ResourceHeader/{*}DOI"},
         "publisher": {

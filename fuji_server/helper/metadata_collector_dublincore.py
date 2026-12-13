@@ -5,7 +5,6 @@
 import re
 import warnings
 
-# from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 from fuji_server.helper.coverage_helper import CoverageHelper
@@ -119,11 +118,8 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
         if self.source_metadata is not None:
             try:
                 self.metadata_format = MetadataFormats.XHTML
-                # self.logger.info('FsF-F2-01M : Trying to extract DublinCore metadata from html page')
                 # get core metadat from dublin core meta tags:
                 # < meta name = "DCTERMS.element" content = "Value" / >
-                # meta_dc_matches = re.findall('<meta\s+([^\>]*)name=\"(DC|DCTERMS)?\.([a-z]+)\"(.*?)content=\"(.*?)\"',self.landing_html)
-                # exp = '<\s*meta\s*([^\>]*)name\s*=\s*\"(DC|DCTERMS)?\.([A-Za-z]+)(\.[A-Za-z]+)?\"(.*?)content\s*=\s*\"(.*?)\"'
                 meta_dc_matches = []
                 self.content_type = "text/html"
                 try:
@@ -148,20 +144,17 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                             meta_dc_matches.append(
                                 [dc_name_parts[1], dc_t, meta_tag.get("content"), meta_tag.get("scheme")]
                             )
-                    # meta_dc_matches = re.findall(exp, self.source_metadata)
                 except Exception as e:
                     self.logger.info(f"FsF-I3-01M : Parsing error, failed to extract Dublin Core -: {e}")
 
                 if len(meta_dc_matches) > 0:
                     self.namespaces.append("http://purl.org/dc/elements/1.1/")
-                    # source = self.getEnumSourceNames().DUBLINCORE_EMBEDDED
                     source = MetadataSources.DUBLINCORE_EMBEDDED
                     dcterms = []
                     for dcitems in self.metadata_mapping.value.values():
                         if isinstance(dcitems, list):
                             for dcitem in dcitems:
                                 dcterms.append(str(dcitem).lower())
-                            # dcterms.extend(dcitems)
                         else:
                             dcterms.append(str(dcitems).lower())
                     for dc_meta in meta_dc_matches:
@@ -174,7 +167,6 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                             # value
                             v = dc_meta[2]  # 5
                             # ccheme
-                            # s = dc_meta[3]
                             if k.lower() == "date":
                                 if t == "dateAccepted":
                                     dc_core_metadata["accepted_date"] = v
@@ -184,7 +176,6 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                             # if self.isDebug:
                             #   self.logger.info('FsF-F2-01M: DublinCore metadata element, %s = %s , ' % (k, v)
                             if k.lower() in dcterms:
-                                # self.logger.info('FsF-F2-01M: DublinCore metadata element, %s = %s , ' % (k, v))
                                 try:
                                     elem = next(
                                         key
@@ -210,7 +201,6 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                                         )
                                         pass
                                 if elem == "related_resources":
-                                    # dc_core_metadata['related_resources'] = []
                                     # tuple of type and relation
                                     # Mapping see: https://www.w3.org/TR/prov-dc/
                                     # qualifiers, subproperties (t):
@@ -226,7 +216,6 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                                     else:
                                         t = k
                                     v = [{"related_resource": v, "relation_type": t}]  # must be a list of dict
-                                    # v = dict(related_resource=v, relation_type=t)
                                 if v:
                                     if elem in dc_core_metadata:
                                         if isinstance(dc_core_metadata[elem], list):
@@ -254,12 +243,6 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                         self.logger.info("FsF-I3-01M : No related resource(s) found in Dublin Core metadata")
                     # process string-based file format
                     # https://www.dublincore.org/specifications/dublin-core/dcmi-dcsv/
-                    """if dc_core_metadata.get('file_format_only'):
-                        format_str = dc_core_metadata.get('file_format_only')
-                        if isinstance(format_str, str):
-                            format_str = re.split(';|,', format_str)[0].strip(
-                            )  # assume first value as media type #TODO use regex to extract mimetype
-                            dc_core_metadata['file_format_only'] = format_str"""
             except Exception as e:
                 self.logger.exception(f"Failed to extract Dublin Core - {e}")
         return source, dc_core_metadata

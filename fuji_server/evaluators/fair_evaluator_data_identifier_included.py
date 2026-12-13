@@ -50,12 +50,6 @@ class FAIREvaluatorDataIdentifierIncluded(FAIREvaluator):
             if datainfolist:
                 for datainfo in datainfolist:
                     if isinstance(datainfo, dict):
-                        """if datainfo.get('source'):
-                        if isinstance(datainfo['source'], enum.Enum):
-                            try:
-                                datainfo['source'] = datainfo['source'].acronym()
-                            except:
-                                pass"""
                         if datainfo.get("type") or datainfo.get("size") or datainfo.get("url"):
                             test_result = True
                             if isinstance(datainfo.get("source"), enum.Enum):
@@ -69,7 +63,6 @@ class FAIREvaluatorDataIdentifierIncluded(FAIREvaluator):
                                 "url": datainfo.get("url"),
                             }
                             self.content_list.append(did_output_content)
-                            # self.fuji.content_identifier.append(datainfo)
             if test_result:
                 self.score.earned += test_score
         return test_result
@@ -165,11 +158,8 @@ class FAIREvaluatorDataIdentifierIncluded(FAIREvaluator):
         )
         self.output = IdentifierIncludedOutput()
 
-        # id_object = self.fuji.metadata_merged.get('object_identifier')
-        # self.output.object_identifier_included = id_object
         contents = self.fuji.metadata_merged.get("object_content_identifier")
         # if id_object is not None:
-        #    self.logger.info('FsF-F3-01M : Object identifier specified -: {}'.format(id_object))
         if contents:
             if isinstance(contents, dict):
                 contents = [contents]
