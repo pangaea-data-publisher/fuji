@@ -364,7 +364,7 @@ class MetaDataCollector:
         """
         extractor = _get_url_extractor()
         found_urls = []
-        lov_helper = LinkedVocabHelper(Preprocessor.linked_vocab_index)
+        lov_helper = LinkedVocabHelper(Preprocessor.get_linked_vocab_index())
         if meta_source is not None:
             if isinstance(meta_source, str):
                 found_urls = set(extractor.gen_urls(str(meta_source)))

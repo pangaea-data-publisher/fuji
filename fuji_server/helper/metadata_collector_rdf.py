@@ -40,6 +40,9 @@ from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 CROISSANT = Namespace("http://mlcommons.org/croissant/")
 # schema.org with http (rdflib's SDO is https)
 SCHEMA_HTTP = Namespace("http://schema.org/")
+# conformsTo is no schema.org term (rdflib's closed SDO namespace warns), but JSON-LD with the schema.org
+# context (@vocab) maps "conformsTo" to it
+SCHEMA_CONFORMS_TO = rdflib.URIRef("https://schema.org/conformsTo")
 
 # upper limit of remote DCAT distribution descriptions retrieved per graph
 MAX_REMOTE_DCAT_DISTRIBUTIONS = 10
@@ -938,7 +941,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 for about in (SDO.about, SCHEMA_HTTP.about):
                     describing.update(graph.subjects(about, main_item))
                 for node in describing:
-                    for conforms in (DCTERMS.conformsTo, SDO.conformsTo, SCHEMA_HTTP.conformsTo):
+                    for conforms in (DCTERMS.conformsTo, SCHEMA_CONFORMS_TO, SCHEMA_HTTP.conformsTo):
                         for value in graph.objects(node, conforms):
                             if isinstance(value, rdflib.term.URIRef) or is_url(str(value)):
                                 declared.append(str(value))

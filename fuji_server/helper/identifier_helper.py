@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2020 PANGAEA (https://www.pangaea.de/)
 #
 # SPDX-License-Identifier: MIT
-import json
 import logging
 import re
 import urllib
@@ -46,7 +45,6 @@ class IdentifierHelper:
     IDENTIFIERS_PIDS = r"https://identifiers.org/[provider_code/]namespace:accession"
 
     IDENTIFIERS_ORG_DATA = Preprocessor.get_identifiers_org_data()
-    DOI_PREFIXES = Preprocessor.get_doi_prefixes()
     identifier_schemes = []
     preferred_schema = None  # the preferred schema
     identifier_url = None
@@ -216,7 +214,7 @@ class IdentifierHelper:
             # primarily administrative) cases, prefixes contain only digits.
             # Therefore:
             handle_regexp = re.compile(
-                r"(hdl:\s*|(?:https?://)?hdl\.handle\.net/)?([0-9]+(?:\.[0-9]+)*)/(.+)$", flags=re.I
+                r"(hdl:\s*|(?:https?://)?hdl\.handle\.net/)?([0-9]+(?:\.[0-9]+)*)/(.+)$", flags=re.IGNORECASE
             )
             ures = urllib.parse.urlparse(val)
             if ures:
@@ -278,25 +276,8 @@ class IdentifierHelper:
     def get_normalized_id(self):
         return self.normalized_id
 
-    async def get_agency(self):  # registration agency for doi
-        agency = None
-        if self.preferred_schema == "doi":
-            prefix = self.normalized_id.split("/")[0]
-            if prefix not in self.DOI_PREFIXES:
-                try:
-                    requestHelper = RequestHelper("https://doi.org/ra/" + prefix, self.logger)
-                    requestHelper.setAcceptType(AcceptTypes.default)  # request
-                    await requestHelper.content_negotiate("FsF-F1-02D", ignore_html=False)
-                    if requestHelper.response.content:
-                        auth_json = json.loads(requestHelper.response.content)
-                        agency = auth_json[0].get("RA")
-                        Preprocessor.add_doi_prefix(prefix, agency)
-                except Exception as e:
-                    (self.logger or module_logger).debug(f"DOI registration agency lookup error -: {e}")
-        return agency
-
     async def get_identifier_info(self, pidcollector=None, resolve=True):
-        agency = await self.get_agency()
+        # resolve=False: no network
         if resolve:
             resolved_url, status_list = await self.get_resolved_url(pidcollector)
         else:
@@ -309,5 +290,4 @@ class IdentifierHelper:
             "is_persistent": self.is_persistent,
             "resolved_url": resolved_url,
             "status_list": status_list,
-            "agency": agency,
         }

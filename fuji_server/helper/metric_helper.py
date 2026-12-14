@@ -104,12 +104,10 @@ class MetricHelper:
         return new_dict
 
     def get_metric_version(self):
-        try:
-            metric_version = float(self.metric_version)
-        except:
-            metric_version = self.metric_version
-            pass
-        return metric_version
+        """Numeric metric version for comparisons (>= 0.8 ...): '0.7_software' -> 0.7, 0 if unknown.
+        metric_version keeps the full name (with suffix) for the results."""
+        match = re.match(r"\d+(?:\.\d+)?", str(self.metric_version or ""))
+        return float(match[0]) if match else 0
 
     def get_metric(self, metric_id):
         metric = {}

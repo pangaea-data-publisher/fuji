@@ -85,7 +85,7 @@ class FAIRCheck:
     IDENTIFIERS_ORG_DATA = {}
     GOOGLE_DATA_DOI_CACHE = []
     GOOGLE_DATA_URL_CACHE = []
-    LINKED_VOCAB_INDEX = {}
+    LINKED_VOCAB_INDEX = None
     ACCESS_RIGHTS = {}
     FUJI_VERSION = __version__
 
@@ -254,7 +254,7 @@ class FAIRCheck:
             cls.VALID_RESOURCE_TYPES = Preprocessor.get_resource_types()
         if not cls.IDENTIFIERS_ORG_DATA:
             cls.IDENTIFIERS_ORG_DATA = Preprocessor.get_identifiers_org_data()
-        if not cls.LINKED_VOCAB_INDEX:
+        if cls.LINKED_VOCAB_INDEX is None:
             cls.LINKED_VOCAB_INDEX = Preprocessor.get_linked_vocab_index()
         if not cls.ACCESS_RIGHTS:
             cls.ACCESS_RIGHTS = Preprocessor.get_access_rights()

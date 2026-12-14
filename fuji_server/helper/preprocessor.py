@@ -27,6 +27,8 @@ class Preprocessor:
     schema_org_context = []
     schema_org_creativeworks = []
     all_licenses = []
+    licenses_source = None  # where the licence list came from (startup summary)
+    re3repositories_source = None  # where the re3data repository list came from (startup summary)
     license_names = []
     metadata_standards = {}  # key=subject,value =[standards name]
     all_file_formats = {}
@@ -35,8 +37,8 @@ class Preprocessor:
     open_file_formats = {}
     access_rights = {}
     re3repositories: dict[str, str] = {}
-    linked_vocabs = {}
-    linked_vocab_index = {}
+    linked_vocabs = []  # namespaces of the vocabularies in the ontology registries
+    linked_vocab_index = None  # LinkedVocabIndex
     default_namespaces = []
     standard_protocols = {}
     resource_types = []
@@ -65,7 +67,6 @@ class Preprocessor:
     google_custom_search_id = None
     google_custom_search_api_key = None
     google_web_search_enabled = False
-    doi_prefixes = {}
     browser = None
 
     def __new__(cls):
@@ -219,6 +220,7 @@ class Preprocessor:
         if use_local_copy:
             with open(re3dict_path, encoding="utf-8") as f:
                 cls.re3repositories = yaml.safe_load(f)
+            cls.re3repositories_source = f"local copy {re3dict_path.name}, updated once a day"
         else:
             cls.logger.info("updating re3data dois")
             p = {"query": "re3data_id:*"}
@@ -236,6 +238,7 @@ class Preprocessor:
                 cls.re3repositories["bl.imperial"] = "http://doi.org/10.17616/R3K64N"
                 with open(re3dict_path, "w", encoding="utf-8") as f2:
                     yaml.safe_dump(cls.re3repositories, f2)
+                cls.re3repositories_source = "DataCite API"
             except (requests.exceptions.RequestException, ValueError, KeyError) as e:
                 # keep the local copy, retry tomorrow
                 cls.logger.error("Preprocessor Error: retrieving re3data dois failed -: %s", e)
@@ -243,6 +246,7 @@ class Preprocessor:
                     re3dict_path.touch()
                     with open(re3dict_path, encoding="utf-8") as f:
                         cls.re3repositories = yaml.safe_load(f)
+                    cls.re3repositories_source = f"local copy {re3dict_path.name} (DataCite API not reachable)"
 
     @classmethod
     def get_access_rights(cls):
@@ -261,6 +265,7 @@ class Preprocessor:
         if isDebugMode:  # use local file instead of downloading the file online
             with open(path, encoding="utf-8") as f:
                 data = yaml.safe_load(f)
+            cls.licenses_source = f"local copy {path.name}"
         else:
             try:
                 r = requests.get(cls.SPDX_URL, timeout=10)
@@ -272,10 +277,16 @@ class Preprocessor:
                             d["name"] = d["name"].lower()  # convert license name to lowercase
                         with open(path, "w", encoding="utf-8") as f:
                             yaml.safe_dump(data, f)
-                except yaml.YAMLError as exc1:
+                        cls.licenses_source = "spdx.org"
+                except (yaml.YAMLError, ValueError, KeyError) as exc1:
                     cls.logger.error(exc1)
             except requests.exceptions.RequestException as exc2:
                 cls.logger.error(exc2)
+            if not data and path.exists():
+                # download failed: the local copy instead of no licences at all
+                with open(path, encoding="utf-8") as f:
+                    data = yaml.safe_load(f)
+                cls.licenses_source = f"local copy {path.name} (spdx.org not reachable)"
         if data:
             cls.all_licenses = data
             for licenceitem in cls.all_licenses:
@@ -380,28 +391,14 @@ class Preprocessor:
 
     @classmethod
     def get_linked_vocab_index(cls):
-        if not cls.linked_vocab_index:
+        if cls.linked_vocab_index is None:
             cls.retrieve_linked_vocab_index()
         return cls.linked_vocab_index
 
     @classmethod
     def retrieve_linked_vocab_index(cls):
-        lov_helper = LinkedVocabHelper()
-        lov_helper.set_linked_vocab_index()
-        cls.linked_vocabs = list(set(lov_helper.namespaces))
-        cls.linked_vocab_index = lov_helper.linked_vocab_index
-
-    @classmethod
-    def retrieve_doi_prefixes(cls):
-        data = {}
-        prf_path = cls.data_dir / "doi_prefixes.tsv"
-        with open(prf_path, encoding="utf-8") as f:
-            for line in f:
-                parts = line.strip().split("\t")
-                if len(parts) == 2:
-                    data[parts[0]] = parts[1]
-        if data:
-            cls.doi_prefixes = data
+        cls.linked_vocab_index = LinkedVocabHelper.default_index()
+        cls.linked_vocabs = cls.linked_vocab_index.namespaces
 
     @classmethod
     def get_licenses(cls):
@@ -417,7 +414,8 @@ class Preprocessor:
 
     @classmethod
     def getLinkedVocabs(cls):
-        return cls.linked_vocabs
+        """Namespaces of the vocabularies in the ontology registries."""
+        return cls.get_linked_vocab_index().namespaces
 
     @classmethod
     def getDefaultNamespaces(cls):
@@ -467,18 +465,3 @@ class Preprocessor:
         if not cls.standard_protocols:
             cls.retrieve_standard_protocols(True)
         return cls.standard_protocols
-
-    @classmethod
-    def get_doi_prefixes(cls) -> object:
-        if not cls.doi_prefixes:
-            cls.retrieve_doi_prefixes()
-        return cls.doi_prefixes
-
-    @classmethod
-    def add_doi_prefix(cls, prefix, authority) -> object:
-        prf_path = cls.data_dir / "doi_prefixes.tsv"
-        if prefix not in cls.doi_prefixes:
-            cls.doi_prefixes[prefix] = authority
-            with open(prf_path, "a+", encoding="utf-8") as f:
-                f.write("\n" + prefix + "\t" + authority)
-        return True

@@ -8,15 +8,58 @@ import argparse
 import configparser
 import logging
 import os
+from pathlib import Path
 
 import uvicorn
 
 from fuji_server.app import create_app
+from fuji_server.helper.linked_vocab_helper import LinkedVocabHelper
 from fuji_server.helper.preprocessor import Preprocessor
 
 # --- Logging setup ---
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
+
+
+def log_startup_summary(preproc, config, linked_vocab_index):
+    """What the server works with: reference lists (with their source) and the main settings."""
+    standards = preproc.get_metadata_standards() or {}
+    standard_uris = sum(
+        1
+        for standard in standards.values()
+        for identifier in standard.get("identifier") or []
+        if identifier.get("type") in ("namespace", "schema")
+    )
+    registries = sorted({p.stem.replace("_ontologies", "") for p in LinkedVocabHelper.linked_vocabs_dir.glob("*.json")})
+    metric_versions = sorted(
+        p.stem.replace("metrics_v", "") for p in Path(str(preproc.METRIC_YML_PATH)).glob("metrics_v*.yaml")
+    )
+    service = config["SERVICE"]
+    logger.info("SPDX licences: %s (%s)", preproc.get_total_licenses(), preproc.licenses_source)
+    logger.info(
+        "re3data repositories (DataCite clients): %s (%s)",
+        len(preproc.getRE3repositories() or {}),
+        preproc.re3repositories_source,
+    )
+    logger.info(
+        "Metadata standards: %s with %s namespace/schema URIs, secondary evidence counted: %s",
+        len(standards),
+        standard_uris,
+        preproc.metadata_standards_secondary_evidence,
+    )
+    logger.info(
+        "Linked vocabularies: %s entries with %s namespaces from %s",
+        len(linked_vocab_index),
+        len(linked_vocab_index.namespaces),
+        ", ".join(registries),
+    )
+    logger.info("Metric versions: %s", ", ".join(metric_versions))
+    logger.info(
+        "Debug mode (local reference lists): %s, max. content size: %s bytes, data files per assessment: %s",
+        service.get("debug_mode"),
+        preproc.max_content_size,
+        preproc.data_files_limit,
+    )
 
 
 def main(config):
@@ -46,21 +89,11 @@ def main(config):
         config["SERVICE"].get("google_web_search_enabled"),
     )
 
-    # --- Log preprocessing info ---
-    logger.info(f"Total SPDX licenses : {preproc.get_total_licenses()}")
-    logger.info(f"Total re3repositories found from datacite api : {len(preproc.getRE3repositories())}")
-    logger.info(f"Total subjects area of imported metadata standards : {len(preproc.metadata_standards)}")
-    logger.info(f"Total LD vocabs imported : {len(preproc.getLinkedVocabs())}")
-    logger.info(f"Total default namespaces specified : {len(preproc.getDefaultNamespaces())}")
+    # vocabulary index and lookup structures are built now, not during the first assessment
+    linked_vocab_index = preproc.get_linked_vocab_index()
+    log_startup_summary(preproc, config, linked_vocab_index)
 
-    # --- Create Connexion app as WSGI ---
-    async_app = create_app(config)
-
-    # --- Set up Flask-Limiter ---
-
-    # --- Wrap WSGI app to ASGI for Uvicorn ---
-
-    # --- Run Uvicorn programmatically ---
+    async_app = create_app(config)  # Connexion AsyncApp (ASGI)
     uvicorn.run(
         async_app, host=config["SERVICE"]["service_host"], port=int(config["SERVICE"]["service_port"]), log_level="info"
     )

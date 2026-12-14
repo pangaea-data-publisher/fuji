@@ -72,16 +72,12 @@ class MetadataProvider(ABC):
         namespaces = set()
         if meta_source is not None:
             for url in set(extractor.gen_urls(str(meta_source))):
-                namespace_candidate = url.rsplit("/", 1)[0]
+                # hash IRIs (.../dcat#Dataset) end the namespace at '#', others at the last '/'
+                namespace_candidate = url.rsplit("#", 1)[0] if "#" in url else url.rsplit("/", 1)[0]
                 if namespace_candidate != url:
                     namespaces.add(namespace_candidate)
-                else:
-                    namespace_candidate = url.rsplit("#", 1)[0]
-                    if namespace_candidate != url:
-                        namespaces.add(namespace_candidate)
 
-            vocabs = Preprocessor.getLinkedVocabs()
-            lod_namespaces = [d["namespace"] for d in vocabs if "namespace" in d]
+            lod_namespaces = set(Preprocessor.getLinkedVocabs())
             for ns in namespaces:
                 if ns + "/" in lod_namespaces:
                     self.namespaces.append(ns + "/")

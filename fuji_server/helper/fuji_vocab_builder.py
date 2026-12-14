@@ -312,9 +312,7 @@ class fuji_knowledge_base:
     def add_semantic_resources(self):
         parentkey = "semantic_resource"
         semanticdict = {}
-        lov_helper = LinkedVocabHelper()
-        lov_helper.set_linked_vocab_dict()
-        linked_vocab_index = lov_helper.linked_vocab_dict
+        linked_vocab_index = LinkedVocabHelper.load_registries()
         for lovk, lovv in linked_vocab_index.items():
             identifiers = []
             if lovv.get("uri_format"):

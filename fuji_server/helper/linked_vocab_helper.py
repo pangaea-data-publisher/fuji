@@ -1,175 +1,140 @@
 # SPDX-FileCopyrightText: 2020 PANGAEA (https://www.pangaea.de/)
 #
 # SPDX-License-Identifier: MIT
+
+"""Vocabularies of the ontology registries (data/linked_vocabs/*.json) and the lookup of IRIs in them."""
+
 import json
 import logging
+import threading
+import urllib.parse
 from pathlib import Path
-
-from tldextract import extract
 
 from fuji_server.helper.namespace_matcher import NamespaceMatcher
 
 logger = logging.getLogger(__name__)
 
-# matchers per linked vocab index: id(index) -> (index, term matcher, namespace matcher, size of index)
-_MATCHER_CACHE = {}
+
+class LinkedVocabIndex:
+    """Vocabulary entries (dicts with prefix, name, namespace, uri_format, regex, subjects) and their matchers."""
+
+    def __init__(self, entries=()):
+        self.entries = list(entries)
+        self.namespaces = sorted({entry["namespace"] for entry in self.entries})
+        self.term_matcher, self.namespace_matcher = NamespaceMatcher(), NamespaceMatcher()
+        # several registries list the same namespace: the first entry added wins, so complete namespaces
+        # (ending with '/', '#' or ':') and entries with a name come first (sort is stable)
+        for entry in sorted(
+            self.entries, key=lambda e: (not e["namespace"].endswith(("/", "#", ":")), not e.get("name"))
+        ):
+            namespace = entry["namespace"]
+            # a term: namespace + local id (which has to match the registry pattern, if given), text after
+            # '$1' in uri_format (e.g. '$1.htm') ends it; the namespace itself counts as term too
+            suffix = entry["uri_format"].split("$1", 1)[1] if "$1" in entry["uri_format"] else ""
+            self.term_matcher.add(namespace + "$1" + suffix, entry, regex=entry.get("regex"))
+            self.term_matcher.add(namespace, entry)
+            # a namespace: the registered namespace or below it; namespace IRIs are looked up
+            # without trailing '/', '#' or ':' (e.g. http://identifiers.org/mp/MP:)
+            self.namespace_matcher.add(namespace, entry, prefix=True)
+            if namespace.endswith(":"):
+                self.namespace_matcher.add(namespace.rstrip(":"), entry, prefix=True)
+
+    def __len__(self):
+        return len(self.entries)
 
 
 class LinkedVocabHelper:
     fuji_server_dir = Path(__file__).parent.parent  # project_root
     linked_vocabs_dir = fuji_server_dir / "data/linked_vocabs"
+    # prefixes and domains of identifier registries: some ontology registries list them, but they are no vocabularies
+    IGNORE_PREFIXES = {"orcid", "doi", "isni", "ror", "wikipedia", "github", "arxiv"}
+    IGNORE_DOMAINS = (
+        "orcid.org",
+        "doi.org",
+        "ror.org",
+        "zenodo.org",
+        "isni.org",
+        "github.com",
+        "arxiv.org",
+        "fairsharing.org",
+        "nbn-resolving.org",
+    )
+
+    _default_index = None
+    _default_lock = threading.Lock()
 
     def __init__(self, linked_vocab_index=None):
-        # a new dict per helper unless an index is given (formerly a shared default dict {})
-        self.linked_vocab_index = linked_vocab_index if linked_vocab_index is not None else {}
-        self.linked_vocab_dict = {}
-        self.namespaces = []
-        self.ignore_prefixes = ["orcid", "doi", "isni", "ror", "wikipedia", "github", "arxiv"]
-        # prefixes used for identifiers only so we ignore these for terms
-        # unfortunately some registries include also these so they have to be ignored
-        self.ignore_domain = [
-            "orcid.org",
-            "doi.org",
-            "ror.org",
-            "zenodo.org",
-            "isni.org",
-            "github.com",
-            "arxiv.org",
-            "fairsharing.org",
-            "nbn-resolving.org",
-        ]
+        """linked_vocab_index: a LinkedVocabIndex; None = the index of the registry files (loaded once)."""
+        self.linked_vocab_index = linked_vocab_index if linked_vocab_index is not None else self.default_index()
 
-    def set_linked_vocab_dict(self):
-        logger.info("Setting up the vocab dict.........................")
-        # a new implementation based on bioportal etc..
+    @classmethod
+    def default_index(cls):
+        """The index of the registry files in linked_vocabs_dir, built once per process."""
+        if cls._default_index is None:
+            with cls._default_lock:
+                if cls._default_index is None:
+                    cls._default_index = cls.build_index(cls.load_registries())
+        return cls._default_index
 
-        for ont_reg_file in self.linked_vocabs_dir.glob("*.json"):
+    @classmethod
+    def load_registries(cls):
+        """All registry entries {registry.prefix: entry} of the JSON files (raw, e.g. for the F-UJI vocabulary)."""
+        registries = {}
+        for ont_reg_file in sorted(cls.linked_vocabs_dir.glob("*.json")):
             with open(ont_reg_file, encoding="utf-8") as reg_file:
-                reg_ontologies = json.load(reg_file)
-                self.linked_vocab_dict.update(reg_ontologies)
+                registries.update(json.load(reg_file))
+        return registries
 
-    def split_iri(self, iri):
-        ret = {}
-        domainparts = extract(iri)
-        if domainparts.domain == "urn" and len(iri.split(":")) > 2 and domainparts.suffix == "":
-            ret["domain"] = domainparts.domain
-            ret["subdomain"] = iri.split(":")[1]
-        elif domainparts.suffix:
-            ret["domain"] = domainparts.domain + "." + domainparts.suffix
-            if domainparts.domain:
-                if domainparts.subdomain:
-                    ret["subdomain"] = domainparts.subdomain
-                else:
-                    ret["subdomain"] = "www"
-        else:
-            ret["domain"], ret["subdomain"] = None, None
+    @classmethod
+    def is_ignored_domain(cls, uri_format):
+        host = (urllib.parse.urlsplit(uri_format).hostname or "").lower()
+        return any(host == domain or host.endswith("." + domain) for domain in cls.IGNORE_DOMAINS)
 
-        ret["iri"] = iri
-        if domainparts.domain == "urn" and ret.get("subdomain") and domainparts.suffix == "":
-            ret["path"] = iri.split("urn:" + ret.get("subdomain") + ":")[1]
-        elif domainparts.domain and domainparts.suffix:
-            ret["path"] = iri.split(domainparts.domain + "." + domainparts.suffix)[1]
-        else:
-            ret["path"] = None
-        return ret
+    @classmethod
+    def registry_entries(cls, registries):
+        """Vocabulary entries of the registry dict: entries with uri_format, also those nested in an entry
+        (alternative formats; without own name they get the name of the parent entry or of a sibling)."""
+        for record in registries.values():
+            if not isinstance(record, dict) or str(record.get("prefix")).lower() in cls.IGNORE_PREFIXES:
+                continue
+            candidates = [record] if record.get("uri_format") else []
+            for nested in record.values():
+                if isinstance(nested, dict) and nested.get("uri_format"):
+                    if not nested.get("name"):
+                        name = record.get("name") or next(
+                            (v.get("name") for v in record.values() if isinstance(v, dict) and v.get("name")), None
+                        )
+                        nested = {**nested, "name": name}
+                    candidates.append(nested)
+            for candidate in candidates:
+                uri_format = str(candidate["uri_format"])
+                if cls.is_ignored_domain(uri_format):
+                    continue
+                yield {
+                    "prefix": candidate.get("prefix"),
+                    "name": candidate.get("name"),
+                    "namespace": uri_format.split("$1")[0],
+                    "uri_format": uri_format,
+                    "regex": candidate.get("pattern"),
+                    "subjects": candidate.get("subjects"),
+                }
 
-    def add_linked_vocab_index_entry(self, prefix, reg_entry):
-        prefix = reg_entry.get("prefix")
-        uri_regex = reg_entry.get("pattern")
-        uri_format = reg_entry.get("uri_format")
-        namespace = uri_format.split("$1")[0]
-        self.namespaces.append(namespace)
-        subjects = reg_entry.get("subjects")
-        title = reg_entry.get("name")
-        uriparts = self.split_iri(uri_format)
-        if uriparts.get("domain") not in self.ignore_domain:
-            if not self.linked_vocab_index.get(uriparts.get("domain")):
-                self.linked_vocab_index[uriparts.get("domain")] = {}
-            if not self.linked_vocab_index[uriparts.get("domain")].get(uriparts.get("subdomain")):
-                self.linked_vocab_index[uriparts.get("domain")][uriparts.get("subdomain")] = [
-                    {
-                        "prefix": prefix,
-                        "pattern": uriparts.get("path"),
-                        "regex": uri_regex,
-                        "subjects": subjects,
-                        "name": title,
-                        "namespace": namespace,
-                    }
-                ]
-            else:
-                self.linked_vocab_index[uriparts.get("domain")][uriparts.get("subdomain")].append(
-                    {
-                        "prefix": prefix,
-                        "pattern": uriparts.get("path"),
-                        "regex": uri_regex,
-                        "subjects": subjects,
-                        "name": title,
-                        "namespace": namespace,
-                    }
-                )
-
-    def set_linked_vocab_index(self):
-        if not self.linked_vocab_dict:
-            self.set_linked_vocab_dict()
-        for rk, rd in self.linked_vocab_dict.items():
-            if str(rd.get("prefix")).lower() not in self.ignore_prefixes:
-                if isinstance(rd, dict):
-                    if rd.get("uri_format"):
-                        self.add_linked_vocab_index_entry(rk, rd)
-                    for k, d in rd.items():
-                        if isinstance(d, dict):
-                            if d.get("uri_format"):
-                                if not d.get("name"):
-                                    # try to get the first name in dict
-                                    try:
-                                        for el in (*rd.values(),):
-                                            if el.get("name"):
-                                                d["name"] = el.get("name")
-                                                break
-                                    except:
-                                        pass
-                                self.add_linked_vocab_index_entry(rk, d)
-
-    def _matchers(self):
-        """(term matcher, namespace matcher) for the index, built once per index."""
-        index = self.linked_vocab_index
-        # the index may be filled after a first lookup (the default argument {} is filled by
-        # set_linked_vocab_index), so its size is part of the check
-        cached = _MATCHER_CACHE.get(id(index))
-        if cached is not None and cached[0] is index and cached[3] == len(index):
-            return cached[1], cached[2]
-        term_matcher, namespace_matcher = NamespaceMatcher(), NamespaceMatcher()
-        for subdomains in index.values():
-            for entries in subdomains.values():
-                for entry in entries:
-                    namespace = entry.get("namespace")
-                    if not namespace:
-                        continue
-                    # text after '$1' in uri_format (e.g. '$1.htm'), the index keeps it in 'pattern'
-                    pattern = str(entry.get("pattern") or "")
-                    suffix = pattern.split("$1", 1)[1] if "$1" in pattern else ""
-                    # a term: namespace + local id, the id has to match the registry pattern (if given)
-                    term_matcher.add(namespace + "$1" + suffix, entry, regex=entry.get("regex"))
-                    term_matcher.add(namespace, entry)
-                    # a namespace: the registered namespace or below it; namespace IRIs are looked up
-                    # without trailing '/', '#' or ':' (e.g. http://identifiers.org/mp/MP:)
-                    namespace_matcher.add(namespace, entry, prefix=True)
-                    if namespace.endswith(":"):
-                        namespace_matcher.add(namespace.rstrip(":"), entry, prefix=True)
-        _MATCHER_CACHE[id(index)] = (index, term_matcher, namespace_matcher, len(index))
-        return term_matcher, namespace_matcher
+    @classmethod
+    def build_index(cls, registries):
+        index = LinkedVocabIndex(cls.registry_entries(registries))
+        logger.info("Linked vocabularies: %s entries, %s namespaces", len(index), len(index.namespaces))
+        return index
 
     def get_linked_vocab_by_iri(self, IRI, isnamespaceIRI=False):
-        """Index entry (dict with prefix, name, namespace, subjects ...) of the vocabulary IRI belongs to, or None.
+        """Entry (dict with prefix, name, namespace, subjects ...) of the vocabulary IRI belongs to, or None.
         isnamespaceIRI=False: IRI is a term (namespace + local id matching the registry pattern, or the namespace)
         isnamespaceIRI=True: IRI is a namespace (the registered namespace or a path below it)
         If several vocabularies match, the one with the longest namespace wins."""
         if not IRI or not isinstance(IRI, str):
             return None
         IRI = IRI.strip()
-        term_matcher, namespace_matcher = self._matchers()
         if isnamespaceIRI:
-            match = namespace_matcher.match(IRI.rstrip("/#:"))
+            match = self.linked_vocab_index.namespace_matcher.match(IRI.rstrip("/#:"))
         else:
-            match = term_matcher.match(IRI)
+            match = self.linked_vocab_index.term_matcher.match(IRI)
         return match.value if match else None
