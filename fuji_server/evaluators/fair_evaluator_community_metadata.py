@@ -126,7 +126,7 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                 )
             )
 
-    def retrieve_metadata_standards_from_sparql(self):
+    async def retrieve_metadata_standards_from_sparql(self):
         if self.fuji.sparql_endpoint:
             self.logger.info(
                 "{} : Use SPARQL endpoint to retrieve standards used by the repository -: {}".format(
@@ -137,7 +137,7 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                 sparql_provider = SPARQLMetadataProvider(
                     endpoint=self.fuji.sparql_endpoint, logger=self.logger, metric_id="FsF-R1.3-01M"
                 )
-                standards_uris = sparql_provider.getMetadataStandards()
+                standards_uris = await sparql_provider.getMetadataStandards()
                 self.fuji.namespace_uri.extend(sparql_provider.getNamespaces())
                 stds = []
                 if standards_uris:
@@ -157,7 +157,7 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
             else:
                 self.logger.info("{} : Invalid SPARQL endpoint".format("FsF-R1.3-01M"))
 
-    def retrieve_metadata_standards_from_csw(self):
+    async def retrieve_metadata_standards_from_csw(self):
         if self.fuji.csw_endpoint:
             self.logger.info(
                 "{} : Use OGC CSW endpoint to retrieve standards used by the repository -: {}".format(
@@ -168,7 +168,7 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                 csw_provider = OGCCSWMetadataProvider(
                     endpoint=self.fuji.csw_endpoint, logger=self.logger, metric_id="FsF-R1.3-01M"
                 )
-                standards_uris = csw_provider.getMetadataStandards()
+                standards_uris = await csw_provider.getMetadataStandards()
                 self.fuji.namespace_uri.extend(csw_provider.getNamespaces())
                 stds = []
                 if standards_uris:
@@ -271,9 +271,9 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
             # retrieve metadata standards info from oai-pmh
             await self.retrieve_metadata_standards_from_oai_pmh()
             # retrieve metadata standards info from OGC CSW
-            self.retrieve_metadata_standards_from_csw()
+            await self.retrieve_metadata_standards_from_csw()
             # retrieve metadata standards info from SPARQL endpoint
-            self.retrieve_metadata_standards_from_sparql()
+            await self.retrieve_metadata_standards_from_sparql()
         else:
             self.logger.warning(
                 "{} : Skipped external ressources (e.g. OAI, re3data) checks since landing page could not be resolved".format(

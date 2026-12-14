@@ -9,7 +9,7 @@ from fuji_server.models.harvest_results import HarvestResults
 from fuji_server.models.harvest_results_metadata import HarvestResultsMetadata
 
 
-def harvest_by_id(body=None):
+async def harvest_by_id(body=None):
     """harvest_by_id
 
     Harvest metadata of a data object based on its identifier # noqa: E501
@@ -35,14 +35,15 @@ def harvest_by_id(body=None):
         # dataset level authentication
         if auth_token:
             ft.set_auth_token(auth_token, auth_token_type)
-        ft.harvest_all_metadata()
-
-        ft.check_unique_persistent_metadata_identifier()
-        if ft.repeat_pid_check:
-            ft.retrieve_metadata_external_xml_negotiated([ft.pid_url])
-            ft.retrieve_metadata_external_schemaorg_negotiated([ft.pid_url])
-            ft.retrieve_metadata_external_rdf_negotiated([ft.pid_url])
-            ft.retrieve_metadata_external_datacite()
+        # same harvesting as /evaluate; formerly coroutines were called without await (nothing was
+        # harvested) and the repeated PID check called methods FAIRCheck does not have
+        with ft.request_context():
+            await ft.harvest_all_metadata()
+            ft.set_harvested_metadata()
+            if ft.repeat_pid_check:
+                await ft.retrieve_metadata_external(ft.pid_url, repeat_mode=True)
+                ft.set_harvested_metadata()
+                ft.clean_metadata()
 
         harvest_result = []
         for metadata in ft.metadata_unmerged:
@@ -56,6 +57,6 @@ def harvest_by_id(body=None):
                     metadata.get("metadata"),
                 )
             )
-        response = HarvestResults(identifier, harvest_result)
-
-    return response
+        # a dict like /evaluate: the model object itself is not JSON serialisable (formerly HTTP 500)
+        return HarvestResults(identifier, harvest_result).to_dict(), 200, {"content-type": "application/json"}
+    return "", 400, {"content-type": "application/json"}
