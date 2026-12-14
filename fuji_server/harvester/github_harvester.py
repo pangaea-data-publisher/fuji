@@ -62,11 +62,13 @@ class GithubHarvester:
             if token != "":
                 token_to_use = token
         if token_to_use is not None:  # found a token, one way or another
-            auth = Auth.Token(token)
+            # token_to_use: formerly 'token', i.e. the last token of the list also when a fallback was chosen
+            auth = Auth.Token(token_to_use)
             if self.verbose:
-                rate_limit = Github(auth=Auth.Token(token)).get_rate_limit()
-                print(
-                    f"Authenticate using GitHub token ending on '{token[-4:]}'.\n    Remaining core requests: {rate_limit.core.remaining}\n    Remaining search requests: {rate_limit.search.remaining}"
+                rate_limit = Github(auth=auth).get_rate_limit()
+                self.logger.info(
+                    f"FRSM-09-A1 : GitHub API with token ending on '{token_to_use[-4:]}', remaining requests -: "
+                    f"core {rate_limit.core.remaining}, search {rate_limit.search.remaining}"
                 )
         else:  # empty token, so no authentication possible (rate limit will be much lower)
             auth = None
@@ -93,10 +95,7 @@ class GithubHarvester:
         try:
             repo = self.handle.get_repo(self.repo_id)
         except UnknownObjectException:
-            print("Could not find repo.")
-            self.logger.warning(
-                "FRSM-09-A1 : Could not find repository on GitHub."
-            )  # TODO: would be better if it were a general warning!
+            self.logger.warning(f"FRSM-09-A1 : Repository not found on GitHub (or not accessible) -: {self.repo_id}")
             return
 
         # harvesting
@@ -133,7 +132,7 @@ class GithubHarvester:
         self.retrieve_all(repo)
         toc = time.perf_counter()
         if self.verbose:
-            print(f"Harvesting took {toc - tic:.4f} seconds.")
+            self.logger.debug(f"FRSM-09-A1 : GitHub harvesting took {toc - tic:.2f} s")
 
     def retrieve_all(self, repo):
         file_pattern = r"|".join([rf"(?P<{k}>{'|'.join(v['pattern'])})" for k, v in self.files_map.items()])

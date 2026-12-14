@@ -12,6 +12,7 @@ from pathlib import Path
 
 import uvicorn
 
+from fuji_server import __version__
 from fuji_server.app import create_app
 from fuji_server.helper.linked_vocab_helper import LinkedVocabHelper
 from fuji_server.helper.preprocessor import Preprocessor
@@ -35,6 +36,7 @@ def log_startup_summary(preproc, config, linked_vocab_index):
         p.stem.replace("metrics_v", "") for p in Path(str(preproc.METRIC_YML_PATH)).glob("metrics_v*.yaml")
     )
     service = config["SERVICE"]
+    logger.info("F-UJI version: %s", __version__)
     logger.info("SPDX licences: %s (%s)", preproc.get_total_licenses(), preproc.licenses_source)
     logger.info(
         "re3data repositories (DataCite clients): %s (%s)",

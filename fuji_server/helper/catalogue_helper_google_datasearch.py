@@ -54,13 +54,12 @@ class MetaDataCatalogueGoogleDataSearch(MetaDataCatalogue):
             try:
                 con = sl.connect(self.google_cache_db_path)
                 with con:
-                    dbquery = (
-                        "SELECT LOWER(uri) FROM google_links where uri IN("
-                        + ", ".join(f"'{str(pid).lower()}'" for pid in pidlist)
-                        + ")"
+                    # parameters: the PIDs come from harvested metadata (formerly put into the SQL text)
+                    placeholders = ", ".join("?" for _ in pidlist)
+                    dbres = con.execute(
+                        f"SELECT LOWER(uri) FROM google_links where uri IN({placeholders})",
+                        [str(pid).lower() for pid in pidlist],
                     )
-
-                    dbres = con.execute(dbquery)
                     found_google_links = dbres.fetchall()
             except Exception as e:
                 self.logger.warning("FsF-F4-01M : Google Search Cache DB Query Error: -: E:" + str(e))
@@ -99,13 +98,16 @@ class MetaDataCatalogueGoogleDataSearch(MetaDataCatalogue):
         con = sl.connect(self.google_cache_db_path)
         try:
             with con:
-                con.execute("INSERT INTO google_links (uri, source) values ('" + str(url_to_save) + "',1)")
-            return
-        except Exception as e:
-            print("GOOGLE CACHE INSERT FAILED", e)
-        con.close()
-        return True
-        ##test
+                # parameters: the URL comes from harvested metadata (formerly concatenated into the SQL text)
+                con.execute("INSERT INTO google_links (uri, source) values (?, ?)", (str(url_to_save), source))
+            return True
+        except sl.Error as e:
+            (self.logger or logging.getLogger(__name__)).warning(
+                "FsF-F4-01M : Could not add URL to the Google search cache -: %s (%s)", url_to_save, e
+            )
+            return False
+        finally:
+            con.close()
 
     def query_google_custom_search(self, url_to_test, pidlist):
         url_to_test = str(url_to_test).strip()
@@ -131,8 +133,8 @@ class MetaDataCatalogueGoogleDataSearch(MetaDataCatalogue):
                                         for url_to_save in pidlist:
                                             self.add_google_search_record(url_to_save)
                                         found_url_in_google = True
-                        except Exception as e:
-                            print(e)
+                        except ValueError as e:
+                            self.logger.warning(f"FsF-F4-01M : Google Custom Search returned no valid JSON -: {e}")
                 except Exception as e:
                     self.logger.warning("FsF-F4-01M : Google Custom Search Query Error: -: E:" + str(e))
             return found_url_in_google

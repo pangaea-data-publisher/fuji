@@ -8,7 +8,7 @@ config:
   - TYPED_LINKS
   - SIGNPOSTING
   allowed_metadata_standards:
-  - jsonld
+  - schemaorg
   - dublin-core
   - dcat-data-catalog-vocabulary
 metrics:

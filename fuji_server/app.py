@@ -39,9 +39,6 @@ def create_app(config):
     yaml_dir = ROOT_DIR / config["SERVICE"]["yaml_directory"]
     api_file = yaml_dir / config["SERVICE"]["openapi_yaml"]
 
-    print("YAML absolute path:", api_file)
-    print("YAML exists?", api_file.exists())
-
     with open(api_file, encoding="utf-8") as f:
         openapi_spec = yaml.safe_load(f)
 

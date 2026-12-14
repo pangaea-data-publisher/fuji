@@ -204,23 +204,18 @@ class FAIRCheck:
             allowed_metadata_standards = None
         else:
             logger.debug("Allowed metadata standards -: %s", allowed_metadata_standards)
+            known_standards = Preprocessor.get_metadata_standards() or {}
+            unknown = [m for m in allowed_metadata_standards if m not in known_standards]
+            if unknown:
+                logger.warning(
+                    "Unknown metadata standards in metrics config (no metadata of them is accepted) -: %s", unknown
+                )
         if allowed_harvesting_methods:
             logger.debug("Allowed metadata offering methods -: %s", allowed_harvesting_methods)
             if not isinstance(allowed_harvesting_methods, list):
                 allowed_harvesting_methods = None
             else:
-                unknown = [m for m in allowed_harvesting_methods if m not in MetadataOfferingMethods._member_names_]
-                if unknown:
-                    logger.warning(
-                        "Unknown metadata offering methods in metrics config (ignored) -: %s, known: %s",
-                        unknown,
-                        MetadataOfferingMethods._member_names_,
-                    )
-                allowed_harvesting_methods = [
-                    MetadataOfferingMethods[m]
-                    for m in allowed_harvesting_methods
-                    if m in MetadataOfferingMethods._member_names_
-                ]
+                allowed_harvesting_methods = self.offering_methods_from_config(allowed_harvesting_methods)
         self.metadata_harvester = MetadataHarvester(
             self.id,
             use_datacite=use_datacite,
@@ -420,6 +415,37 @@ class FAIRCheck:
             # downloads and Tika parsing in a thread: the event loop (other assessments) is not blocked
             await data_harvester.retrieve_all_data_async()
             self.content_identifier = data_harvester.data
+
+    # group names usable in allowed_harvesting_methods of a metrics config
+    OFFERING_METHOD_GROUPS = {
+        "HTML_EMBEDDING": [
+            MetadataOfferingMethods.META_TAGS,
+            MetadataOfferingMethods.JSON_IN_HTML,
+            MetadataOfferingMethods.MICRODATA,
+            MetadataOfferingMethods.RDFA,
+        ],
+    }
+
+    @classmethod
+    def offering_methods_from_config(cls, names):
+        """MetadataOfferingMethods for the names of allowed_harvesting_methods (member names or groups such
+        as HTML_EMBEDDING = all methods embedded in the landing page); unknown names are ignored with a warning."""
+        methods, unknown = [], []
+        for name in names:
+            name = str(name).strip().upper()
+            if name in cls.OFFERING_METHOD_GROUPS:
+                methods.extend(cls.OFFERING_METHOD_GROUPS[name])
+            elif name in MetadataOfferingMethods._member_names_:
+                methods.append(MetadataOfferingMethods[name])
+            else:
+                unknown.append(name)
+        if unknown:
+            logger.warning(
+                "Unknown metadata offering methods in metrics config (ignored) -: %s, known: %s",
+                unknown,
+                MetadataOfferingMethods._member_names_ + list(cls.OFFERING_METHOD_GROUPS),
+            )
+        return list(dict.fromkeys(methods))
 
     def harvest_github(self):
         if self.use_github:

@@ -83,8 +83,6 @@ class FAIRResultsMapper:
                     metric_test_name = metric_test_result.get("metric_test_name")
                     self.g.add((metric_test_identifier, DCTERMS.title, Literal(metric_test_name)))
 
-                    # TODO: fix this...
-                    print(metric_test_result)
                     metric_test_score = metric_test_result.get("metric_test_score")
                     metric_test_status = metric_test_result.get("metric_test_status")
                     metric_test_requirements = metric_test_result.get("metric_test_requirements")
@@ -220,7 +218,6 @@ class FAIRResultsMapper:
                 for metric_result in self.result.results:
                     metric_string = str(metric_result.get("metric_identifier")).replace(".", "_")
                     metric_result_log = metric_result.get("test_debug")
-                    print(metric_result_log)
                     metric_result_id = self.FRSC[metric_string]
                     metric_identifier = self.FMET[metric_string]
                     metric_passed_or_failed = metric_result.get("test_status") + "ed"
@@ -296,5 +293,4 @@ class FAIRResultsMapper:
                                 self.g.add((metric_result_id, PROV.wasDerivedFrom, derived_from_test))
 
                 rdf = self.g.serialize(format=self.allowed_serialisations.get(rdf_mime))
-                print(rdf, self.allowed_serialisations.get(rdf_mime))
         return rdf

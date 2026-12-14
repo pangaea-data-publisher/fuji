@@ -83,6 +83,7 @@ from fuji_server.models.uniqueness_output import UniquenessOutput
 from fuji_server.models.version_identifier import VersionIdentifier
 from fuji_server.models.version_identifier_output import VersionIdentifierOutput
 
+import logging
 from importlib.metadata import version
 from pathlib import Path
 import tomllib  # Python 3.12 built-in
@@ -100,9 +101,7 @@ try:
         elif "tool" in pyproject and "poetry" in pyproject["tool"]:
             __version__ = pyproject["tool"]["poetry"]["version"]
 except Exception as e:
-    print(f"Could not read version from pyproject.toml: {e}")
-
-print(__version__)
+    logging.getLogger(__name__).warning("Could not read the F-UJI version from pyproject.toml -: %s", e)
 
 
 # __version__ = version("fuji")

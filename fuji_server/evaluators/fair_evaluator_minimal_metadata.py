@@ -135,9 +135,15 @@ class FAIREvaluatorCoreMetadata(FAIREvaluator):
                     self.metric_identifier
                     + f" : Found required core descriptive metadata elements -: {self.required_metadata_properties}",
                 )
-                self.maturity = self.metric_tests.get(self.metric_identifier + "-3").metric_test_maturity_config
-                self.score.earned = self.total_score
-                self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
+                # formerly always "<metric>-3": wrong test for FRSM-04-F2 (-3 is the machine-readable format),
+                # missing for FRSM-04-F2-CESSDA (HTTP 500)
+                self.maturity = self.metric_tests.get(test_id).metric_test_maturity_config
+                if test_id.startswith("FsF"):
+                    # all core descriptive elements include the citation elements: full score
+                    self.score.earned = self.total_score
+                else:
+                    self.score.earned += test_score
+                self.setMetricTestResults(test_id, test_score, "pass")
                 test_status = True
             else:
                 core_missing = list(set(self.required_metadata_properties) - set(self.metadata_found))
