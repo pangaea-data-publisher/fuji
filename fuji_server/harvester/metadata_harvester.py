@@ -142,10 +142,12 @@ class MetadataHarvester:
         logging.addLevelName(self.LOG_SUCCESS, "SUCCESS")
         logging.addLevelName(self.LOG_FAILURE, "FAILURE")
         # set allowed methods for metadata harvesting
+        # acronyms of the allowed methods (the metrics config passes enum members; formerly compared with
+        # acronyms, so a metrics file which restricted the methods disabled all of them)
         self.allowed_harvesting_methods = [i.acronym() for i in MetaDataCollector.getEnumMethodNames()]
         if allowed_harvesting_methods:
             if all(isinstance(x, enum.Enum) for x in allowed_harvesting_methods):
-                self.allowed_harvesting_methods = allowed_harvesting_methods
+                self.allowed_harvesting_methods = [x.acronym() for x in allowed_harvesting_methods]
         self.allowed_metadata_standards = None
         if allowed_metadata_standards:
             if isinstance(allowed_metadata_standards, list):

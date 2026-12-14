@@ -12,6 +12,8 @@ import re
 from urllib.parse import urlparse
 
 import pandas as pd
+import requests
+from github import GithubException
 
 from fuji_server import __version__
 from fuji_server.evaluators.fair_evaluator_api import FAIREvaluatorAPI
@@ -207,6 +209,13 @@ class FAIRCheck:
             if not isinstance(allowed_harvesting_methods, list):
                 allowed_harvesting_methods = None
             else:
+                unknown = [m for m in allowed_harvesting_methods if m not in MetadataOfferingMethods._member_names_]
+                if unknown:
+                    logger.warning(
+                        "Unknown metadata offering methods in metrics config (ignored) -: %s, known: %s",
+                        unknown,
+                        MetadataOfferingMethods._member_names_,
+                    )
                 allowed_harvesting_methods = [
                     MetadataOfferingMethods[m]
                     for m in allowed_harvesting_methods
@@ -415,7 +424,13 @@ class FAIRCheck:
     def harvest_github(self):
         if self.use_github:
             github_harvester = GithubHarvester(self.id, self.logger)
-            github_harvester.harvest()
+            try:
+                github_harvester.harvest()
+            except (GithubException, requests.exceptions.RequestException) as e:
+                # e.g. rate limit or no access: assess with what was harvested so far (formerly HTTP 500)
+                self.logger.warning(
+                    f"FRSM-01-F1 : GitHub API request failed, continuing without (complete) GitHub data -: {e}"
+                )
             self.github_data = github_harvester.data
         else:
             self.github_data = {}

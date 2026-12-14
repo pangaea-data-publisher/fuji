@@ -87,10 +87,9 @@ class FAIREvaluatorCoreMetadata(FAIREvaluator):
                         + " : Not all required citation metadata elements exist, missing -: "
                         + str(partial_missing)
                     )
-
-            return True
-        else:
-            return False
+                return True
+        # formerly True whenever the test was defined, also without any metadata (pass with score 0)
+        return False
 
     def testCoreDescriptiveMetadataAvailable(self):
         agnostic_test_name = "testCoreDescriptiveMetadataAvailable"

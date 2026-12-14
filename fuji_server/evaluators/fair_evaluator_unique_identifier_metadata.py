@@ -27,7 +27,6 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
             metric = "FsF-F1-01MD"
         else:
             metric = "FsF-F1-01D"
-            # after 0.5 seperate metrics for metadata and data
         self.set_metric(metric)
 
     def testMetadataIdentifierCompliesWithIdutilsScheme(self):
@@ -78,7 +77,8 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
                 for data_identifier in content_identifiers:
                     data_id_scheme = data_identifier.get("scheme")
                     self.logger.info(
-                        self.metric_identifier + f" :Starting assessment on data identifier: {self.fuji.id}"
+                        self.metric_identifier
+                        + f" : Starting assessment on data identifier: {data_identifier.get('url')}"
                     )
                     if data_id_scheme:
                         output_data_inner = UniquenessOutputInner()
@@ -93,7 +93,7 @@ class FAIREvaluatorUniqueIdentifierMetadata(FAIREvaluator):
                     + " : Could NOT find any data identifier in metadata, therefore skipping uniqueness test"
                 )
             if found_ids:
-                self.setMetricTestResults(self.metric_identifier + "-2", self.total_score, "pass")
+                self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
 
                 self.output.guid = self.fuji.id

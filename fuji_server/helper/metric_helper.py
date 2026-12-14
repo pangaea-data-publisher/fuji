@@ -26,12 +26,13 @@ class MetricHelper:
             self.logger = logger
         else:
             self.logger = logging.getLogger()
-        ym = re.match(r"(metrics_v)?([0-9]+\.[0-9]+)(_[a-z]+)?(\.yaml)?", metric_input_file_name)
+        # the version is the full name of the metrics file (0.8, 0.5env, 0.6a2a, 0.7_software_cessda);
+        # formerly only suffixes like _software were kept, so 0.6a2a was reported as 0.6 and
+        # 0.7_software_cessda as 0.7_software
+        ym = re.match(r"(?:metrics_v)?([0-9]+\.[0-9]+\w*?)(?:\.yaml)?$", str(metric_input_file_name))
         if ym:
             metric_file_name = ""
-            self.metric_version = ym[2]
-            if ym[3]:
-                self.metric_version = ym[2] + ym[3]
+            self.metric_version = ym[1]
 
             if not str(metric_input_file_name).endswith(".yaml"):
                 metric_input_file_name = str(metric_input_file_name) + ".yaml"
@@ -42,33 +43,29 @@ class MetricHelper:
 
             metric_yml_path = Preprocessor.METRIC_YML_PATH
 
-            print("METRIC VERSION", self.metric_version)
-            print("LOADING METRICS  ", metric_file_name, metric_yml_path)
+            self.logger.debug(
+                "Loading metrics %s (version %s) from %s", metric_file_name, self.metric_version, metric_yml_path
+            )
             specification = {}
             try:
                 stream = open(os.path.join(metric_yml_path, metric_file_name), encoding="utf8")
                 specification = yaml.load(stream, Loader=yaml.FullLoader)
             except FileNotFoundError as e:
-                print("ERROR: YAML LOADING ERROR -NOT FOUND")
-                self.logger.error(e)
+                self.logger.error("Metrics file not found -: %s", e)
             except yaml.YAMLError as e:
-                print("ERROR: YAML LOADING ERROR - YAML ERROR")
-                self.logger.error(e)
+                self.logger.error("Metrics file is no valid YAML -: %s", e)
             if specification:
                 self.config = specification.get("config")
                 if self.config.get("metric_specification"):
                     self.metric_specification = self.config.get("metric_specification")
                 self.all_metrics_list = specification["metrics"]
                 self.total_metrics = len(self.all_metrics_list)
-                print("NUMBER OF LOADED METRICS  ", self.total_metrics)
+                self.logger.debug("Loaded %s metrics", self.total_metrics)
                 # expected output format of http://localhost:1071/uji/api/v1/metrics
                 self.formatted_specification["total"] = self.total_metrics
                 self.formatted_specification["metrics"] = self.all_metrics_list
-            else:
-                print("ERROR: YAML FILE DOES NOT EXIST")
         else:
-            print("ERROR: Invalid YAML File Name")
-            self.logger.error("Invalid YAML File Name")
+            self.logger.error("Invalid metrics file name -: %s", metric_input_file_name)
 
     def get_metrics_config(self):
         if self.config:
