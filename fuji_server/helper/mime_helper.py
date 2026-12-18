@@ -180,9 +180,10 @@ def content_type_family(mime_type):
 def is_content_type_conflict(declared, detected):
     """True if the declared type contradicts the detected type (other syntax family), e.g. an HTML error page
     sent as application/json. A generic type of the same family is no conflict (RDF/XML sent as application/xml);
-    types without a family (none, text/plain, octet-stream) never conflict."""
+    types without a family (none, text/plain, octet-stream) never conflict, neither declared nor detected
+    (s-uji detects CSV and other plain text formats as text/plain)."""
     declared = normalize_content_type(declared)
     detected = normalize_content_type(detected)
-    if not detected or declared in TYPES_WITHOUT_FAMILY:
+    if declared in TYPES_WITHOUT_FAMILY or detected in TYPES_WITHOUT_FAMILY:
         return False
     return content_type_family(declared) != content_type_family(detected)

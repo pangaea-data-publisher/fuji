@@ -118,6 +118,11 @@ class MetadataHarvester:
         self.landing_redirect_list = []  # urlsvisited during redirects
         self.landing_redirect_status_list = []  # list with stati
         self.landing_content_type = None
+        # content types of the landing page response on three levels (see mime_helper), recorded only:
+        # the decisions (HTML or not ...) are still based on landing_content_type
+        self.landing_declared_content_type = None  # Content-Type header without parameters
+        self.landing_detected_content_types = []  # what the content itself shows
+        self.landing_content_type_conflict = False  # declared type contradicts the detected one
         self.landing_headers = {}
         self.origin_url = None
         self.pid_url = None
@@ -919,6 +924,9 @@ class MetadataHarvester:
             return
         self.landing_url = response.redirect_url
         self.landing_content_type = response.content_type
+        self.landing_declared_content_type = response.declared_content_type
+        self.landing_detected_content_types = list(response.detected_content_types or [])
+        self.landing_content_type_conflict = response.content_type_conflict
         # all Link headers, not only the first one
         self.landing_headers = response.headers_dict
         up = urlparse(self.landing_url)

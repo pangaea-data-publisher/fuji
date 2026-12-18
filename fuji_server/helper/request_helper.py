@@ -30,7 +30,7 @@ import rdflib
 from is_antibot import is_antibot
 
 from fuji_server.helper.browser_manager import BrowserManager
-from fuji_server.helper.mime_helper import identify_mime
+from fuji_server.helper.mime_helper import identify_content_types, identify_mime, is_content_type_conflict
 from fuji_server.helper.preprocessor import Preprocessor
 
 # Dedicated thread pool for blocking HTTP requests (urllib).
@@ -350,7 +350,12 @@ class ResponseData:
     status: int | None = 0
     headers: dict = field(default_factory=dict)  # response headers (http.client.HTTPMessage)
     content: bytes | None = None
-    content_type: str | None = None  # identified mime type without parameters
+    # content types (see mime_helper): content_type is the type used so far (header, else guessed from URL or
+    # content), declared_content_type the header only, detected_content_types what the content itself shows
+    content_type: str | None = None  # identified mime type without parameters (unchanged behaviour)
+    declared_content_type: str | None = None  # Content-Type header without parameters, None if missing
+    detected_content_types: list = field(default_factory=list)  # [type of the content, types of enclosed files]
+    content_type_conflict: bool = False  # declared type contradicts the detected one (other syntax family)
     content_size: int = 0
     truncated: bool = False
     redirect_url: str | None = None
@@ -445,6 +450,9 @@ class RequestHelper:
             "tls_verified": None,
             "tls_error": None,
             "parse_error": None,
+            "declared_content_type": None,
+            "detected_content_types": [],
+            "content_type_conflict": False,
         }
 
     def _origin_needles(self):
@@ -618,6 +626,11 @@ class RequestHelper:
         self.response.content_type = self.route_log["content_type"] = cached["content_type"]
         self.response.content_size = cached["content_size"]
         self.response.truncated = cached["content_truncated"]
+        self._set_content_type_info(
+            cached.get("declared_content_type", self.response.declared_content_type),
+            cached.get("detected_content_types") or [],
+            cached.get("content_type_conflict", False),
+        )
 
     def _read_body(self, response):
         """Read at most max_content_size + 1 bytes, but stop at the body read deadline."""
@@ -687,6 +700,7 @@ class RequestHelper:
         self.response.url = response.url  # final URL, used for mime type guessing
         self.response.redirect_url = self.route_log["redirect_url"] = response.url
         self.response.content_type = self.route_log["content_type"] = self.response.headers.get("Content-Type")
+        self._set_content_type_info(self._header_content_type(response.headers) or None, [], False)
         self.response.content_size = 0
         self.response.truncated = False
         self.response.content = None
@@ -738,6 +752,7 @@ class RequestHelper:
                 except Exception as e:
                     self.logger.debug("%s : Could not cut truncated content at line end -: %s", self.metric_id, e)
 
+            self._detect_content_types()
             self.response.content_type = self.route_log["content_type"] = self._detect_mime_type()
 
             if self.response.truncated:
@@ -759,6 +774,9 @@ class RequestHelper:
                     "content_type": self.response.content_type,
                     "content_size": self.response.content_size,
                     "content_truncated": self.response.truncated,
+                    "declared_content_type": self.response.declared_content_type,
+                    "detected_content_types": list(self.response.detected_content_types),
+                    "content_type_conflict": self.response.content_type_conflict,
                 }
 
         # remember the document so that later requests can find out where their URL came from
@@ -938,6 +956,9 @@ class RequestHelper:
             "headers": r.headers,
             "content": r.content,
             "content_type": r.content_type,
+            "declared_content_type": r.declared_content_type,
+            "detected_content_types": list(r.detected_content_types or []),
+            "content_type_conflict": r.content_type_conflict,
             "content_size": r.content_size,
             "truncated": r.truncated,
             "redirect_url": r.redirect_url,
@@ -956,6 +977,11 @@ class RequestHelper:
         r.headers = snapshot["headers"]
         r.content = snapshot["content"]
         r.content_type = snapshot["content_type"]
+        self._set_content_type_info(
+            snapshot.get("declared_content_type"),
+            snapshot.get("detected_content_types") or [],
+            snapshot.get("content_type_conflict", False),
+        )
         r.content_size = snapshot["content_size"]
         r.truncated = snapshot["truncated"]
         own_list, own_status_list, own_codes = own_redirects or ([], [], [])
@@ -1268,6 +1294,33 @@ class RequestHelper:
         if html:
             self.logger.info(f"{metric_id} : Javascript page rendering finished")
         return html
+
+    def _set_content_type_info(self, declared, detected, conflict):
+        self.response.declared_content_type = self.route_log["declared_content_type"] = declared
+        self.response.detected_content_types = list(detected or [])
+        self.route_log["detected_content_types"] = list(self.response.detected_content_types)
+        self.response.content_type_conflict = self.route_log["content_type_conflict"] = bool(conflict)
+
+    def _detect_content_types(self):
+        """Fill detected_content_types (s-uji, from the content only) and content_type_conflict.
+        content_type is not changed here."""
+        declared = self.response.declared_content_type
+        detected = []
+        try:
+            detected = identify_content_types(self.response.content)
+        except Exception as e:
+            self.logger.debug("%s : Content type detection failed -: %s", self.metric_id, e)
+        conflict = bool(detected) and is_content_type_conflict(declared, detected[0])
+        self._set_content_type_info(declared, detected, conflict)
+        if conflict:
+            # recorded only (route log, debug): the evaluation of a conflict is up to the metrics
+            self.logger.debug(
+                "%s : Declared content type -: %s, but content looks like -: %s (%s)",
+                self.metric_id,
+                declared,
+                detected[0],
+                self.response.url or self.request_url,
+            )
 
     def _detect_mime_type(self):
         mime_type = self.response.content_type

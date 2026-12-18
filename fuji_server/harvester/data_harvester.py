@@ -17,7 +17,7 @@ from ftplib import FTP_TLS
 from idutils import is_url
 
 from fuji_server.helper.identifier_helper import IdentifierHelper
-from fuji_server.helper.mime_helper import identify_file
+from fuji_server.helper.mime_helper import identify_content_types, identify_file, normalize_content_type
 from fuji_server.helper.request_helper import (
     FUJIHTTPRedirectHandler,
     FUJIHTTPSHandler,
@@ -364,19 +364,28 @@ class DataHarvester:
             redirect_status_list = []
         fileinfo = {}
         if isinstance(urldict, dict):
+            # content type and size on three levels (see mime_helper):
+            # claimed_* as given in the metadata, declared_* by the server (HTTP header),
+            # detected_content_types / content_size from the content itself
             fileinfo = {
                 "url": urldict.get("url"),
                 # the data link is the identifier of the data (read as "pid" by the PID evaluator)
                 "pid": urldict.get("url"),
-                "claimed_size": urldict.get("size"),
-                "claimed_type": urldict.get("type"),
+                "claimed_content_size": urldict.get("size"),
+                "claimed_content_type": urldict.get("type"),
                 "claimed_service": urldict.get("service"),
                 "claimed_profile": urldict.get("profile"),
+                "declared_content_type": None,
+                "declared_content_size": None,
+                "detected_content_types": [],
                 "content_size": 0,
                 "truncated": False,
                 "is_persistent": False,
                 "status_list": redirect_status_list,
             }
+            # former names, kept until the evaluators use the new ones
+            fileinfo["claimed_size"] = fileinfo["claimed_content_size"]
+            fileinfo["claimed_type"] = fileinfo["claimed_content_type"]
             idhelper = IdentifierHelper(urldict.get("url"))
             if idhelper.preferred_schema:
                 fileinfo["scheme"] = idhelper.preferred_schema
@@ -393,31 +402,28 @@ class DataHarvester:
                 fileinfo["resolved_url"] = response.geturl()
                 # per file (self.content_type was shared by all download threads, so the fallback
                 # could get the content type of another file)
+                # headers: HTTPMessage (case insensitive) or a dict (FTPS)
                 header_content_type = None
-                if response.headers.get("content-type"):
-                    header_content_type = fileinfo["header_content_type"] = response.headers.get("content-type").split(
-                        ";"
-                    )[0]
-                elif response.headers.get("Content-Type"):
-                    header_content_type = fileinfo["header_content_type"] = response.headers.get("Content-Type").split(
-                        ";"
-                    )[0]
-                if response.headers.get("content-length"):
-                    fileinfo["header_content_size"] = response.headers.get("content-length").split(";")[0]
-                elif response.headers.get("Content-Length"):
-                    fileinfo["header_content_size"] = response.headers.get("Content-Length").split(";")[0]
-                if fileinfo.get("header_content_size"):
+                raw_content_type = response.headers.get("content-type") or response.headers.get("Content-Type")
+                if raw_content_type:
+                    header_content_type = raw_content_type.split(";")[0]
+                    fileinfo["declared_content_type"] = normalize_content_type(raw_content_type)
+                    fileinfo["header_content_type"] = header_content_type  # former name
+                raw_content_length = response.headers.get("content-length") or response.headers.get("Content-Length")
+                if raw_content_length:
+                    declared_size = raw_content_length.split(";")[0]
                     try:
-                        fileinfo["header_content_size"] = int(fileinfo["header_content_size"])
-                    except:
-                        fileinfo["header_content_size"] = self.max_download_size
-                        pass
+                        declared_size = int(declared_size)
+                    except Exception:
+                        declared_size = self.max_download_size
+                    fileinfo["declared_content_size"] = declared_size
+                    fileinfo["header_content_size"] = declared_size  # former name
                 content, truncated = self._read_limited(response)
                 file_buffer_object.write(content)
                 fileinfo["content_size"] = file_buffer_object.getbuffer().nbytes
                 fileinfo["truncated"] = truncated
-                if fileinfo.get("header_content_size"):
-                    if fileinfo["content_size"] < fileinfo["header_content_size"]:
+                if fileinfo.get("declared_content_size"):
+                    if fileinfo["content_size"] < fileinfo["declared_content_size"]:
                         fileinfo["truncated"] = True
                 tail, total_size = None, None
                 if (
@@ -446,15 +452,19 @@ class DataHarvester:
             self.data[urldict.get("url")] = fileinfo
         return fileinfo
 
-    def identify_content(self, content, url, header_content_type=None, tail=None, total_size=None):
+    def identify_content(self, content, url, declared_content_type=None, tail=None, total_size=None):
         """File type identification with s-uji and text extraction for text formats (formerly Apache Tika).
-        The keys tika_content_type and test_data_content_text are kept for the evaluators.
 
-        For archives s-uji lists the enclosed files ("contains" of the container match): as with Tika before,
-        tika_content_type then holds the archive type followed by the types of the enclosed files;
-        archive_members gives name, type and size of each enclosed file."""
+        detected_content_types: types the content itself shows (mime_helper.identify_content_types): the type of
+        the file first, followed by the types of enclosed files (archives); empty if nothing is proven by the
+        content. archive_members gives name, type and size of each enclosed file.
+
+        tika_content_type (former name, kept for the evaluators): as before the identified types plus their
+        variants without x- prefix, or the declared (header) type if nothing was identified.
+        test_data_content_text: text of text formats for the data content tests."""
+        header_content_type = declared_content_type
         filename = os.path.basename(urllib.parse.urlsplit(str(url or "")).path) or None
-        fileinfo = {"tika_content_type": [], "test_data_content_text": ""}
+        fileinfo = {"detected_content_types": [], "tika_content_type": [], "test_data_content_text": ""}
         detected = None
         members = []
         try:
@@ -468,6 +478,11 @@ class DataHarvester:
             self.logger.info(
                 f"FsF-R1-01MD : Files found in archive -: {[(m.get('name'), m.get('type')) for m in members]} ({url})"
             )
+        try:
+            # without file name: the same definition as for the HTTP responses of the RequestHelper
+            fileinfo["detected_content_types"] = identify_content_types(content, tail=tail, size=total_size)
+        except Exception as e:
+            self.logger.debug(f"FsF-R1-01MD : Content type detection failed -: {url} ({e})")
         if not detected and header_content_type:
             # nothing identified: use the response header info (as on Tika failures before)
             content_types = [header_content_type]
