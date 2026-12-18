@@ -54,7 +54,7 @@
 a_golden_path_agp:
   alias_key: a_golden_path_agp
   description: 'Tab-separated description of how sequence components (contigs, clones) and gaps are assembled into scaffolds or chromosomes, nine columns, optional ##agp-version pragma (NCBI/GenBank genome assemblies).'
-  discipline: &id015
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -302,7 +302,7 @@ aem_system_description_gex:
 affymetrix_cdf:
   alias_key: affymetrix_cdf
   description: Probe layout of Affymetrix GeneChip arrays, text or binary XDA
-  discipline: &id001
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -432,7 +432,9 @@ alpha_trace_medical_eeg:
 alphafold_confidence:
   alias_key: alphafold_confidence
   description: pLDDT confidence scores and predicted aligned error of AlphaFold DB
-  discipline: *id001
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.json'
   introduced: 2020s
@@ -469,7 +471,7 @@ amber_mdcrd:
 amber_netcdf_restart:
   alias_key: amber_netcdf_restart
   description: NetCDF-based restart file of the AMBER suite (Conventions = AMBERRESTART).
-  discipline: &id002
+  discipline:
   - natural sciences
   - chemical sciences
   ext:
@@ -488,7 +490,9 @@ amber_netcdf_restart:
 amber_netcdf_trajectory:
   alias_key: amber_netcdf_trajectory
   description: NetCDF-based trajectory format of the AMBER molecular dynamics suite (Conventions = AMBER).
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.nc'
   - '*.mdcrd.nc'
@@ -723,7 +727,8 @@ arcgis_pro_project:
   - '*.aprx'
   introduced: 2010s
   lifecycle: active
-  mime: []
+  mime:
+  - application/x-esri-arcgis-pro-project
   name: ArcGIS Pro Project
   puid: []
   reason:
@@ -859,10 +864,10 @@ atlas_ti_copy_bundle:
   - '*.atlasti'
   introduced: 2000s
   lifecycle: active
-  mime: []
+  mime:
+  - application/x-atlasti-bundle+zip
   name: ATLAS.ti Project Bundle
-  puid:
-  - custom/atlasti-bundle
+  puid: []
   reason:
   - scientific format
   source:
@@ -1170,7 +1175,7 @@ axona_electrophysiology_format:
   - Biosig
 axt:
   description: Three-line block format for pairwise alignments produced by BlastZ.
-  discipline: &id003
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -1212,10 +1217,10 @@ bagit:
   ext: []
   introduced: 2010s
   lifecycle: active
-  mime: []
+  mime:
+  - application/x-bagit+zip
   name: BagIt
-  puid:
-  - custom/bagit-zip
+  puid: []
   reason:
   - archive format
   source:
@@ -1321,7 +1326,7 @@ bci2000:
   - Biosig
 beast_xml:
   description: Input file of the BEAST software for Bayesian phylogenetic analysis.
-  discipline: &id004
+  discipline:
   - natural sciences
   - biological sciences
   ext: []
@@ -1338,7 +1343,9 @@ beast_xml:
   - EDAM
 bedgraph:
   description: Four-column BED-style text format for continuous-valued data preceded by a track line.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.bedgraph'
   - '*.bdg'
@@ -1375,7 +1382,7 @@ beilstein_crossfire_file:
 bgen:
   alias_key: bgen
   description: Binary genotype probability format (UK Biobank)
-  discipline: &id013
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -1494,7 +1501,9 @@ binarycif:
   - Chemfiles
 bioc:
   description: XML format for annotated text collections in biomedical text mining.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.bioc'
   introduced: 2010s
@@ -1511,7 +1520,9 @@ bioc:
 biograf_bgf:
   alias_key: biograf_bgf
   description: Text structure format with HETATM/ATOM records and connectivity, used by Cerius2/MSI tools.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.bgf'
   introduced: 1990s
@@ -1527,7 +1538,7 @@ biograf_bgf:
 biological_observation_matrix_biom:
   alias_key: biological_observation_matrix_biom
   description: Sample-by-observation contingency tables (OTU and metagenome tables); version 1.0 is JSON, version 2.x is HDF5.
-  discipline: &id005
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -1547,7 +1558,9 @@ biological_observation_matrix_biom:
 biopax:
   alias_key: biopax
   description: OWL ontology in RDF/XML for metabolic, signalling and gene-regulatory pathway data, Levels 1 to 3.
-  discipline: *id005
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.owl'
   - '*.biopax'
@@ -1586,7 +1599,9 @@ biosemi_data_format:
 bioxsd:
   alias_key: bioxsd
   description: Data model for sequence records, alignments and features, serialised as XML (detected through the BioXSD namespace), JSON or YAML (not recognised separately).
-  discipline: *id005
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.xml'
   - '*.json'
@@ -1640,7 +1655,7 @@ blackrock_neuroport_events:
 blast_text_report:
   alias_key: blast_text_report
   description: Default text output of NCBI BLAST with ranked hits and alignments
-  discipline: &id006
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -1657,7 +1672,9 @@ blast_text_report:
   - BFFO
 blast_xml:
   description: NCBI BLAST search results as XML (BlastOutput and BlastXML2 variants).
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext: []
   introduced: 2000s
   lifecycle: active
@@ -1692,7 +1709,9 @@ blow5:
 bpseq:
   alias_key: bpseq
   description: Plain-text RNA secondary structure, one line per nucleotide
-  discipline: *id001
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.bpseq'
   introduced: 1990s
@@ -1856,7 +1875,9 @@ building_information_model_exchange_format:
 bus:
   alias_key: bus
   description: Binary single-cell RNA-seq records of kallisto and bustools
-  discipline: *id001
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.bus'
   introduced: 2020s
@@ -1993,7 +2014,9 @@ cambridge_electronic_design_filing_system:
 cami_profile:
   alias_key: cami_profile
   description: Bioboxes/CAMI tab-separated taxonomic abundance profile with header block
-  discipline: *id006
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.profile'
   - '*.profile.tsv'
@@ -2046,7 +2069,7 @@ canadian_council_on_geomatics_interchange_format:
 carine_ascii_crystal:
   alias_key: carine_ascii_crystal
   description: Text crystal structure format of the CaRIne crystallography software with atom and link tables.
-  discipline: &id007
+  discipline:
   - natural sciences
   - chemical sciences
   ext:
@@ -2084,7 +2107,9 @@ cascading_style_sheets:
 castep_cell_file:
   alias_key: castep_cell_file
   description: Keyword/block structure file of CASTEP with lattice, atomic positions and symmetry.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.cell'
   introduced: 2000s
@@ -2099,7 +2124,9 @@ castep_cell_file:
 cat_vrs:
   alias_key: cat_vrs
   description: GA4GH JSON representation of categorical variation
-  discipline: *id006
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.json'
   introduced: 2020s
@@ -2190,7 +2217,9 @@ cellh5:
   - BFFO
 cellml:
   description: XML language for mathematical models of biological processes (versions 1.0, 1.1 and 2.0).
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.cellml'
   introduced: 2000s
@@ -2225,7 +2254,9 @@ ceos_sar:
 cerius2_grapher_file:
   alias_key: cerius2_grapher_file
   description: Text graph data file written by Cerius2 (header CERIUS Grapher File).
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.grf'
   introduced: 1990s
@@ -2258,7 +2289,9 @@ cfd_general_notation_system_advanced_data_format:
 charmm_dcd_trajectory:
   alias_key: charmm_dcd_trajectory
   description: Binary Fortran-record trajectory format of CHARMm/NAMD, also read by many MD tools.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.dcd'
   introduced: 1990s
@@ -2275,7 +2308,9 @@ charmm_dcd_trajectory:
 charmm_protein_structure_file:
   alias_key: charmm_protein_structure_file
   description: Text file describing atoms, bonds and topology of a molecular system for CHARMM/NAMD.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.psf'
   introduced: 1990s
@@ -2403,7 +2438,7 @@ chemical_markup_language:
 chemical_resource_kit_2d:
   alias_key: chemical_resource_kit_2d
   description: XML-based two-dimensional structure format of the Chemical Resource Kit.
-  discipline: &id008
+  discipline:
   - natural sciences
   - chemical sciences
   ext:
@@ -2421,7 +2456,9 @@ chemical_resource_kit_2d:
 chemical_resource_kit_3d:
   alias_key: chemical_resource_kit_3d
   description: XML-based three-dimensional structure format of the Chemical Resource Kit.
-  discipline: *id008
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.crk3d'
   introduced: 1990s
@@ -2491,7 +2528,7 @@ citation_style_language_json:
 citygml:
   alias_key: citygml
   description: OGC standard for the XML encoding of 3D city models and landscapes (versions 1.0, 2.0 and 3.0), a GML application schema.
-  discipline: &id014
+  discipline:
   - natural sciences
   - earth and related environmental sciences
   ext: []
@@ -2546,7 +2583,9 @@ cloudcompare_entity_file:
 clustalw_alignment:
   alias_key: clustalw_alignment
   description: Plain-text multiple sequence alignment in interleaved blocks with a conservation line (Clustal W, Clustal Omega).
-  discipline: *id005
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.aln'
   - '*.clustal'
@@ -2845,7 +2884,7 @@ connectivity_table_ct:
   - BFFO
 consensusxml:
   description: OpenMS XML format for features linked across several LC-MS maps.
-  discipline: &id009
+  discipline:
   - natural sciences
   - chemical sciences
   ext:
@@ -3009,7 +3048,9 @@ csi_index:
 cssr_file:
   alias_key: cssr_file
   description: Text format for crystal structures with cell parameters, space group and fractional coordinates.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.cssr'
   introduced: 1990s
@@ -3026,7 +3067,9 @@ cssr_file:
 culgi_object_file:
   alias_key: culgi_object_file
   description: Text format of the Culgi modelling suite for molecules with atom and bond tables.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.cof'
   introduced: 2000s
@@ -3061,7 +3104,7 @@ cx_cytoscape_exchange:
 cytoband:
   alias_key: cytoband
   description: Tab-delimited chromosome band positions and Giemsa stain patterns (UCSC cytoBand.txt)
-  discipline: &id010
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -3333,10 +3376,10 @@ digital_cinema_package:
   ext: []
   introduced: 2000s
   lifecycle: active
-  mime: []
+  mime:
+  - application/x-digital-cinema-package+zip
   name: Digital Cinema Package (DCP)
-  puid:
-  - custom/dcp
+  puid: []
   reason:
   - archive format
   source:
@@ -3454,7 +3497,7 @@ digital_terrain_elevation_data:
 digital_video:
   comment: implementation of codec DV (IEC 61834), including the DVCAM and DVCPRO (SMPTE 314M) variants; DV is also often wrapped in AVI, MOV or MXF
   description: Raw DV stream as recorded by DV, DVCAM and DVCPRO camcorders and decks, with 4:1:1 or 4:2:0 chroma sampling.
-  discipline: &id012
+  discipline:
   - interdisciplinary
   ext:
   - '*.dv'
@@ -3475,7 +3518,9 @@ digital_video:
 dl_poly_config:
   alias_key: dl_poly_config
   description: DL_POLY text file with simulation cell and atomic configuration (CONFIG, REVCON).
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - CONFIG
   - REVCON
@@ -3494,7 +3539,9 @@ dl_poly_config:
 dl_poly_history:
   alias_key: dl_poly_history
   description: DL_POLY text trajectory with per-timestep cell and atom data.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - HISTORY
   introduced: 1990s
@@ -3766,7 +3813,9 @@ ensembl_vep_output:
 eon_con:
   alias_key: eon_con
   description: Text structure/trajectory format of the eOn saddle-point search code.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.con'
   introduced: 2000s
@@ -3904,7 +3953,7 @@ esri_layer_file:
   - Apache Tika
   - PRONOM
 esri_map_package:
-  description: ZIP-based package of a map document with its data.
+  description: Package of an ArcMap map document with its data; a 7z archive with esriinfo/item.pkinfo, esriinfo/iteminfo.xml and the map document v10N/<name>.mxd.
   discipline:
   - natural sciences
   - earth and related environmental sciences
@@ -3912,7 +3961,8 @@ esri_map_package:
   - '*.mpk'
   introduced: 2000s
   lifecycle: active
-  mime: []
+  mime:
+  - application/x-esri-map-package
   name: Esri Map Package
   puid: []
   reason:
@@ -3979,7 +4029,7 @@ esri_spatial_index:
   - BGS NGDC
   - PRONOM
 esri_toolbox:
-  description: Geoprocessing toolbox of ArcGIS (binary .tbx; .atbx of ArcGIS Pro is a ZIP with toolbox.content and one folder per tool).
+  description: Geoprocessing toolbox of ArcGIS (.tbx is an OLE2 compound file with the streams Version, Contents and one ToolN per tool; .atbx of ArcGIS Pro is a ZIP with toolbox.content and one folder per tool).
   discipline:
   - natural sciences
   - earth and related environmental sciences
@@ -3988,7 +4038,9 @@ esri_toolbox:
   - '*.atbx'
   introduced: 2000s
   lifecycle: active
-  mime: []
+  mime:
+  - application/x-esri-toolbox
+  - application/x-esri-arcgis-pro-toolbox
   name: Esri Toolbox
   puid: []
   reason:
@@ -4108,7 +4160,9 @@ extended_triton_format:
 extended_xyz:
   alias_key: extended_xyz
   description: XYZ variant whose comment line holds key=value metadata such as Lattice and Properties; used by ASE.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.extxyz'
   introduced: 2010s
@@ -4250,7 +4304,9 @@ extensible_stylesheet_language:
 exyz_orca_aiccm:
   alias_key: exyz_orca_aiccm
   description: XYZ variant with %PBC and %VIRTUAL keywords for unit cell and virtual atoms.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.exyz'
   introduced: 2000s
@@ -4450,7 +4506,9 @@ feather:
   - PRONOM
 featurexml:
   description: OpenMS XML format for detected features of LC-MS maps.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.featureXML'
   introduced: 2000s
@@ -4467,7 +4525,9 @@ featurexml:
 fhi_aims_geometry:
   alias_key: fhi_aims_geometry
   description: geometry.in structure file of the FHI-aims code with atoms and lattice vectors.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - geometry.in
   - '*.aims'
@@ -4696,7 +4756,9 @@ fortran_source_code:
 fractional_coordinates_file:
   alias_key: fractional_coordinates_file
   description: Text file with title, unit-cell parameters and atoms in fractional coordinates.
-  discipline: *id008
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.fract'
   introduced: 1990s
@@ -4864,7 +4926,7 @@ gatan_digital_micrograph_file:
 gating_ml:
   alias_key: gating_ml
   description: ISAC XML standard for flow cytometry gates
-  discipline: &id011
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -5001,7 +5063,9 @@ gbz_compressed_pangenome_graph:
 gcg_rsf:
   alias_key: gcg_rsf
   description: Sequences with annotations and features of the GCG Wisconsin Package
-  discipline: *id010
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.rsf'
   introduced: 1990s
@@ -5074,7 +5138,9 @@ gdal_virtual_raster:
 gds:
   alias_key: gds
   description: CoreArray binary container for large genotype and SNP data
-  discipline: *id011
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.gds'
   introduced: 2010s
@@ -5090,7 +5156,9 @@ gds:
 gelml:
   alias_key: gelml
   description: Deprecated HUPO-PSI XML format for gel electrophoresis in proteomics
-  discipline: *id010
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.xml'
   introduced: 2000s
@@ -5153,7 +5221,9 @@ gene_transfer_format:
 genepred:
   comment: genePredExt, refFlat and a leading bin column are recognised by signature; bigGenePred is a bigBed with a genePred schema (see ucsc_big_track_formats), recognised as bigBed
   description: 'Gene prediction format of the UCSC Genome Browser: tab-separated name, chrom, strand, transcript and CDS bounds, exon starts and ends. Includes genePredExt (extra columns), refFlat (gene name in front) and the binary bigGenePred.'
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.genepred'
   - '*.genePred'
@@ -5342,7 +5412,7 @@ genpept_flat_file:
 geo_soft:
   alias_key: geo_soft
   description: NCBI GEO Simple Omnibus Format in Text
-  discipline: &id016
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -5680,7 +5750,9 @@ go_gpad:
   - BFFO
 gpml:
   description: Graphical Pathway Markup Language of GenMAPP and PathVisio for biological pathways.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.gpml'
   introduced: 2000s
@@ -5862,7 +5934,9 @@ gravitational_wave_frame:
 gromacs_coordinate_file:
   alias_key: gromacs_coordinate_file
   description: Fixed-column text format for atom coordinates, velocities and box vectors from GROMACS.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.gro'
   introduced: 1990s
@@ -5880,7 +5954,9 @@ gromacs_coordinate_file:
 gromacs_tng_trajectory:
   alias_key: gromacs_tng_trajectory
   description: 'Trajectory New Generation: block-based binary trajectory format of GROMACS.'
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.tng'
   introduced: 2010s
@@ -5917,7 +5993,9 @@ gromacs_topology:
 gromacs_tpr_run_input:
   alias_key: gromacs_tpr_run_input
   description: Portable binary run input file with topology, parameters and starting structure.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.tpr'
   introduced: 1990s
@@ -5933,7 +6011,9 @@ gromacs_tpr_run_input:
 gromacs_trr_trajectory:
   alias_key: gromacs_trr_trajectory
   description: Full-precision binary trajectory of GROMACS with coordinates, velocities and forces.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.trr'
   introduced: 1990s
@@ -5951,7 +6031,9 @@ gromacs_trr_trajectory:
 gromacs_xtc_trajectory:
   alias_key: gromacs_xtc_trajectory
   description: Compressed portable binary trajectory of GROMACS with reduced-precision coordinates.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.xtc'
   introduced: 1990s
@@ -5989,7 +6071,9 @@ gse2_seismic_waveform:
 gsea_cls:
   alias_key: gsea_cls
   description: GSEA phenotype labels per sample
-  discipline: *id011
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.cls'
   introduced: 2000s
@@ -6060,7 +6144,8 @@ gwyddion_gwy:
 h_264_advanced_video_coding_elementary_stream:
   comment: Raw Annex B byte stream without a container (implementation of codec H.264/AVC, MPEG-4 Part 10, ISO/IEC 14496-10); H.264 inside MP4, MOV, Matroska or M2TS is covered by the container entries
   description: Raw H.264/AVC video bitstream without a container (Annex B byte stream).
-  discipline: *id012
+  discipline:
+  - interdisciplinary
   ext:
   - '*.h264'
   - '*.264'
@@ -6079,7 +6164,9 @@ h_264_advanced_video_coding_elementary_stream:
 hal:
   comment: HDF5 container without a published byte-level specification; recognised by the HDF5 magic plus the group/dataset names Phylogeny and DNA_ARRAY, or by HDF5 combined with the extension .hal
   description: HDF5-based format for multiple genome alignments and ancestral reconstructions.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.hal'
   introduced: 2010s
@@ -6182,7 +6269,9 @@ heka_patchmaster:
   - Biosig
 hic:
   description: Indexed binary format for multi-resolution chromatin contact matrices (Juicer/Juicebox).
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.hic'
   introduced: 2010s
@@ -6423,7 +6512,9 @@ idl_save_file:
   - Apache Tika
 idxml:
   description: OpenMS XML format for peptide and protein identification results.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.idXML'
   introduced: 2000s
@@ -6534,7 +6625,9 @@ impute2_reference_panel:
   - BFFO
 imzml:
   description: 'Metadata file of mass spectrometry imaging: mzML with the imaging vocabulary, paired with a binary .ibd file.'
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.imzML'
   introduced: 2000s
@@ -6551,7 +6644,9 @@ imzml:
 infernal_cm:
   alias_key: infernal_cm
   description: Covariance model for Infernal RNA family searches (first line INFERNAL1/a)
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.cm'
   introduced: 2000s
@@ -6566,7 +6661,9 @@ infernal_cm:
   - BFFO
 insdseq:
   description: XML representation of nucleotide sequence records of the INSDC databases.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.insdseq'
   introduced: 2000s
@@ -6685,7 +6782,9 @@ interoperable_master_format:
   - PRONOM
 interproscan_xml:
   description: XML output of InterProScan with protein and nucleotide sequence matches.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext: []
   introduced: 2000s
   lifecycle: active
@@ -6831,7 +6930,9 @@ iupac_international_chemical_identifier:
 jaguar_output:
   alias_key: jaguar_output
   description: Text output of the Jaguar quantum chemistry program (Schrodinger).
-  discipline: *id008
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.jout'
   introduced: 1990s
@@ -7095,7 +7196,9 @@ jpeg_2000_file_format:
 jplace:
   alias_key: jplace
   description: JSON format for phylogenetic placements on a reference tree
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.jplace'
   introduced: 2010s
@@ -7200,7 +7303,9 @@ keyhole_markup_language:
   - 'Wikipedia: List of file formats'
 kgml:
   description: 'KEGG Markup Language: XML description of KEGG pathway maps.'
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.kgml'
   introduced: 2000s
@@ -7234,7 +7339,9 @@ kinetic_protein_structure_images:
 kraken_report:
   alias_key: kraken_report
   description: Hierarchical taxonomic classification report of Kraken/Kraken 2
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.kreport'
   - '*.report'
@@ -7287,7 +7394,9 @@ labview_virtual_instrument:
 lammps_data_file:
   alias_key: lammps_data_file
   description: Text input describing atoms, topology and box for LAMMPS simulations.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.data'
   - '*.lmp'
@@ -7305,7 +7414,9 @@ lammps_data_file:
 lammps_dump_text:
   alias_key: lammps_dump_text
   description: 'Text trajectory written by the LAMMPS dump command (ITEM: TIMESTEP blocks).'
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.lammpstrj'
   - '*.dump'
@@ -7322,7 +7433,9 @@ lammps_dump_text:
 lammps_json_dump:
   alias_key: lammps_json_dump
   description: JSON-formatted dump output of LAMMPS.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.json'
   - '*.yaml'
@@ -7338,7 +7451,9 @@ lammps_json_dump:
 lammps_restart:
   alias_key: lammps_restart
   description: Binary restart file of LAMMPS (magic LammpS RestartT).
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.restart'
   - '*.rst'
@@ -7533,7 +7648,9 @@ lotus_1_2_3_format:
 lpmd_file:
   alias_key: lpmd_file
   description: Text trajectory format of the LPMD molecular dynamics package (version 2.0).
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.lpmd'
   introduced: 2000s
@@ -7609,7 +7726,9 @@ macromolecular_crystallographic_information_file:
 maestro_file:
   alias_key: maestro_file
   description: Block-structured text format for molecular structures with typed properties, used by Maestro and Jaguar.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.mae'
   - '*.maegz'
@@ -7625,7 +7744,9 @@ maestro_file:
   - OpenBabel
 maf:
   description: Text format for multiple sequence alignment blocks used for whole-genome alignments.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.maf'
   introduced: 2000s
@@ -8501,7 +8622,9 @@ mini_standard_for_the_exchange_of_earthquake_data_format:
 miniml:
   alias_key: miniml
   description: NCBI GEO XML format for expression data and metadata
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.xml'
   - '*.miniml'
@@ -8580,7 +8703,9 @@ molconn_z_format:
 molden_format:
   alias_key: molden_format
   description: 'Text format for quantum chemistry results: geometries, orbitals and vibrations, read by Molden.'
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.molden'
   - '*.mold'
@@ -8838,7 +8963,8 @@ mpeg_1_audio_layer_iii_file_format:
 mpeg_4_audio_file:
   comment: implementation of codecs AAC (MPEG-4 Part 3) and ALAC (Apple Lossless) in the MPEG-4 container; merged variant entry apple_lossless_audio_codec (Apple Lossless Audio Codec (ALAC), PUID fmt/596, *.m4a), alias_key apple_lossless_audio_codec_alac_
   description: Audio-only MPEG-4 file (ISO base media file format), used for music and audiobooks (M4B). Includes M4A files with Apple Lossless (ALAC) audio.
-  discipline: *id012
+  discipline:
+  - interdisciplinary
   ext:
   - '*.m4a'
   - '*.m4b'
@@ -8860,7 +8986,9 @@ mpeg_4_audio_file:
 mpqc_output:
   alias_key: mpqc_output
   description: Text output of the Massively Parallel Quantum Chemistry program with geometry, energies and properties.
-  discipline: *id008
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.mpqc'
   introduced: 2000s
@@ -8876,7 +9004,9 @@ mpqc_output:
 mrc_ccp4_map:
   alias_key: mrc_ccp4_map
   description: Cryo-EM and electron microscopy density maps (MRC2014)
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.mrc'
   - '*.mrcs'
@@ -9013,7 +9143,9 @@ msi_alchemy_format:
 mudata_h5mu:
   alias_key: mudata_h5mu
   description: HDF5 container of AnnData objects for multimodal single-cell data
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.h5mu'
   introduced: 2020s
@@ -9160,7 +9292,9 @@ mwtab:
   - EDAM
 mzdata:
   description: Deprecated HUPO-PSI XML format for mass spectra, replaced by mzML.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.mzData'
   introduced: 2000s
@@ -9176,7 +9310,9 @@ mzdata:
   - EDAM
 mzidentml:
   description: HUPO-PSI XML standard for peptide and protein identification results.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.mzid'
   - '*.mzIdentML'
@@ -9194,7 +9330,9 @@ mzidentml:
 mzqc:
   alias_key: mzqc
   description: PSI JSON format for mass spectrometry quality control metrics
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.mzQC'
   - '*.mzqc'
@@ -9210,7 +9348,9 @@ mzqc:
   - BFFO
 mzquantml:
   description: HUPO-PSI XML standard for quantification results of mass spectrometry proteomics.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.mzq'
   - '*.mzQuantML'
@@ -9285,7 +9425,9 @@ mztab_m:
   - EDAM
 mzxml:
   description: Open XML format for mass spectrometry data from the Institute for Systems Biology; predecessor of mzML.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.mzXML'
   introduced: 2000s
@@ -9302,7 +9444,9 @@ mzxml:
 nasa_ames:
   alias_key: nasa_ames
   description: 'Text format for data exchange in atmospheric chemistry and physics (EBAS of ACTRIS, BADC and CEDA archives): line 1 holds the header line count and the file format index (1001, 1010, 1020, 2010, 2110, 2160, 2310, 3010 or 4010), followed by originator, organisation, source, mission, volume numbers and dates. Version 1.3 of Gaines and Hipskind.'
-  discipline: *id014
+  discipline:
+  - natural sciences
+  - earth and related environmental sciences
   ext:
   - '*.na'
   - '*.nas'
@@ -9388,7 +9532,9 @@ nbrf_pir:
 ncbi_asn_1:
   alias_key: ncbi_asn_1
   description: 'NCBI ASN.1 data model: text value notation (Seq-entry, Bioseq-set, Pub-set, Medline-entry) and module specifications (DEFINITIONS ::= BEGIN); the binary BER encoding is not recognised separately.'
-  discipline: *id015
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.sqn'
   - '*.prt'
@@ -9524,7 +9670,9 @@ neuroimaging_informatics_technology_initiative:
   - PRONOM
 neuroml:
   description: XML description language for models of neurons, networks and simulations.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.nml'
   - '*.neuroml'
@@ -9581,7 +9729,9 @@ newline_delimited_json:
   - HMC
 nexml:
   description: 'XML replacement for the NEXUS format: taxa, character matrices and trees with annotations.'
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.nexml'
   introduced: 2000s
@@ -9690,7 +9840,9 @@ niton_data_transfer:
 nmr_star:
   alias_key: nmr_star
   description: BMRB archival format for NMR spectroscopy data (STAR syntax)
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.str'
   - '*.star'
@@ -9706,7 +9858,9 @@ nmr_star:
   - BFFO
 nmrml:
   description: Open XML standard for NMR spectroscopy data and metadata.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.nmrML'
   introduced: 2010s
@@ -10250,7 +10404,9 @@ ome_tiff:
 ome_xml:
   alias_key: ome_xml
   description: XML serialization of the OME microscopy data model
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.ome'
   - '*.ome.xml'
@@ -10689,7 +10845,9 @@ origin_project_format:
   - PRONOM
 orthoxml:
   description: XML standard for orthology and paralogy relations between genes.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.orthoxml'
   introduced: 2010s
@@ -10742,7 +10900,9 @@ oxford_gen:
 pacbio_bam:
   alias_key: pacbio_bam
   description: PacBio long-read data in BAM with pb version tag
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.subreads.bam'
   - '*.ccs.bam'
@@ -10799,7 +10959,9 @@ pacbio_rs_bax_h5:
 pairs_4dn:
   alias_key: pairs_4dn
   description: Text format for Hi-C chromatin contact pairs
-  discipline: *id013
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.pairs'
   introduced: 2010s
@@ -10848,7 +11010,9 @@ pcidsk:
 pcmodel_file:
   alias_key: pcmodel_file
   description: Text molecule file of PCModel with atom records, connectivity and charges.
-  discipline: *id008
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.pcm'
   introduced: 1990s
@@ -10882,7 +11046,9 @@ pcraster:
 peff:
   alias_key: peff
   description: PSI Extended FASTA Format with key-value annotations in the header
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.peff'
   introduced: 2010s
@@ -10897,7 +11063,9 @@ peff:
   - BFFO
 pepxml:
   description: XML format of the Trans-Proteomic Pipeline for peptide-spectrum matches.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.pepXML'
   - '*.pep.xml'
@@ -10914,7 +11082,9 @@ pepxml:
   - EDAM
 pgsnp:
   description: Text format for personal genome variants with alleles, counts, frequencies and scores.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.pgsnp'
   introduced: 2010s
@@ -10972,7 +11142,9 @@ phylip:
   - EDAM
 phyloxml:
   description: XML format for phylogenetic trees with taxonomic, sequence and event annotations.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.phyloxml'
   introduced: 2000s
@@ -11007,7 +11179,9 @@ physionet_waveform_database_format:
 pileup:
   alias_key: pileup
   description: Per-position base summary of aligned reads (samtools mpileup)
-  discipline: *id010
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.pileup'
   - '*.mpileup'
@@ -11025,7 +11199,8 @@ pileup:
 plain_text_file:
   comment: 7-bit/8-bit ASCII and ANSI text (x-fmt/21, x-fmt/22, x-fmt/282, x-fmt/283) and Unicode text (x-fmt/16) attached as variants
   description: Text that contains only characters and line breaks, in an encoding such as ASCII (ISO/IEC 646), ISO/IEC 8859 or Unicode (ISO/IEC 10646).
-  discipline: *id012
+  discipline:
+  - interdisciplinary
   ext:
   - '*.txt'
   - '*.text'
@@ -11113,7 +11288,9 @@ plexon:
 plink1_bed:
   alias_key: plink1_bed
   description: Bit-packed biallelic genotype matrix of PLINK 1 (not the genomic BED)
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.bed'
   introduced: 2000s
@@ -11129,7 +11306,7 @@ plink1_bed:
 plink1_bim:
   alias_key: plink1_bim
   description: Header-less table of the PLINK 1 binary fileset with six columns (chromosome, variant ID, position in cM, base-pair coordinate, allele 1, allele 2); recognised by the extension only.
-  discipline: &id017
+  discipline:
   - natural sciences
   - biological sciences
   ext:
@@ -11148,7 +11325,9 @@ plink1_bim:
 plink1_fam:
   alias_key: plink1_fam
   description: Header-less table with family ID, individual ID, father, mother, sex and phenotype; belongs to the PLINK 1 binary fileset; recognised by the extension only.
-  discipline: *id017
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.fam'
   introduced: 2000s
@@ -11165,7 +11344,9 @@ plink1_fam:
 plink1_map:
   alias_key: plink1_map
   description: Header-less table with chromosome, variant ID, optional cM position and base-pair coordinate; companion of the PED file; no signature, because *.map is used by many other formats.
-  discipline: *id017
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.map'
   introduced: 2000s
@@ -11181,7 +11362,9 @@ plink1_map:
 plink1_ped:
   alias_key: plink1_ped
   description: Text table with the six FAM columns followed by two allele columns per variant; used with a MAP file; recognised by the extension only.
-  discipline: *id017
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.ped'
   introduced: 2000s
@@ -11198,7 +11381,9 @@ plink1_ped:
 plink2_pgen:
   alias_key: plink2_pgen
   description: Binary genotype table with phase, multiallelic and dosage data
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.pgen'
   introduced: 2010s
@@ -11214,7 +11399,9 @@ plink2_pgen:
 plink2_psam:
   alias_key: plink2_psam
   description: 'Sample information of the PLINK 2 fileset (tab-separated, header #FID/#IID)'
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.psam'
   introduced: 2010s
@@ -11230,7 +11417,9 @@ plink2_psam:
 plink2_pvar:
   alias_key: plink2_pvar
   description: VCF-like variant information of the PLINK 2 fileset
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.pvar'
   introduced: 2010s
@@ -11263,7 +11452,9 @@ pmml:
 pod5:
   alias_key: pod5
   description: Oxford Nanopore Apache Arrow based signal data format
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.pod5'
   introduced: 2020s
@@ -11470,7 +11661,9 @@ praat_textgrid:
   - PRONOM
 pride_xml:
   description: XML format of the PRIDE proteomics repository for experiments, identifications and spectra.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.pride.xml'
   introduced: 2000s
@@ -11648,7 +11841,9 @@ proteomics_standards_initiative_molecular_interactions_xml_format:
   - EDAM
 protxml:
   description: XML format of the Trans-Proteomic Pipeline for protein identifications and groups.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.protXML'
   - '*.prot.xml'
@@ -11666,7 +11861,9 @@ protxml:
 psi_idp_json:
   alias_key: psi_idp_json
   description: Unreleased HUPO-PSI-IDP draft, region-centric JSON records
-  discipline: *id011
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.json'
   introduced: 2020s
@@ -11682,7 +11879,9 @@ psi_idp_json:
 psi_idp_xml:
   alias_key: psi_idp_xml
   description: Unreleased HUPO-PSI-IDP draft XML based on PSI-MI XML
-  discipline: *id011
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.xml'
   introduced: 2020s
@@ -11697,7 +11896,9 @@ psi_idp_xml:
   - BFFO
 psl:
   description: Tab-separated 21-column format for pairwise sequence alignments produced by BLAT.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.psl'
   - '*.pslx'
@@ -11845,7 +12046,9 @@ q_chem_input_and_output:
   - OpenBabel
 qcml:
   description: XML format for quality control metrics of mass spectrometry runs.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.qcML'
   introduced: 2010s
@@ -11903,7 +12106,9 @@ qgis_project:
 qiime2_archive:
   alias_key: qiime2_archive
   description: ZIP container for QIIME 2 data artifacts and visualizations
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.qza'
   - '*.qzv'
@@ -12141,7 +12346,8 @@ rdf_n_triples_and_n_quads:
 realmedia:
   comment: container; RealVideo files (*.rv, x-fmt/277, fmt/204) are implementations of codec RealVideo, RealAudio files (*.ra, x-fmt/278, fmt/404) of codec RealAudio; RealAudio Metafile (*.ram, x-fmt/183) attached as variant
   description: Proprietary streaming container of RealNetworks that combines RealVideo and RealAudio streams.
-  discipline: *id012
+  discipline:
+  - interdisciplinary
   ext:
   - '*.rm'
   - '*.rmvb'
@@ -12347,11 +12553,11 @@ rotterdam_exchange_format_initiative_qualitative_data_analysis:
   - '*.qdc'
   introduced: 2010s
   lifecycle: active
-  mime: []
+  mime:
+  - application/x-refi-qda-project+zip
   name: Rotterdam Exchange Format Initiative Qualitative Data Analysis (REFI-QDA)
   puid:
   - fmt/2026
-  - custom/refi-qda-project
   reason:
   - scientific format
   - archive format
@@ -12401,7 +12607,9 @@ samordnet_opplegg_for_stedfestet_informasjon:
   - PRONOM
 sbgn_ml:
   description: XML serialisation of the Systems Biology Graphical Notation.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.sbgn'
   introduced: 2010s
@@ -12417,7 +12625,9 @@ sbgn_ml:
   - EDAM
 sbol:
   description: 'Synthetic Biology Open Language: designs of genetic parts, serialised as RDF/XML.'
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.sbol'
   introduced: 2010s
@@ -12484,7 +12694,9 @@ sdrf_proteomics:
 seadatanet_medatlas_ascii:
   alias_key: seadatanet_medatlas_ascii
   description: 'Fixed-column text format of SeaDataNet for CTD and XBT profiles, tide gauge series and trajectories: header lines starting with an asterisk, a Data Type line, then DATE, NB PARAMETERS and the parameter lines.'
-  discipline: *id014
+  discipline:
+  - natural sciences
+  - earth and related environmental sciences
   ext: []
   introduced: 1990s
   lifecycle: legacy
@@ -12499,7 +12711,9 @@ seadatanet_medatlas_ascii:
 seadatanet_odv_ascii:
   alias_key: seadatanet_odv_ascii
   description: 'Tab-separated text of the SeaDataNet transport formats for profiles, time series and trajectories: // comment lines, then a header that starts with Cruise, Station, Type, date, longitude, latitude, LOCAL_CDI_ID and EDMO_code; every value column is followed by a QV:SEADATANET quality flag column.'
-  discipline: *id014
+  discipline:
+  - natural sciences
+  - earth and related environmental sciences
   ext: []
   introduced: 2000s
   lifecycle: active
@@ -12513,7 +12727,9 @@ seadatanet_odv_ascii:
   - SeaDataNet
 sed_ml:
   description: 'Simulation Experiment Description Markup Language: XML for simulation setups of computational models.'
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.sedml'
   introduced: 2010s
@@ -12585,7 +12801,9 @@ seismic_unix_su:
 sentinel_safe:
   alias_key: sentinel_safe
   description: 'Product format of the Copernicus Sentinel missions: folder (usually delivered as ZIP) with the XFDU manifest manifest.safe (Sentinel-1 and 2) or xfdumanifest.xml (Sentinel-3, SEN3), XML annotations and measurement data. The ZIP is recognised when its first entry is the product folder; the successor EOPF product uses Zarr.'
-  discipline: *id014
+  discipline:
+  - natural sciences
+  - earth and related environmental sciences
   ext:
   - '*.SAFE'
   - '*.SEN3'
@@ -12660,7 +12878,9 @@ sequence_read_archive:
   - EDAM
 seqxml:
   description: XML format for biological sequences with annotations.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.seqxml'
   introduced: 2010s
@@ -12817,7 +13037,9 @@ sinex_solution_independent_exchange:
 slow5:
   alias_key: slow5
   description: Text format for raw nanopore signal data
-  discipline: *id016
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.slow5'
   introduced: 2020s
@@ -13921,7 +14143,9 @@ timed_text_markup_language:
 tinker_xyz:
   alias_key: tinker_xyz
   description: Tinker Cartesian coordinate file with atom types and connectivity; ARC concatenates frames.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.xyz'
   - '*.arc'
@@ -14013,7 +14237,9 @@ topologically_integrated_geographic_encoding_and_referencing_files:
   - USGS
 traml:
   description: HUPO-PSI XML format for transition lists of targeted proteomics (SRM/MRM).
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.traML'
   introduced: 2000s
@@ -14206,7 +14432,9 @@ ucsc_big_track_formats:
   - UCSC File Formats
 ucsc_chain:
   description: Pairwise alignment format allowing gaps in both sequences, used for liftOver.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.chain'
   introduced: 2000s
@@ -14223,7 +14451,9 @@ ucsc_chain:
   - UCSC File Formats
 ucsc_interact:
   description: 'BED5+13 text format for pairwise genomic interactions (binary variant: bigInteract).'
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.interact'
   introduced: 2020s
@@ -14238,7 +14468,9 @@ ucsc_interact:
   - UCSC File Formats
 ucsc_net:
   description: Hierarchical text format of fill and gap records describing best chains of a pairwise alignment.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.net'
   introduced: 2000s
@@ -14255,7 +14487,9 @@ ucsc_net:
   - UCSC File Formats
 ucsc_nib:
   description: Binary format storing one nucleotide sequence with two bases per byte.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.nib'
   introduced: 1990s
@@ -14325,7 +14559,9 @@ uniprotkb_flat_file:
   - EDAM
 uniprotkb_xml:
   description: XML export of UniProt Knowledgebase entries.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext: []
   introduced: 2000s
   lifecycle: active
@@ -14339,7 +14575,9 @@ uniprotkb_xml:
   - EDAM
 uniref_xml:
   description: XML export of UniRef sequence clusters.
-  discipline: *id004
+  discipline:
+  - natural sciences
+  - biological sciences
   ext: []
   introduced: 2000s
   lifecycle: active
@@ -14399,7 +14637,9 @@ variant_call_format:
 vasp_poscar:
   alias_key: vasp_poscar
   description: Text file with lattice vectors, ion types and positions for the VASP code.
-  discipline: *id002
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - POSCAR
   - CONTCAR
@@ -14484,7 +14724,9 @@ video_object_file:
 viewmol_file:
   alias_key: viewmol_file
   description: Text structure format of the ViewMol viewer with $title, $coord and $bonds blocks.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.vmol'
   introduced: 1990s
@@ -14558,7 +14800,9 @@ walter_graphtek:
 waterml_2:
   alias_key: waterml_2
   description: OGC and WMO standard for the XML encoding of hydrological observations and time series (GML 3.2 based). WaterML 1.x of CUAHSI is another format.
-  discipline: *id014
+  discipline:
+  - natural sciences
+  - earth and related environmental sciences
   ext: []
   introduced: 2010s
   lifecycle: active
@@ -14747,7 +14991,9 @@ webp_format:
   - PRONOM
 wiggle:
   description: Line-oriented text format for dense continuous data (variableStep/fixedStep), 1-based coordinates.
-  discipline: *id003
+  discipline:
+  - natural sciences
+  - biological sciences
   ext:
   - '*.wig'
   - '*.wiggle'
@@ -14900,7 +15146,9 @@ x_pixmap:
 xcrysden_structure_format:
   alias_key: xcrysden_structure_format
   description: Text format for molecules, polymers, slabs and crystals with lattice vectors, atomic positions and optional animation steps.
-  discipline: *id007
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.xsf'
   - '*.axsf'
@@ -15012,7 +15260,9 @@ xml_schema_definition:
   - PRONOM
 xtandem_xml:
   description: Result file of the X!Tandem peptide search engine.
-  discipline: *id009
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext: []
   introduced: 2000s
   lifecycle: active
@@ -15086,7 +15336,9 @@ yadage_workflow:
 yasara_yob:
   alias_key: yasara_yob
   description: Binary molecule format of the YASARA modelling program (magic YMOB).
-  discipline: *id008
+  discipline:
+  - natural sciences
+  - chemical sciences
   ext:
   - '*.yob'
   introduced: 2000s
