@@ -4,7 +4,6 @@
 
 import mimetypes
 import re
-import urllib.parse
 
 from fuji_server.evaluators.fair_evaluator import FAIREvaluator
 from fuji_server.helper.metadata_collector import MetaDataCollector
@@ -82,9 +81,15 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
         ]
 
     def setFileFormatDict(self):
-        """{mime type: url} of the data files, from the type in the metadata (claimed_content_type), the HTTP header
-        (declared_content_type), the file name and the types identified by s-uji in the downloaded data
-        (detected_content_types, also as variants without x- prefix)."""
+        """{mime type: url} of the data files from two sources:
+
+        claimed_content_type: the type given in the metadata - trusted also if the content does not verify it
+            (a login page in between, a provider failing to deliver the content)
+        detected_content_types: the types identified by s-uji in the downloaded data (the formats of the files in
+            an archive), also as variants without x- prefix
+
+        The Content-Type of the HTTP response (declared_content_type) and the file name are not used: the header is
+        a matter of server configuration."""
         mime_url_pair = {}
         data_files = self.get_data_files()
         if not data_files:
@@ -104,41 +109,29 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
             if not url:
                 continue
             claimed_type = self.normalize_mime_type(data_file.get("claimed_content_type"))
-            header_type = self.normalize_mime_type(data_file.get("declared_content_type"))
-            if header_type in self.GENERIC_MIME_TYPES:
-                header_type = None
-            guessed_type = mimetypes.guess_type(urllib.parse.urlsplit(str(url)).path)[0]
+            if claimed_type in self.GENERIC_MIME_TYPES:
+                claimed_type = None
             detected_types = []
             for detected_type in data_file.get("detected_content_types") or []:
                 detected_type = self.normalize_mime_type(detected_type)
                 if detected_type and detected_type not in self.GENERIC_MIME_TYPES:
                     if detected_type not in detected_types:
                         detected_types.append(detected_type)
-
-            mime_type = claimed_type if claimed_type not in self.GENERIC_MIME_TYPES else None
-            if not mime_type and header_type:
-                self.logger.info(
-                    f"{self.metric_identifier} : No mime type given in metadata, therefore the mime type given in "
-                    f"HTTP header is used -: {header_type}"
-                )
-                mime_type = header_type
-            if not mime_type and guessed_type:
-                self.logger.info(
-                    f"{self.metric_identifier} : No mime type given in metadata or header, mime type guessed from the "
-                    f"file name -: {guessed_type} ({url})"
-                )
-                mime_type = guessed_type
-            if mime_type:
-                self.logger.info(f"{self.metric_identifier} : Found mime type -: {mime_type} ({url})")
-            if mime_type and mime_type.startswith("text/") and detected_types[:1] == ["text/plain"]:
+            if claimed_type:
+                self.logger.info(f"{self.metric_identifier} : Found mime type in metadata -: {claimed_type} ({url})")
+            if claimed_type and claimed_type.startswith("text/") and detected_types[:1] == ["text/plain"]:
                 # s-uji identifies CSV, TSV ... as plain text: the more specific text type given is kept alone
                 detected_types = detected_types[1:]
 
-            # archive: declared as such or identified as such in the downloaded file
-            archive_type = mime_type if mime_type in archive_types else None
+            # archive: given as such in the metadata or identified as such in the downloaded file
+            archive_type = claimed_type if claimed_type in archive_types else None
             if not archive_type and detected_types and detected_types[0] in archive_types:
                 archive_type = detected_types[0]
             if detected_types:
+                self.logger.info(
+                    f"{self.metric_identifier} : Mime type identified in the downloaded file -: "
+                    f"{detected_types} ({url})"
+                )
                 content_types = [t for t in detected_types if t not in archive_types]
                 if archive_type:
                     # the formats of the files in the archive count (see archive_members, FsF-R1-01MD)
@@ -149,33 +142,40 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                     )
                     types = content_types
                     if not content_types:
+                        # not verified: the type given in the metadata is trusted
+                        types = [claimed_type] if claimed_type else []
                         self.logger.warning(
                             f"{self.metric_identifier} : Content of the archive could not be identified (see "
-                            f"FsF-R1-01MD) -: {archive_type} ({url})"
+                            f"FsF-R1-01MD), relying on the mime type given in the metadata -: {claimed_type} ({url})"
                         )
                 elif (
-                    mime_type
-                    and mime_type not in detected_types
+                    claimed_type
+                    and claimed_type not in detected_types
                     and set(detected_types) <= {"text/html", "application/xhtml+xml"}
-                    and mime_type not in ("text/html", "application/xhtml+xml")
+                    and claimed_type not in ("text/html", "application/xhtml+xml")
                 ):
+                    # not verified: the type given in the metadata is trusted
                     self.logger.warning(
                         f"{self.metric_identifier} : Content type not verified, an HTML page (login page or "
-                        f"similar) was retrieved instead of -: {mime_type} ({url})"
+                        f"similar) was retrieved instead of -: {claimed_type}, relying on the mime type given in "
+                        f"the metadata ({url})"
                     )
-                    types = []
+                    types = [claimed_type]
                 else:
-                    types = ([mime_type] if mime_type else []) + detected_types
-            elif archive_type:
-                self.logger.warning(
-                    f"{self.metric_identifier} : Content of the archive could not be verified (see FsF-R1-01MD) -: "
-                    f"{mime_type} ({url})"
-                )
-                types = []
-            elif mime_type:
-                types = [mime_type]
+                    types = ([claimed_type] if claimed_type else []) + detected_types
+            elif claimed_type:
+                if data_file.get("content_size"):
+                    # downloaded, but s-uji could not identify the type (e.g. a binary format it does not know)
+                    self.logger.info(
+                        f"{self.metric_identifier} : Mime type of the downloaded file could not be identified, "
+                        f"relying on the mime type given in the metadata -: {claimed_type} ({url})"
+                    )
+                types = [claimed_type]
             else:
-                self.logger.info(f"{self.metric_identifier} : Could not determine the mime type of -: {url}")
+                self.logger.info(
+                    f"{self.metric_identifier} : Could not determine the mime type of -: {url} (none given in the "
+                    f"metadata, none identified in the content)"
+                )
                 types = []
             for mime in types:
                 mime_url_pair.setdefault(mime, url)
