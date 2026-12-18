@@ -11,6 +11,7 @@ import lxml.html
 
 from fuji_server.helper.compatibility_helper import CompatibiltyHelper
 from fuji_server.helper.metadata_collector import MetadataOfferingMethods
+from fuji_server.helper.mime_helper import content_type_family
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 
 logger = logging.getLogger(__name__)
@@ -292,7 +293,17 @@ class SignpostingHelper:
         content = response.content
         if isinstance(content, bytes):
             content = content.decode("utf-8", errors="replace")
-        if "json" in str(response.content_type):
+        # JSON linkset: declared as JSON, or JSON by its content (e.g. sent as text/plain, octet-stream or
+        # application/linkset); the text format (application/linkset) is never detected as JSON
+        detected = (getattr(response, "detected_content_types", None) or [None])[0]
+        is_json = "json" in str(response.content_type)
+        if not is_json and content_type_family(detected) == "json":
+            is_json = True
+            self.logger.info(
+                self.ch.get_metric("metadata_properties")
+                + f" : Signposting Linkset sent as -: {response.content_type}, but its content is JSON"
+            )
+        if is_json:
             try:
                 return json.loads(content)
             except ValueError as e:
