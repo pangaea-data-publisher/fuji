@@ -2,9 +2,12 @@
 #
 # SPDX-License-Identifier: MIT
 
+import mimetypes
 import re
 
 from fuji_server.evaluators.fair_evaluator import FAIREvaluator
+from fuji_server.helper.metadata_collector import MetaDataCollector
+from fuji_server.helper.mime_helper import GENERIC_TYPES, content_type_family, normalize_content_type
 from fuji_server.models.data_content_metadata import DataContentMetadata
 from fuji_server.models.data_content_metadata_output import DataContentMetadataOutput
 from fuji_server.models.data_content_metadata_output_inner import DataContentMetadataOutputInner
@@ -140,7 +143,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
         test_result = False
         if test_data_content_url:
             data_object = self.fuji.content_identifier.get(test_data_content_url)
-            if data_object.get("claimed_type") and data_object.get("claimed_size"):
+            if data_object.get("claimed_content_type") and data_object.get("claimed_content_size"):
                 test_result = True
                 self.setMetricTestResults(self.metric_identifier + "-2a", 0, "pass")
                 self.logger.log(
@@ -152,7 +155,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                 self.logger.info(
                     f"{self.metric_identifier} : Skipping file size test for service -: {test_data_content_url}"
                 )
-            elif not data_object.get("claimed_type"):
+            elif not data_object.get("claimed_content_type"):
                 self.logger.info(
                     f"{self.metric_identifier} : NO info about file type available in given metadata for -: {test_data_content_url}"
                 )
@@ -250,6 +253,60 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
         return test_result
 
+    # claimed types which are plain text (besides text/*): s-uji identifies them as text/plain
+    TEXT_APPLICATION_TYPES = {
+        "application/csv",
+        "application/x-yaml",
+        "application/yaml",
+        "application/sql",
+        "application/javascript",
+        "application/x-ndjson",
+    }
+
+    @staticmethod
+    def type_variants(mime):
+        """'text/x-csv' -> {'text/x-csv', 'text/csv'}: experimental types (x- / x. prefix) also match without it."""
+        if not mime:
+            return set()
+        return {mime, re.sub(r"/[xX][-.]", "/", mime, count=1)}
+
+    @staticmethod
+    def normalize_claimed_type(value):
+        """Type given in the metadata -> lower case 'type/subtype' or None. Accepts lists (first value), parameters,
+        IANA media type URLs and format names or extensions ('CSV', '.nc')."""
+        if isinstance(value, (list, tuple, set)):
+            value = next((v for v in value if v), None)
+        value = normalize_content_type(MetaDataCollector.normalize_media_type(value)) if value else None
+        if value and "/" not in value and re.match(r"^\.?[a-z0-9]{1,10}$", value):
+            value = mimetypes.guess_type("file." + value.lstrip("."))[0]
+        return value
+
+    def check_claimed_type(self, claimed, detected):
+        """Does the type given in the metadata (claimed) match the downloaded content (detected_content_types)?
+
+        "detected": the claimed type (or its variant without x- prefix) was identified in the content
+        "consistent": the content was only identified generically and fits the claimed type: plain text for a text
+            format (s-uji identifies CSV, TSV ... as text/plain), generic JSON or XML for a JSON or XML format
+        "not_identifiable": the type of the content could not be identified (e.g. a binary format s-uji does not know)
+        "contradicts": the content is something else (e.g. an HTML login page instead of a CSV file)
+        None: no claimed type."""
+        if not claimed:
+            return None
+        if not detected:
+            return "not_identifiable"
+        claimed_variants = self.type_variants(claimed)
+        if any(claimed_variants & self.type_variants(d) for d in detected):
+            return "detected"
+        first = detected[0]
+        claimed_family = content_type_family(claimed)
+        if first == "text/plain":
+            is_text = claimed.startswith("text/") or claimed in self.TEXT_APPLICATION_TYPES
+            if is_text and claimed_family not in ("html", "json", "xml"):
+                return "consistent"
+        elif first in GENERIC_TYPES and content_type_family(first) == claimed_family:
+            return "consistent"
+        return "contradicts"
+
     def testSizeAndTypeOrProtocolMatchesMetadata(self, test_data_content_url):
         test_result = False
         size_matches = False
@@ -261,117 +318,103 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
         if self.isTestDefined(self.metric_identifier + "-3") or not do_score:
             test_score = self.getTestConfigScore(self.metric_identifier + "-3")
             data_object = self.fuji.content_identifier.get(test_data_content_url)
-            if data_object.get("claimed_type") or data_object.get("claimed_size") or data_object.get("claimed_service"):
-                if not isinstance(data_object.get("tika_content_type"), list):
-                    data_object["tika_content_type"] = [data_object.get("tika_content_type")]
-                if data_object.get("claimed_size") and not data_object.get("claimed_service"):
-                    if data_object.get("truncated") and data_object.get("header_content_size"):
+            claimed_raw = data_object.get("claimed_content_type")
+            # compared: normalised type (or the lower case value, e.g. a format name); reported: the given value
+            claimed_type = self.normalize_claimed_type(claimed_raw)
+            if not claimed_type and claimed_raw:
+                claimed_type = str(claimed_raw).strip().lower()
+            claimed_given = str(claimed_raw).split(";")[0].strip() if claimed_raw else claimed_raw
+            claimed_size = data_object.get("claimed_content_size")
+            claimed_service = data_object.get("claimed_service")
+            declared_type = data_object.get("declared_content_type")
+            detected_types = data_object.get("detected_content_types") or []
+            if claimed_type or claimed_size or claimed_service:
+                if claimed_size and not claimed_service:
+                    found_size = data_object.get("content_size")
+                    if data_object.get("truncated") and data_object.get("declared_content_size"):
+                        found_size = data_object.get("declared_content_size")
                         self.logger.info(
                             "{} : Since file was truncated will rely on content size given in HTTP header -:  {}".format(
-                                self.metric_identifier, str(data_object.get("header_content_size"))
+                                self.metric_identifier, str(found_size)
                             )
                         )
-                        data_object["content_size"] = data_object.get("header_content_size")
                     try:
-                        if data_object.get("claimed_size"):
-                            data_size = data_object.get("claimed_size")
-                            try:
-                                dsm = re.match(r"(\d+(?:\.\d+)?)\s*[A-Za-z]*", str(data_size))
-                                if dsm[1]:
-                                    data_size = dsm[1]
-                            except:
-                                pass
-                            object_size = int(float(data_size))
-                            if object_size == int(float(data_object.get("content_size"))):
-                                size_matches = True
-                                self.logger.info(
-                                    "{} : Sucessfully verified content size from downloaded file -: (expected: {}, found: {})".format(
-                                        self.metric_identifier,
-                                        str(data_object.get("claimed_size")),
-                                        str(data_object.get("content_size")),
-                                    )
-                                )
-                            else:
-                                self.logger.warning(
-                                    "{} : Could not verify content size from downloaded file -: (expected: {}, found: {})".format(
-                                        self.metric_identifier,
-                                        str(data_object.get("claimed_size")),
-                                        str(data_object.get("content_size")),
-                                    )
-                                )
-                            data_content_filesize_inner = DataContentMetadataOutputInner()
-                            data_content_filesize_inner.descriptor = "file size"
-                            data_content_filesize_inner.descriptor_value = data_object.get("claimed_size")
-                            data_content_filesize_inner.matches_content = size_matches
-                            self.data_content_descriptors.append(data_content_filesize_inner)
-                        else:
+                        data_size = claimed_size
+                        try:
+                            dsm = re.match(r"(\d+(?:\.\d+)?)\s*[A-Za-z]*", str(data_size))
+                            if dsm[1]:
+                                data_size = dsm[1]
+                        except Exception:
+                            pass
+                        object_size = int(float(data_size))
+                        if object_size == int(float(found_size)):
+                            size_matches = True
                             self.logger.info(
-                                "{} : No content size given for downloaded file -: {}".format(
-                                    self.metric_identifier,
-                                    str(data_object.get("url")),
+                                "{} : Sucessfully verified content size from downloaded file -: (expected: {}, found: {})".format(
+                                    self.metric_identifier, str(claimed_size), str(found_size)
                                 )
                             )
-
+                        else:
+                            self.logger.warning(
+                                "{} : Could not verify content size from downloaded file -: (expected: {}, found: {})".format(
+                                    self.metric_identifier, str(claimed_size), str(found_size)
+                                )
+                            )
+                        data_content_filesize_inner = DataContentMetadataOutputInner()
+                        data_content_filesize_inner.descriptor = "file size"
+                        data_content_filesize_inner.descriptor_value = claimed_size
+                        data_content_filesize_inner.matches_content = size_matches
+                        self.data_content_descriptors.append(data_content_filesize_inner)
                     except Exception:
                         self.logger.warning(
                             "{} : Could not verify content size from downloaded file -: (expected: {}, found: {})".format(
-                                self.metric_identifier,
-                                str(data_object.get("claimed_size")),
-                                str(data_object.get("content_size")),
+                                self.metric_identifier, str(claimed_size), str(found_size)
                             )
                         )
-                # clean before checking
-                if not data_object.get("claimed_service"):
-                    if ";" in str(data_object.get("header_content_type")):
-                        data_object["header_content_type"] = str(data_object.get("header_content_type")).split(";")[0]
-                    if ";" in str(data_object.get("claimed_type")):
-                        data_object["claimed_type"] = str(data_object.get("claimed_type")).split(";")[0]
-
-                    if data_object.get("header_content_type") == data_object.get("claimed_type") or data_object.get(
-                        "claimed_type"
-                    ) in data_object.get("tika_content_type"):
+                if not claimed_service:
+                    # the type is verified by the content only (detected_content_types), not by the HTTP header
+                    check = self.check_claimed_type(claimed_type, detected_types)
+                    found = f"via s-uji {detected_types}, declared by the server {declared_type}"
+                    if check == "detected":
                         type_matches = True
                         self.logger.info(
-                            "{} : Sucessfully verified content type from downloaded file -: (expected: {}, found: via s-uji {})".format(
-                                self.metric_identifier,
-                                data_object.get("claimed_type"),
-                                str(data_object.get("tika_content_type"))
-                                + " or via header "
-                                + str(data_object.get("header_content_type")),
-                            )
+                            f"{self.metric_identifier} : Sucessfully verified content type from downloaded file -: "
+                            f"(expected: {claimed_type}, found: {found})"
                         )
-                    else:
+                    elif check == "consistent":
+                        type_matches = True
+                        self.logger.info(
+                            f"{self.metric_identifier} : Content type consistent with downloaded file, identified "
+                            f"generically -: (expected: {claimed_type}, found: {found})"
+                        )
+                    elif check == "not_identifiable":
                         self.logger.warning(
-                            "{} : Could not verify content type from downloaded file -: (expected: {}, found: via s-uji {})".format(
-                                self.metric_identifier,
-                                data_object.get("claimed_type"),
-                                str(data_object.get("tika_content_type"))
-                                + " or via header "
-                                + str(data_object.get("header_content_type")),
-                            )
+                            f"{self.metric_identifier} : Could not verify content type, the type of the downloaded "
+                            f"file could not be identified -: (expected: {claimed_type}, found: {found})"
+                        )
+                    elif check == "contradicts":
+                        self.logger.warning(
+                            f"{self.metric_identifier} : Could not verify content type from downloaded file -: "
+                            f"(expected: {claimed_type}, found: {found})"
                         )
                 else:
-                    protocol_mime_types = ["application/xml", "text/xml", "application/ld+json", " application/json"]
-                    if data_object.get("tika_content_type"):
-                        for tika_type in data_object.get("tika_content_type"):
-                            if tika_type in protocol_mime_types:
-                                protocol_matches = True
-                                self.logger.info(
-                                    "{} : Sucessfully verified commonly used protocol mime type -: (expected: {}, found: via s-uji {})".format(
-                                        self.metric_identifier,
-                                        protocol_mime_types,
-                                        str(data_object.get("tika_content_type")),
-                                    )
-                                )
-                                data_content_protocol_inner = DataContentMetadataOutputInner()
-                                data_content_protocol_inner.descriptor = "data protocol"
-                                data_content_protocol_inner.descriptor_value = data_object.get("claimed_service")
-                                data_content_protocol_inner.matches_content = protocol_matches
-                                self.data_content_descriptors.append(data_content_protocol_inner)
-            if not data_object.get("claimed_service"):
+                    # services commonly answer with XML or JSON (JSON-LD, linkset ...)
+                    if detected_types and content_type_family(detected_types[0]) in ("xml", "json"):
+                        protocol_matches = True
+                        self.logger.info(
+                            "{} : Sucessfully verified commonly used protocol mime type -: (expected: XML or JSON, found: via s-uji {})".format(
+                                self.metric_identifier, str(detected_types)
+                            )
+                        )
+                        data_content_protocol_inner = DataContentMetadataOutputInner()
+                        data_content_protocol_inner.descriptor = "data protocol"
+                        data_content_protocol_inner.descriptor_value = claimed_service
+                        data_content_protocol_inner.matches_content = protocol_matches
+                        self.data_content_descriptors.append(data_content_protocol_inner)
+            if not claimed_service:
                 data_content_filetype_inner = DataContentMetadataOutputInner()
                 data_content_filetype_inner.descriptor = "file type"
-                data_content_filetype_inner.descriptor_value = data_object.get("claimed_type")
+                data_content_filetype_inner.descriptor_value = claimed_given
                 data_content_filetype_inner.matches_content = type_matches
                 self.data_content_descriptors.append(data_content_filetype_inner)
             else:
@@ -382,7 +425,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                 self.data_content_descriptors.append(data_content_endpoint_inner)
                 data_content_endpoint_type = DataContentMetadataOutputInner()
                 data_content_endpoint_type.descriptor = "endpoint type"
-                data_content_endpoint_type.descriptor_value = data_object.get("claimed_service")
+                data_content_endpoint_type.descriptor_value = claimed_service
                 data_content_endpoint_type.matches_content = True
                 self.data_content_descriptors.append(data_content_endpoint_type)
 

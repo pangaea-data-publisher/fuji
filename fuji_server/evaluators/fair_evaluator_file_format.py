@@ -76,14 +76,15 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
         if isinstance(contents, dict):
             contents = [contents]
         return [
-            {"url": c.get("url"), "claimed_type": c.get("type")}
+            {"url": c.get("url"), "claimed_content_type": c.get("type")}
             for c in contents
             if isinstance(c, dict) and c.get("url")
         ]
 
     def setFileFormatDict(self):
-        """{mime type: url} of the data files, from the type in the metadata, the HTTP header, the file name and
-        the content type identified by Tika in the downloaded data."""
+        """{mime type: url} of the data files, from the type in the metadata (claimed_content_type), the HTTP header
+        (declared_content_type), the file name and the types identified by s-uji in the downloaded data
+        (detected_content_types, also as variants without x- prefix)."""
         mime_url_pair = {}
         data_files = self.get_data_files()
         if not data_files:
@@ -102,16 +103,17 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
             url = data_file.get("url")
             if not url:
                 continue
-            claimed_type = self.normalize_mime_type(data_file.get("claimed_type"))
-            header_type = self.normalize_mime_type(data_file.get("header_content_type"))
+            claimed_type = self.normalize_mime_type(data_file.get("claimed_content_type"))
+            header_type = self.normalize_mime_type(data_file.get("declared_content_type"))
             if header_type in self.GENERIC_MIME_TYPES:
                 header_type = None
             guessed_type = mimetypes.guess_type(urllib.parse.urlsplit(str(url)).path)[0]
-            tika_types = []
-            for tika_type in data_file.get("tika_content_type") or []:
-                tika_type = self.normalize_mime_type(tika_type)
-                if tika_type and tika_type not in self.GENERIC_MIME_TYPES and tika_type not in tika_types:
-                    tika_types.append(tika_type)
+            detected_types = []
+            for detected_type in data_file.get("detected_content_types") or []:
+                detected_type = self.normalize_mime_type(detected_type)
+                if detected_type and detected_type not in self.GENERIC_MIME_TYPES:
+                    if detected_type not in detected_types:
+                        detected_types.append(detected_type)
 
             mime_type = claimed_type if claimed_type not in self.GENERIC_MIME_TYPES else None
             if not mime_type and header_type:
@@ -128,13 +130,16 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                 mime_type = guessed_type
             if mime_type:
                 self.logger.info(f"{self.metric_identifier} : Found mime type -: {mime_type} ({url})")
+            if mime_type and mime_type.startswith("text/") and detected_types[:1] == ["text/plain"]:
+                # s-uji identifies CSV, TSV ... as plain text: the more specific text type given is kept alone
+                detected_types = detected_types[1:]
 
             # archive: declared as such or identified as such in the downloaded file
             archive_type = mime_type if mime_type in archive_types else None
-            if not archive_type and tika_types and tika_types[0] in archive_types:
-                archive_type = tika_types[0]
-            if tika_types:
-                content_types = [t for t in tika_types if t not in archive_types]
+            if not archive_type and detected_types and detected_types[0] in archive_types:
+                archive_type = detected_types[0]
+            if detected_types:
+                content_types = [t for t in detected_types if t not in archive_types]
                 if archive_type:
                     # the formats of the files in the archive count (see archive_members, FsF-R1-01MD)
                     member_names = [m.get("name") for m in data_file.get("archive_members") or []]
@@ -150,8 +155,8 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                         )
                 elif (
                     mime_type
-                    and mime_type not in tika_types
-                    and set(tika_types) <= {"text/html", "application/xhtml+xml"}
+                    and mime_type not in detected_types
+                    and set(detected_types) <= {"text/html", "application/xhtml+xml"}
                     and mime_type not in ("text/html", "application/xhtml+xml")
                 ):
                     self.logger.warning(
@@ -160,7 +165,7 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                     )
                     types = []
                 else:
-                    types = ([mime_type] if mime_type else []) + tika_types
+                    types = ([mime_type] if mime_type else []) + detected_types
             elif archive_type:
                 self.logger.warning(
                     f"{self.metric_identifier} : Content of the archive could not be verified (see FsF-R1-01MD) -: "
@@ -174,6 +179,9 @@ class FAIREvaluatorFileFormat(FAIREvaluator):
                 types = []
             for mime in types:
                 mime_url_pair.setdefault(mime, url)
+                if mime in detected_types:
+                    # experimental types (x- / x. prefix) also as variant without it, for the format lists
+                    mime_url_pair.setdefault(re.sub(r"/[xX][-.]", "/", mime, count=1), url)
         return mime_url_pair
 
     def testCommunityFileFormatUsed(self, mime_url_pair):

@@ -459,12 +459,12 @@ class DataHarvester:
         the file first, followed by the types of enclosed files (archives); empty if nothing is proven by the
         content. archive_members gives name, type and size of each enclosed file.
 
-        tika_content_type (former name, kept for the evaluators): as before the identified types plus their
-        variants without x- prefix, or the declared (header) type if nothing was identified.
-        test_data_content_text: text of text formats for the data content tests."""
+        test_data_content_text: text of text formats for the data content tests. Whether the file is text is decided
+        as before from the type identified by s-uji with the file name (CSV ...) and the enclosed files, or the
+        declared (header) type if nothing was identified."""
         header_content_type = declared_content_type
         filename = os.path.basename(urllib.parse.urlsplit(str(url or "")).path) or None
-        fileinfo = {"detected_content_types": [], "tika_content_type": [], "test_data_content_text": ""}
+        fileinfo = {"detected_content_types": [], "test_data_content_text": ""}
         detected = None
         members = []
         try:
@@ -486,14 +486,18 @@ class DataHarvester:
         if not detected and header_content_type:
             # nothing identified: use the response header info (as on Tika failures before)
             content_types = [header_content_type]
-        fileinfo["tika_content_type"] = self.extend_mime_type_list(
+        # types for the text extraction only (formerly stored as tika_content_type)
+        identified_types = self.extend_mime_type_list(
             list(dict.fromkeys(str(t).split(";")[0].strip() for t in content_types if t))
         )
         if detected:
-            self.logger.info(f"FsF-R1-01MD : Identified data file type -: {fileinfo['tika_content_type']} ({url})")
+            self.logger.info(
+                f"FsF-R1-01MD : Identified data file type -: {identified_types}, from the content -: "
+                f"{fileinfo['detected_content_types']} ({url})"
+            )
 
         # text of text formats for the data content tests; binary formats (NetCDF, HDF, PDF..) give no text
-        if any(is_text_mime(t) for t in fileinfo["tika_content_type"]):
+        if any(is_text_mime(t) for t in identified_types):
             text = decode_content(content, header_content_type) or ""
             fileinfo["test_data_content_text"] = re.sub(r"[\r\n\t\s]+", " ", text)
             if fileinfo["test_data_content_text"]:
