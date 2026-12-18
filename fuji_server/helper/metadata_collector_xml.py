@@ -16,6 +16,7 @@ from fuji_server.helper.metadata_collector import (
     MetadataOfferingMethods,
 )
 from fuji_server.helper.metadata_mapper import Mapper
+from fuji_server.helper.mime_helper import content_type_family
 from fuji_server.helper.request_helper import AcceptTypes
 
 # mapped properties whose XML elements are kept for the coverage parsing
@@ -62,6 +63,8 @@ class MetaDataCollectorXML(MetaDataCollector):
         self.link_type = link_type
         self.pref_mime_type = pref_mime_type
         self.is_xml = False
+        # RDF/XML (root element rdf:RDF): not parsed here, see MetadataHarvester._fetch_linked_xml
+        self.is_rdf_xml = False
         self.accept_type = AcceptTypes.xml
 
     def getAllURIs(self, metatree):
@@ -120,9 +123,11 @@ class MetaDataCollectorXML(MetaDataCollector):
         # only successful responses are returned, pref_mime_type is added to the Accept header by request()
         response = await self.request(self.target_url)
         if response is not None:
-            content_type = str(response.content_type or "").split(";", 1)[0].strip().lower()
+            # declared type, or the detected one if the declared type is generic or wrong (e.g. XML sent as
+            # text/plain, an HTML page sent as application/xml)
+            content_type = self.parsing_content_type() or ""
             self.logger.info(f"FsF-F2-01M : Trying to extract/parse XML metadata from URL -: {self.target_url}")
-            if not content_type.endswith("xml"):  # application/xml, text/xml, application/...+xml
+            if content_type_family(content_type) != "xml":  # application/xml, text/xml, application/...+xml
                 self.logger.info("FsF-F2-01M : Expected XML but content negotiation responded -: " + content_type)
             else:
                 try:
@@ -134,6 +139,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                     if root_element == "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF":
                         # RDF/XML is handled by the RDF collector
                         self.is_xml = False
+                        self.is_rdf_xml = True
                         self.metadata_format = MetadataFormats.RDF
                         self.logger.info("FsF-F2-01M : Expected XML but found RDF/XML (root element rdf:RDF)")
                     elif root_element.endswith("}OAI-PMH"):

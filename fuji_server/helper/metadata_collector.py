@@ -10,6 +10,7 @@ from urlextract import URLExtract
 from fuji_server.helper import metadata_mapper
 from fuji_server.helper.linked_vocab_helper import LinkedVocabHelper
 from fuji_server.helper.metadata_mapper import Mapper
+from fuji_server.helper.mime_helper import GENERIC_TYPES, TYPES_WITHOUT_FAMILY, is_content_type_conflict
 from fuji_server.helper.preprocessor import Preprocessor
 
 _url_extractor = None
@@ -321,6 +322,30 @@ class MetaDataCollector:
             return self.response
         self.logger.info(f"{metric_id} : No metadata received from -: {url}, status -: {self.response.status}")
         return None
+
+    def parsing_content_type(self, metric_id="FsF-F2-01M"):
+        """Content type to parse the last response as (lower case, without parameters).
+
+        The declared type (Content-Type header) is used unless it is generic (application/xml, application/json,
+        text/plain, none ...) or contradicts the content: then the type detected from the content is used
+        (mime_helper.identify_content_types, e.g. RDF/XML sent as application/xml, an HTML error page sent as
+        application/json). Without a usable detected type: response.content_type as before (header, else guessed
+        from URL or content). None without response."""
+        response = self.response
+        if response is None:
+            return None
+        declared = getattr(response, "declared_content_type", None)
+        detected = (getattr(response, "detected_content_types", None) or [None])[0]
+        if detected and detected not in TYPES_WITHOUT_FAMILY:
+            if declared in GENERIC_TYPES or is_content_type_conflict(declared, detected):
+                if detected != declared:
+                    self.logger.info(
+                        f"{metric_id} : Content type declared by the server -: {declared}, "
+                        f"content identified as -: {detected}, parsed as such -: {response.url}"
+                    )
+                return detected
+        content_type = str(response.content_type or "").split(";", 1)[0].strip().lower()
+        return content_type or None
 
     def getNamespaces(self):
         return self.namespaces

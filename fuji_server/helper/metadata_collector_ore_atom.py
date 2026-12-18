@@ -5,6 +5,7 @@
 import feedparser
 
 from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataFormats
+from fuji_server.helper.mime_helper import content_type_family
 from fuji_server.helper.request_helper import AcceptTypes
 
 
@@ -59,6 +60,13 @@ class MetaDataCollectorOreAtom(MetaDataCollector):
         self.metadata_format = MetadataFormats.XML
         response = await self.request(self.target_url)
         if response is None:
+            return self.source_name, ore_metadata
+        # feedparser accepts nearly everything (also HTML pages): only XML is parsed
+        content_type = self.parsing_content_type()
+        if content_type_family(content_type) != "xml":
+            self.logger.info(
+                f"FsF-F2-01M : Expected OAI ORE (Atom XML) but received -: {content_type}, {self.target_url}"
+            )
             return self.source_name, ore_metadata
         try:
             # feedparser only parses the retrieved content (feedparser.parse(url) would download without timeout)

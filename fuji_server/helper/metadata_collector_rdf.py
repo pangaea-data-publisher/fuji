@@ -7,6 +7,7 @@ import io
 import json
 import re
 import threading
+import traceback
 import urllib.parse
 
 import rdflib
@@ -33,6 +34,7 @@ from fuji_server.helper.metadata_collector import (
     MetadataSources,
 )
 from fuji_server.helper.metadata_mapper import Mapper
+from fuji_server.helper.mime_helper import TYPES_WITHOUT_FAMILY, normalize_content_type
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.request_helper import AcceptTypes, RequestHelper
 
@@ -125,7 +127,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
     SCHEMA_ORG_CONTEXT = Preprocessor.get_schema_org_context()
     SCHEMA_ORG_CREATIVEWORKS = Preprocessor.get_schema_org_creativeworks()
 
-    def __init__(self, loggerinst, target_url=None, source=None, json_ld_content=None, pref_mime_type=None):
+    def __init__(
+        self, loggerinst, target_url=None, source=None, json_ld_content=None, pref_mime_type=None, response=None
+    ):
         """
         Parameters
         ----------
@@ -137,6 +141,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
             Target URL
         rdf_graph : rdflib.ConjunctiveGraph, optional
             RDF graph, default=None
+        response : ResponseData, optional
+            response retrieved already from target_url (e.g. by the XML collector, which found RDF/XML behind
+            a typed link): parsed instead of requesting target_url again
         """
         super().__init__(logger=loggerinst)
 
@@ -158,6 +165,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
         # remote DCAT distribution descriptions, retrieved in parse_metadata() before the graph is evaluated:
         # {distribution URI: rdflib.Graph or None if retrieval/parsing failed}
         self.remote_dcat_distributions = {}
+        self.preloaded_response = response
 
     def getAllURIS(self, graph):
         founduris = []
@@ -201,17 +209,26 @@ class MetaDataCollectorRdf(MetaDataCollector):
             namespacedict = {}
             sortedns = {}
             for predicate in possible:
-                prefix, namespace, _local = nm.compute_qname(predicate)
-                if namespace in namespacedict:
-                    namespacedict[str(namespace)] += 1
-                else:
-                    namespacedict[str(namespace)] = 1
-                namespaces[prefix] = namespace
+                # Skip non-URI terms (e.g., unmapped JSON-LD keys like "codeListValue")
+                if not is_url(str(predicate)):
+                    continue
+                try:
+                    prefix, namespace, _local = nm.compute_qname(predicate)
+                    if namespace in namespacedict:
+                        namespacedict[str(namespace)] += 1
+                    else:
+                        namespacedict[str(namespace)] = 1
+                    namespaces[prefix] = namespace
+                except ValueError:
+                    self.logger.debug(f"Could not split URI for predicate: {predicate}")
+                    continue
             sortedns = sorted(namespacedict, key=lambda x: namespacedict[x], reverse=True)
             if sortedns:
                 self.namespaces.extend(sortedns)
             self.namespaces = list(set(self.namespaces))
         except Exception as e:
+            traceback.print_exc()
+
             self.logger.info(f"FsF-F2-01M : RDF Namespace detection error -: {e}")
         return namespaces
 
@@ -274,11 +291,17 @@ class MetaDataCollectorRdf(MetaDataCollector):
         content_type = None
         rdf_response = None
         if not self.json_ld_content and self.target_url:
-            # only successful responses are returned - error pages (404 HTML etc.) are no RDF metadata
-            response = await self.request(self.target_url, accept=self.accept_type or AcceptTypes.rdf)
+            if self.preloaded_response is not None:
+                # retrieved already (successful response), see __init__
+                response = self.response = self.preloaded_response
+                self.add_standard_evidence(self.content_type_profiles(response.headers), EVIDENCE_DECLARED)
+            else:
+                # only successful responses are returned - error pages (404 HTML etc.) are no RDF metadata
+                response = await self.request(self.target_url, accept=self.accept_type or AcceptTypes.rdf)
             if response is not None:
                 self.resolved_url = response.redirect_url or self.target_url
-                content_type = response.content_type
+                # declared type, or the detected one if the declared type is generic or wrong (see there)
+                content_type = self.parsing_content_type()
                 rdf_response = response.content  # as retrieved, parsed below
         else:
             self.content_type = "application/ld+json"
@@ -287,8 +310,16 @@ class MetaDataCollectorRdf(MetaDataCollector):
         if content_type is not None:
             content_type = content_type.split(";", 1)[0].strip().lower()
             # handle JSON-LD
-            json_types = ["application/ld+json", "application/json", "application/vnd.schemaorg.ld+json"]
-            if content_type in json_types or self.pref_mime_type in json_types:
+            json_types = [
+                "application/ld+json",
+                "application/json",
+                "application/vnd.schemaorg.ld+json",
+                "application/x-ro-crate+json",  # identified by s-uji (custom signatures)
+            ]
+            # the preferred type (e.g. the type attribute of a typed link) only decides if the response itself
+            # tells nothing (text/plain, octet-stream, none); formerly it also overruled e.g. Turtle
+            pref_mime_type = normalize_content_type(self.pref_mime_type)
+            if content_type in json_types or (pref_mime_type in json_types and content_type in TYPES_WITHOUT_FAMILY):
                 if self.target_url:
                     jsonld_source_url = self.resolved_url
                 else:

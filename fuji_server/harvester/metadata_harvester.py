@@ -1676,7 +1676,8 @@ class MetadataHarvester:
                 )
         return jobs
 
-    async def _fetch_linked_rdf(self, metadata_link):
+    async def _fetch_linked_rdf(self, metadata_link, response=None):
+        """response: the document retrieved already (by the XML collector), parsed instead of requesting it again"""
         if metadata_link.get("source") == MetadataOfferingMethods.SIGNPOSTING.name:
             source = MetadataSources.RDF_SIGNPOSTING_LINKS
         else:
@@ -1686,6 +1687,7 @@ class MetadataHarvester:
             target_url=metadata_link["url"],
             source=source,
             pref_mime_type=metadata_link["type"],
+            response=response,
         )
         # the profile attribute of the link declares the standard of the linked document
         typed_rdf_collector.add_standard_evidence(self.link_profiles(metadata_link), EVIDENCE_DECLARED)
@@ -1732,9 +1734,24 @@ class MetadataHarvester:
         linked_xml_collector.add_standard_evidence(self.link_profiles(metadata_link), EVIDENCE_DECLARED)
         self.share_auth_token(linked_xml_collector)
         source_linked_xml, linked_xml_dict = await linked_xml_collector.parse_metadata()
-        return metadata_link, linked_xml_collector, source_linked_xml, linked_xml_dict
+        rdf_result = None
+        if linked_xml_collector.is_rdf_xml and linked_xml_collector.response is not None:
+            # the link announced (generic) XML, but the document is RDF/XML: parse the retrieved document as
+            # Linked Data (only for typed / signposting links - content negotiation requests RDF itself)
+            self.logger.info(
+                self.ch.get_metric("metadata_properties")
+                + " : Typed link announced XML, but the linked document is RDF/XML, parsing it as Linked Data -: "
+                + str(metadata_link["url"])
+            )
+            rdf_result = await self._fetch_linked_rdf(metadata_link, response=linked_xml_collector.response)
+        return metadata_link, linked_xml_collector, source_linked_xml, linked_xml_dict, rdf_result
 
-    async def _merge_linked_xml(self, metadata_link, linked_xml_collector, source_linked_xml, linked_xml_dict):
+    async def _merge_linked_xml(
+        self, metadata_link, linked_xml_collector, source_linked_xml, linked_xml_dict, rdf_result=None
+    ):
+        if rdf_result is not None:
+            await self._merge_linked_rdf(*rdf_result)
+            return
         lkd_namespace = "unknown xml"
         if not linked_xml_collector.is_xml:
             return
