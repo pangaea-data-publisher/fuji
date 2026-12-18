@@ -900,8 +900,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
 
     @staticmethod
     def _related_resource_target(g, node):
-        """URI or literal of a related resource; for a blank node (e.g. a schema.org CreativeWork object
-        without @id) its url, identifier or sameAs. None if the node has no usable reference."""
+        """Value reported for a related resource: the URI or literal; for a blank node (e.g. a schema.org object
+        without @id) its url, identifier or sameAs if given, otherwise the blank node itself (as in F-UJI 4.0.1).
+        Every typed relation with a value counts (FsF-I3-01M), whatever the value is."""
         if not isinstance(node, rdflib.term.BNode):
             return str(node)
         SMA = Namespace("http://schema.org/")
@@ -909,7 +910,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
             value = g.value(node, prop)
             if value is not None and not isinstance(value, rdflib.term.BNode):
                 return str(value)
-        return None
+        return str(node)
 
     def get_ontology_metadata(self, graph):
         """Get the ontology given RDF graph.
