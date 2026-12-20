@@ -15,6 +15,26 @@ from fuji_server.models.data_content_metadata_output_inner import DataContentMet
 # vocabularies (owl:Ontology, skos:ConceptScheme, skos:Collection, schema:DefinedTermSet) are evaluated like datasets
 VOCABULARY_RESOURCE_TYPES = frozenset({"ontology", "conceptscheme", "collection", "definedtermset"})
 
+# size units: exponent and possible bases (kB, MB ... are used for 1000 and 1024)
+SIZE_UNITS = {
+    "": (0, (1,)),
+    "b": (0, (1,)),
+    "byte": (0, (1,)),
+    "bytes": (0, (1,)),
+    "k": (1, (1000, 1024)),
+    "kb": (1, (1000, 1024)),
+    "kib": (1, (1024,)),
+    "m": (2, (1000, 1024)),
+    "mb": (2, (1000, 1024)),
+    "mib": (2, (1024,)),
+    "g": (3, (1000, 1024)),
+    "gb": (3, (1000, 1024)),
+    "gib": (3, (1024,)),
+    "t": (4, (1000, 1024)),
+    "tb": (4, (1000, 1024)),
+    "tib": (4, (1024,)),
+}
+
 
 class FAIREvaluatorDataContentMetadata(FAIREvaluator):
     """
@@ -177,25 +197,51 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                 )
         return test_result
 
+    def resource_level_type(self):
+        """Type at object (whole resource) level: object_format, else the types of the data links in the metadata."""
+        object_format = self.fuji.metadata_merged.get("object_format")
+        if object_format:
+            return object_format
+        links = self.fuji.metadata_merged.get("object_content_identifier") or []
+        types = []
+        for link in links if isinstance(links, list) else [links]:
+            link_type = link.get("type") if isinstance(link, dict) else None
+            if link_type and str(link_type) not in types:
+                types.append(str(link_type))
+        if len(types) == 1:
+            return types[0]
+        return types or None
+
     def testRessourceDataTypeAndSizeGiven(self):  # testind data set level mime and file size e.g. in DC or DataCite
+        """Size and type given at object (whole resource) level, also if data files are accessible (e.g. a size
+        of the whole dataset next to data links without sizes). Type: object_format or the types of the data links.
+        """
         test_result = False
-        if self.isTestDefined(self.metric_identifier + "-2"):
-            test_score = self.getTestConfigScore(self.metric_identifier + "-2")
-        if self.fuji.metadata_merged.get("object_size") and self.fuji.metadata_merged.get("object_format"):
+        if not self.isTestDefined(self.metric_identifier + "-2"):
+            return test_result
+        test_score = self.getTestConfigScore(self.metric_identifier + "-2")
+        object_size = self.fuji.metadata_merged.get("object_size")
+        object_type = self.resource_level_type()
+        if object_size and object_type:
             test_result = True
             self.logger.log(
                 self.fuji.LOG_SUCCESS,
                 self.metric_identifier
-                + " : Found file size and type specified in metadata at object (whole resource) level",
+                + f" : Found file size and type specified in metadata at object (whole resource) level -: "
+                f"(size: {object_size}, type: {object_type})",
+            )
+        elif object_size:
+            self.logger.info(
+                self.metric_identifier + f" : Found size at object (whole resource) level but no type -: {object_size}"
             )
         if test_result and self.metric_identifier + "-2" not in self.test_passed:
             resource_filesize_inner = DataContentMetadataOutputInner()
             resource_filesize_inner.descriptor = "file (object) size"
-            resource_filesize_inner.descriptor_value = self.fuji.metadata_merged.get("object_size")
+            resource_filesize_inner.descriptor_value = object_size
             self.data_content_descriptors.append(resource_filesize_inner)
             resource_filetype_inner = DataContentMetadataOutputInner()
             resource_filetype_inner.descriptor = "file (object) type"
-            resource_filetype_inner.descriptor_value = self.fuji.metadata_merged.get("object_format")
+            resource_filetype_inner.descriptor_value = object_type
             self.data_content_descriptors.append(resource_filetype_inner)
             self.test_passed.append(self.metric_identifier + "-2")
             self.score.earned += test_score
@@ -264,6 +310,23 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                 self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-2").metric_test_maturity_config
         return test_result
+
+    @staticmethod
+    def size_matches(claimed_size, found_size):
+        """Whether a size given in the metadata ("2048", "130.05 MB", "1,2 GiB") fits the size in bytes found.
+        Without unit (or in bytes) the sizes must be equal; with a unit the found size, converted into that unit
+        (kB, MB ... as 1000 or 1024), must round to the given value. Raises ValueError if a size is not readable."""
+        match = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*([A-Za-z]*)\s*", str(claimed_size))
+        if not match or match[2].lower() not in SIZE_UNITS:
+            raise ValueError(f"unreadable size: {claimed_size}")
+        number = match[1].replace(",", ".")
+        found = float(found_size)
+        exponent, bases = SIZE_UNITS[match[2].lower()]
+        if exponent == 0:
+            return int(float(number)) == int(found)
+        decimals = len(number.split(".")[1]) if "." in number else 0
+        tolerance = 0.5 * 10**-decimals + 1e-9
+        return any(abs(found / base**exponent - float(number)) <= tolerance for base in bases)
 
     # claimed types which are plain text (besides text/*): s-uji identifies them as text/plain
     TEXT_APPLICATION_TYPES = {
@@ -351,15 +414,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                             )
                         )
                     try:
-                        data_size = claimed_size
-                        try:
-                            dsm = re.match(r"(\d+(?:\.\d+)?)\s*[A-Za-z]*", str(data_size))
-                            if dsm[1]:
-                                data_size = dsm[1]
-                        except Exception:
-                            pass
-                        object_size = int(float(data_size))
-                        if object_size == int(float(found_size)):
+                        if self.size_matches(claimed_size, found_size):
                             size_matches = True
                             self.logger.info(
                                 "{} : Sucessfully verified content size from downloaded file -: (expected: {}, found: {})".format(
@@ -523,6 +578,9 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                     if self.testVariablesMatchMetadata(test_data_content_url):
                         test_status = "pass"
                     # if self.subtestServiceProtocolServiceEndpointGiven(test_data_content_url):
+                # size and type of the whole resource count also if the data files are accessible
+                if self.testRessourceDataTypeAndSizeGiven():
+                    test_status = "pass"
             else:
                 self.logger.warning(
                     self.metric_identifier
