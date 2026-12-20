@@ -49,6 +49,9 @@ SCHEMA_CONFORMS_TO = rdflib.URIRef("https://schema.org/conformsTo")
 # upper limit of remote DCAT distribution descriptions retrieved per graph
 MAX_REMOTE_DCAT_DISTRIBUTIONS = 10
 DCAT_NS = Namespace("http://www.w3.org/ns/dcat#")
+OWL_NS = Namespace("http://www.w3.org/2002/07/owl#")
+# vocabularies as a whole (see get_ontology_metadata): treated like a schema.org CreativeWork (DefinedTermSet)
+ONTOLOGY_TYPES = frozenset({OWL_NS.Ontology, SKOS.ConceptScheme, SKOS.Collection})
 
 
 def _rdflib_format(content_type):
@@ -963,12 +966,17 @@ class MetaDataCollectorRdf(MetaDataCollector):
     def set_rdf_standard_evidence(self, graph, graph_namespaces):
         """declared: conformsTo of the main entity and of nodes about it (e.g. the RO-Crate metadata descriptor);
         root: JSON-LD context URLs and @vocab, namespaces of the main entity's types (all types if there is
-        no main entity); secondary: namespaces of predicates and types used in the graph, JSON-LD prefixes.
-        Namespaces of values (licenses, ORCIDs ...) are no evidence."""
+        no main entity); for an ontology or SKOS vocabulary as main entity also the namespaces of its own
+        properties, as OWL / SKOS are no metadata standards and the vocabulary metadata are given with other
+        vocabularies (Dublin Core, VANN, MOD ...); secondary: namespaces of predicates and types used in the
+        graph, JSON-LD prefixes. Namespaces of values (licenses, ORCIDs ...) are no evidence."""
         try:
             main_item, _types, type_uris = self.get_main_entity(graph)
             declared = []
+            property_uris = []
             if main_item is not None:
+                if ONTOLOGY_TYPES.intersection(graph.objects(main_item, RDF.type)):
+                    property_uris = [p for p in set(graph.predicates(main_item, None)) if p != RDF.type]
                 describing = {main_item}
                 for about in (SDO.about, SCHEMA_HTTP.about):
                     describing.update(graph.subjects(about, main_item))
@@ -985,6 +993,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
             self.add_standard_evidence(declared, EVIDENCE_DECLARED)
             self.add_standard_evidence(self.jsonld_context_root, EVIDENCE_ROOT)
             self.add_standard_evidence([self._namespace_of(t) for t in type_uris or []], EVIDENCE_ROOT)
+            self.add_standard_evidence(sorted({self._namespace_of(p) for p in property_uris}), EVIDENCE_ROOT)
             self.add_standard_evidence([str(ns) for ns in (graph_namespaces or {}).values()], EVIDENCE_SECONDARY)
             self.add_standard_evidence(self.jsonld_context_terms, EVIDENCE_SECONDARY)
         except Exception as e:
@@ -1015,7 +1024,8 @@ class MetaDataCollectorRdf(MetaDataCollector):
                 is_creative_work = False
                 for tp in types:
                     type_name = re.split(r"/|#", str(tp))[-1]
-                    if type_name.lower() in creative_work_types:
+                    # ontologies and SKOS vocabularies by their full type URI, other types by their name
+                    if tp in ONTOLOGY_TYPES or type_name.lower() in creative_work_types:
                         creative_work_detected = True
                         is_creative_work = True
                     types_names.append(type_name)
