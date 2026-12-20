@@ -12,6 +12,9 @@ from fuji_server.models.data_content_metadata import DataContentMetadata
 from fuji_server.models.data_content_metadata_output import DataContentMetadataOutput
 from fuji_server.models.data_content_metadata_output_inner import DataContentMetadataOutputInner
 
+# vocabularies (owl:Ontology, skos:ConceptScheme, skos:Collection, schema:DefinedTermSet) are evaluated like datasets
+VOCABULARY_RESOURCE_TYPES = frozenset({"ontology", "conceptscheme", "collection", "definedtermset"})
+
 
 class FAIREvaluatorDataContentMetadata(FAIREvaluator):
     """
@@ -47,6 +50,7 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
         test_result = False
         test_score = self.getTestConfigScore(self.metric_identifier + "-1a")
         is_dataset = False
+        is_vocabulary = False
         valid_type_found = False
         any_type_found = False
         resource_types = self.fuji.metadata_merged.get("object_type")
@@ -60,12 +64,14 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
             for resource_type in resource_types:
                 resource_type = str(resource_type).lower()
                 if str(resource_type).startswith("http"):
-                    # http://schema.org/Dataset
-                    resource_type = str(resource_type).split("/")[-1]
+                    # http://schema.org/Dataset, http://www.w3.org/2002/07/owl#Ontology
+                    resource_type = re.split(r"[/#]", resource_type.rstrip("/#"))[-1]
                 found_resource_types.append(resource_type)
                 if "dataset" in resource_type:
                     is_dataset = True
                     valid_type_found = True
+                if resource_type in VOCABULARY_RESOURCE_TYPES:
+                    is_vocabulary = True
                 if (
                     str(resource_type).lower() in self.fuji.VALID_RESOURCE_TYPES
                     # or resource_type in self.fuji.SCHEMA_ORG_CONTEXT
@@ -101,7 +107,13 @@ class FAIREvaluatorDataContentMetadata(FAIREvaluator):
                     + " : Unknown resource type (expected: subtype of schema.org/CreativeWork, DCMI Type  or DataCite resourceType) specified -: "
                     + str(found_resource_types)
                 )
-            if not is_dataset:
+            if is_vocabulary and not is_dataset:
+                self.logger.info(
+                    self.metric_identifier
+                    + " : The evaluated resource identifies itself as a vocabulary or ontology -: "
+                    + str(found_resource_types)
+                )
+            elif not is_dataset:
                 self.logger.error(
                     self.metric_identifier
                     + " : The evaluated resource does not identify itself as a “dataset” but as "

@@ -929,19 +929,18 @@ class MetaDataCollectorRdf(MetaDataCollector):
             a dictionary of Ontology in RDF graph
         """
         ont_metadata = dict()
-        OWL = Namespace("http://www.w3.org/2002/07/owl#")
-        SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
-        ontologies = list(graph[: RDF.type : OWL.Ontology])
-        if len(ontologies) > 0:
-            self.logger.info("FsF-F2-01M : RDF Graph seems to represent a OWL Ontology")
-            ont_metadata = self.get_core_metadata(graph, ontologies[0], type="DefinedTermSet")
-        else:
-            ontologies = list(graph[: RDF.type : SKOS.ConceptScheme]) or list(graph[: RDF.type : SKOS.Collection])
-            if len(ontologies) > 0:
-                self.logger.info("FsF-F2-01M : RDF Graph seems to represent a SKOS Ontology")
-                ont_metadata = self.get_core_metadata(graph, ontologies[0], type="DefinedTermSet")
-            else:
-                self.logger.info("FsF-F2-01M : Could not parse Ontology RDF")
+        # the type of the vocabulary itself is the resource type (ontology, conceptscheme, collection are
+        # valid resource types), first match wins
+        for ontology_type, label in (
+            (OWL_NS.Ontology, "OWL Ontology"),
+            (SKOS.ConceptScheme, "SKOS Ontology"),
+            (SKOS.Collection, "SKOS Ontology"),
+        ):
+            ontologies = list(graph[: RDF.type : ontology_type])
+            if ontologies:
+                self.logger.info(f"FsF-F2-01M : RDF Graph seems to represent a {label} -: {ontology_type}")
+                return self.get_core_metadata(graph, ontologies[0], type=str(ontology_type))
+        self.logger.info("FsF-F2-01M : Could not parse Ontology RDF")
         return ont_metadata
 
     def set_jsonld_context_evidence(self, context):
@@ -975,8 +974,14 @@ class MetaDataCollectorRdf(MetaDataCollector):
             declared = []
             property_uris = []
             if main_item is not None:
-                if ONTOLOGY_TYPES.intersection(graph.objects(main_item, RDF.type)):
+                main_types = sorted(str(t) for t in set(graph.objects(main_item, RDF.type)))
+                is_ontology = bool(ONTOLOGY_TYPES.intersection(graph.objects(main_item, RDF.type)))
+                if is_ontology:
                     property_uris = [p for p in set(graph.predicates(main_item, None)) if p != RDF.type]
+                self.logger.info(
+                    f"FsF-R1.3-01M : Main entity of RDF graph -: {main_item} (type: {main_types}"
+                    + (", ontology: namespaces of its properties count as used standards)" if is_ontology else ")")
+                )
                 describing = {main_item}
                 for about in (SDO.about, SCHEMA_HTTP.about):
                     describing.update(graph.subjects(about, main_item))
@@ -990,6 +995,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                 declared.extend(str(u) for u in graph.objects(value, SDO.url))
             else:
                 type_uris = list(graph.objects(None, RDF.type))
+                self.logger.info(
+                    "FsF-R1.3-01M : No main entity in RDF graph, the namespaces of all types count as used standards"
+                )
             self.add_standard_evidence(declared, EVIDENCE_DECLARED)
             self.add_standard_evidence(self.jsonld_context_root, EVIDENCE_ROOT)
             self.add_standard_evidence([self._namespace_of(t) for t in type_uris or []], EVIDENCE_ROOT)

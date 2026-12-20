@@ -14,6 +14,7 @@ Clip
 Collection
 ComicStory
 Comment
+ConceptScheme
 Conversation
 Course
 CreativeWork
@@ -58,6 +59,7 @@ MovingImage
 MusicComposition
 MusicPlaylist
 MusicRecording
+Ontology
 Painting
 Photograph
 PhysicalObject
