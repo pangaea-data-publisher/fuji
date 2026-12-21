@@ -1106,8 +1106,21 @@ class RequestHelper:
         if self.route_log_db is not None:
             self.route_log_db.append(self.route_log)
 
+    def _take_redirects(self, redirect_handler):
+        """Redirects followed so far, also for a request that failed afterwards (timeout, TLS error ...):
+        e.g. FsF-F1-02MD-2 needs the redirect status of a PID even if its target does not answer."""
+        if redirect_handler is None:
+            return
+        self.response.redirect_url = getattr(redirect_handler, "redirect_url", None)
+        self.response.redirect_list = getattr(redirect_handler, "redirect_list", [])
+        self.response.redirect_status_list = getattr(redirect_handler, "redirect_status_list", [])
+        self.response.status_list = getattr(redirect_handler, "status_list", [])
+        if self.response.redirect_url:
+            self.route_log["redirect_url"] = self.response.redirect_url
+
     def _send_request_sync(self, metric_id=""):
         tp_response = None
+        redirect_handler = None
         if self.request_url is not None:
             try:
                 self.logger.info(f"{metric_id} : Retrieving page -: {self.request_url} as {self.accept_type}")
@@ -1235,6 +1248,7 @@ class RequestHelper:
                     )
                     self.response.status = STATUS_TIMEOUT
                     self.response.error = str(e) or "timed out"
+                    self._take_redirects(redirect_handler)
                 except urllib.error.URLError as e:
                     self.logger.warning(
                         "{} : Request failed, reason -: {}, {} - URLError: {}".format(
@@ -1244,11 +1258,7 @@ class RequestHelper:
                     # never None: the errno of a timeout or TLS error is None
                     self.response.status = network_error_status(e)
                     self.response.error = str(e.reason)
-                    if redirect_handler:
-                        self.response.redirect_url = getattr(redirect_handler, "redirect_url", None)
-                        self.response.redirect_list = getattr(redirect_handler, "redirect_list", [])
-                        self.response.redirect_status_list = getattr(redirect_handler, "redirect_status_list", [])
-                        self.response.status_list = getattr(redirect_handler, "status_list", [])
+                    self._take_redirects(redirect_handler)
                 except Exception as e:
                     self.logger.debug("%s : Request error traceback", metric_id, exc_info=True)
                     self.logger.warning(
@@ -1257,13 +1267,7 @@ class RequestHelper:
                         )
                     )
                     # some internal status messages for optional analysis
-                    try:
-                        self.response.redirect_url = redirect_handler.redirect_url
-                        self.response.redirect_list = redirect_handler.redirect_list
-                        self.response.redirect_status_list = redirect_handler.redirect_status_list
-                        self.response.status_list = redirect_handler.status_list
-                    except:
-                        pass
+                    self._take_redirects(redirect_handler)
                     self.response.error = str(e) or type(e).__name__
                     if "NewConnectionError" in str(e):
                         self.response.status = STATUS_CONNECTION_FAILED
@@ -1283,16 +1287,22 @@ class RequestHelper:
                     f"{metric_id} : Content negotiation failed -: accept={self.accept_type}, status={e.code!s} "
                 )
                 self.response.status = int(e.code)
+                if not self.response.redirect_list:
+                    self._take_redirects(redirect_handler)
             except urllib.error.URLError as e:
                 self.logger.warning(f"{metric_id} : RequestException -: {e.reason} : {self.request_url}")
                 if self.response.status is None:
                     self.response.status = network_error_status(e)
                     self.response.error = str(e.reason)
+                if not self.response.redirect_list:
+                    self._take_redirects(redirect_handler)
             except Exception as e:
                 self.logger.warning(f"{metric_id} : Request Failed -: {e!s} : {self.request_url}")
                 if self.response.status is None:
                     self.response.status = STATUS_REQUEST_ERROR
                     self.response.error = str(e) or type(e).__name__
+                if not self.response.redirect_list:
+                    self._take_redirects(redirect_handler)
 
     async def render_page(self, metric_id=""):
         self.logger.warning(f"{metric_id} : Trying to render JS generated page using a headless browser")
