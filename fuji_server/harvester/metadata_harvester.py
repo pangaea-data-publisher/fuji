@@ -51,6 +51,7 @@ from fuji_server.helper.request_helper import (
     allow_auth_host,
     get_request_context,
     restrict_auth_hosts,
+    status_reason,
 )
 from fuji_server.helper.signposting_helper import SignpostingHelper
 
@@ -902,13 +903,20 @@ class MetadataHarvester:
         elif state is LandingPageState.INVALID_PID:
             self.logger.warning(self.ch.get_metric("pid") + " : Invalid DOI, identifier resolved to -: " + url)
         elif state is LandingPageState.ERROR:
+            # e.g. "http://dda.dk/catalogue/349 -> https://www.rigsarkivet.dk/, status -: 603 (timeout: timed out)"
+            target = str(input_url)
+            redirect_url = getattr(response, "redirect_url", None)
+            if redirect_url and redirect_url != input_url:
+                target += " -> " + str(redirect_url)
+            raw_status = getattr(response, "status", None)
+            details = [d for d in (status_reason(raw_status), getattr(response, "error", None)) if d]
             self.logger.error(
                 self.ch.get_metric("metadata_properties")
-                + " : Resource inaccessible. "
-                + str(input_url)
-                + url
-                + " Could not resolve input URL, status -: "
+                + " : Resource inaccessible, could not resolve input URL -: "
+                + target
+                + ", status -: "
                 + status
+                + (" (" + ": ".join(details) + ")" if details else "")
             )
 
     async def init_landing_page(self, requestHelper, input_url):

@@ -341,6 +341,52 @@ def decode_content(content, content_type_header=None):
     return content.decode("cp1252", errors="replace")
 
 
+# status codes of F-UJI for requests that got no HTTP response, and their meaning
+STATUS_CONNECTION_FAILED = 601
+STATUS_REMOTE_DISCONNECTED = 602
+STATUS_TIMEOUT = 603
+STATUS_CONNECTION_RESET = 604
+STATUS_TLS_ERROR = 605
+STATUS_NETWORK_ERROR = 900
+STATUS_REQUEST_ERROR = 1000
+NO_RESPONSE_STATUS_REASONS = {
+    STATUS_CONNECTION_FAILED: "connection failed",
+    STATUS_REMOTE_DISCONNECTED: "remote disconnected",
+    STATUS_TIMEOUT: "timeout",
+    STATUS_CONNECTION_RESET: "connection reset",
+    STATUS_TLS_ERROR: "TLS error",
+    STATUS_NETWORK_ERROR: "network error",
+    STATUS_REQUEST_ERROR: "request error",
+}
+
+
+def network_error_status(exc):
+    """Status for a request that failed without HTTP response (URLError or its reason), never None:
+    timeout 603, TLS error 605, else the errno of the reason (e.g. -2 name not resolved, 111 connection
+    refused) or 900. The errno of a timeout or TLS error is None."""
+    reason = getattr(exc, "reason", exc)
+    if isinstance(reason, TimeoutError) or "timed out" in str(reason):
+        return STATUS_TIMEOUT
+    if isinstance(reason, ssl.SSLError):
+        return STATUS_TLS_ERROR
+    errno = getattr(reason, "errno", None)
+    if isinstance(errno, int):
+        return errno
+    return STATUS_NETWORK_ERROR
+
+
+def status_reason(status):
+    """Meaning of a status of F-UJI without HTTP response (601 ... 1000, errno), None for HTTP status codes
+    and a missing status."""
+    if not isinstance(status, int):
+        return None
+    if status in NO_RESPONSE_STATUS_REASONS:
+        return NO_RESPONSE_STATUS_REASONS[status]
+    if status < 100:
+        return f"network error, errno {status}"
+    return None
+
+
 @dataclass
 class ResponseData:
     """Result of a request. content is the body as received (bytes, gzip decompressed, possibly
@@ -362,6 +408,7 @@ class ResponseData:
     redirect_list: list = field(default_factory=list)
     redirect_status_list: list = field(default_factory=list)
     status_list: list = field(default_factory=list)
+    error: str | None = None  # reason of a request without HTTP response (timeout, TLS error ...)
 
     @property
     def headers_dict(self):
@@ -706,6 +753,7 @@ class RequestHelper:
         self.response.content = None
 
         self.response.status = getattr(response, "status", getattr(response, "code", None))
+        self.response.error = None
         if redirect_handler is not None:
             if redirect_handler.redirect_list:
                 self.response.redirect_url = redirect_handler.redirect_url
@@ -1185,16 +1233,17 @@ class RequestHelper:
                         self.accept_type,
                         str(e),
                     )
-                    self.response.status = 603
+                    self.response.status = STATUS_TIMEOUT
+                    self.response.error = str(e) or "timed out"
                 except urllib.error.URLError as e:
                     self.logger.warning(
                         "{} : Request failed, reason -: {}, {} - URLError: {}".format(
                             metric_id, self.request_url, self.accept_type, str(e)
                         )
                     )
-                    self.response.status = 900
-                    if hasattr(e.reason, "errno"):
-                        self.response.status = e.reason.errno
+                    # never None: the errno of a timeout or TLS error is None
+                    self.response.status = network_error_status(e)
+                    self.response.error = str(e.reason)
                     if redirect_handler:
                         self.response.redirect_url = getattr(redirect_handler, "redirect_url", None)
                         self.response.redirect_list = getattr(redirect_handler, "redirect_list", [])
@@ -1215,16 +1264,17 @@ class RequestHelper:
                         self.response.status_list = redirect_handler.status_list
                     except:
                         pass
+                    self.response.error = str(e) or type(e).__name__
                     if "NewConnectionError" in str(e):
-                        self.response.status = 601
-                    elif "RemoteDisconnected" in str(e):
-                        self.response.status = 602
-                    elif "Read timed out" in str(e):
-                        self.response.status = 603
-                    elif "ConnectionResetError" in str(e):
-                        self.response.status = 604
+                        self.response.status = STATUS_CONNECTION_FAILED
+                    elif "RemoteDisconnected" in str(e) or isinstance(e, http.client.RemoteDisconnected):
+                        self.response.status = STATUS_REMOTE_DISCONNECTED
+                    elif "Read timed out" in str(e) or isinstance(e, TimeoutError):
+                        self.response.status = STATUS_TIMEOUT
+                    elif "ConnectionResetError" in str(e) or isinstance(e, ConnectionResetError):
+                        self.response.status = STATUS_CONNECTION_RESET
                     else:
-                        self.response.status = 1000
+                        self.response.status = STATUS_REQUEST_ERROR
                 # redirect logger messages to metadata collection metric
                 if metric_id == "FsF-F1-02D":
                     metric_id = "FsF-F2-01M"
@@ -1235,8 +1285,14 @@ class RequestHelper:
                 self.response.status = int(e.code)
             except urllib.error.URLError as e:
                 self.logger.warning(f"{metric_id} : RequestException -: {e.reason} : {self.request_url}")
+                if self.response.status is None:
+                    self.response.status = network_error_status(e)
+                    self.response.error = str(e.reason)
             except Exception as e:
                 self.logger.warning(f"{metric_id} : Request Failed -: {e!s} : {self.request_url}")
+                if self.response.status is None:
+                    self.response.status = STATUS_REQUEST_ERROR
+                    self.response.error = str(e) or type(e).__name__
 
     async def render_page(self, metric_id=""):
         self.logger.warning(f"{metric_id} : Trying to render JS generated page using a headless browser")
