@@ -1,0 +1,1829 @@
+{
+  "eu.access-right": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/access-right",
+    "id": "eu.access-right",
+    "name": "EU Vocabularies: Access right",
+    "prefix": "eu.access-right",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/access-right/$1"
+  },
+  "eu.accessibility": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/accessibility",
+    "id": "eu.accessibility",
+    "name": "EU Vocabularies: Accessibility",
+    "prefix": "eu.accessibility",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/accessibility/$1"
+  },
+  "eu.address-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/address-type",
+    "id": "eu.address-type",
+    "name": "EU Vocabularies: Address type",
+    "prefix": "eu.address-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/address-type/$1"
+  },
+  "eu.administrative-obligation": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/administrative-obligation",
+    "id": "eu.administrative-obligation",
+    "name": "EU Vocabularies: Administrative obligation",
+    "prefix": "eu.administrative-obligation",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/administrative-obligation/$1"
+  },
+  "eu.applicability": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/applicability",
+    "id": "eu.applicability",
+    "name": "EU Vocabularies: Applicability",
+    "prefix": "eu.applicability",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/applicability/$1"
+  },
+  "eu.asset-classification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/asset-classification",
+    "id": "eu.asset-classification",
+    "name": "EU Vocabularies: Asset classification",
+    "prefix": "eu.asset-classification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/asset-classification/$1"
+  },
+  "eu.atu": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/atu",
+    "id": "eu.atu",
+    "name": "EU Vocabularies: Administrative territorial unit",
+    "prefix": "eu.atu",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [
+      "physical geography"
+    ],
+    "uri_format": "http://publications.europa.eu/resource/authority/atu/$1"
+  },
+  "eu.atu-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/atu-type",
+    "id": "eu.atu-type",
+    "name": "EU Vocabularies: Administrative territorial unit type",
+    "prefix": "eu.atu-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/atu-type/$1"
+  },
+  "eu.award-criterion-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/award-criterion-type",
+    "id": "eu.award-criterion-type",
+    "name": "EU Vocabularies: Award criterion type",
+    "prefix": "eu.award-criterion-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/award-criterion-type/$1"
+  },
+  "eu.binding-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/binding-type",
+    "id": "eu.binding-type",
+    "name": "EU Vocabularies: Binding type",
+    "prefix": "eu.binding-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/binding-type/$1"
+  },
+  "eu.browser": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/browser",
+    "id": "eu.browser",
+    "name": "EU Vocabularies: Browser",
+    "prefix": "eu.browser",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/browser/$1"
+  },
+  "eu.buyer-legal-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/buyer-legal-type",
+    "id": "eu.buyer-legal-type",
+    "name": "EU Vocabularies: Buyer legal type",
+    "prefix": "eu.buyer-legal-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/buyer-legal-type/$1"
+  },
+  "eu.capital-classification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/capital-classification",
+    "id": "eu.capital-classification",
+    "name": "EU Vocabularies: Capital classification",
+    "prefix": "eu.capital-classification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/capital-classification/$1"
+  },
+  "eu.carrier": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/carrier",
+    "id": "eu.carrier",
+    "name": "EU Vocabularies: Carrier",
+    "prefix": "eu.carrier",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/carrier/$1"
+  },
+  "eu.case-law-subject-matter": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/case-law-subject-matter",
+    "id": "eu.case-law-subject-matter",
+    "name": "EU Vocabularies: Case-law subject matter",
+    "prefix": "eu.case-law-subject-matter",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/case-law-subject-matter/$1"
+  },
+  "eu.case-report": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/case-report",
+    "id": "eu.case-report",
+    "name": "EU Vocabularies: Case report",
+    "prefix": "eu.case-report",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/case-report/$1"
+  },
+  "eu.case-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/case-status",
+    "id": "eu.case-status",
+    "name": "EU Vocabularies: Case status",
+    "prefix": "eu.case-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/case-status/$1"
+  },
+  "eu.change-corrig-justification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/change-corrig-justification",
+    "id": "eu.change-corrig-justification",
+    "name": "EU Vocabularies: Change corrig justification",
+    "prefix": "eu.change-corrig-justification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/change-corrig-justification/$1"
+  },
+  "eu.class-sum-leg": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/class-sum-leg",
+    "id": "eu.class-sum-leg",
+    "name": "EU Vocabularies: Summaries of EU legislation classification",
+    "prefix": "eu.class-sum-leg",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/class-sum-leg/$1"
+  },
+  "eu.com_internal_consultation_type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/com_internal_consultation_type",
+    "id": "eu.com_internal_consultation_type",
+    "name": "EU Vocabularies: COM internal consultation type Named Authority List",
+    "prefix": "eu.com_internal_consultation_type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/com_internal_consultation_type/$1"
+  },
+  "eu.com_internal_event": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/com_internal_event",
+    "id": "eu.com_internal_event",
+    "name": "EU Vocabularies: COM internal event",
+    "prefix": "eu.com_internal_event",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/com_internal_event/$1"
+  },
+  "eu.com_internal_procedure": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/com_internal_procedure",
+    "id": "eu.com_internal_procedure",
+    "name": "EU Vocabularies: COM internal procedure",
+    "prefix": "eu.com_internal_procedure",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/com_internal_procedure/$1"
+  },
+  "eu.communication-justification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/communication-justification",
+    "id": "eu.communication-justification",
+    "name": "EU Vocabularies: Communication justification",
+    "prefix": "eu.communication-justification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/communication-justification/$1"
+  },
+  "eu.concept-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/concept-status",
+    "id": "eu.concept-status",
+    "name": "EU Vocabularies: Concept status",
+    "prefix": "eu.concept-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/concept-status/$1"
+  },
+  "eu.confidentiality-level": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/confidentiality-level",
+    "id": "eu.confidentiality-level",
+    "name": "EU Vocabularies: Confidentiality level",
+    "prefix": "eu.confidentiality-level",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/confidentiality-level/$1"
+  },
+  "eu.continent": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/continent",
+    "id": "eu.continent",
+    "name": "EU Vocabularies: Continent",
+    "prefix": "eu.continent",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [
+      "physical geography"
+    ],
+    "uri_format": "http://publications.europa.eu/resource/authority/continent/$1"
+  },
+  "eu.contract-detail": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/contract-detail",
+    "id": "eu.contract-detail",
+    "name": "EU Vocabularies: Contract detail",
+    "prefix": "eu.contract-detail",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/contract-detail/$1"
+  },
+  "eu.contract-nature": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/contract-nature",
+    "id": "eu.contract-nature",
+    "name": "EU Vocabularies: Contract nature",
+    "prefix": "eu.contract-nature",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/contract-nature/$1"
+  },
+  "eu.corporate-body": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/corporate-body",
+    "id": "eu.corporate-body",
+    "name": "EU Vocabularies: Corporate body",
+    "prefix": "eu.corporate-body",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/corporate-body/$1"
+  },
+  "eu.corporate-body-classification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/corporate-body-classification",
+    "id": "eu.corporate-body-classification",
+    "name": "EU Vocabularies: Corporate body classification",
+    "prefix": "eu.corporate-body-classification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/corporate-body-classification/$1"
+  },
+  "eu.correction-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/correction-status",
+    "id": "eu.correction-status",
+    "name": "EU Vocabularies: Correction status",
+    "prefix": "eu.correction-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/correction-status/$1"
+  },
+  "eu.country": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/country",
+    "id": "eu.country",
+    "name": "EU Vocabularies: Countries and territories",
+    "prefix": "eu.country",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [
+      "physical geography"
+    ],
+    "uri_format": "http://publications.europa.eu/resource/authority/country/$1"
+  },
+  "eu.court-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/court-type",
+    "id": "eu.court-type",
+    "name": "EU Vocabularies: Court type",
+    "prefix": "eu.court-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/court-type/$1"
+  },
+  "eu.crawler": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/crawler",
+    "id": "eu.crawler",
+    "name": "EU Vocabularies: Crawler",
+    "prefix": "eu.crawler",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/crawler/$1"
+  },
+  "eu.criterion": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/criterion",
+    "id": "eu.criterion",
+    "name": "EU Vocabularies: Criterion",
+    "prefix": "eu.criterion",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/criterion/$1"
+  },
+  "eu.currency": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/currency",
+    "id": "eu.currency",
+    "name": "EU Vocabularies: Currency",
+    "prefix": "eu.currency",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/currency/$1"
+  },
+  "eu.customer-service": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/customer-service",
+    "id": "eu.customer-service",
+    "name": "EU Vocabularies: Customer service",
+    "prefix": "eu.customer-service",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/customer-service/$1"
+  },
+  "eu.cvd-contract-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/cvd-contract-type",
+    "id": "eu.cvd-contract-type",
+    "name": "EU Vocabularies: CVD contract type",
+    "prefix": "eu.cvd-contract-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/cvd-contract-type/$1"
+  },
+  "eu.data-service-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/data-service-type",
+    "id": "eu.data-service-type",
+    "name": "EU Vocabularies: Data service type",
+    "prefix": "eu.data-service-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/data-service-type/$1"
+  },
+  "eu.data-theme": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/data-theme",
+    "id": "eu.data-theme",
+    "name": "EU Vocabularies: Data theme",
+    "prefix": "eu.data-theme",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/data-theme/$1"
+  },
+  "eu.dataset-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/dataset-status",
+    "id": "eu.dataset-status",
+    "name": "EU Vocabularies: Dataset status",
+    "prefix": "eu.dataset-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/dataset-status/$1"
+  },
+  "eu.dataset-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/dataset-type",
+    "id": "eu.dataset-type",
+    "name": "EU Vocabularies: Dataset type",
+    "prefix": "eu.dataset-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/dataset-type/$1"
+  },
+  "eu.dir-eu-legal-act": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/dir-eu-legal-act",
+    "id": "eu.dir-eu-legal-act",
+    "name": "EU Vocabularies: Directory of EU legal acts",
+    "prefix": "eu.dir-eu-legal-act",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/dir-eu-legal-act/$1"
+  },
+  "eu.direct-award-justification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/direct-award-justification",
+    "id": "eu.direct-award-justification",
+    "name": "EU Vocabularies: Direct award justification",
+    "prefix": "eu.direct-award-justification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/direct-award-justification/$1"
+  },
+  "eu.dissemination-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/dissemination-status",
+    "id": "eu.dissemination-status",
+    "name": "EU Vocabularies: Dissemination status",
+    "prefix": "eu.dissemination-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/dissemination-status/$1"
+  },
+  "eu.distribution-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/distribution-status",
+    "id": "eu.distribution-status",
+    "name": "EU Vocabularies: Distribution status",
+    "prefix": "eu.distribution-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/distribution-status/$1"
+  },
+  "eu.distribution-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/distribution-type",
+    "id": "eu.distribution-type",
+    "name": "EU Vocabularies: Distribution type",
+    "prefix": "eu.distribution-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/distribution-type/$1"
+  },
+  "eu.docrefcontent-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/docrefcontent-type",
+    "id": "eu.docrefcontent-type",
+    "name": "EU Vocabularies: Document reference content type",
+    "prefix": "eu.docrefcontent-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/docrefcontent-type/$1"
+  },
+  "eu.document-collection": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/document-collection",
+    "id": "eu.document-collection",
+    "name": "EU Vocabularies: Document collection",
+    "prefix": "eu.document-collection",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/document-collection/$1"
+  },
+  "eu.document-identifier-format": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/document-identifier-format",
+    "id": "eu.document-identifier-format",
+    "name": "EU Vocabularies: Document identifier format",
+    "prefix": "eu.document-identifier-format",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/document-identifier-format/$1"
+  },
+  "eu.document-used-in-public-procurement": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/document-used-in-public-procurement",
+    "id": "eu.document-used-in-public-procurement",
+    "name": "EU Vocabularies: Document used in Public Procurement",
+    "prefix": "eu.document-used-in-public-procurement",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/document-used-in-public-procurement/$1"
+  },
+  "eu.documentation-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/documentation-type",
+    "id": "eu.documentation-type",
+    "name": "EU Vocabularies: Documentation type",
+    "prefix": "eu.documentation-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/documentation-type/$1"
+  },
+  "eu.dps-usage": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/dps-usage",
+    "id": "eu.dps-usage",
+    "name": "EU Vocabularies: DPS usage",
+    "prefix": "eu.dps-usage",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/dps-usage/$1"
+  },
+  "eu.economic-operator-size": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/economic-operator-size",
+    "id": "eu.economic-operator-size",
+    "name": "EU Vocabularies: Economic operator size",
+    "prefix": "eu.economic-operator-size",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/economic-operator-size/$1"
+  },
+  "eu.encoding-level": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/encoding-level",
+    "id": "eu.encoding-level",
+    "name": "EU Vocabularies: Encoding level",
+    "prefix": "eu.encoding-level",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/encoding-level/$1"
+  },
+  "eu.energy-efficiency-basis": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-basis",
+    "id": "eu.energy-efficiency-basis",
+    "name": "EU Vocabularies: Energy efficiency basis",
+    "prefix": "eu.energy-efficiency-basis",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/energy-efficiency-basis/$1"
+  },
+  "eu.energy-efficiency-item": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-item",
+    "id": "eu.energy-efficiency-item",
+    "name": "EU Vocabularies: Energy efficiency item",
+    "prefix": "eu.energy-efficiency-item",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/energy-efficiency-item/$1"
+  },
+  "eu.energy-efficiency-label": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/energy-efficiency-label",
+    "id": "eu.energy-efficiency-label",
+    "name": "EU Vocabularies: Energy efficiency label",
+    "prefix": "eu.energy-efficiency-label",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/energy-efficiency-label/$1"
+  },
+  "eu.environmental-impact": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/environmental-impact",
+    "id": "eu.environmental-impact",
+    "name": "EU Vocabularies: Environmental impact",
+    "prefix": "eu.environmental-impact",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/environmental-impact/$1"
+  },
+  "eu.eo-role-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eo-role-type",
+    "id": "eu.eo-role-type",
+    "name": "EU Vocabularies: Economic operator role",
+    "prefix": "eu.eo-role-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/eo-role-type/$1"
+  },
+  "eu.eu-budget-amount-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eu-budget-amount-status",
+    "id": "eu.eu-budget-amount-status",
+    "name": "EU Vocabularies: EU budget amount status",
+    "prefix": "eu.eu-budget-amount-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/eu-budget-amount-status/$1"
+  },
+  "eu.eu-budget-stage": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eu-budget-stage",
+    "id": "eu.eu-budget-stage",
+    "name": "EU Vocabularies: EU budget stage",
+    "prefix": "eu.eu-budget-stage",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/eu-budget-stage/$1"
+  },
+  "eu.eu-budget-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eu-budget-status",
+    "id": "eu.eu-budget-status",
+    "name": "EU Vocabularies: EU budget status",
+    "prefix": "eu.eu-budget-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/eu-budget-status/$1"
+  },
+  "eu.eu-programme": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eu-programme",
+    "id": "eu.eu-programme",
+    "name": "EU Vocabularies: EU programme",
+    "prefix": "eu.eu-programme",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/eu-programme/$1"
+  },
+  "eu.eurovoc": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/eurovoc",
+    "id": "eu.eurovoc",
+    "name": "EuroVoc",
+    "pattern": "^\\d+$",
+    "prefix": "eurovoc",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://eurovoc.europa.eu/$1"
+  },
+  "eu.event": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/event",
+    "id": "eu.event",
+    "name": "EU Vocabularies: Event",
+    "prefix": "eu.event",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/event/$1"
+  },
+  "eu.event-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/event-status",
+    "id": "eu.event-status",
+    "name": "EU Vocabularies: Event status",
+    "prefix": "eu.event-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/event-status/$1"
+  },
+  "eu.exclusion-ground": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/exclusion-ground",
+    "id": "eu.exclusion-ground",
+    "name": "EU Vocabularies: Exclusion Ground",
+    "prefix": "eu.exclusion-ground",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/exclusion-ground/$1"
+  },
+  "eu.file-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/file-status",
+    "id": "eu.file-status",
+    "name": "EU Vocabularies: File status",
+    "prefix": "eu.file-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/file-status/$1"
+  },
+  "eu.file-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/file-type",
+    "id": "eu.file-type",
+    "name": "EU Vocabularies: File type",
+    "prefix": "eu.file-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/file-type/$1"
+  },
+  "eu.foreign-subsidy-measure-conclusion": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/foreign-subsidy-measure-conclusion",
+    "id": "eu.foreign-subsidy-measure-conclusion",
+    "name": "EU Vocabularies: Foreign Subsidy Measure Conclusion",
+    "prefix": "eu.foreign-subsidy-measure-conclusion",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/foreign-subsidy-measure-conclusion/$1"
+  },
+  "eu.form-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/form-type",
+    "id": "eu.form-type",
+    "name": "EU Vocabularies: Form type",
+    "prefix": "eu.form-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/form-type/$1"
+  },
+  "eu.formjug": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/formjug",
+    "id": "eu.formjug",
+    "name": "EU Vocabularies: Formation of the Court",
+    "prefix": "eu.formjug",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/formjug/$1"
+  },
+  "eu.framework-agreement": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/framework-agreement",
+    "id": "eu.framework-agreement",
+    "name": "EU Vocabularies: Framework agreement",
+    "prefix": "eu.framework-agreement",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/framework-agreement/$1"
+  },
+  "eu.frequency": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/frequency",
+    "id": "eu.frequency",
+    "name": "EU Vocabularies: Frequency",
+    "prefix": "eu.frequency",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/frequency/$1"
+  },
+  "eu.gpp-criteria": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/gpp-criteria",
+    "id": "eu.gpp-criteria",
+    "name": "EU Vocabularies: Green Public Procurement Criteria",
+    "prefix": "eu.gpp-criteria",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/gpp-criteria/$1"
+  },
+  "eu.grammatical-alternation": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/grammatical-alternation",
+    "id": "eu.grammatical-alternation",
+    "name": "EU Vocabularies: Grammatical alternation",
+    "prefix": "eu.grammatical-alternation",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/grammatical-alternation/$1"
+  },
+  "eu.grammatical-consciousness": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/grammatical-consciousness",
+    "id": "eu.grammatical-consciousness",
+    "name": "EU Vocabularies: Grammatical consciousness",
+    "prefix": "eu.grammatical-consciousness",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/grammatical-consciousness/$1"
+  },
+  "eu.grammatical-gender": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/grammatical-gender",
+    "id": "eu.grammatical-gender",
+    "name": "EU Vocabularies: Grammatical gender",
+    "prefix": "eu.grammatical-gender",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/grammatical-gender/$1"
+  },
+  "eu.grammatical-number": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/grammatical-number",
+    "id": "eu.grammatical-number",
+    "name": "EU Vocabularies: Grammatical number",
+    "prefix": "eu.grammatical-number",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/grammatical-number/$1"
+  },
+  "eu.honorific": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/honorific",
+    "id": "eu.honorific",
+    "name": "EU Vocabularies: Honorific",
+    "prefix": "eu.honorific",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/honorific/$1"
+  },
+  "eu.human-sex": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/human-sex",
+    "id": "eu.human-sex",
+    "name": "EU Vocabularies: Human sex",
+    "prefix": "eu.human-sex",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/human-sex/$1"
+  },
+  "eu.illustrative-content": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/illustrative-content",
+    "id": "eu.illustrative-content",
+    "name": "EU Vocabularies: Illustrative content",
+    "prefix": "eu.illustrative-content",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/illustrative-content/$1"
+  },
+  "eu.innovative-acquisition": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/innovative-acquisition",
+    "id": "eu.innovative-acquisition",
+    "name": "EU Vocabularies: Procurement of innovation",
+    "prefix": "eu.innovative-acquisition",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/innovative-acquisition/$1"
+  },
+  "eu.internal-procedure": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/internal-procedure",
+    "id": "eu.internal-procedure",
+    "name": "EU Vocabularies: Internal procedure",
+    "prefix": "eu.internal-procedure",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/internal-procedure/$1"
+  },
+  "eu.international-procurement-instrument-application": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/international-procurement-instrument-application",
+    "id": "eu.international-procurement-instrument-application",
+    "name": "EU Vocabularies: International procurement instrument application",
+    "prefix": "eu.international-procurement-instrument-application",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/international-procurement-instrument-application/$1"
+  },
+  "eu.international-procurement-instrument-measure": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/international-procurement-instrument-measure",
+    "id": "eu.international-procurement-instrument-measure",
+    "name": "EU Vocabularies: International procurement instrument measure",
+    "prefix": "eu.international-procurement-instrument-measure",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/international-procurement-instrument-measure/$1"
+  },
+  "eu.irregularity-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/irregularity-type",
+    "id": "eu.irregularity-type",
+    "name": "EU Vocabularies: Irregularity type",
+    "prefix": "eu.irregularity-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/irregularity-type/$1"
+  },
+  "eu.label-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/label-type",
+    "id": "eu.label-type",
+    "name": "EU Vocabularies: Label type",
+    "prefix": "eu.label-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/label-type/$1"
+  },
+  "eu.language": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/language",
+    "id": "eu.language",
+    "name": "EU Vocabularies: Language",
+    "prefix": "eu.language",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [
+      "languages and literature"
+    ],
+    "uri_format": "http://publications.europa.eu/resource/authority/language/$1"
+  },
+  "eu.law-implementation-and-oversight": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/law-implementation-and-oversight",
+    "id": "eu.law-implementation-and-oversight",
+    "name": "EU Vocabularies: Law implementation and oversight",
+    "prefix": "eu.law-implementation-and-oversight",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/law-implementation-and-oversight/$1"
+  },
+  "eu.legal-act-domain": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/legal-act-domain",
+    "id": "eu.legal-act-domain",
+    "name": "EU Vocabularies: Legal act domain",
+    "prefix": "eu.legal-act-domain",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/legal-act-domain/$1"
+  },
+  "eu.legal-basis": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/legal-basis",
+    "id": "eu.legal-basis",
+    "name": "EU Vocabularies: Legal basis",
+    "prefix": "eu.legal-basis",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/legal-basis/$1"
+  },
+  "eu.legal-date": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/legal-date",
+    "id": "eu.legal-date",
+    "name": "EU Vocabularies: Legal date",
+    "prefix": "eu.legal-date",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/legal-date/$1"
+  },
+  "eu.legislative-priority": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/legislative-priority",
+    "id": "eu.legislative-priority",
+    "name": "EU Vocabularies: Legislative priority",
+    "prefix": "eu.legislative-priority",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/legislative-priority/$1"
+  },
+  "eu.licence": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/licence",
+    "id": "eu.licence",
+    "name": "EU Vocabularies: Licence",
+    "prefix": "eu.licence",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/licence/$1"
+  },
+  "eu.licence-domain": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/licence-domain",
+    "id": "eu.licence-domain",
+    "name": "EU Vocabularies: Licence domain",
+    "prefix": "eu.licence-domain",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/licence-domain/$1"
+  },
+  "eu.main-activity": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/main-activity",
+    "id": "eu.main-activity",
+    "name": "EU Vocabularies: Main activity",
+    "prefix": "eu.main-activity",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/main-activity/$1"
+  },
+  "eu.measurement-unit": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/measurement-unit",
+    "id": "eu.measurement-unit",
+    "name": "EU Vocabularies: Measurement unit",
+    "prefix": "eu.measurement-unit",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/measurement-unit/$1"
+  },
+  "eu.meeting": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/meeting",
+    "id": "eu.meeting",
+    "name": "EU Vocabularies: Meeting",
+    "prefix": "eu.meeting",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/meeting/$1"
+  },
+  "eu.membership-classification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/membership-classification",
+    "id": "eu.membership-classification",
+    "name": "EU Vocabularies: Membership classification",
+    "prefix": "eu.membership-classification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/membership-classification/$1"
+  },
+  "eu.missing-info-submission": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/missing-info-submission",
+    "id": "eu.missing-info-submission",
+    "name": "EU Vocabularies: Missing info submission",
+    "prefix": "eu.missing-info-submission",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/missing-info-submission/$1"
+  },
+  "eu.modification-justification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/modification-justification",
+    "id": "eu.modification-justification",
+    "name": "EU Vocabularies: Modification justification",
+    "prefix": "eu.modification-justification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/modification-justification/$1"
+  },
+  "eu.modification-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/modification-type",
+    "id": "eu.modification-type",
+    "name": "EU Vocabularies: Modification type",
+    "prefix": "eu.modification-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/modification-type/$1"
+  },
+  "eu.multilingual": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/multilingual",
+    "id": "eu.multilingual",
+    "name": "EU Vocabularies: Multilingual",
+    "prefix": "eu.multilingual",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/multilingual/$1"
+  },
+  "eu.non-award-justification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/non-award-justification",
+    "id": "eu.non-award-justification",
+    "name": "EU Vocabularies: Non award justification",
+    "prefix": "eu.non-award-justification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/non-award-justification/$1"
+  },
+  "eu.non-publication-justification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/non-publication-justification",
+    "id": "eu.non-publication-justification",
+    "name": "EU Vocabularies: Non publication justification",
+    "prefix": "eu.non-publication-justification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/non-publication-justification/$1"
+  },
+  "eu.notation-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/notation-type",
+    "id": "eu.notation-type",
+    "name": "EU Vocabularies: Notation type",
+    "prefix": "eu.notation-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/notation-type/$1"
+  },
+  "eu.notice-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/notice-type",
+    "id": "eu.notice-type",
+    "name": "EU Vocabularies: Notice type",
+    "prefix": "eu.notice-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/notice-type/$1"
+  },
+  "eu.number": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number",
+    "id": "eu.number",
+    "name": "EU Vocabularies: Number",
+    "prefix": "eu.number",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/number/$1"
+  },
+  "eu.number-fixed": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-fixed",
+    "id": "eu.number-fixed",
+    "name": "EU Vocabularies: Number fixed",
+    "prefix": "eu.number-fixed",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/number-fixed/$1"
+  },
+  "eu.number-threshold": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-threshold",
+    "id": "eu.number-threshold",
+    "name": "EU Vocabularies: Number threshold",
+    "prefix": "eu.number-threshold",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/number-threshold/$1"
+  },
+  "eu.number-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-type",
+    "id": "eu.number-type",
+    "name": "EU Vocabularies: Number type",
+    "prefix": "eu.number-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/number-type/$1"
+  },
+  "eu.number-weight": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/number-weight",
+    "id": "eu.number-weight",
+    "name": "EU Vocabularies: Number weight",
+    "prefix": "eu.number-weight",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/number-weight/$1"
+  },
+  "eu.organisation-role": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/organisation-role",
+    "id": "eu.organisation-role",
+    "name": "EU Vocabularies: Organisation role",
+    "prefix": "eu.organisation-role",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/organisation-role/$1"
+  },
+  "eu.organisation-subrole": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/organisation-subrole",
+    "id": "eu.organisation-subrole",
+    "name": "EU Vocabularies: Organisation subrole",
+    "prefix": "eu.organisation-subrole",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/organisation-subrole/$1"
+  },
+  "eu.organization-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/organization-type",
+    "id": "eu.organization-type",
+    "name": "EU Vocabularies: Organization type",
+    "prefix": "eu.organization-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/organization-type/$1"
+  },
+  "eu.other-place-service": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/other-place-service",
+    "id": "eu.other-place-service",
+    "name": "EU Vocabularies: Other place service",
+    "prefix": "eu.other-place-service",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/other-place-service/$1"
+  },
+  "eu.permission": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/permission",
+    "id": "eu.permission",
+    "name": "EU Vocabularies: Permission",
+    "prefix": "eu.permission",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/permission/$1"
+  },
+  "eu.physical-dimension": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/physical-dimension",
+    "id": "eu.physical-dimension",
+    "name": "EU Vocabularies: Physical dimension",
+    "prefix": "eu.physical-dimension",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/physical-dimension/$1"
+  },
+  "eu.place": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/place",
+    "id": "eu.place",
+    "name": "EU Vocabularies: Place",
+    "prefix": "eu.place",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [
+      "physical geography"
+    ],
+    "uri_format": "http://publications.europa.eu/resource/authority/place/$1"
+  },
+  "eu.planned-availability": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/planned-availability",
+    "id": "eu.planned-availability",
+    "name": "EU Vocabularies: Planned availability",
+    "prefix": "eu.planned-availability",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/planned-availability/$1"
+  },
+  "eu.political-leader": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/political-leader",
+    "id": "eu.political-leader",
+    "name": "EU Vocabularies: EU political leader name",
+    "prefix": "eu.political-leader",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/political-leader/$1"
+  },
+  "eu.position-grade": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/position-grade",
+    "id": "eu.position-grade",
+    "name": "EU Vocabularies: Position grade",
+    "prefix": "eu.position-grade",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/position-grade/$1"
+  },
+  "eu.position-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/position-status",
+    "id": "eu.position-status",
+    "name": "EU Vocabularies: Position status",
+    "prefix": "eu.position-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/position-status/$1"
+  },
+  "eu.position-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/position-type",
+    "id": "eu.position-type",
+    "name": "EU Vocabularies: Position type",
+    "prefix": "eu.position-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/position-type/$1"
+  },
+  "eu.procedure": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procedure",
+    "id": "eu.procedure",
+    "name": "EU Vocabularies: Interinstitutional procedure",
+    "prefix": "eu.procedure",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/procedure/$1"
+  },
+  "eu.procedure-nature": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procedure-nature",
+    "id": "eu.procedure-nature",
+    "name": "EU Vocabularies: Procedure nature",
+    "prefix": "eu.procedure-nature",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/procedure-nature/$1"
+  },
+  "eu.procedure-phase": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procedure-phase",
+    "id": "eu.procedure-phase",
+    "name": "EU Vocabularies: Procedure phase",
+    "prefix": "eu.procedure-phase",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/procedure-phase/$1"
+  },
+  "eu.process-stage": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/process-stage",
+    "id": "eu.process-stage",
+    "name": "EU Vocabularies: Process stage",
+    "prefix": "eu.process-stage",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/process-stage/$1"
+  },
+  "eu.procjur": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procjur",
+    "id": "eu.procjur",
+    "name": "EU Vocabularies: Legal proceeding",
+    "prefix": "eu.procjur",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/procjur/$1"
+  },
+  "eu.procjur-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procjur-type",
+    "id": "eu.procjur-type",
+    "name": "EU Vocabularies: Legal proceeding type",
+    "prefix": "eu.procjur-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/procjur-type/$1"
+  },
+  "eu.procresult": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procresult",
+    "id": "eu.procresult",
+    "name": "EU Vocabularies: Legal proceeding result",
+    "prefix": "eu.procresult",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/procresult/$1"
+  },
+  "eu.procurement-procedure-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/procurement-procedure-type",
+    "id": "eu.procurement-procedure-type",
+    "name": "EU Vocabularies: Procurement procedure type",
+    "prefix": "eu.procurement-procedure-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/procurement-procedure-type/$1"
+  },
+  "eu.product-form": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/product-form",
+    "id": "eu.product-form",
+    "name": "EU Vocabularies: Product form",
+    "prefix": "eu.product-form",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/product-form/$1"
+  },
+  "eu.product-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/product-status",
+    "id": "eu.product-status",
+    "name": "EU Vocabularies: Product status",
+    "prefix": "eu.product-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/product-status/$1"
+  },
+  "eu.pub-theme": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/pub-theme",
+    "id": "eu.pub-theme",
+    "name": "EU Vocabularies: Publication theme",
+    "prefix": "eu.pub-theme",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/pub-theme/$1"
+  },
+  "eu.public-event-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/public-event-type",
+    "id": "eu.public-event-type",
+    "name": "EU Vocabularies: Public event type",
+    "prefix": "eu.public-event-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/public-event-type/$1"
+  },
+  "eu.publication-accessibility": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/publication-accessibility",
+    "id": "eu.publication-accessibility",
+    "name": "EU Vocabularies: Publication accessibility",
+    "prefix": "eu.publication-accessibility",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/publication-accessibility/$1"
+  },
+  "eu.received-submission-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/received-submission-type",
+    "id": "eu.received-submission-type",
+    "name": "EU Vocabularies: Received submission type",
+    "prefix": "eu.received-submission-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/received-submission-type/$1"
+  },
+  "eu.regularity": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/regularity",
+    "id": "eu.regularity",
+    "name": "EU Vocabularies: Regularity",
+    "prefix": "eu.regularity",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/regularity/$1"
+  },
+  "eu.remedy-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/remedy-type",
+    "id": "eu.remedy-type",
+    "name": "EU Vocabularies: Remedy type",
+    "prefix": "eu.remedy-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/remedy-type/$1"
+  },
+  "eu.requirement-stage": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/requirement-stage",
+    "id": "eu.requirement-stage",
+    "name": "EU Vocabularies: Requirement stage",
+    "prefix": "eu.requirement-stage",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/requirement-stage/$1"
+  },
+  "eu.reserved-procurement": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/reserved-procurement",
+    "id": "eu.reserved-procurement",
+    "name": "EU Vocabularies: Reserved procurement",
+    "prefix": "eu.reserved-procurement",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/reserved-procurement/$1"
+  },
+  "eu.resource-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/resource-type",
+    "id": "eu.resource-type",
+    "name": "EU Vocabularies: Resource type",
+    "prefix": "eu.resource-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/resource-type/$1"
+  },
+  "eu.review-body-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-body-type",
+    "id": "eu.review-body-type",
+    "name": "EU Vocabularies: Review body type",
+    "prefix": "eu.review-body-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/review-body-type/$1"
+  },
+  "eu.review-decision-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-decision-type",
+    "id": "eu.review-decision-type",
+    "name": "EU Vocabularies: Review decision type",
+    "prefix": "eu.review-decision-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/review-decision-type/$1"
+  },
+  "eu.review-information-type": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/review-information-type",
+    "id": "eu.review-information-type",
+    "name": "EU Vocabularies: Review information type",
+    "prefix": "eu.review-information-type",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/review-information-type/$1"
+  },
+  "eu.role": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/role",
+    "id": "eu.role",
+    "name": "EU Vocabularies: Role",
+    "prefix": "eu.role",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/role/$1"
+  },
+  "eu.role-nature": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/role-nature",
+    "id": "eu.role-nature",
+    "name": "EU Vocabularies: Role nature",
+    "prefix": "eu.role-nature",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/role-nature/$1"
+  },
+  "eu.role-qualifier": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/role-qualifier",
+    "id": "eu.role-qualifier",
+    "name": "EU Vocabularies: Role qualifier",
+    "prefix": "eu.role-qualifier",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/role-qualifier/$1"
+  },
+  "eu.scoring": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/scoring",
+    "id": "eu.scoring",
+    "name": "EU Vocabularies: Scoring",
+    "prefix": "eu.scoring",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/scoring/$1"
+  },
+  "eu.script": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/script",
+    "id": "eu.script",
+    "name": "EU Vocabularies: Script",
+    "prefix": "eu.script",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/script/$1"
+  },
+  "eu.sdmxglossary2018": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/sdmxglossary2018",
+    "id": "eu.sdmxglossary2018",
+    "name": "EU Vocabularies: SDMX glossary 2018",
+    "prefix": "eu.sdmxglossary2018",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/sdmxglossary2018/$1"
+  },
+  "eu.selection-criterion": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/selection-criterion",
+    "id": "eu.selection-criterion",
+    "name": "EU Vocabularies: Selection criterion",
+    "prefix": "eu.selection-criterion",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/selection-criterion/$1"
+  },
+  "eu.semantic-technology": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/semantic-technology",
+    "id": "eu.semantic-technology",
+    "name": "EU Vocabularies: Semantic technology",
+    "prefix": "eu.semantic-technology",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/semantic-technology/$1"
+  },
+  "eu.site": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/site",
+    "id": "eu.site",
+    "name": "EU Vocabularies: Site",
+    "prefix": "eu.site",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/site/$1"
+  },
+  "eu.social-objective": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/social-objective",
+    "id": "eu.social-objective",
+    "name": "EU Vocabularies: Social objective",
+    "prefix": "eu.social-objective",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/social-objective/$1"
+  },
+  "eu.strategic-priority": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/strategic-priority",
+    "id": "eu.strategic-priority",
+    "name": "EU Vocabularies: Strategic priority",
+    "prefix": "eu.strategic-priority",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/strategic-priority/$1"
+  },
+  "eu.strategic-procurement": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/strategic-procurement",
+    "id": "eu.strategic-procurement",
+    "name": "EU Vocabularies: Strategic procurement",
+    "prefix": "eu.strategic-procurement",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/strategic-procurement/$1"
+  },
+  "eu.subcontracting-indication": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subcontracting-indication",
+    "id": "eu.subcontracting-indication",
+    "name": "EU Vocabularies: Subcontracting indication",
+    "prefix": "eu.subcontracting-indication",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/subcontracting-indication/$1"
+  },
+  "eu.subcontracting-obligation": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subcontracting-obligation",
+    "id": "eu.subcontracting-obligation",
+    "name": "EU Vocabularies: Subcontracting obligation",
+    "prefix": "eu.subcontracting-obligation",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/subcontracting-obligation/$1"
+  },
+  "eu.subdivision": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subdivision",
+    "id": "eu.subdivision",
+    "name": "EU Vocabularies: Subdivision",
+    "prefix": "eu.subdivision",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/subdivision/$1"
+  },
+  "eu.subdivision-content": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subdivision-content",
+    "id": "eu.subdivision-content",
+    "name": "EU Vocabularies: Subdivision content",
+    "prefix": "eu.subdivision-content",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/subdivision-content/$1"
+  },
+  "eu.subdivision-position": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subdivision-position",
+    "id": "eu.subdivision-position",
+    "name": "EU Vocabularies: Subdivision position",
+    "prefix": "eu.subdivision-position",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/subdivision-position/$1"
+  },
+  "eu.subject-matter": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/subject-matter",
+    "id": "eu.subject-matter",
+    "name": "EU Vocabularies: Subject matter",
+    "prefix": "eu.subject-matter",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/subject-matter/$1"
+  },
+  "eu.target-audience": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/target-audience",
+    "id": "eu.target-audience",
+    "name": "EU Vocabularies: Target audience",
+    "prefix": "eu.target-audience",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/target-audience/$1"
+  },
+  "eu.target-audience-age-group": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/target-audience-age-group",
+    "id": "eu.target-audience-age-group",
+    "name": "EU Vocabularies: Target audience age group",
+    "prefix": "eu.target-audience-age-group",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/target-audience-age-group/$1"
+  },
+  "eu.timeperiod": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/timeperiod",
+    "id": "eu.timeperiod",
+    "name": "EU Vocabularies: Time period",
+    "prefix": "eu.timeperiod",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/timeperiod/$1"
+  },
+  "eu.transport-service": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/transport-service",
+    "id": "eu.transport-service",
+    "name": "EU Vocabularies: Transport service",
+    "prefix": "eu.transport-service",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/transport-service/$1"
+  },
+  "eu.treaty": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/treaty",
+    "id": "eu.treaty",
+    "name": "EU Vocabularies: Treaty",
+    "prefix": "eu.treaty",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/treaty/$1"
+  },
+  "eu.treaty-classification": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/treaty-classification",
+    "id": "eu.treaty-classification",
+    "name": "EU Vocabularies: Treaty classification",
+    "prefix": "eu.treaty-classification",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/treaty-classification/$1"
+  },
+  "eu.undisclosed-data-group": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/undisclosed-data-group",
+    "id": "eu.undisclosed-data-group",
+    "name": "EU Vocabularies: Undisclosed data group",
+    "prefix": "eu.undisclosed-data-group",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/undisclosed-data-group/$1"
+  },
+  "eu.usage": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/usage",
+    "id": "eu.usage",
+    "name": "EU Vocabularies: Usage",
+    "prefix": "eu.usage",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/usage/$1"
+  },
+  "eu.use-context": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/use-context",
+    "id": "eu.use-context",
+    "name": "EU Vocabularies: Use context",
+    "prefix": "eu.use-context",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/use-context/$1"
+  },
+  "eu.vehicle-category": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/vehicle-category",
+    "id": "eu.vehicle-category",
+    "name": "EU Vocabularies: Vehicle category",
+    "prefix": "eu.vehicle-category",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/vehicle-category/$1"
+  },
+  "eu.website-identifier": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/website-identifier",
+    "id": "eu.website-identifier",
+    "name": "EU Vocabularies: Website identifier",
+    "prefix": "eu.website-identifier",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/website-identifier/$1"
+  },
+  "eu.winner-selection-status": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/winner-selection-status",
+    "id": "eu.winner-selection-status",
+    "name": "EU Vocabularies: Winner selection status",
+    "prefix": "eu.winner-selection-status",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/winner-selection-status/$1"
+  },
+  "eu.writing-system": {
+    "authority": "eu",
+    "homepage": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/writing-system",
+    "id": "eu.writing-system",
+    "name": "EU Vocabularies: Writing system",
+    "prefix": "eu.writing-system",
+    "source": "https://op.europa.eu/en/web/eu-vocabularies",
+    "subjects": [],
+    "uri_format": "http://publications.europa.eu/resource/authority/writing-system/$1"
+  },
+  "geonames": {
+    "authority": "geonames",
+    "homepage": "https://www.geonames.org/",
+    "id": "geonames",
+    "name": "GeoNames",
+    "pattern": "^\\d+(/[^/]*)?$",
+    "prefix": "geonames",
+    "source": "https://semiceu.github.io/DCAT-AP/releases/3.0.0/",
+    "subjects": [
+      "physical geography"
+    ],
+    "uri_format": "http://sws.geonames.org/$1"
+  },
+  "geonames.www": {
+    "authority": "geonames",
+    "homepage": "https://www.geonames.org/",
+    "id": "geonames.www",
+    "name": "GeoNames",
+    "pattern": "^\\d+(/[^/]*)?$",
+    "prefix": "geonames",
+    "source": "https://semiceu.github.io/DCAT-AP/releases/3.0.0/",
+    "subjects": [
+      "physical geography"
+    ],
+    "uri_format": "https://www.geonames.org/$1"
+  }
+}

@@ -1,10 +1,10 @@
 {
   "seadatanet.a01": {
     "authority": "seadatanet",
-    "description": "Terms used at all hierarchical levels in the ICAN global thesaurus for coastal erosion.  Terms used to populate drop-down lists in discovery portals.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/A01/current/",
     "id": "seadatanet.a01",
-    "name": "International Coastal Atlas Network Coastal Erosion Global Thesaurus",
+    "name": null,
     "prefix": "a01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -15,10 +15,10 @@
   },
   "seadatanet.a02": {
     "authority": "seadatanet",
-    "description": "Terms used at all hierarchical levels in the Oregon Coastal Atlas for coastal erosion layers, datasets and discovery.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/A02/current/",
     "id": "seadatanet.a02",
-    "name": "Oregon Coastal Atlas Coastal Erosion Thesaurus markup terms",
+    "name": null,
     "prefix": "a02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -29,10 +29,10 @@
   },
   "seadatanet.a03": {
     "authority": "seadatanet",
-    "description": "Terms used at all hierarchical levels in the Oregon Coastal Atlas for categorisation and discovery, but not for layer or dataset markup.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/A03/current/",
     "id": "seadatanet.a03",
-    "name": "Oregon Coastal Atlas Coastal Erosion Thesaurus discovery terms",
+    "name": null,
     "prefix": "a03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -43,10 +43,10 @@
   },
   "seadatanet.a04": {
     "authority": "seadatanet",
-    "description": "A collection of terms used by the Irish Marine Data Atlas in association with the topic of coastal erosion",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/A04/current/",
     "id": "seadatanet.a04",
-    "name": "MIDA Coastal Erosion Thesaurus",
+    "name": null,
     "prefix": "a04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -57,10 +57,10 @@
   },
   "seadatanet.a05": {
     "authority": "seadatanet",
-    "description": "Collection of terms used to group key measurements into a set of Essential Variables (EV) and their associated units as part of the AtlantOS Atlantic Ocean dataset",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/A05/current/",
     "id": "seadatanet.a05",
-    "name": "AtlantOS Essential Variables",
+    "name": null,
     "prefix": "a05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -71,10 +71,10 @@
   },
   "seadatanet.b02": {
     "authority": "seadatanet",
-    "description": "Internationally registered materials used to assess the accuracy of analyses and for laboratory intercomparability studies with unique identifiers assigned by BODC.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B02/current/",
     "id": "seadatanet.b02",
-    "name": "BODC-annotated certified reference materials",
+    "name": null,
     "prefix": "b02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -85,10 +85,10 @@
   },
   "seadatanet.b03": {
     "authority": "seadatanet",
-    "description": "Terms used to classify the type of reference material used by laboratories in the verification of analytical techniques in terms of consistency, accuracy and precision",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B03/current/",
     "id": "seadatanet.b03",
-    "name": "BODC-annotated reference material classifiers",
+    "name": null,
     "prefix": "b03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -99,10 +99,10 @@
   },
   "seadatanet.b04": {
     "authority": "seadatanet",
-    "description": "Terms used to populate the title field in the BODC address book.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B04/current/",
     "id": "seadatanet.b04",
-    "name": "BODC people titles",
+    "name": null,
     "prefix": "b04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -113,10 +113,10 @@
   },
   "seadatanet.b05": {
     "authority": "seadatanet",
-    "description": "Terms used by BODC to describe roles that may be given to people within a governance structure.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B05/current/",
     "id": "seadatanet.b05",
-    "name": "BODC governance roles",
+    "name": null,
     "prefix": "b05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -127,10 +127,10 @@
   },
   "seadatanet.b06": {
     "authority": "seadatanet",
-    "description": "Terms describing automated integrity checks applied to data and metadata during BODC quality control.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B06/current/",
     "id": "seadatanet.b06",
-    "name": "BODC data and metadata integrity checks",
+    "name": null,
     "prefix": "b06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -141,10 +141,10 @@
   },
   "seadatanet.b07": {
     "authority": "seadatanet",
-    "description": "A catalogue of deployment methods of sampling net gears for the collection of mainly plankton, micronekton, and neuston organisms based on Wiebe P.H. et al. (2014)",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B07/current/",
     "id": "seadatanet.b07",
-    "name": "Sampling net gear deployment vocabulary",
+    "name": null,
     "prefix": "b07",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -155,10 +155,10 @@
   },
   "seadatanet.b09": {
     "authority": "seadatanet",
-    "description": "Terms used to describe single and multiple nations who own datasets (and are part of the Celtic Seas Partnership) bounding the Celtic Seas Marine Region as designated by the Marine Strategy Framework Directive (MSFD)",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B09/current/",
     "id": "seadatanet.b09",
-    "name": "Celtic Seas Partnership data owner nations bordering MSFD Celtic Seas Marine Region",
+    "name": null,
     "prefix": "b09",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -169,10 +169,10 @@
   },
   "seadatanet.b11": {
     "authority": "seadatanet",
-    "description": "Procedures or protocols that have been adopted by communities to ensure consistent and comparable methods are used when making observations from the environment. This also includes derivation and quality assurance practices.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B11/current/",
     "id": "seadatanet.b11",
-    "name": "BODC Standard Operating Procedures and Protocols for environmental observations",
+    "name": null,
     "prefix": "b11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -183,10 +183,10 @@
   },
   "seadatanet.b12": {
     "authority": "seadatanet",
-    "description": "Terms used by BODC to define measurement attributes described by numbers associated with data held in its repositories.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B12/current/",
     "id": "seadatanet.b12",
-    "name": "BODC measurement numeric attribute types",
+    "name": null,
     "prefix": "b12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -197,10 +197,10 @@
   },
   "seadatanet.b20": {
     "authority": "seadatanet",
-    "description": "Terms used by the Celtic Seas Partnership to categorise stakeholders according to the marine areas within which they operate.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B20/current/",
     "id": "seadatanet.b20",
-    "name": "Celtic Seas Partnership stakeholder sectors",
+    "name": null,
     "prefix": "b20",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -211,10 +211,10 @@
   },
   "seadatanet.b21": {
     "authority": "seadatanet",
-    "description": "Terms used by the Celtic Seas Partnership to broadly describe the spatial area of influence of a project, programme or initiative.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B21/current/",
     "id": "seadatanet.b21",
-    "name": "Celtic Seas Partnership scale",
+    "name": null,
     "prefix": "b21",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -225,10 +225,10 @@
   },
   "seadatanet.b22": {
     "authority": "seadatanet",
-    "description": "Terms used by the Celtic Seas Partnership to describe the transboundary nature of a project, programme or initiative.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B22/current/",
     "id": "seadatanet.b22",
-    "name": "Celtic Seas Partnership governance mechanisms",
+    "name": null,
     "prefix": "b22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -239,10 +239,10 @@
   },
   "seadatanet.b39": {
     "authority": "seadatanet",
-    "description": "Names of variables recorded into NetCDF files by the underway monitoring system on National Marine Facilities Sea Systems (NMF-SS) research vessels such as the RRS James Cook and RRS Discovery. Variables are from meteorological, hydrographic and navigational instruments.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B39/current/",
     "id": "seadatanet.b39",
-    "name": "NMF-SS Research Vessel underway variable NetCDF vocabulary",
+    "name": null,
     "prefix": "b39",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -253,10 +253,10 @@
   },
   "seadatanet.b75": {
     "authority": "seadatanet",
-    "description": "Up-to-date names and addresses for organisational entities referenced in BODC systems.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B75/current/",
     "id": "seadatanet.b75",
-    "name": "BODC Organisations",
+    "name": null,
     "prefix": "b75",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -267,10 +267,10 @@
   },
   "seadatanet.b76": {
     "authority": "seadatanet",
-    "description": "Terms used to describe designs or versions of platforms.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/B76/current/",
     "id": "seadatanet.b76",
-    "name": "BODC Platform Models",
+    "name": null,
     "prefix": "b76",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -281,10 +281,10 @@
   },
   "seadatanet.bq1": {
     "authority": "seadatanet",
-    "description": "Terms used by the EMODnet Bathymetry Lot to define the estimated horizontal accuracy of bathymetric data (QI_Horizontal).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/BQ1/current/",
     "id": "seadatanet.bq1",
-    "name": "EMODnet Bathymetry Quality Indicators of horizontal accuracy (QI_Horizontal)",
+    "name": null,
     "prefix": "bq1",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -295,10 +295,10 @@
   },
   "seadatanet.bq2": {
     "authority": "seadatanet",
-    "description": "Terms used by the EMODnet Bathymetry Lot to define the estimated vertical accuracy of bathymetric data (QI_Vertical).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/BQ2/current/",
     "id": "seadatanet.bq2",
-    "name": "EMODnet Bathymetry Quality Indicators of vertical accuracy (QI_Vertical)",
+    "name": null,
     "prefix": "bq2",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -309,10 +309,10 @@
   },
   "seadatanet.bq3": {
     "authority": "seadatanet",
-    "description": "Terms used by the EMODnet Bathymetry Lot to define the purpose of the bathymetry survey (QI_Purpose).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/BQ3/current/",
     "id": "seadatanet.bq3",
-    "name": "EMODnet Bathymetry Quality Indicators of survey purpose (QI_Purpose)",
+    "name": null,
     "prefix": "bq3",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -323,10 +323,10 @@
   },
   "seadatanet.c00": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the provenance of a water depth included in BODC metadata",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C00/current/",
     "id": "seadatanet.c00",
-    "name": "BODC Seafloor Depth Data Sources",
+    "name": null,
     "prefix": "c00",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -337,10 +337,10 @@
   },
   "seadatanet.c10": {
     "authority": "seadatanet",
-    "description": "Terms that describe groups of BODC series with common independent variable characteristics.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C10/current/",
     "id": "seadatanet.c10",
-    "name": "BODC series feature types",
+    "name": null,
     "prefix": "c10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -351,10 +351,10 @@
   },
   "seadatanet.c16": {
     "authority": "seadatanet",
-    "description": "Sea area terms from the IHB(1953) list plus additional terms added under SeaDataNet governance.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C16/current/",
     "id": "seadatanet.c16",
-    "name": "SeaDataNet sea areas",
+    "name": null,
     "prefix": "c16",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -365,10 +365,10 @@
   },
   "seadatanet.c17": {
     "authority": "seadatanet",
-    "description": "Identifiers and metadata for platform instances (combinations of names and physical entities such as hulls or airframes).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C17/current/",
     "id": "seadatanet.c17",
-    "name": "ICES Platform Codes",
+    "name": null,
     "prefix": "c17",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -379,10 +379,10 @@
   },
   "seadatanet.c18": {
     "authority": "seadatanet",
-    "description": "Country names published by ICES on behalf of IOC as part of their RNODC (formats) responsibility.  Maintained until 2003.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C18/current/",
     "id": "seadatanet.c18",
-    "name": "Intergovernmental Oceanographic Commission countries",
+    "name": null,
     "prefix": "c18",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -393,10 +393,10 @@
   },
   "seadatanet.c19": {
     "authority": "seadatanet",
-    "description": "Terms specified by the SeaVoX vocabulary governance to describe coherent regions of the hydrosphere. Includes land masses enclosing freshwater bodies.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C19/current/",
     "id": "seadatanet.c19",
-    "name": "SeaVoX salt and fresh water body gazetteer",
+    "name": null,
     "prefix": "c19",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -405,12 +405,26 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/C19/current/$1"
   },
+  "seadatanet.c22": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/C22/current/",
+    "id": "seadatanet.c22",
+    "name": null,
+    "prefix": "c22",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/C22/current/$1"
+  },
   "seadatanet.c30": {
     "authority": "seadatanet",
-    "description": "Bodies responsible for the intellectual control of vocabularies served by the NDG/SeaDataNet vocabulary server.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C30/current/",
     "id": "seadatanet.c30",
-    "name": "Active vocabulary content governance authorities",
+    "name": null,
     "prefix": "c30",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -421,10 +435,10 @@
   },
   "seadatanet.c31": {
     "authority": "seadatanet",
-    "description": "WMO ship type codes used to classify voluntary observing ships. Source: [WMO No.47 - International List of Selected, Supplementary and Auxiliary Ships](http://www.wmo.int/pages/prog/www/ois/pub47/pub47-home.htm).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C31/current/",
     "id": "seadatanet.c31",
-    "name": "World Meteorological Organisation voluntary observing ship category",
+    "name": null,
     "prefix": "c31",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -435,10 +449,10 @@
   },
   "seadatanet.c32": {
     "authority": "seadatanet",
-    "description": "ISO country codes from ISO3166-1 and ISO3166-3 lists taken from www.iso.org on 16/08/2011 plus OGC terms for missing values and the ISO 3166 Maintenance Agency (ISO3166/MA) Exceptionally Reserved code for the European Union.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C32/current/",
     "id": "seadatanet.c32",
-    "name": "International Standards Organisation countries",
+    "name": null,
     "prefix": "c32",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -449,10 +463,10 @@
   },
   "seadatanet.c33": {
     "authority": "seadatanet",
-    "description": "Abbreviated terms used to specify categories of data production tools in the NERC DataGrid MOLES metadata schema.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C33/current/",
     "id": "seadatanet.c33",
-    "name": "NERC DataGrid data production tool category",
+    "name": null,
     "prefix": "c33",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -463,10 +477,10 @@
   },
   "seadatanet.c34": {
     "authority": "seadatanet",
-    "description": "Terms used to specify why an activity was undertaken.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C34/current/",
     "id": "seadatanet.c34",
-    "name": "Activity purpose categories",
+    "name": null,
     "prefix": "c34",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -477,10 +491,10 @@
   },
   "seadatanet.c35": {
     "authority": "seadatanet",
-    "description": "Medium-granularity (hierarchical level 3 of 5) terms  describing the environment associated with an activity from a biological perspective.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C35/current/",
     "id": "seadatanet.c35",
-    "name": "European Nature Information System Level 3 Habitats",
+    "name": null,
     "prefix": "c35",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -491,10 +505,10 @@
   },
   "seadatanet.c36": {
     "authority": "seadatanet",
-    "description": "Legislative acts, agreements and treaties that have provided the impetus for monitoring activities to be undertaken.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C36/current/",
     "id": "seadatanet.c36",
-    "name": "Monitoring activity legislative drivers",
+    "name": null,
     "prefix": "c36",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -505,10 +519,10 @@
   },
   "seadatanet.c37": {
     "authority": "seadatanet",
-    "description": "Labels applied to areas of ten degrees latitude by ten degrees longitude in the Marsden Square system.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C37/current/",
     "id": "seadatanet.c37",
-    "name": "Ten-degree Marsden Squares",
+    "name": null,
     "prefix": "c37",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -519,10 +533,10 @@
   },
   "seadatanet.c38": {
     "authority": "seadatanet",
-    "description": "Names of a geographic location at which a cruise may begin or end. Used by SeaDataNet to populate Cruise Summary Report metadata.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C38/current/",
     "id": "seadatanet.c38",
-    "name": "SeaDataNet Ports Gazetteer",
+    "name": null,
     "prefix": "c38",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -533,10 +547,10 @@
   },
   "seadatanet.c39": {
     "authority": "seadatanet",
-    "description": "Codes and terms developed from the Douglas wind sea states to describe the general condition of the surface of a large water body.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C39/current/",
     "id": "seadatanet.c39",
-    "name": "World Meteorological Organisation sea states",
+    "name": null,
     "prefix": "c39",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -547,10 +561,10 @@
   },
   "seadatanet.c40": {
     "authority": "seadatanet",
-    "description": "Terms used to classify the accuracy and reliablity of pollution reports filed under the Bonn Agreement.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C40/current/",
     "id": "seadatanet.c40",
-    "name": "Bonn Agreement pollution report accuracy",
+    "name": null,
     "prefix": "c40",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -561,10 +575,10 @@
   },
   "seadatanet.c41": {
     "authority": "seadatanet",
-    "description": "Terms developed by BODC to provide a standard classification of pollution sources to be used in UK pollution reports filed under the Bonn Agreement.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C41/current/",
     "id": "seadatanet.c41",
-    "name": "BODC marine pollution sources",
+    "name": null,
     "prefix": "c41",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -575,10 +589,10 @@
   },
   "seadatanet.c43": {
     "authority": "seadatanet",
-    "description": "Terms developed by BODC to classify the magnitude of a discharge of oil into the marine environment",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C43/current/",
     "id": "seadatanet.c43",
-    "name": "BODC oilspill quantity",
+    "name": null,
     "prefix": "c43",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -589,10 +603,10 @@
   },
   "seadatanet.c45": {
     "authority": "seadatanet",
-    "description": "Concepts specified as descriptors of good environmental status as defined by the Marine Strategy Framework Directive as published in 2010/477/EU: Commission Decision of 1 September 2010 on criteria and methodological standards on good environmental status of marine waters (notified under document C(2010) 5956).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C45/current/",
     "id": "seadatanet.c45",
-    "name": "Marine Strategy Framework Directive descriptors 2010/477/EU",
+    "name": null,
     "prefix": "c45",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -603,10 +617,10 @@
   },
   "seadatanet.c46": {
     "authority": "seadatanet",
-    "description": "Concepts specified as criteria to be used to measure good environmental status as defined by the Marine Strategy Framework Directive as published in 2010/477/EU: Commission Decision of 1 September 2010 on criteria and methodological standards on good environmental status of marine waters (notified under document C(2010) 5956).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C46/current/",
     "id": "seadatanet.c46",
-    "name": "Marine Strategy Framework Directive criteria 2010/477/EU",
+    "name": null,
     "prefix": "c46",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -617,10 +631,10 @@
   },
   "seadatanet.c47": {
     "authority": "seadatanet",
-    "description": "Concepts specified as indicators to be used to measure good environmental status as defined by the Marine Strategy Framework Directive as published in 2010/477/EU: Commission Decision of 1 September 2010 on criteria and methodological standards on good environmental status of marine waters (notified under document C(2010) 5956).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C47/current/",
     "id": "seadatanet.c47",
-    "name": "Marine Strategy Framework Directive indicators 2010/477/EU",
+    "name": null,
     "prefix": "c47",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -631,10 +645,10 @@
   },
   "seadatanet.c48": {
     "authority": "seadatanet",
-    "description": "Documents produced by the Marine Environmental Data and Information Network specifying information content standards for the collection of specific types of marine data",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C48/current/",
     "id": "seadatanet.c48",
-    "name": "MEDIN Data Guidelines",
+    "name": null,
     "prefix": "c48",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -645,10 +659,10 @@
   },
   "seadatanet.c59": {
     "authority": "seadatanet",
-    "description": "Generic terms used by BODC to describe the relationship between organisations and projects or data collection activities such as cruises",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C59/current/",
     "id": "seadatanet.c59",
-    "name": "BODC organisation roles within activities and projects",
+    "name": null,
     "prefix": "c59",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -659,10 +673,10 @@
   },
   "seadatanet.c60": {
     "authority": "seadatanet",
-    "description": "Terms used in the NDG project to describe the relationship between subjects and objects in RDF triples, including vocabulary term mappings.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C60/current/",
     "id": "seadatanet.c60",
-    "name": "NERC DataGrid vocabulary term relationships",
+    "name": null,
     "prefix": "c60",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -673,10 +687,10 @@
   },
   "seadatanet.c61": {
     "authority": "seadatanet",
-    "description": "Labels used by BODC to populate 'city' or 'post town' metadata fields.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C61/current/",
     "id": "seadatanet.c61",
-    "name": "BODC post town names",
+    "name": null,
     "prefix": "c61",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -687,10 +701,10 @@
   },
   "seadatanet.c62": {
     "authority": "seadatanet",
-    "description": "Labels used by BODC to populate 'county' metadata fields.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C62/current/",
     "id": "seadatanet.c62",
-    "name": "BODC administrative region names",
+    "name": null,
     "prefix": "c62",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -701,10 +715,10 @@
   },
   "seadatanet.c64": {
     "authority": "seadatanet",
-    "description": "Terms used specify regions of the seas around the UK based on bio-geographical features rather than administrative boundaries",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C64/current/",
     "id": "seadatanet.c64",
-    "name": "United Kingdom Charting Progress 2 sea regions",
+    "name": null,
     "prefix": "c64",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -715,10 +729,10 @@
   },
   "seadatanet.c67": {
     "authority": "seadatanet",
-    "description": "Terms used by BODC to describe groups of related parameters brought together to form a series from the sample schema. Each term maps to multiple BODC parameter sets.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C67/current/",
     "id": "seadatanet.c67",
-    "name": "BODC series parameter collection names",
+    "name": null,
     "prefix": "c67",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -729,10 +743,10 @@
   },
   "seadatanet.c71": {
     "authority": "seadatanet",
-    "description": "Terms used by BODC to classify the organisation entities with which it deals.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C71/current/",
     "id": "seadatanet.c71",
-    "name": "BODC organisation categories",
+    "name": null,
     "prefix": "c71",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -743,10 +757,10 @@
   },
   "seadatanet.c72": {
     "authority": "seadatanet",
-    "description": "Concepts that describe sediment corer deployment operational issues.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C72/current/",
     "id": "seadatanet.c72",
-    "name": "BODC core failure codes",
+    "name": null,
     "prefix": "c72",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -757,10 +771,10 @@
   },
   "seadatanet.c75": {
     "authority": "seadatanet",
-    "description": "Concepts used to populate 'organisation' fields in BODC metadata schemas. When used in conjunction with the C75PK group of functions (NMNOW, NMTHEN, NMALL)they provide access to past organisation names. For example, the C75 code 'ISB' translates to 'Proudman Oceanographic Laboratory' for a date in 1995, but to 'National Oceanography Centre, Liverpool' for a date in 2015.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C75/current/",
     "id": "seadatanet.c75",
-    "name": "BODC Organisation Histories",
+    "name": null,
     "prefix": "c75",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -771,10 +785,10 @@
   },
   "seadatanet.c77": {
     "authority": "seadatanet",
-    "description": "Terms used to describe shipboard activities (sometimes inaccurately described as parameters) by SeaDataNet in Cruise Summary Report (formerly known as ROSCOP) metadata.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C77/current/",
     "id": "seadatanet.c77",
-    "name": "SeaDataNet Cruise Summary Report data categories",
+    "name": null,
     "prefix": "c77",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -785,10 +799,10 @@
   },
   "seadatanet.c86": {
     "authority": "seadatanet",
-    "description": "SeaDataNet terms to describe roles associated with access rights to data, metadata and project information or the responsibilities for a contact within an activity, project or dataset.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C86/current/",
     "id": "seadatanet.c86",
-    "name": "SeaDataNet contact and security access roles",
+    "name": null,
     "prefix": "c86",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -799,10 +813,10 @@
   },
   "seadatanet.c87": {
     "authority": "seadatanet",
-    "description": "Terms used by BODC to describe roles associated with scientific projects.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C87/current/",
     "id": "seadatanet.c87",
-    "name": "BODC project roles",
+    "name": null,
     "prefix": "c87",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -813,10 +827,10 @@
   },
   "seadatanet.c88": {
     "authority": "seadatanet",
-    "description": "Terms used by BODC to describe roles specifying access rights to assets, which include data objects, web pages, services and vocabulary lists.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C88/current/",
     "id": "seadatanet.c88",
-    "name": "BODC asset access right roles",
+    "name": null,
     "prefix": "c88",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -827,10 +841,10 @@
   },
   "seadatanet.c89": {
     "authority": "seadatanet",
-    "description": "Terms used by BODC for roles that describe the relationship between a person or organisation with a specific dataset.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C89/current/",
     "id": "seadatanet.c89",
-    "name": "BODC dataset roles",
+    "name": null,
     "prefix": "c89",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -841,10 +855,10 @@
   },
   "seadatanet.c96": {
     "authority": "seadatanet",
-    "description": "Entities in the BODC data model that may be associated with a spatial coverage in the real world",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C96/current/",
     "id": "seadatanet.c96",
-    "name": "BODC data model spatial objects",
+    "name": null,
     "prefix": "c96",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -855,10 +869,10 @@
   },
   "seadatanet.c98": {
     "authority": "seadatanet",
-    "description": "Terms used to classify the lists held in the Vocabulary Server (formerly known as code tables) by the subject of their contents.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/C98/current/",
     "id": "seadatanet.c98",
-    "name": "Vocabulary Server list subject categories",
+    "name": null,
     "prefix": "c98",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -869,10 +883,10 @@
   },
   "seadatanet.d01": {
     "authority": "seadatanet",
-    "description": "A vocabulary of SKOS top concepts for use as entry points to a SKOS scheme defining the DCAT theme keywords for use in linked data representations of the SeaDataNet EDMED catalogue.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/D01/current/",
     "id": "seadatanet.d01",
-    "name": "DCAT Themes for Linked Data Representation of the SeaDataNet EDMED Catalogue",
+    "name": null,
     "prefix": "d01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -883,10 +897,10 @@
   },
   "seadatanet.e01": {
     "authority": "seadatanet",
-    "description": "Names of stations providing sea level data into the ESEAS network.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/E01/current/",
     "id": "seadatanet.e01",
-    "name": "ESEAS active tide gauge sites",
+    "name": null,
     "prefix": "e01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -897,10 +911,10 @@
   },
   "seadatanet.e02": {
     "authority": "seadatanet",
-    "description": "The standard states of processed data defined by the Earth Observing System Data and Information Ssytem (EOSDIS) Data Panel, which are also consistent with the Committee on Data Management, Archiving,\nand Computing (CODMAC) definitions.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/E02/current/",
     "id": "seadatanet.e02",
-    "name": "Processing Levels for Earth Observing System Standard Data Products",
+    "name": null,
     "prefix": "e02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -909,12 +923,26 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/E02/current/$1"
   },
+  "seadatanet.ef1": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/EF1/current/",
+    "id": "seadatanet.ef1",
+    "name": null,
+    "prefix": "ef1",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/EF1/current/$1"
+  },
   "seadatanet.el1": {
     "authority": "seadatanet",
-    "description": "Terms used to identify actions performed on sampling and observation platforms. This vocabulary is the result of an harmonisation exercise between the Eurofleets Automatic Reporting System (EARS) ontology and the Rolling Deck to Repository (R2R) project, for research vessel event logs. The terms it contains should be applicable to any sampling or observation platforms.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/EL1/current/",
     "id": "seadatanet.el1",
-    "name": "SeaVoX Sampling and Observation Platform Event Actions",
+    "name": null,
     "prefix": "el1",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -925,10 +953,10 @@
   },
   "seadatanet.el2": {
     "authority": "seadatanet",
-    "description": "Terms used to identify processes performed on sampling and observation platforms. This vocabulary is the result of an harmonisation exercise between the Eurofleets Automatic Reporting System (EARS) ontology and the Rolling Deck to Repository (R2R) project, for research vessel event logs. The terms it contains should be applicable to any sampling or observation platforms.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/EL2/current/",
     "id": "seadatanet.el2",
-    "name": "SeaVoX Sampling and Observation Platform Event Processes",
+    "name": null,
     "prefix": "el2",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -937,12 +965,40 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/EL2/current/$1"
   },
+  "seadatanet.epl": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/EPL/current/",
+    "id": "seadatanet.epl",
+    "name": null,
+    "prefix": "epl",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/EPL/current/$1"
+  },
+  "seadatanet.exv": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/EXV/current/",
+    "id": "seadatanet.exv",
+    "name": null,
+    "prefix": "exv",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/EXV/current/$1"
+  },
   "seadatanet.f02": {
     "authority": "seadatanet",
-    "description": "Terms recommended by an international consortium of marine microbial flow cytometry experts to standardise the naming and definition of groups derived from flow cytometry analysis of marine samples.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/F02/current/",
     "id": "seadatanet.f02",
-    "name": "Marine Microbial Flow Cytometry Standardised Group Names",
+    "name": null,
     "prefix": "f02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -953,10 +1009,10 @@
   },
   "seadatanet.g01": {
     "authority": "seadatanet",
-    "description": "Identification of when a given event occurred",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G01/current/",
     "id": "seadatanet.g01",
-    "name": "CI_DateTypeCode",
+    "name": null,
     "prefix": "g01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -967,10 +1023,10 @@
   },
   "seadatanet.g02": {
     "authority": "seadatanet",
-    "description": "Function performed by the resource",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G02/current/",
     "id": "seadatanet.g02",
-    "name": "CI_OnlineFunctionCode",
+    "name": null,
     "prefix": "g02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -981,10 +1037,10 @@
   },
   "seadatanet.g03": {
     "authority": "seadatanet",
-    "description": "Mode in which the data are represented",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G03/current/",
     "id": "seadatanet.g03",
-    "name": "CI_PresentationFormCode",
+    "name": null,
     "prefix": "g03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -995,10 +1051,10 @@
   },
   "seadatanet.g04": {
     "authority": "seadatanet",
-    "description": "Function performed by the responsible party",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G04/current/",
     "id": "seadatanet.g04",
-    "name": "CI_RoleCode",
+    "name": null,
     "prefix": "g04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1009,10 +1065,10 @@
   },
   "seadatanet.g05": {
     "authority": "seadatanet",
-    "description": "Type or method for evaluating an identified data quality measure",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G05/current/",
     "id": "seadatanet.g05",
-    "name": "DQ_EvaluationMethodTypeCode",
+    "name": null,
     "prefix": "g05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1023,10 +1079,10 @@
   },
   "seadatanet.g06": {
     "authority": "seadatanet",
-    "description": "Justification for the correlation of two datasets",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G06/current/",
     "id": "seadatanet.g06",
-    "name": "DS_AssociationTypeCode",
+    "name": null,
     "prefix": "g06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1037,10 +1093,10 @@
   },
   "seadatanet.g07": {
     "authority": "seadatanet",
-    "description": "Type of aggregation activity in which datasets are related",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G07/current/",
     "id": "seadatanet.g07",
-    "name": "DS_InitiativeTypeCode",
+    "name": null,
     "prefix": "g07",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1051,10 +1107,10 @@
   },
   "seadatanet.g08": {
     "authority": "seadatanet",
-    "description": "Code indicating whether grid data are points or area",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G08/current/",
     "id": "seadatanet.g08",
-    "name": "MD_CellGeometryCode",
+    "name": null,
     "prefix": "g08",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1065,10 +1121,10 @@
   },
   "seadatanet.g09": {
     "authority": "seadatanet",
-    "description": "Name of the character coding standard used in the resource",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G09/current/",
     "id": "seadatanet.g09",
-    "name": "MD_CharacterSetCode",
+    "name": null,
     "prefix": "g09",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1079,10 +1135,10 @@
   },
   "seadatanet.g10": {
     "authority": "seadatanet",
-    "description": "Name of the handling restrictions on the dataset",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G10/current/",
     "id": "seadatanet.g10",
-    "name": "MD_ClassificationCode",
+    "name": null,
     "prefix": "g10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1093,10 +1149,10 @@
   },
   "seadatanet.g11": {
     "authority": "seadatanet",
-    "description": "Specific type of information represented in the cell",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G11/current/",
     "id": "seadatanet.g11",
-    "name": "MD_CoverageContentTypeCode",
+    "name": null,
     "prefix": "g11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1107,10 +1163,10 @@
   },
   "seadatanet.g12": {
     "authority": "seadatanet",
-    "description": "Datatype of element or entity",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G12/current/",
     "id": "seadatanet.g12",
-    "name": "MD_DatatypeCode",
+    "name": null,
     "prefix": "g12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1121,10 +1177,10 @@
   },
   "seadatanet.g13": {
     "authority": "seadatanet",
-    "description": "Name of the dimension",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G13/current/",
     "id": "seadatanet.g13",
-    "name": "MD_DimensionNameTypeCode ",
+    "name": null,
     "prefix": "g13",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1135,10 +1191,10 @@
   },
   "seadatanet.g14": {
     "authority": "seadatanet",
-    "description": "Name of point or vector objects used to locate zero-, one-, two-, or three-dimensional spatial locations in the dataset",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G14/current/",
     "id": "seadatanet.g14",
-    "name": "MD_GeometricObjectTypeCode",
+    "name": null,
     "prefix": "g14",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1149,10 +1205,10 @@
   },
   "seadatanet.g15": {
     "authority": "seadatanet",
-    "description": "Code which indicates conditions which may affect the image",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G15/current/",
     "id": "seadatanet.g15",
-    "name": "MD_ImagingConditionCode ",
+    "name": null,
     "prefix": "g15",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1163,10 +1219,10 @@
   },
   "seadatanet.g17": {
     "authority": "seadatanet",
-    "description": "Frequency with which modifications and deletions are made to the data after they are first produced",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G17/current/",
     "id": "seadatanet.g17",
-    "name": "MD_MaintenanceFrequencyCode",
+    "name": null,
     "prefix": "g17",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1177,10 +1233,10 @@
   },
   "seadatanet.g18": {
     "authority": "seadatanet",
-    "description": "Method used to write to the medium",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G18/current/",
     "id": "seadatanet.g18",
-    "name": "MD_MediumFormatCode",
+    "name": null,
     "prefix": "g18",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1191,10 +1247,10 @@
   },
   "seadatanet.g20": {
     "authority": "seadatanet",
-    "description": "Obligation of the element or entity",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G20/current/",
     "id": "seadatanet.g20",
-    "name": "MD_ObligationCode",
+    "name": null,
     "prefix": "g20",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1205,10 +1261,10 @@
   },
   "seadatanet.g21": {
     "authority": "seadatanet",
-    "description": "Point in a pixel corresponding to the Earth location of the pixel",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G21/current/",
     "id": "seadatanet.g21",
-    "name": "MD_PixelOrientationCode",
+    "name": null,
     "prefix": "g21",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1219,10 +1275,10 @@
   },
   "seadatanet.g22": {
     "authority": "seadatanet",
-    "description": "Status of the dataset or progress of a review",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G22/current/",
     "id": "seadatanet.g22",
-    "name": "MD_ProgressCode",
+    "name": null,
     "prefix": "g22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1233,10 +1289,10 @@
   },
   "seadatanet.g23": {
     "authority": "seadatanet",
-    "description": "Limitation(s) placed upon the access or use of the data",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G23/current/",
     "id": "seadatanet.g23",
-    "name": "MD_RestrictionCode",
+    "name": null,
     "prefix": "g23",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1247,10 +1303,10 @@
   },
   "seadatanet.g25": {
     "authority": "seadatanet",
-    "description": "Class of information to which the referencing entity applies",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G25/current/",
     "id": "seadatanet.g25",
-    "name": "MD_ScopeCode",
+    "name": null,
     "prefix": "g25",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1261,10 +1317,10 @@
   },
   "seadatanet.g26": {
     "authority": "seadatanet",
-    "description": "Terms used to represent geographic information in a dataset; \nISO codelist extracted from 'Codelists for description of metadata datasets compliant with ISO/TC 211 19115:2003 and 19139' at http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml; last checked on 24Sep2018.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G26/current/",
     "id": "seadatanet.g26",
-    "name": "MD_SpatialRepresentationTypeCode",
+    "name": null,
     "prefix": "g26",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1275,10 +1331,10 @@
   },
   "seadatanet.g28": {
     "authority": "seadatanet",
-    "description": "Degree of complexity of the spatial relationships",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G28/current/",
     "id": "seadatanet.g28",
-    "name": "MD_TopologyLevelCode",
+    "name": null,
     "prefix": "g28",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1289,10 +1345,10 @@
   },
   "seadatanet.g29": {
     "authority": "seadatanet",
-    "description": "Extension of MD_ScopeCode for the needs of GMX application schemas and in the context of a transfer",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G29/current/",
     "id": "seadatanet.g29",
-    "name": "MX_ScopeCode",
+    "name": null,
     "prefix": "g29",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1303,10 +1359,10 @@
   },
   "seadatanet.g30": {
     "authority": "seadatanet",
-    "description": "Terms used to represent geographic information in a dataset; ISO codelist extracted from 'Codelists for description of metadata datasets compliant with ISO/TC 211 19115:2003 and 19139' at http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml. on 24Sep2018.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/G30/current/",
     "id": "seadatanet.g30",
-    "name": "MD_SpatialRepresentationTypeCode (DO NOT USE - use G26 instead)",
+    "name": null,
     "prefix": "g30",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1317,10 +1373,10 @@
   },
   "seadatanet.gbx": {
     "authority": "seadatanet",
-    "description": "System used to control text displayed on BODC web pages on dynamic applications.  The text stored in the description field is displayed in response to a CODVAL instance in the application code.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GBX/current/",
     "id": "seadatanet.gbx",
-    "name": "I18n system English (UK) language terms",
+    "name": null,
     "prefix": "gbx",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1331,10 +1387,10 @@
   },
   "seadatanet.ggb": {
     "authority": "seadatanet",
-    "description": "Source data type information for the data sets used in the generation of the GEBCO_2019 Grid.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GGB/current/",
     "id": "seadatanet.ggb",
-    "name": "GEBCO_2019 Grid source data types",
+    "name": null,
     "prefix": "ggb",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1345,10 +1401,10 @@
   },
   "seadatanet.ggs": {
     "authority": "seadatanet",
-    "description": "Provenance attributes of data source files used in the production of the GEBCO 30-second grid.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GGS/current/",
     "id": "seadatanet.ggs",
-    "name": "GEBCO 30-second grid data sources",
+    "name": null,
     "prefix": "ggs",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1359,10 +1415,10 @@
   },
   "seadatanet.ggt": {
     "authority": "seadatanet",
-    "description": "Source data type information for the data sets used in the generation of the GEBCO Global Grid.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GGT/current/",
     "id": "seadatanet.ggt",
-    "name": "GEBCO Grid Source Data Type Identifier",
+    "name": null,
     "prefix": "ggt",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1373,10 +1429,10 @@
   },
   "seadatanet.gs1": {
     "authority": "seadatanet",
-    "description": "Terms used to populate the featureOfInterest name field in the Geo-Seas data object Observations and Measurments documents.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS1/current/",
     "id": "seadatanet.gs1",
-    "name": "Geo-Seas features of interest",
+    "name": null,
     "prefix": "gs1",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1387,10 +1443,10 @@
   },
   "seadatanet.gs2": {
     "authority": "seadatanet",
-    "description": "Terms used to populate the observedProperty name field in the Geo-Seas data object Observations and Measurments documents.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS2/current/",
     "id": "seadatanet.gs2",
-    "name": "Geo-Seas observed properties",
+    "name": null,
     "prefix": "gs2",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1401,10 +1457,10 @@
   },
   "seadatanet.gs3": {
     "authority": "seadatanet",
-    "description": "Terms used to categorise sedimentary rocks and sediments in terms of the proportion of gravel, sand and mud.  Initial terms proposed by Folk (1954) but subsequently revised by BGS and Flemming (2000).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS3/current/",
     "id": "seadatanet.gs3",
-    "name": "Geo-Seas adjusted Folk sediment lithology classes",
+    "name": null,
     "prefix": "gs3",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1415,10 +1471,10 @@
   },
   "seadatanet.gs4": {
     "authority": "seadatanet",
-    "description": "Terms used to describe rock and sediment colour in Geo-Seas based on the CGI GeologicUnitExposureColorTerms (https://www.seegrid.csiro.au/wiki/pub/CGIModel/GeologicUnitExposureColorTerms/Color.xls).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS4/current/",
     "id": "seadatanet.gs4",
-    "name": "Geo-Seas geological sample colours",
+    "name": null,
     "prefix": "gs4",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1429,10 +1485,10 @@
   },
   "seadatanet.gs5": {
     "authority": "seadatanet",
-    "description": "Terms used to describe sediment grain-size skewness coefficients in the Geo-Seas project.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS5/current/",
     "id": "seadatanet.gs5",
-    "name": "Geo-Seas sediment grain-size skewness descriptors",
+    "name": null,
     "prefix": "gs5",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1443,10 +1499,10 @@
   },
   "seadatanet.gs6": {
     "authority": "seadatanet",
-    "description": "Terms used to describe sediment grain-size kurtosis coefficients in the Geo-Seas project.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS6/current/",
     "id": "seadatanet.gs6",
-    "name": "Geo-Seas sediment grain-size kurtosis descriptors",
+    "name": null,
     "prefix": "gs6",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1457,10 +1513,10 @@
   },
   "seadatanet.gs8": {
     "authority": "seadatanet",
-    "description": "Concepts that describe techniques used in fieldwork in the geophysical discipline of seismics",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS8/current/",
     "id": "seadatanet.gs8",
-    "name": "Geo-Seas Seismic Methods",
+    "name": null,
     "prefix": "gs8",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1471,10 +1527,10 @@
   },
   "seadatanet.gs9": {
     "authority": "seadatanet",
-    "description": "Concepts that describe dimensionality of field surveys in the geophysical discipline of seismics",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GS9/current/",
     "id": "seadatanet.gs9",
-    "name": "Geo-Seas Seismic Survey Dimensionality",
+    "name": null,
     "prefix": "gs9",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1485,10 +1541,10 @@
   },
   "seadatanet.gsa": {
     "authority": "seadatanet",
-    "description": "Concepts that describe standard types of data product produced in the geophysical discipline of seismics",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GSA/current/",
     "id": "seadatanet.gsa",
-    "name": "Geo-Seas Seismic Data Product Types",
+    "name": null,
     "prefix": "gsa",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1499,10 +1555,10 @@
   },
   "seadatanet.gsb": {
     "authority": "seadatanet",
-    "description": "Concepts that describe instrument types used to measure reflected and refracted acoustic signals in the geophysical discipline of seismics",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GSB/current/",
     "id": "seadatanet.gsb",
-    "name": "Geo-Seas Seismic Receiver Types",
+    "name": null,
     "prefix": "gsb",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1513,10 +1569,10 @@
   },
   "seadatanet.gsc": {
     "authority": "seadatanet",
-    "description": "Terms used to describe sound velocity correction applied to bathymetric data in the MGD77 format",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GSC/current/",
     "id": "seadatanet.gsc",
-    "name": "MGD77 Bathymetry Sound Velocity Correction Codes",
+    "name": null,
     "prefix": "gsc",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1527,10 +1583,10 @@
   },
   "seadatanet.gxm": {
     "authority": "seadatanet",
-    "description": "The purpose, such as an application, for which a given BODC I18n term in the GBX controlled vocabulary is used.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/GXM/current/",
     "id": "seadatanet.gxm",
-    "name": "BODC I18n term usage",
+    "name": null,
     "prefix": "gxm",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1541,10 +1597,10 @@
   },
   "seadatanet.h01": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for micro-litter particle types in the EMODnet Chemistry data reporting system. The categories only reflect types based on morphological criteria (e.g. pellets, fragments, etc.) and all reference to the material they were made of was removed from this vocabulary as agreed in https://nvs-vocabs/EMODnetChemVocabs#19.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/H01/current/",
     "id": "seadatanet.h01",
-    "name": "EMODnet micro-litter types",
+    "name": null,
     "prefix": "h01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1555,10 +1611,10 @@
   },
   "seadatanet.h02": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for micro-litter particle shapes in the EMODnet Chemistry data reporting system.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/H02/current/",
     "id": "seadatanet.h02",
-    "name": "EMODnet micro-litter shapes",
+    "name": null,
     "prefix": "h02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1569,10 +1625,10 @@
   },
   "seadatanet.h03": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for micro-litter particle size classes in the EMODnet Chemistry data reporting system.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/H03/current/",
     "id": "seadatanet.h03",
-    "name": "EMODnet micro-litter size classes",
+    "name": null,
     "prefix": "h03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1583,10 +1639,10 @@
   },
   "seadatanet.h04": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for micro-litter particle colour classes in the EMODnet Chemistry data reporting system.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/H04/current/",
     "id": "seadatanet.h04",
-    "name": "EMODnet micro-litter colour classes",
+    "name": null,
     "prefix": "h04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1597,10 +1653,10 @@
   },
   "seadatanet.h05": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for micro-litter particle characterisation according to the type of non-plastic material or the type of plastic polymer in the EMODnet Chemistry data reporting system.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/H05/current/",
     "id": "seadatanet.h05",
-    "name": "EMODnet micro-litter material or polymer type",
+    "name": null,
     "prefix": "h05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1611,10 +1667,10 @@
   },
   "seadatanet.h06": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for micro-litter particle transparency categories in the EMODnet Chemistry data reporting format.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/H06/current/",
     "id": "seadatanet.h06",
-    "name": "EMODnet micro-litter transparency classes",
+    "name": null,
     "prefix": "h06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1625,10 +1681,10 @@
   },
   "seadatanet.ha2": {
     "authority": "seadatanet",
-    "description": "Terms agreed within the EU EMODnet Human Activities community to describe categories of human activities, structures or organisational boundaries in or near the marine environment.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/HA2/current/",
     "id": "seadatanet.ha2",
-    "name": "EMODnet human activity categories",
+    "name": null,
     "prefix": "ha2",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1639,10 +1695,10 @@
   },
   "seadatanet.i01": {
     "authority": "seadatanet",
-    "description": "Extract of definitions from World Meteorological Organisation GRIB2 Table 4.2: meteorological parameter number by product discipline and parameter category.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I01/current/",
     "id": "seadatanet.i01",
-    "name": "Subset of GRIB Table 4.2 - Parameter number by product discipline and parameter category",
+    "name": null,
     "prefix": "i01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1653,10 +1709,10 @@
   },
   "seadatanet.i02": {
     "authority": "seadatanet",
-    "description": "World Meteorological Organisation GRIB2 Table 4.201: precipitation type.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I02/current/",
     "id": "seadatanet.i02",
-    "name": "GRIB Table 4.201 (Precipitation type)",
+    "name": null,
     "prefix": "i02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1667,10 +1723,10 @@
   },
   "seadatanet.i03": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary terms used within the Wisconsin Coastal Atlas.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I03/current/",
     "id": "seadatanet.i03",
-    "name": "Wisconsin Coastal Atlas Vocabulary",
+    "name": null,
     "prefix": "i03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1681,10 +1737,10 @@
   },
   "seadatanet.i10": {
     "authority": "seadatanet",
-    "description": "Terms used in the INSPIRE infrastructure to tell a client what type of service to expect at the other end of a URL.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I10/current/",
     "id": "seadatanet.i10",
-    "name": "INSPIRE service types",
+    "name": null,
     "prefix": "i10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1695,10 +1751,10 @@
   },
   "seadatanet.i11": {
     "authority": "seadatanet",
-    "description": "Types of control used to manage activities within a Management Area, Restriction or Regulation Zone.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I11/current/",
     "id": "seadatanet.i11",
-    "name": "INSPIRE Management and Reporting Control Type",
+    "name": null,
     "prefix": "i11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1709,10 +1765,10 @@
   },
   "seadatanet.i12": {
     "authority": "seadatanet",
-    "description": "Terms used to describe temporal periods within which an activity is scheduled to be controlled.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I12/current/",
     "id": "seadatanet.i12",
-    "name": "INSPIRE Management and Reporting Day Type",
+    "name": null,
     "prefix": "i12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1723,10 +1779,10 @@
   },
   "seadatanet.i13": {
     "authority": "seadatanet",
-    "description": "Environmental domain area within which a Management Area, Restriction or Regulation Zone was established.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I13/current/",
     "id": "seadatanet.i13",
-    "name": "INSPIRE Management and Reporting Environmental Domain Area",
+    "name": null,
     "prefix": "i13",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1737,10 +1793,10 @@
   },
   "seadatanet.i14": {
     "authority": "seadatanet",
-    "description": "Classification of the types of activities controlled within a Management Area, Restriction or Regulation Zone.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I14/current/",
     "id": "seadatanet.i14",
-    "name": "INSPIRE Management and Reporting Controlled Activity Type",
+    "name": null,
     "prefix": "i14",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1751,10 +1807,10 @@
   },
   "seadatanet.i15": {
     "authority": "seadatanet",
-    "description": "High-level classification defining the type of Management Area, Restriction or Regulation Zone.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/I15/current/",
     "id": "seadatanet.i15",
-    "name": "INSPIRE Management and Reporting Zone Type",
+    "name": null,
     "prefix": "i15",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1765,10 +1821,10 @@
   },
   "seadatanet.l02": {
     "authority": "seadatanet",
-    "description": "SeaDataNet profile of ISO MD_GeometricObjectTypeCodeTerms code list.  Known in SEA-SEARCH as 'Library 2'  or cdi_measurement_codes.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L02/current/",
     "id": "seadatanet.l02",
-    "name": "SeaDataNet Geospatial Feature Types",
+    "name": null,
     "prefix": "l02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1779,10 +1835,10 @@
   },
   "seadatanet.l03": {
     "authority": "seadatanet",
-    "description": "Terms used to express a classification of measurement periodicity in the SeaDataNet project.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L03/current/",
     "id": "seadatanet.l03",
-    "name": "SeaDataNet Measurement Periodicity Categories",
+    "name": null,
     "prefix": "l03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1793,10 +1849,10 @@
   },
   "seadatanet.l04": {
     "authority": "seadatanet",
-    "description": "Terms used to group features or objects (sometimes called features of interest) in which measurements or observations may be made or of which samples may be collected.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L04/current/",
     "id": "seadatanet.l04",
-    "name": "Matrix Categories",
+    "name": null,
     "prefix": "l04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1807,10 +1863,10 @@
   },
   "seadatanet.l05": {
     "authority": "seadatanet",
-    "description": "Terms used to classify groups of sensors, instruments, sources of algorithmically computed data (numerical models) or samplers (collectors of water, SPM, sediment, rock, air or biota samples).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L05/current/",
     "id": "seadatanet.l05",
-    "name": "SeaDataNet device categories",
+    "name": null,
     "prefix": "l05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1821,10 +1877,10 @@
   },
   "seadatanet.l06": {
     "authority": "seadatanet",
-    "description": "2-level grouping term hierarchy used for vehicles, structures or organisms capable of bearing instruments or tools for the collection of physical, chemical, geological or biological samples or data.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L06/current/",
     "id": "seadatanet.l06",
-    "name": "SeaVoX Platform Categories",
+    "name": null,
     "prefix": "l06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1835,10 +1891,10 @@
   },
   "seadatanet.l07": {
     "authority": "seadatanet",
-    "description": "Terms for mechanisms by which data objects described by SeaDataNet Central Data Index (CDI) records may be obtained before SeaDataNet is fully implemented.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L07/current/",
     "id": "seadatanet.l07",
-    "name": "SeaDataNet data access mechanisms",
+    "name": null,
     "prefix": "l07",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1849,10 +1905,10 @@
   },
   "seadatanet.l08": {
     "authority": "seadatanet",
-    "description": "Terms used to represent and classify data access policies in operation in the SeaDataNet project.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L08/current/",
     "id": "seadatanet.l08",
-    "name": "SeaDataNet Data Access Restriction Policies",
+    "name": null,
     "prefix": "l08",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1863,10 +1919,10 @@
   },
   "seadatanet.l10": {
     "authority": "seadatanet",
-    "description": "Co-ordinate reference systems used for positions (latitude/longitude or grid references) in SeaDataNet metadata. May include 3D co-ordinate systems, but not vertical elevation datums like OD Newlyn.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L10/current/",
     "id": "seadatanet.l10",
-    "name": "SeaDataNet geographic co-ordinate reference frames",
+    "name": null,
     "prefix": "l10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1877,10 +1933,10 @@
   },
   "seadatanet.l11": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the zero point for vertical co-ordinate reference systems (datums).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L11/current/",
     "id": "seadatanet.l11",
-    "name": "SeaDataNet depth measurement reference planes",
+    "name": null,
     "prefix": "l11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1891,10 +1947,10 @@
   },
   "seadatanet.l12": {
     "authority": "seadatanet",
-    "description": "Terms that are used to describe quality control procedures applied to data parameters.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L12/current/",
     "id": "seadatanet.l12",
-    "name": "SeaDataNet parameter quality control procedures",
+    "name": null,
     "prefix": "l12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1905,10 +1961,10 @@
   },
   "seadatanet.l13": {
     "authority": "seadatanet",
-    "description": "Terms used to describe data coverage over the vertical (z) co-ordinate.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L13/current/",
     "id": "seadatanet.l13",
-    "name": "SeaVoX Vertical Co-ordinate Coverages",
+    "name": null,
     "prefix": "l13",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1919,10 +1975,10 @@
   },
   "seadatanet.l14": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the operational status of data collection activities within the SeaDataNet project.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L14/current/",
     "id": "seadatanet.l14",
-    "name": "SeaDataNet Activity Operational Stati",
+    "name": null,
     "prefix": "l14",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1933,10 +1989,10 @@
   },
   "seadatanet.l15": {
     "authority": "seadatanet",
-    "description": "Terms used to by SeaDataNet to describe formally recognised standards for data acquisition and handling procedures.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L15/current/",
     "id": "seadatanet.l15",
-    "name": "SeaDataNet quality management system accreditations",
+    "name": null,
     "prefix": "l15",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1947,10 +2003,10 @@
   },
   "seadatanet.l18": {
     "authority": "seadatanet",
-    "description": "Terms used as units in the quantification of what was collected or measured in a Cruise Summary Report (ROSCOP) record.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L18/current/",
     "id": "seadatanet.l18",
-    "name": "SeaDataNet Cruise Summary Report quantification units",
+    "name": null,
     "prefix": "l18",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1961,10 +2017,10 @@
   },
   "seadatanet.l19": {
     "authority": "seadatanet",
-    "description": "Terms used in SeaDataNet metadata to describe the purpose of a keyword.  An extension of the ISO19115 KeywordTypeCode codelist.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L19/current/",
     "id": "seadatanet.l19",
-    "name": "SeaDataNet keyword types",
+    "name": null,
     "prefix": "l19",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1975,10 +2031,10 @@
   },
   "seadatanet.l20": {
     "authority": "seadatanet",
-    "description": "Flags used to provide additional information, usually referring to data quality, about data values in SeaDataNet data files.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L20/current/",
     "id": "seadatanet.l20",
-    "name": "SeaDataNet measurand qualifier flags",
+    "name": null,
     "prefix": "l20",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -1989,10 +2045,10 @@
   },
   "seadatanet.l21": {
     "authority": "seadatanet",
-    "description": "High-level classification of devices based on function and mode of deployment.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L21/current/",
     "id": "seadatanet.l21",
-    "name": "SeaDataNet device category types",
+    "name": null,
     "prefix": "l21",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2003,10 +2059,10 @@
   },
   "seadatanet.l22": {
     "authority": "seadatanet",
-    "description": "Terms for distinct sampling or measuring devices that may be identified in the real world in terms of manufacturer and model number.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L22/current/",
     "id": "seadatanet.l22",
-    "name": "SeaVoX Device Catalogue",
+    "name": null,
     "prefix": "l22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2017,10 +2073,10 @@
   },
   "seadatanet.l23": {
     "authority": "seadatanet",
-    "description": "Types of metadata record in the SeaDataNet metadata catalogue repositories",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L23/current/",
     "id": "seadatanet.l23",
-    "name": "SeaDataNet metadata entities",
+    "name": null,
     "prefix": "l23",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2031,10 +2087,10 @@
   },
   "seadatanet.l24": {
     "authority": "seadatanet",
-    "description": "Formats used for data delivery by SeaDataNet.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L24/current/",
     "id": "seadatanet.l24",
-    "name": "SeaDataNet data transport formats",
+    "name": null,
     "prefix": "l24",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2045,10 +2101,10 @@
   },
   "seadatanet.l26": {
     "authority": "seadatanet",
-    "description": "Units of measure (P06 subset) that may be used for sampling intervals in the EDIOS metadata schema. Required to prevent times with units of kilograms!",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L26/current/",
     "id": "seadatanet.l26",
-    "name": "EDIOS permitted sampling interval units",
+    "name": null,
     "prefix": "l26",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2059,10 +2115,10 @@
   },
   "seadatanet.l27": {
     "authority": "seadatanet",
-    "description": "A catalogue including standardised labels of encoding schemes used for data value qualifying information such as data quality ",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L27/current/",
     "id": "seadatanet.l27",
-    "name": "SeaVoX data quality control flagging conventions",
+    "name": null,
     "prefix": "l27",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2073,10 +2129,10 @@
   },
   "seadatanet.l30": {
     "authority": "seadatanet",
-    "description": "Organisations supplying or holding data concerned with the EU MEDATLAS project.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L30/current/",
     "id": "seadatanet.l30",
-    "name": "MEDATLAS Data Centres",
+    "name": null,
     "prefix": "l30",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2087,10 +2143,10 @@
   },
   "seadatanet.l31": {
     "authority": "seadatanet",
-    "description": "Flags representing concepts used to specify quality of Geo-Seas data objects. These are a subset of SeaDataNet measurand qualifier flags.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L31/current/",
     "id": "seadatanet.l31",
-    "name": "Geo-Seas data object quality flags",
+    "name": null,
     "prefix": "l31",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2101,10 +2157,10 @@
   },
   "seadatanet.l33": {
     "authority": "seadatanet",
-    "description": "Terms specified by WMO to label XBT data with the type of probe used and the algorithm used to compute depth.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L33/current/",
     "id": "seadatanet.l33",
-    "name": "WMO C3 vocabulary of XBT data types",
+    "name": null,
     "prefix": "l33",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2115,10 +2171,10 @@
   },
   "seadatanet.l34": {
     "authority": "seadatanet",
-    "description": "Quality flags used for the primary level of the IODE Quality Flag Scheme for the Exchange of Oceanographic and Marine Meteorological Data, IODE Manuals and Guides 54, Vol. 3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L34/current/",
     "id": "seadatanet.l34",
-    "name": "IODE Primary Level quality flags",
+    "name": null,
     "prefix": "l34",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2129,10 +2185,10 @@
   },
   "seadatanet.l35": {
     "authority": "seadatanet",
-    "description": "A collection of terms which denote the manufacturers or developers of devices (includes manufacturer and/or developer collaborations).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/L35/current/",
     "id": "seadatanet.l35",
-    "name": "SenseOcean device developers and manufacturers",
+    "name": null,
     "prefix": "l35",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2143,10 +2199,10 @@
   },
   "seadatanet.m01": {
     "authority": "seadatanet",
-    "description": "Terms describing what types of data formats exist in a data set so a human can identify if the data is likely to be of use and select a tool to interrogate that data.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M01/current/",
     "id": "seadatanet.m01",
-    "name": "MEDIN data format categories",
+    "name": null,
     "prefix": "m01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2157,10 +2213,10 @@
   },
   "seadatanet.m03": {
     "authority": "seadatanet",
-    "description": "Terms used to describe different areas within an offshore renewable energy development.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M03/current/",
     "id": "seadatanet.m03",
-    "name": "The Crown Estate Renewable Energy Development Areas",
+    "name": null,
     "prefix": "m03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2171,10 +2227,10 @@
   },
   "seadatanet.m04": {
     "authority": "seadatanet",
-    "description": "Terms used to describe different development phases of an offshore renewable energy development.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M04/current/",
     "id": "seadatanet.m04",
-    "name": "The Crown Estate Renewable Energy Development Phases",
+    "name": null,
     "prefix": "m04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2185,10 +2241,10 @@
   },
   "seadatanet.m05": {
     "authority": "seadatanet",
-    "description": "Categories in a classification of the purpose and anticipated outcome of activities by governing bodies.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M05/current/",
     "id": "seadatanet.m05",
-    "name": "MEDIN socio-economic governance objective categories",
+    "name": null,
     "prefix": "m05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2199,10 +2255,10 @@
   },
   "seadatanet.m06": {
     "authority": "seadatanet",
-    "description": "Categories in a classification of the purpose of activities in which the state of something at different times is determined.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M06/current/",
     "id": "seadatanet.m06",
-    "name": "MEDIN monitoring activity categories",
+    "name": null,
     "prefix": "m06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2213,10 +2269,10 @@
   },
   "seadatanet.m09": {
     "authority": "seadatanet",
-    "description": "Terms used to classify techniques used to assess the socio-economic value of an ecosystem.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M09/current/",
     "id": "seadatanet.m09",
-    "name": "MEDIN ecosystem valuation method types",
+    "name": null,
     "prefix": "m09",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2227,10 +2283,10 @@
   },
   "seadatanet.m10": {
     "authority": "seadatanet",
-    "description": "Terms used to describe techniques used to assess the socio-economic value of an ecosystem.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M10/current/",
     "id": "seadatanet.m10",
-    "name": "MEDIN ecosystem valuation methods",
+    "name": null,
     "prefix": "m10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2241,10 +2297,10 @@
   },
   "seadatanet.m11": {
     "authority": "seadatanet",
-    "description": "Terms used to classify the conditions and processes through which natural ecosystems sustain and fulfil human life.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M11/current/",
     "id": "seadatanet.m11",
-    "name": "MEDIN ecosystem service types",
+    "name": null,
     "prefix": "m11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2255,10 +2311,10 @@
   },
   "seadatanet.m12": {
     "authority": "seadatanet",
-    "description": "Categories of activity carried out by humans which exert an impact on the marine environment, as defined by the Joint Nature Conservation Committee (JNCC) ",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M12/current/",
     "id": "seadatanet.m12",
-    "name": "JNCC categories of human activity in the marine environment",
+    "name": null,
     "prefix": "m12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2269,10 +2325,10 @@
   },
   "seadatanet.m13": {
     "authority": "seadatanet",
-    "description": "The standard list activities carried out by humans to manage the coastal environment, as defined by the Joint Nature Conservation Committee  (JNCC)",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M13/current/",
     "id": "seadatanet.m13",
-    "name": "JNCC standard list of human activities in the marine environment",
+    "name": null,
     "prefix": "m13",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2283,10 +2339,10 @@
   },
   "seadatanet.m14": {
     "authority": "seadatanet",
-    "description": "List of defined pressures (stated by the Joint Nature Conservation Committee (JNCC) to be the mechanisms through which activities impact the marine environment) as specified by the Convention for the Protection of the Marine Environment for the North-East Atlantic (OSPAR) International Correspondence Group on Cumulative Effects (ICG-C) and distributed by the Joint Nature Conservation Committee ",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M14/current/",
     "id": "seadatanet.m14",
-    "name": "OSPAR list of defined pressures on the marine environment",
+    "name": null,
     "prefix": "m14",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2297,10 +2353,10 @@
   },
   "seadatanet.m15": {
     "authority": "seadatanet",
-    "description": "Themes under which defined pressures in M14 are categorised by the Convention for the Protection of the Marine Environment for the North-East Atlantic (OSPAR) International Correspondence Group on Cumulative Effects (ICG-C) and distributed by the Joint Nature Conservation Committee (JNCC) ",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M15/current/",
     "id": "seadatanet.m15",
-    "name": "OSPAR list of themes of defined pressures on the marine environment",
+    "name": null,
     "prefix": "m15",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2311,10 +2367,10 @@
   },
   "seadatanet.m16": {
     "authority": "seadatanet",
-    "description": "Terms used to describe techniques used by marine engineers to investigate marine earth materials. Used in the MEDIN Geotechnical Data Guideline to categorise what type of investigations are carried out at a particular location of interest.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M16/current/",
     "id": "seadatanet.m16",
-    "name": "Type of geotechnical investigation carried out at a site",
+    "name": null,
     "prefix": "m16",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2325,10 +2381,10 @@
   },
   "seadatanet.m17": {
     "authority": "seadatanet",
-    "description": "Terms used to classify types of samples collected by marine engineers during geotechnical site investigations in the marine environment.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M17/current/",
     "id": "seadatanet.m17",
-    "name": "Type of sample collected during a geotechnical investigation",
+    "name": null,
     "prefix": "m17",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2339,10 +2395,10 @@
   },
   "seadatanet.m18": {
     "authority": "seadatanet",
-    "description": "Terms used to classify types of container used by marine engineers to store physical specimens collected during marine geotechnical site investigations.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M18/current/",
     "id": "seadatanet.m18",
-    "name": "Type of container used to hold a physical sample collected during a geotechnical site investigation",
+    "name": null,
     "prefix": "m18",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2353,10 +2409,10 @@
   },
   "seadatanet.m20": {
     "authority": "seadatanet",
-    "description": "Version 04.05 of the Marine Habitat Classification for Britain and Ireland (Connor et al. 2004), a hierarchical standard list of seabed habitats occurring within the marine, coastal and estuarine waters of Britain and Ireland. Connor, D.W., J.H. Allen, N.Golding, K.L.Howell, L.M. Lieberknecht, K.O. Northen And J.B. Reker (2004) The Marine Habitat Classification for Britain and Ireland Version 04.05. ISBN 1 861 07561 8.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M20/current/",
     "id": "seadatanet.m20",
-    "name": "Marine Habitat Classification for Britain and Ireland Version 04.05",
+    "name": null,
     "prefix": "m20",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2367,10 +2423,10 @@
   },
   "seadatanet.m21": {
     "authority": "seadatanet",
-    "description": "Version 15.03 of the Marine Habitat Classification for Britain and Ireland (JNCC 2015), a hierarchical standard list of seabed habitats occurring within the marine, coastal and estuarine waters of Britain and Ireland. JNCC (2015) The Marine Habitat Classification for Britain and Ireland Version 15.03 [Online].",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M21/current/",
     "id": "seadatanet.m21",
-    "name": "Marine Habitat Classification for Britain and Ireland Version 15.03",
+    "name": null,
     "prefix": "m21",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2381,10 +2437,10 @@
   },
   "seadatanet.m22": {
     "authority": "seadatanet",
-    "description": "List of species and habitats that are considered to be priorities for protection by the OSPAR Commission (see https://www.ospar.org/work-areas/bdc/species-habitats/list-of-threatened-declining-species-habitats)",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M22/current/",
     "id": "seadatanet.m22",
-    "name": "OSPAR List of Threatened and/or Declining Species and Habitats",
+    "name": null,
     "prefix": "m22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2395,10 +2451,10 @@
   },
   "seadatanet.m23": {
     "authority": "seadatanet",
-    "description": "The HELCOM Underwater biotope and habitat classification system (HELCOM HUB) provides a framework for defining biotopes in the whole Baltic Sea. Defining biotopes by the same split-rules, enables comparison of the biotopes in different regions of the Baltic Sea (see http://www.helcom.fi/baltic-sea-trends/biodiversity/helcom-hub).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M23/current/",
     "id": "seadatanet.m23",
-    "name": "HELCOM 'HUB' Underwater Biotope and Habitat Classification System",
+    "name": null,
     "prefix": "m23",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2409,10 +2465,10 @@
   },
   "seadatanet.m24": {
     "authority": "seadatanet",
-    "description": "Version 97.07 of the Marine Habitat Classification for Britain and Ireland (Connor et al, 1997), a hierarchical standard list of seabed habitats occurring within the marine, coastal and estuarine waters of Britain and Ireland. Volume 1 (JNCC Report No 229) and Volume 2 (JNCC Report No 230).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M24/current/",
     "id": "seadatanet.m24",
-    "name": "Marine Habitat Classification for Britain and Ireland Version 97.06",
+    "name": null,
     "prefix": "m24",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2423,10 +2479,10 @@
   },
   "seadatanet.m25": {
     "authority": "seadatanet",
-    "description": "Terms that define standards recognised by MEDIN as being used to generate metadata records with the aim of enabling the discovery of geospatial data through online resources such as portals. Standard in this definition also covers specifications and profiles. Terms include both international and UK standards.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M25/current/",
     "id": "seadatanet.m25",
-    "name": "Geospatial discovery metadata standards, specifications and profiles recognised by MEDIN",
+    "name": null,
     "prefix": "m25",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2437,10 +2493,10 @@
   },
   "seadatanet.m26": {
     "authority": "seadatanet",
-    "description": "Terms used to describe different phases within an offshore development or seabed activity.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M26/current/",
     "id": "seadatanet.m26",
-    "name": "The Crown Estate Seabed Development Phases",
+    "name": null,
     "prefix": "m26",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2451,10 +2507,10 @@
   },
   "seadatanet.m27": {
     "authority": "seadatanet",
-    "description": "Terms used to describe different areas within an offshore development or seabed activity site.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M27/current/",
     "id": "seadatanet.m27",
-    "name": "The Crown Estate Seabed Development Areas",
+    "name": null,
     "prefix": "m27",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2465,10 +2521,10 @@
   },
   "seadatanet.m28": {
     "authority": "seadatanet",
-    "description": "A collection of terms used to group wetland habitats into three upper-category types, as specified by the Ramsar Convention's (Ramsar, Iran, 1971) Classification System for Wetland Type, approved by Recommendation 4.7 and amended by Resolutions VI.5 and VII.11 of the Conference of the Contracting Parties.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M28/current/",
     "id": "seadatanet.m28",
-    "name": "Ramsar Classification System for Wetland Type upper categories",
+    "name": null,
     "prefix": "m28",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2479,10 +2535,10 @@
   },
   "seadatanet.m29": {
     "authority": "seadatanet",
-    "description": "A collection of terms used to classify wetland habitat types, as specified by the Ramsar Convention's (Ramsar, Iran, 1971) Classification System for Wetland Type, approved by Recommendation 4.7 and amended by Resolutions VI.5 and VII.11 of the Conference of the Contracting Parties.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/M29/current/",
     "id": "seadatanet.m29",
-    "name": "Ramsar Classification System for Wetland Type",
+    "name": null,
     "prefix": "m29",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2493,10 +2549,10 @@
   },
   "seadatanet.mvb": {
     "authority": "seadatanet",
-    "description": "Terms used to describe on-animal sensor data stored in the Movebank database (movebank.org), including individual measurements (events), reference data (animals, tags, deployments) and studies.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/MVB/current/",
     "id": "seadatanet.mvb",
-    "name": "Movebank Attribute Dictionary",
+    "name": null,
     "prefix": "mvb",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2507,10 +2563,10 @@
   },
   "seadatanet.n01": {
     "authority": "seadatanet",
-    "description": "Terms used to describe portals to which a MEDIN discovery metadata record carrying the keyword should be made available.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/N01/current/",
     "id": "seadatanet.n01",
-    "name": "MEDIN metadata record availability",
+    "name": null,
     "prefix": "n01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2521,10 +2577,10 @@
   },
   "seadatanet.n02": {
     "authority": "seadatanet",
-    "description": "Formats recognised by NDG, where this may allow conditional treatment. See also http://proj.badc.rl.ac.uk/ndg/browser/TI07-MOLES/trunk/Documents/NDG_MOLES_Instructions_for_Creation.doc",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/N02/current/",
     "id": "seadatanet.n02",
-    "name": "NERC DataGrid Recognised Formats",
+    "name": null,
     "prefix": "n02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2535,10 +2591,10 @@
   },
   "seadatanet.n03": {
     "authority": "seadatanet",
-    "description": "Terms used to specify the feature types available for coverages in the Climate Science Modelling Language (CSML).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/N03/current/",
     "id": "seadatanet.n03",
-    "name": "Climate Science Modelling Language supported feature types",
+    "name": null,
     "prefix": "n03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2549,10 +2605,10 @@
   },
   "seadatanet.n04": {
     "authority": "seadatanet",
-    "description": "Terms describing types of on-line references in NERC DataGrid service bindings",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/N04/current/",
     "id": "seadatanet.n04",
-    "name": "NERC DataGrid on-line reference types",
+    "name": null,
     "prefix": "n04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2563,10 +2619,10 @@
   },
   "seadatanet.n05": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the standard, profile and version number of XML documents that may be uploaded to the NERC DDS.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/N05/current/",
     "id": "seadatanet.n05",
-    "name": "NERC data discovery service input metadata document standards",
+    "name": null,
     "prefix": "n05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2577,10 +2633,10 @@
   },
   "seadatanet.n06": {
     "authority": "seadatanet",
-    "description": "Controlled list of terms used by the NERC Environmnetal Data Centres for submission of DOI metadata records to DataCite. The list is used to populate \nhttp://purl.org/spar/datacite/hasGeneralResourceType from the EDC's GEMINI profiles.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/N06/current/",
     "id": "seadatanet.n06",
-    "name": "NERC Environmental Data Centres DataCite General Resource Types",
+    "name": null,
     "prefix": "n06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2589,12 +2645,54 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/N06/current/$1"
   },
+  "seadatanet.n07": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/N07/current/",
+    "id": "seadatanet.n07",
+    "name": null,
+    "prefix": "n07",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/N07/current/$1"
+  },
+  "seadatanet.n08": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/N08/current/",
+    "id": "seadatanet.n08",
+    "name": null,
+    "prefix": "n08",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/N08/current/$1"
+  },
+  "seadatanet.o01": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/O01/current/",
+    "id": "seadatanet.o01",
+    "name": null,
+    "prefix": "o01",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/O01/current/$1"
+  },
   "seadatanet.od1": {
     "authority": "seadatanet",
-    "description": "Collection of terms used within the French Ocean Data and Services Cluster ODATIS for data discovery and product or dataset aggregation. Whenever applicable, Essential Variable terms are linked to the authoritative source of Essential Climate Ocean and Biodiversity Variable definitions maintained by the Global Observing System for Climate (GCOS), the Global Ocean Observing System (GOOS) and the Group on Earth Observations Biodiversity Observation Network (GEO BON).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/OD1/current/",
     "id": "seadatanet.od1",
-    "name": "ODATIS aggregation parameters and Essential Variable names",
+    "name": null,
     "prefix": "od1",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2605,10 +2703,10 @@
   },
   "seadatanet.og1": {
     "authority": "seadatanet",
-    "description": "Terms in this vocabulary are under the content governance of the OceanGliders Data Management Task Team (OGDMTT) on behalf of the OceanGliders community and Everyone's Gliding Observatories (EGO). Terms describe measured phenomena within the OG/EGO format.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/OG1/current/",
     "id": "seadatanet.og1",
-    "name": "OceanGliders Parameter Usage Vocabulary",
+    "name": null,
     "prefix": "og1",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2617,12 +2715,26 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/OG1/current/$1"
   },
+  "seadatanet.op1": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/OP1/current/",
+    "id": "seadatanet.op1",
+    "name": null,
+    "prefix": "op1",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/OP1/current/$1"
+  },
   "seadatanet.p01": {
     "authority": "seadatanet",
-    "description": "Terms built using the BODC parameter semantic model designed to describe individual measured phenomena. May be used to mark up sets of data such as a NetCDF array or spreadsheet column. Units must be specified when using a P01 code. The P06 unit that is linked to individual P01 in the NVS is the one used in BODC's systems but external users can use any appropriate units.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P01/current/",
     "id": "seadatanet.p01",
-    "name": "BODC Parameter Usage Vocabulary",
+    "name": null,
     "prefix": "p01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2633,10 +2745,10 @@
   },
   "seadatanet.p02": {
     "authority": "seadatanet",
-    "description": "Terms describing fine-grained related groups of measurement phenomena designed to be used in dataset discovery interfaces.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P02/current/",
     "id": "seadatanet.p02",
-    "name": "SeaDataNet Parameter Discovery Vocabulary",
+    "name": null,
     "prefix": "p02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2647,10 +2759,10 @@
   },
   "seadatanet.p03": {
     "authority": "seadatanet",
-    "description": "Terms agreed within the EU SeaDataNet community to describe coarse-grained groupings of related measurement phenomena.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P03/current/",
     "id": "seadatanet.p03",
-    "name": "SeaDataNet Agreed Parameter Groups",
+    "name": null,
     "prefix": "p03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2661,10 +2773,10 @@
   },
   "seadatanet.p04": {
     "authority": "seadatanet",
-    "description": "Concatenated category, topic, term and variable separated by '>'. From Olsen L.M. et. al (2006) NASA/GCMD Earth Science Keywords Version 5.3.3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P04/current/",
     "id": "seadatanet.p04",
-    "name": "Global Change Master Directory Science Keywords V5",
+    "name": null,
     "prefix": "p04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2675,10 +2787,10 @@
   },
   "seadatanet.p05": {
     "authority": "seadatanet",
-    "description": "Terms defined by ISO describing data themes.  Used to populate the mandatory ISO19115 topic category field.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P05/current/",
     "id": "seadatanet.p05",
-    "name": "International Standards Organisation ISO19115 Topic Categories",
+    "name": null,
     "prefix": "p05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2689,10 +2801,10 @@
   },
   "seadatanet.p06": {
     "authority": "seadatanet",
-    "description": "Terms approved for use by BODC to describe the measurement units for data held in its repositories.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P06/current/",
     "id": "seadatanet.p06",
-    "name": "BODC-approved data storage units",
+    "name": null,
     "prefix": "p06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2703,10 +2815,10 @@
   },
   "seadatanet.p07": {
     "authority": "seadatanet",
-    "description": "Terms used for definitive but not necessarily comprehensive descriptions of measured phenomena in the CF conventions (a content standard for data stored in NetCDF).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P07/current/",
     "id": "seadatanet.p07",
-    "name": "Climate and Forecast Standard Names",
+    "name": null,
     "prefix": "p07",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2717,10 +2829,10 @@
   },
   "seadatanet.p08": {
     "authority": "seadatanet",
-    "description": "Terms used to classify SeaDataNet Agreed Parameter Groups to provide topic/theme level terms in a hierarchical parameter discovery interface.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P08/current/",
     "id": "seadatanet.p08",
-    "name": "SeaDataNet Parameter Disciplines",
+    "name": null,
     "prefix": "p08",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2731,10 +2843,10 @@
   },
   "seadatanet.p09": {
     "authority": "seadatanet",
-    "description": "Terms under the content governance of SISMER used to describe measured phenomena within the MEDATLAS project.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P09/current/",
     "id": "seadatanet.p09",
-    "name": "MEDATLAS Parameter Usage Vocabulary",
+    "name": null,
     "prefix": "p09",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2745,10 +2857,10 @@
   },
   "seadatanet.p10": {
     "authority": "seadatanet",
-    "description": "Terms used to describe sensors, instruments and other pieces of scientific equipment in the NASA Global Change Master Directory metadatabase.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P10/current/",
     "id": "seadatanet.p10",
-    "name": "Global Change Master Directory Instrument Keywords",
+    "name": null,
     "prefix": "p10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2759,10 +2871,10 @@
   },
   "seadatanet.p11": {
     "authority": "seadatanet",
-    "description": "Category level terms from the Science Keywords from Olsen L.M. et. al (2006) NASA/GCMD Earth Science Keywords Version 5.3.3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P11/current/",
     "id": "seadatanet.p11",
-    "name": "Global Change Master Directory Science Keyword categories",
+    "name": null,
     "prefix": "p11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2773,10 +2885,10 @@
   },
   "seadatanet.p12": {
     "authority": "seadatanet",
-    "description": "Topic level terms from the Science Keywords from Olsen L.M. et. al (2006) NASA/GCMD Earth Science Keywords Version 5.3.3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P12/current/",
     "id": "seadatanet.p12",
-    "name": "Global Change Master Directory Science Keyword topics",
+    "name": null,
     "prefix": "p12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2787,10 +2899,10 @@
   },
   "seadatanet.p13": {
     "authority": "seadatanet",
-    "description": "Term level terms from the Science Keywords from Olsen L.M. et. al (2006) NASA/GCMD Earth Science Keywords Version 5.3.3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P13/current/",
     "id": "seadatanet.p13",
-    "name": "Global Change Master Directory Science Keyword terms",
+    "name": null,
     "prefix": "p13",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2801,10 +2913,10 @@
   },
   "seadatanet.p14": {
     "authority": "seadatanet",
-    "description": "Variable level terms from the Science Keywords from Olsen L.M. et. al (2006) NASA/GCMD Earth Science Keywords Version 5.3.3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P14/current/",
     "id": "seadatanet.p14",
-    "name": "Global Change Master Directory Science Keyword variables",
+    "name": null,
     "prefix": "p14",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2815,10 +2927,10 @@
   },
   "seadatanet.p15": {
     "authority": "seadatanet",
-    "description": "Terms used to describe measured phenomena derivation algorithms in the CF conventions (a content standard for data stored in NetCDF), primarily targeted at statistical parameters.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P15/current/",
     "id": "seadatanet.p15",
-    "name": "Climate and Forecast Cell Methods",
+    "name": null,
     "prefix": "p15",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2829,10 +2941,10 @@
   },
   "seadatanet.p17": {
     "authority": "seadatanet",
-    "description": "Research vessels deemed to be of interest to POGO.  'Of interest' is defined as active ocean-going research vessels greater than 60m in length",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P17/current/",
     "id": "seadatanet.p17",
-    "name": "Partnership for Observation of the Global Ocean ships of interest",
+    "name": null,
     "prefix": "p17",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2843,10 +2955,10 @@
   },
   "seadatanet.p18": {
     "authority": "seadatanet",
-    "description": "Chronostratigraphic unit terms from Olsen L.M. et. al (2006) NASA/GCMD Earth Science Keywords Version 5.3.3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P18/current/",
     "id": "seadatanet.p18",
-    "name": "Global Change Master Directory Chronostratigraphic Units",
+    "name": null,
     "prefix": "p18",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2857,10 +2969,10 @@
   },
   "seadatanet.p19": {
     "authority": "seadatanet",
-    "description": "Terms used to describe sensor-bearing platforms from Olsen L.M. et. al (2006) NASA/GCMD Earth Science Keywords Version 5.3.3.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P19/current/",
     "id": "seadatanet.p19",
-    "name": "Global Change Master Directory platforms",
+    "name": null,
     "prefix": "p19",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2871,10 +2983,10 @@
   },
   "seadatanet.p20": {
     "authority": "seadatanet",
-    "description": "Terms used in NASA's GCMD to describe the function of related URLs embedded in DIF metadata records.  Also used for NERC DataGrid service bindings.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P20/current/",
     "id": "seadatanet.p20",
-    "name": "Global Change Master Directory URL content types",
+    "name": null,
     "prefix": "p20",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2885,10 +2997,10 @@
   },
   "seadatanet.p21": {
     "authority": "seadatanet",
-    "description": "Base terms (all hierarchical levels) interlinked by a relationship network to build the Marisaurus thesaurus.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P21/current/",
     "id": "seadatanet.p21",
-    "name": "Marisaurus Thesaurus",
+    "name": null,
     "prefix": "p21",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2899,10 +3011,10 @@
   },
   "seadatanet.p22": {
     "authority": "seadatanet",
-    "description": "Groupings of spatial data according to Annex I, II and III of the INSPIRE Directive [DS-D2.5]",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P22/current/",
     "id": "seadatanet.p22",
-    "name": "GEMET - INSPIRE themes, version 1.0",
+    "name": null,
     "prefix": "p22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2913,10 +3025,10 @@
   },
   "seadatanet.p23": {
     "authority": "seadatanet",
-    "description": "Coarse grained grouping terms designed by MEDIN to provide the top level for a parameter discovery thesaurus.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P23/current/",
     "id": "seadatanet.p23",
-    "name": "MEDIN Parameter Discipline Keywords",
+    "name": null,
     "prefix": "p23",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2927,10 +3039,10 @@
   },
   "seadatanet.p24": {
     "authority": "seadatanet",
-    "description": "Classification concepts for units of measure based upon the fundamental SI quantities upon which they are based.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P24/current/",
     "id": "seadatanet.p24",
-    "name": "Units of measure dimensions",
+    "name": null,
     "prefix": "p24",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2941,10 +3053,10 @@
   },
   "seadatanet.p25": {
     "authority": "seadatanet",
-    "description": "Terms used to describe phenomena within the NETMAR project at a granularity level suitable for labelling data aggregations or assessing whether the parameter is appropriate as an input to a given WPS.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P25/current/",
     "id": "seadatanet.p25",
-    "name": "NETMAR aggregation parameters",
+    "name": null,
     "prefix": "p25",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2955,10 +3067,10 @@
   },
   "seadatanet.p26": {
     "authority": "seadatanet",
-    "description": "A collection of categories and sub-categories developed by ISO to classify services that display or process spatial data",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P26/current/",
     "id": "seadatanet.p26",
-    "name": "ISO19119 geographic services taxonomy",
+    "name": null,
     "prefix": "p26",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2969,10 +3081,10 @@
   },
   "seadatanet.p27": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the environmental spatial location of an aliquot of a simulated oil spill by the METEO France MOTHY model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P27/current/",
     "id": "seadatanet.p27",
-    "name": "Oil spill spillet location",
+    "name": null,
     "prefix": "p27",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2983,10 +3095,10 @@
   },
   "seadatanet.p28": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the operational stati of pollution cleanup sites in the Cedre cleanup site service.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P28/current/",
     "id": "seadatanet.p28",
-    "name": "Cedre pollution site cleanup operational stati",
+    "name": null,
     "prefix": "p28",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -2997,10 +3109,10 @@
   },
   "seadatanet.p29": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the characteristics of regions of the Earth's Surface or their representation in a numerical simulation in the CF metadata conventions for data stored in NetCDF.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P29/current/",
     "id": "seadatanet.p29",
-    "name": "Climate and Forecast Area Types",
+    "name": null,
     "prefix": "p29",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3011,10 +3123,10 @@
   },
   "seadatanet.p30": {
     "authority": "seadatanet",
-    "description": "Terms used to label regions of the Earth's Surface or their representation in a numerical simulation in the CF metadata conventions for data stored in NetCDF.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P30/current/",
     "id": "seadatanet.p30",
-    "name": "Climate and Forecast Standardized Region Names",
+    "name": null,
     "prefix": "p30",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3025,10 +3137,10 @@
   },
   "seadatanet.p31": {
     "authority": "seadatanet",
-    "description": "Terms used to define the recognised metadata attributes for the description of CF-compliant data stored in NetCDF files.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P31/current/",
     "id": "seadatanet.p31",
-    "name": "Climate and Forecast Attribute Names",
+    "name": null,
     "prefix": "p31",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3037,12 +3149,26 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/P31/current/$1"
   },
+  "seadatanet.p33": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/P33/current/",
+    "id": "seadatanet.p33",
+    "name": null,
+    "prefix": "p33",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/P33/current/$1"
+  },
   "seadatanet.p35": {
     "authority": "seadatanet",
-    "description": "Labels used for aggregated parameters in the EMODNET chemistry lot",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P35/current/",
     "id": "seadatanet.p35",
-    "name": "EMODnet Chemistry aggregated parameter names",
+    "name": null,
     "prefix": "p35",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3053,10 +3179,10 @@
   },
   "seadatanet.p36": {
     "authority": "seadatanet",
-    "description": "Terms based on the EU MSFD used by the EMODNET chemistry lot to provide coarse granularity groupings of the chemical parameters it covers.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P36/current/",
     "id": "seadatanet.p36",
-    "name": "EMODnet Chemistry chemical groups",
+    "name": null,
     "prefix": "p36",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3067,10 +3193,10 @@
   },
   "seadatanet.p37": {
     "authority": "seadatanet",
-    "description": "Terms used by the CF community to describe the calendar systems used for time co-ordinates in CF-compliant data files",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P37/current/",
     "id": "seadatanet.p37",
-    "name": "Climate and Forecast Calendars",
+    "name": null,
     "prefix": "p37",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3081,10 +3207,10 @@
   },
   "seadatanet.p38": {
     "authority": "seadatanet",
-    "description": "Terms used by the CF community to describe the data coverage over the vertical (z) co-ordinate. This is used to describe the Earth Realm in the CF Standard Name semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P38/current/",
     "id": "seadatanet.p38",
-    "name": "Climate and Forecast Vertical Co-ordinate Coverages",
+    "name": null,
     "prefix": "p38",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3095,10 +3221,10 @@
   },
   "seadatanet.p64": {
     "authority": "seadatanet",
-    "description": "Concatenated category, topic, term and variable separated by '>'. From Olsen L.M. et. al (2007) NASA/GCMD Earth Science Keywords Version 6.0.0.0",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/P64/current/",
     "id": "seadatanet.p64",
-    "name": "Global Change Master Directory Science Keywords V6",
+    "name": null,
     "prefix": "p64",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3109,10 +3235,10 @@
   },
   "seadatanet.q01": {
     "authority": "seadatanet",
-    "description": "Collection of terms used by the Ocean Biogeographic Information System to standardise attributes related to sampling instruments and methods.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/Q01/current/",
     "id": "seadatanet.q01",
-    "name": "OBIS sampling instruments and methods attributes",
+    "name": null,
     "prefix": "q01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3123,10 +3249,10 @@
   },
   "seadatanet.r01": {
     "authority": "seadatanet",
-    "description": "Terms describing the type of data contained in an Argo netCDF file. Argo netCDF variable DATA_TYPE is populated by R01 prefLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R01/current/",
     "id": "seadatanet.r01",
-    "name": "Argo data type",
+    "name": null,
     "prefix": "r01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3137,10 +3263,10 @@
   },
   "seadatanet.r03": {
     "authority": "seadatanet",
-    "description": "Terms describing individual measured phenomena, used to mark up sets of data in Argo netCDF arrays. Argo netCDF variables PARAMETER and TRAJECTORY_PARAMETERS are populated by R03 altLabel; R03 altLabel is also used to name netCDF profile files parameter variables <PARAMETER>.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R03/current/",
     "id": "seadatanet.r03",
-    "name": "Argo parameter codes",
+    "name": null,
     "prefix": "r03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3151,10 +3277,10 @@
   },
   "seadatanet.r04": {
     "authority": "seadatanet",
-    "description": "Codes for data centres and institutions handling or managing Argo data. Argo netCDF variable DATA_CENTRE is populated by R04 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R04/current/",
     "id": "seadatanet.r04",
-    "name": "Argo data centres and institutions",
+    "name": null,
     "prefix": "r04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3165,10 +3291,10 @@
   },
   "seadatanet.r05": {
     "authority": "seadatanet",
-    "description": "Accuracy in latitude and longitude measurements received from the positioning system, grouped by location accuracy classes.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R05/current/",
     "id": "seadatanet.r05",
-    "name": "Argo position accuracy",
+    "name": null,
     "prefix": "r05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3179,10 +3305,10 @@
   },
   "seadatanet.r06": {
     "authority": "seadatanet",
-    "description": "Processing stage of the data based on the concatenation of processing level and class indicators. Argo netCDF variable DATA_STATE_INDICATOR is populated by R06 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R06/current/",
     "id": "seadatanet.r06",
-    "name": "Argo data state indicators",
+    "name": null,
     "prefix": "r06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3193,10 +3319,10 @@
   },
   "seadatanet.r07": {
     "authority": "seadatanet",
-    "description": "Coded history information for each action performed on each profile by a data centre. Argo netCDF variable HISTORY_ACTION is populated by R07 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R07/current/",
     "id": "seadatanet.r07",
-    "name": "Argo history action codes",
+    "name": null,
     "prefix": "r07",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3207,10 +3333,10 @@
   },
   "seadatanet.r08": {
     "authority": "seadatanet",
-    "description": "Subset of instrument type codes from the World Meteorological Organization (WMO) Common Code Table C-3 (CCT C-3) 1770, named 'Instrument make and type for water temperature profile measurement with fall rate equation coefficients' and available here: https://library.wmo.int/doc_num.php?explnum_id=11283. Argo netCDF variable WMO_INST_TYPE is populated by R08 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R08/current/",
     "id": "seadatanet.r08",
-    "name": "Argo instrument types",
+    "name": null,
     "prefix": "r08",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3221,10 +3347,10 @@
   },
   "seadatanet.r09": {
     "authority": "seadatanet",
-    "description": "List of float location measuring systems. Argo netCDF variable POSITIONING_SYSTEM is populated by R09 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R09/current/",
     "id": "seadatanet.r09",
-    "name": "Argo positioning system",
+    "name": null,
     "prefix": "r09",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3235,10 +3361,10 @@
   },
   "seadatanet.r10": {
     "authority": "seadatanet",
-    "description": "List of telecommunication systems. Argo netCDF variable TRANS_SYSTEM is populated by R10 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R10/current/",
     "id": "seadatanet.r10",
-    "name": "Argo transmission systems",
+    "name": null,
     "prefix": "r10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3249,10 +3375,10 @@
   },
   "seadatanet.r11": {
     "authority": "seadatanet",
-    "description": "List of real-time quality-control tests and corresponding binary identifiers, used as reference to populate the Argo netCDF HISTORY_QCTEST variable.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R11/current/",
     "id": "seadatanet.r11",
-    "name": "Argo real-time quality-control test identifiers",
+    "name": null,
     "prefix": "r11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3263,10 +3389,10 @@
   },
   "seadatanet.r12": {
     "authority": "seadatanet",
-    "description": "Data processing step codes for history record. Argo netCDF variable TRANS_SYSTEM is populated by R12 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R12/current/",
     "id": "seadatanet.r12",
-    "name": "Argo history processing step codes",
+    "name": null,
     "prefix": "r12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3277,10 +3403,10 @@
   },
   "seadatanet.r13": {
     "authority": "seadatanet",
-    "description": "Ocean area codes assigned to each profile in the Metadata directory (index) file of the Argo Global Assembly Centre.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R13/current/",
     "id": "seadatanet.r13",
-    "name": "Argo ocean area codes and boundary definitions",
+    "name": null,
     "prefix": "r13",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3291,10 +3417,10 @@
   },
   "seadatanet.r14": {
     "authority": "seadatanet",
-    "description": "List of technical parameters reported by a float at every cycle. Technical parameter names follow a naming convention to indicate what is being reported (category), where or when (descriptor), and in what units, delimited by an underscore. They are stored in the float 'tech.nc' file, under TECHNICAL_PARAMETER_NAME. Each technical parameter name has an associated value, stored in TECHNICAL_PARAMTER_VALUE. Argo netCDF variable TECHNICAL_PARAMETER_NAME is populated by R14 prefLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R14/current/",
     "id": "seadatanet.r14",
-    "name": "Argo technical parameter names",
+    "name": null,
     "prefix": "r14",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3305,10 +3431,10 @@
   },
   "seadatanet.r15": {
     "authority": "seadatanet",
-    "description": "Measurement code IDs used in Argo Trajectory netCDF files. Argo netCDF variable MEASUREMENT_CODE is populated by R15 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R15/current/",
     "id": "seadatanet.r15",
-    "name": "Argo trajectory measurement code identifiers",
+    "name": null,
     "prefix": "r15",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3319,10 +3445,10 @@
   },
   "seadatanet.r16": {
     "authority": "seadatanet",
-    "description": "Profile sampling schemes and sampling methods. Argo netCDF variable VERTICAL_SAMPLING_SCHEME is populated by R16 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R16/current/",
     "id": "seadatanet.r16",
-    "name": "Argo vertical sampling schemes",
+    "name": null,
     "prefix": "r16",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3333,10 +3459,10 @@
   },
   "seadatanet.r18": {
     "authority": "seadatanet",
-    "description": "List of float configuration settings selected by the float Principal Investigator (PI). Configuration parameters may or may not be reported by the float, and do not constitute float measurements. Configuration parameters selected for a float are stored in the float 'meta.nc' file, under CONFIG_PARAMETER_NAME. Each configuration parameter name has an associated value, stored in CONFIG_PARAMETER_VALUE. Argo netCDF variable CONFIG_PARAMETER_NAME is populated by R18 prefLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R18/current/",
     "id": "seadatanet.r18",
-    "name": "Argo configuration parameter names",
+    "name": null,
     "prefix": "r18",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3347,10 +3473,10 @@
   },
   "seadatanet.r19": {
     "authority": "seadatanet",
-    "description": "Flag scale for values in all Argo netCDF cycle timing variables. Argo netCDF cycle timing variables JULD_<RTV>_STATUS are populated by R19 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R19/current/",
     "id": "seadatanet.r19",
-    "name": "Argo STATUS flags",
+    "name": null,
     "prefix": "r19",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3361,10 +3487,10 @@
   },
   "seadatanet.r20": {
     "authority": "seadatanet",
-    "description": "Codes to indicate the best estimate of whether the float touched the ground during a specific cycle. Argo netCDF variable GROUNDED in the Trajectory file is populated by R20 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R20/current/",
     "id": "seadatanet.r20",
-    "name": "Argo GROUNDED flags",
+    "name": null,
     "prefix": "r20",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3375,10 +3501,10 @@
   },
   "seadatanet.r21": {
     "authority": "seadatanet",
-    "description": "Argo status flag on the Representative Park Pressure (RPP). Argo netCDF variable REPRESENTATIVE_PARK_PRESSURE_STATUS in the Trajectory file is populated by R21 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R21/current/",
     "id": "seadatanet.r21",
-    "name": "Argo status flag on the Representative Park Pressure (RPP)",
+    "name": null,
     "prefix": "r21",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3389,10 +3515,10 @@
   },
   "seadatanet.r22": {
     "authority": "seadatanet",
-    "description": "List of platform family/category of Argo floats. Argo netCDF variable PLATFORM_FAMILY is populated by R22 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R22/current/",
     "id": "seadatanet.r22",
-    "name": "Argo platform family",
+    "name": null,
     "prefix": "r22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3403,10 +3529,10 @@
   },
   "seadatanet.r23": {
     "authority": "seadatanet",
-    "description": "List of Argo float types. Argo netCDF variable PLATFORM_TYPE is populated by R23 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R23/current/",
     "id": "seadatanet.r23",
-    "name": "Argo platform type",
+    "name": null,
     "prefix": "r23",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3417,10 +3543,10 @@
   },
   "seadatanet.r24": {
     "authority": "seadatanet",
-    "description": "List of Argo float manufacturers. Argo netCDF variable PLATFORM_MAKER is populated by R24 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R24/current/",
     "id": "seadatanet.r24",
-    "name": "Argo platform maker",
+    "name": null,
     "prefix": "r24",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3431,10 +3557,10 @@
   },
   "seadatanet.r25": {
     "authority": "seadatanet",
-    "description": "Terms describing sensor types mounted on Argo floats. Argo netCDF variable SENSOR is populated by R25 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R25/current/",
     "id": "seadatanet.r25",
-    "name": "Argo sensor types",
+    "name": null,
     "prefix": "r25",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3445,10 +3571,10 @@
   },
   "seadatanet.r26": {
     "authority": "seadatanet",
-    "description": "Terms describing developers and manufacturers of sensors mounted on Argo floats. Argo netCDF variable SENSOR_MAKER is populated by R26 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R26/current/",
     "id": "seadatanet.r26",
-    "name": "Argo sensor manufacturers",
+    "name": null,
     "prefix": "r26",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3459,10 +3585,10 @@
   },
   "seadatanet.r27": {
     "authority": "seadatanet",
-    "description": "Terms listing models of sensors mounted on Argo floats. Note: avoid using the manufacturer name and sensor firmware version in new entries when possible. Argo netCDF variable SENSOR_MODEL is populated by R27 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R27/current/",
     "id": "seadatanet.r27",
-    "name": "Argo sensor models",
+    "name": null,
     "prefix": "r27",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3473,10 +3599,10 @@
   },
   "seadatanet.r28": {
     "authority": "seadatanet",
-    "description": "List of Argo floats controller board types and generations. Argo netCDF variables CONTROLLER_BOARD_TYPE_PRIMARY and, when needed, CONTROLLER_BOARD_TYPE_SECONDARY, are populated by R28 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R28/current/",
     "id": "seadatanet.r28",
-    "name": "Argo controller board types and generations",
+    "name": null,
     "prefix": "r28",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3485,12 +3611,68 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/R28/current/$1"
   },
+  "seadatanet.r31": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/R31/current/",
+    "id": "seadatanet.r31",
+    "name": null,
+    "prefix": "r31",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/R31/current/$1"
+  },
+  "seadatanet.r33": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/R33/current/",
+    "id": "seadatanet.r33",
+    "name": null,
+    "prefix": "r33",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/R33/current/$1"
+  },
+  "seadatanet.r34": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/R34/current/",
+    "id": "seadatanet.r34",
+    "name": null,
+    "prefix": "r34",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/R34/current/$1"
+  },
+  "seadatanet.r35": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/R35/current/",
+    "id": "seadatanet.r35",
+    "name": null,
+    "prefix": "r35",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/R35/current/$1"
+  },
   "seadatanet.r40": {
     "authority": "seadatanet",
-    "description": "List of Principal Investigator (PI) names in charge of Argo floats. Argo netCDF variable PI_NAME is populated by R40 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/R40/current/",
     "id": "seadatanet.r40",
-    "name": "Argo Principal Investigator (PI) names",
+    "name": null,
     "prefix": "r40",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3499,12 +3681,26 @@
     ],
     "uri_format": "http://vocab.nerc.ac.uk/collection/R40/current/$1"
   },
+  "seadatanet.r41": {
+    "authority": "seadatanet",
+    "description": null,
+    "homepage": "http://vocab.nerc.ac.uk/collection/R41/current/",
+    "id": "seadatanet.r41",
+    "name": null,
+    "prefix": "r41",
+    "source": "http://vocab.nerc.ac.uk",
+    "subjects": [
+      "earth and related environmental sciences",
+      "oceanography"
+    ],
+    "uri_format": "http://vocab.nerc.ac.uk/collection/R41/current/$1"
+  },
   "seadatanet.rd2": {
     "authority": "seadatanet",
-    "description": "Quality flag scale for delayed-mode measurements. Argo netCDF variables <PARAMETER>_ADJUSTED_QC in 'D' mode are populated by RD2 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/RD2/current/",
     "id": "seadatanet.rd2",
-    "name": "Argo delayed-mode quality control measurement flags",
+    "name": null,
     "prefix": "rd2",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3515,10 +3711,10 @@
   },
   "seadatanet.rmc": {
     "authority": "seadatanet",
-    "description": "Categories of trajectory measurement codes listed in NVS collection 'R15'",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/RMC/current/",
     "id": "seadatanet.rmc",
-    "name": "Argo measurement code categories",
+    "name": null,
     "prefix": "rmc",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3529,10 +3725,10 @@
   },
   "seadatanet.rp2": {
     "authority": "seadatanet",
-    "description": "Quality control flag scale for whole profiles. Argo netCDF variables PROFILE_<PARAMETER>_QC are populated by RP2 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/RP2/current/",
     "id": "seadatanet.rp2",
-    "name": "Argo profile quality control flags",
+    "name": null,
     "prefix": "rp2",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3543,10 +3739,10 @@
   },
   "seadatanet.rr2": {
     "authority": "seadatanet",
-    "description": "Quality flag scale for real-time measurements. Argo netCDF variables <PARAMETER>_QC in 'R' mode and <PARAMETER>_ADJUSTED_QC in 'A' mode are populated by RR2 altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/RR2/current/",
     "id": "seadatanet.rr2",
-    "name": "Argo real-time quality control measurement flags",
+    "name": null,
     "prefix": "rr2",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3557,10 +3753,10 @@
   },
   "seadatanet.rtv": {
     "authority": "seadatanet",
-    "description": "Timing variables representing stages of an Argo float profiling cycle, most of which are associated with a trajectory measurement code ID listed in NVS collection 'R15'. Argo netCDF cycle timing variable names JULD_<RTV>_STATUS are constructed by RTV altLabel.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/RTV/current/",
     "id": "seadatanet.rtv",
-    "name": "Argo float cycle timing variables",
+    "name": null,
     "prefix": "rtv",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3571,10 +3767,10 @@
   },
   "seadatanet.s01": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the information entities that are combined in the BODC semantic model to produce a phenomenon description.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S01/current/",
     "id": "seadatanet.s01",
-    "name": "BODC parameter semantic model component names",
+    "name": null,
     "prefix": "s01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3585,10 +3781,10 @@
   },
   "seadatanet.s02": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the relationship between the 'where theme' and the 'what theme' in the BODC semantic model for measured phenomena descriptions.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S02/current/",
     "id": "seadatanet.s02",
-    "name": "BODC parameter semantic model relationships between what theme and where theme",
+    "name": null,
     "prefix": "s02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3599,10 +3795,10 @@
   },
   "seadatanet.s03": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for a sample preparation entity (part of the how theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S03/current/",
     "id": "seadatanet.s03",
-    "name": "BODC parameter semantic model sample preparation entity descriptions",
+    "name": null,
     "prefix": "s03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3613,10 +3809,10 @@
   },
   "seadatanet.s04": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for an analytical method entity (part of the how theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S04/current/",
     "id": "seadatanet.s04",
-    "name": "BODC parameter semantic model analytical method entity descriptions",
+    "name": null,
     "prefix": "s04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3627,10 +3823,10 @@
   },
   "seadatanet.s05": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for data processing description (part of the how theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S05/current/",
     "id": "seadatanet.s05",
-    "name": "BODC parameter semantic model data processing entity descriptions",
+    "name": null,
     "prefix": "s05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3641,10 +3837,10 @@
   },
   "seadatanet.s06": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used to specify the property element of a parameter (part of the 'what' theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S06/current/",
     "id": "seadatanet.s06",
-    "name": "BODC parameter semantic model parameter entity names",
+    "name": null,
     "prefix": "s06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3655,10 +3851,10 @@
   },
   "seadatanet.s07": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for a parameter statistic (part of the what theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S07/current/",
     "id": "seadatanet.s07",
-    "name": "BODC parameter semantic model parameter statistic",
+    "name": null,
     "prefix": "s07",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3669,10 +3865,10 @@
   },
   "seadatanet.s09": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for biological entity size (part of the what theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S09/current/",
     "id": "seadatanet.s09",
-    "name": "BODC parameter semantic model biological entity size terms",
+    "name": null,
     "prefix": "s09",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3683,10 +3879,10 @@
   },
   "seadatanet.s10": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining terms used to refer to a biological entity sex category (part of the what theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S10/current/",
     "id": "seadatanet.s10",
-    "name": "BODC parameter semantic model biological entity sex category terms",
+    "name": null,
     "prefix": "s10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3697,10 +3893,10 @@
   },
   "seadatanet.s11": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used to specify the development or life cycle stage of a biological entity (part of the 'what' theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S11/current/",
     "id": "seadatanet.s11",
-    "name": "BODC parameter semantic model biological entity development stage terms",
+    "name": null,
     "prefix": "s11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3711,10 +3907,10 @@
   },
   "seadatanet.s12": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for biological entity (component of the what theme) plant or animal parts in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S12/current/",
     "id": "seadatanet.s12",
-    "name": "BODC parameter semantic model biological entity subcomponent terms",
+    "name": null,
     "prefix": "s12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3725,10 +3921,10 @@
   },
   "seadatanet.s13": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for ad-hoc qualification of a biological entity (component of the what theme)  in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S13/current/",
     "id": "seadatanet.s13",
-    "name": "BODC parameter semantic model biological entity subgroup terms",
+    "name": null,
     "prefix": "s13",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3739,10 +3935,10 @@
   },
   "seadatanet.s14": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for morphology of a biological entity (component of the what theme)  in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S14/current/",
     "id": "seadatanet.s14",
-    "name": "BODC parameter semantic model biological entity morphology terms",
+    "name": null,
     "prefix": "s14",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3753,10 +3949,10 @@
   },
   "seadatanet.s15": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for colour or optical appearance of a biological entity (component of the what theme)  in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S15/current/",
     "id": "seadatanet.s15",
-    "name": "BODC parameter semantic model biological entity colour terms",
+    "name": null,
     "prefix": "s15",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3767,10 +3963,10 @@
   },
   "seadatanet.s18": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used for a physical entity (part of the what theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S18/current/",
     "id": "seadatanet.s18",
-    "name": "BODC parameter semantic model physical entity names",
+    "name": null,
     "prefix": "s18",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3781,10 +3977,10 @@
   },
   "seadatanet.s19": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used to qualify a generic physical entity (part of the what theme) in the BODC parameter semantic model.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S19/current/",
     "id": "seadatanet.s19",
-    "name": "BODC parameter semantic model physical entity subgroup names",
+    "name": null,
     "prefix": "s19",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3795,10 +3991,10 @@
   },
   "seadatanet.s20": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used to describe the reference with respect to which a physical entity (part of the what theme) in the BODC parameter. semantic model is specified.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S20/current/",
     "id": "seadatanet.s20",
-    "name": "BODC parameter semantic model physical entity datum names",
+    "name": null,
     "prefix": "s20",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3809,10 +4005,10 @@
   },
   "seadatanet.s21": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used to describe the sphere (SWEET EarthRealm) in the BODC parameter semantic model. Part of the where theme.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S21/current/",
     "id": "seadatanet.s21",
-    "name": "BODC parameter semantic model sphere names",
+    "name": null,
     "prefix": "s21",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3823,10 +4019,10 @@
   },
   "seadatanet.s22": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms that may be used to describe subgroupings of the sphere (SWEET EarthRealm) in the BODC parameter semantic model. Part of the where theme.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S22/current/",
     "id": "seadatanet.s22",
-    "name": "BODC parameter semantic model sphere subgroup names",
+    "name": null,
     "prefix": "s22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3837,10 +4033,10 @@
   },
   "seadatanet.s23": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the terms for phase (dissolved, particulate etc.) within a sphere (SWEET EarthRealm) in the BODC parameter semantic model. Part of the where theme.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S23/current/",
     "id": "seadatanet.s23",
-    "name": "BODC semantic model sphere phase names",
+    "name": null,
     "prefix": "s23",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3851,10 +4047,10 @@
   },
   "seadatanet.s24": {
     "authority": "seadatanet",
-    "description": "Concepts describing physical or logical (i.e. categories) subdivisions of a phase (i.e. subcomponent) of a sphere (SWEET EarthRealm) in the BODC parameter semantic model. Part of the where theme.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S24/current/",
     "id": "seadatanet.s24",
-    "name": "BODC semantic model sphere phase subgroup names",
+    "name": null,
     "prefix": "s24",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3865,10 +4061,10 @@
   },
   "seadatanet.s25": {
     "authority": "seadatanet",
-    "description": "Terms used to describe biological entities (organisms or parts thereof) in the BODC Parameter Usage Vocabulary",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S25/current/",
     "id": "seadatanet.s25",
-    "name": "BODC parameter semantic model biological entity names",
+    "name": null,
     "prefix": "s25",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3879,10 +4075,10 @@
   },
   "seadatanet.s26": {
     "authority": "seadatanet",
-    "description": "Terms used to describe the medium in which a measurement was made in the semantic model that underpins the BODC parameter discovery vocabulary",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S26/current/",
     "id": "seadatanet.s26",
-    "name": "BODC parameter semantic model matrices",
+    "name": null,
     "prefix": "s26",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3893,10 +4089,10 @@
   },
   "seadatanet.s27": {
     "authority": "seadatanet",
-    "description": "Terms for chemicals whose quantity in a matrix is determined to generate measurements in the BODC parameter usage vocabulary semantic model. Includes elements, compounds, isotopes and mixtures.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S27/current/",
     "id": "seadatanet.s27",
-    "name": "BODC parameter semantic model chemical substances",
+    "name": null,
     "prefix": "s27",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3907,10 +4103,10 @@
   },
   "seadatanet.s28": {
     "authority": "seadatanet",
-    "description": "The six encoded modes of operation for a deployed Seaglider.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S28/current/",
     "id": "seadatanet.s28",
-    "name": "Seaglider Guidance and Control Phase Settings",
+    "name": null,
     "prefix": "s28",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3921,10 +4117,10 @@
   },
   "seadatanet.s29": {
     "authority": "seadatanet",
-    "description": "Terms used to describe physical entities in the BODC Parameter Usage Vocabulary",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S29/current/",
     "id": "seadatanet.s29",
-    "name": "BODC parameter semantic model physical entity compound names",
+    "name": null,
     "prefix": "s29",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3935,10 +4131,10 @@
   },
   "seadatanet.s30": {
     "authority": "seadatanet",
-    "description": "Controlled vocabulary defining the relationship between two biological entities in the BODC parameter semantic model for biological parameters related to e.g. predator-prey interactions.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/S30/current/",
     "id": "seadatanet.s30",
-    "name": "BODC parameter semantic model relationships between biological entities",
+    "name": null,
     "prefix": "s30",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3949,10 +4145,10 @@
   },
   "seadatanet.t01": {
     "authority": "seadatanet",
-    "description": "Standardised list of major research areas within the British Antarctic Survey for classifying materials and activities.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/T01/current/",
     "id": "seadatanet.t01",
-    "name": "British Antarctic Survey research topics",
+    "name": null,
     "prefix": "t01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3963,10 +4159,10 @@
   },
   "seadatanet.v12": {
     "authority": "seadatanet",
-    "description": "Controlled vocabularies deemed to be of interest to the SeaDataNet project or users of its standards",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/V12/current/",
     "id": "seadatanet.v12",
-    "name": "SeaDataNet Vocabularies",
+    "name": null,
     "prefix": "v12",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3977,10 +4173,10 @@
   },
   "seadatanet.v22": {
     "authority": "seadatanet",
-    "description": "Concept collections used within ISO Code List representations for ISO19139 encoding of SeaDataNet CDIs and CSRs",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/V22/current/",
     "id": "seadatanet.v22",
-    "name": "SeaDataNet CDI/CSR ISO Code List collections",
+    "name": null,
     "prefix": "v22",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -3991,10 +4187,10 @@
   },
   "seadatanet.v23": {
     "authority": "seadatanet",
-    "description": "Concept collections used within ISOTC211/19115 namespace of ISO Code List representations for ISO19139 encoding of SeaDataNet CDIs and CSRs",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/V23/current/",
     "id": "seadatanet.v23",
-    "name": "SeaDataNet GMX and imported ISO Code List collections",
+    "name": null,
     "prefix": "v23",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4005,10 +4201,10 @@
   },
   "seadatanet.w01": {
     "authority": "seadatanet",
-    "description": "Vocabulary in support of SeaDataNet's implementation of OGC Sensor Web Enablement. This is the top level vocabulary with many narrower concepts from other vocabularies.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W01/current/",
     "id": "seadatanet.w01",
-    "name": "SeaDataNet Sensor Web Enablement and SensorML type vocabulary",
+    "name": null,
     "prefix": "w01",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4019,10 +4215,10 @@
   },
   "seadatanet.w02": {
     "authority": "seadatanet",
-    "description": "Vocabulary in support of SeaDataNet's (SDN) implementation of OGC Sensor Web Enablement (SWE). This is the lower level SDN SEW specific vocabulary.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W02/current/",
     "id": "seadatanet.w02",
-    "name": "SeaDataNet Sensor Web Enablement and SensorML sub-type vocabulary",
+    "name": null,
     "prefix": "w02",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4033,10 +4229,10 @@
   },
   "seadatanet.w03": {
     "authority": "seadatanet",
-    "description": "Terms used to describe events or operations that have taken place during the life of an observation system (e.g. a sensor, a platform, an instrument, a network).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W03/current/",
     "id": "seadatanet.w03",
-    "name": "SensorML History Event Types",
+    "name": null,
     "prefix": "w03",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4047,10 +4243,10 @@
   },
   "seadatanet.w04": {
     "authority": "seadatanet",
-    "description": "Terms used in SensorML to describe properties of an observation system that further qualify or quantify its output values.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W04/current/",
     "id": "seadatanet.w04",
-    "name": "SensorML Capability Section Terms",
+    "name": null,
     "prefix": "w04",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4061,10 +4257,10 @@
   },
   "seadatanet.w05": {
     "authority": "seadatanet",
-    "description": "Terms used in SensorML to describe properties of an observation system that do not further qualify or quantify its output values.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W05/current/",
     "id": "seadatanet.w05",
-    "name": "SensorML Characteristic Section Terms",
+    "name": null,
     "prefix": "w05",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4075,10 +4271,10 @@
   },
   "seadatanet.w06": {
     "authority": "seadatanet",
-    "description": "Terms used in SensorML to describe aspects of an observation system (e.g. the type of process, the type of sensor, or its intended applications).",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W06/current/",
     "id": "seadatanet.w06",
-    "name": "SensorML Classification Section Terms",
+    "name": null,
     "prefix": "w06",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4089,10 +4285,10 @@
   },
   "seadatanet.w07": {
     "authority": "seadatanet",
-    "description": "Terms used in SensorML to identify an observation system.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W07/current/",
     "id": "seadatanet.w07",
-    "name": "SensorML Identification Section Terms",
+    "name": null,
     "prefix": "w07",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4103,10 +4299,10 @@
   },
   "seadatanet.w08": {
     "authority": "seadatanet",
-    "description": "Terms used in SensorML to describe the role and contact information for an observation system.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W08/current/",
     "id": "seadatanet.w08",
-    "name": "SensorML Contact Section Terms",
+    "name": null,
     "prefix": "w08",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4117,10 +4313,10 @@
   },
   "seadatanet.w09": {
     "authority": "seadatanet",
-    "description": "Terms used in SWE Observations and Measurements that describe the measurements made by an observing system and the features involved in this process.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W09/current/",
     "id": "seadatanet.w09",
-    "name": "Sensor Web Enablement Observations and Measurements Section Terms",
+    "name": null,
     "prefix": "w09",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4131,10 +4327,10 @@
   },
   "seadatanet.w10": {
     "authority": "seadatanet",
-    "description": "Terms used in SensorML to describe the software interactions with an observing system. The terms are typically used in the SensorML Outputs section.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W10/current/",
     "id": "seadatanet.w10",
-    "name": "SensorML Output Section Data Interface Terms",
+    "name": null,
     "prefix": "w10",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [
@@ -4145,10 +4341,10 @@
   },
   "seadatanet.w11": {
     "authority": "seadatanet",
-    "description": "Terms used in SensorML to describe aspects of an Event.",
+    "description": null,
     "homepage": "http://vocab.nerc.ac.uk/collection/W11/current/",
     "id": "seadatanet.w11",
-    "name": "SensorML Event Classification Terms",
+    "name": null,
     "prefix": "w11",
     "source": "http://vocab.nerc.ac.uk",
     "subjects": [

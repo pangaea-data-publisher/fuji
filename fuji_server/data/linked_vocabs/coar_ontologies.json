@@ -1,0 +1,32 @@
+{
+  "coar.access_rights": {
+    "authority": "coar",
+    "homepage": "https://vocabularies.coar-repositories.org/access_rights/",
+    "id": "coar.access_rights",
+    "name": "COAR Access Rights",
+    "prefix": "coar.access_rights",
+    "source": "https://vocabularies.coar-repositories.org/",
+    "subjects": [],
+    "uri_format": "http://purl.org/coar/access_right/$1"
+  },
+  "coar.resource_types": {
+    "authority": "coar",
+    "homepage": "https://vocabularies.coar-repositories.org/resource_types/",
+    "id": "coar.resource_types",
+    "name": "COAR Resource Types",
+    "prefix": "coar.resource_types",
+    "source": "https://vocabularies.coar-repositories.org/",
+    "subjects": [],
+    "uri_format": "http://purl.org/coar/resource_type/$1"
+  },
+  "coar.version_types": {
+    "authority": "coar",
+    "homepage": "https://vocabularies.coar-repositories.org/version_types/",
+    "id": "coar.version_types",
+    "name": "COAR Version Types",
+    "prefix": "coar.version_types",
+    "source": "https://vocabularies.coar-repositories.org/",
+    "subjects": [],
+    "uri_format": "http://purl.org/coar/version/$1"
+  }
+}

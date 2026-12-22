@@ -99,7 +99,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
                     )
                 )
                 for ns_uri in self.fuji.namespace_uri:
-                    lov_entry = lov_helper.get_linked_vocab_by_iri(ns_uri, isnamespaceIRI=True)
+                    lov_entry = lov_helper.get_linked_vocab_by_iri(ns_uri, isnamespaceIRI=True, vocabularies_only=True)
                     if lov_entry and ns_uri not in self.knownnamespaceuris:
                         self.knownnamespaceuris.append(ns_uri)
 
@@ -110,7 +110,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
                     )
                 )
                 for ns_uri in self.fuji.linked_namespace_uri:
-                    lov_entry = lov_helper.get_linked_vocab_by_iri(ns_uri, isnamespaceIRI=True)
+                    lov_entry = lov_helper.get_linked_vocab_by_iri(ns_uri, isnamespaceIRI=True, vocabularies_only=True)
                     if lov_entry and ns_uri not in self.knownnamespaceuris:
                         self.knownnamespaceuris.append(ns_uri)
 

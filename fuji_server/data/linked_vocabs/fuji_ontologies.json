@@ -1,4 +1,10 @@
 {
+  "fuji.cmso": {
+    "id": "fuji.cmso",
+    "name": "Computational Material Sample Ontology (CMSO)",
+    "prefix": "cmso",
+    "uri_format": "http://purls.helmholtz-metadaten.de/cmso/$1"
+  },
   "fuji.euroscivoc": {
     "id": "fuji.euroscivoc",
     "name": "European Science Vocabulary (EuroSciVoc)",
@@ -7,6 +13,27 @@
       "science and technology studies"
     ],
     "uri_format": "http://data.europa.eu/8mn/euroscivoc/$1"
+  },
+  "fuji.gcmd": {
+    "homepage": "https://www.earthdata.nasa.gov/data/tools/gcmd-keyword-viewer",
+    "id": "fuji.gcmd",
+    "name": "Global Change Master Directory (GCMD) Keywords",
+    "prefix": "gcmd",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://gcmd.earthdata.nasa.gov/kms/concept/$1"
+  },
+  "fuji.gcmd.2": {
+    "homepage": "https://www.earthdata.nasa.gov/data/tools/gcmd-keyword-viewer",
+    "id": "fuji.gcmd.2",
+    "name": "Global Change Master Directory (GCMD) Keywords",
+    "prefix": "gcmd",
+    "sameas": "fuji.gcmd",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://gcmdservices.gsfc.nasa.gov/kms/concept/$1"
   },
   "fuji.hasset": {
     "id": "fuji.hasset",
@@ -60,12 +87,32 @@
     ],
     "uri_format": "http://www.ics.forth.gr/isl/ontology/MarineTLO/$1"
   },
+  "fuji.pldo": {
+    "id": "fuji.pldo",
+    "name": "Planar Defect Ontology (PLDO)",
+    "prefix": "pldo",
+    "uri_format": "https://purls.helmholtz-metadaten.de/cdos/pldo/$1"
+  },
+  "fuji.podo": {
+    "id": "fuji.podo",
+    "name": "Point Defects Ontology (PODO)",
+    "prefix": "podo",
+    "uri_format": "https://purls.helmholtz-metadaten.de/cdos/podo/$1"
+  },
   "fuji.qudt": {
     "homepage": "http://qudt.org",
     "id": "fuji.qudt",
-    "pattern": "([\\d\\.]+\\/vocab\\/quantity#)",
+    "name": "Quantities, Units, Dimensions and Types (QUDT)",
     "prefix": "qudt",
-    "uri_format": "http://qudt.org/$1"
+    "uri_format": "http://qudt.org/1.1/vocab/$1"
+  },
+  "fuji.qudt.2": {
+    "homepage": "http://qudt.org",
+    "id": "fuji.qudt.2",
+    "name": "Quantities, Units, Dimensions and Types (QUDT)",
+    "prefix": "qudt",
+    "sameas": "fuji.qudt",
+    "uri_format": "http://qudt.org/2.1/vocab/$1"
   },
   "fuji.wikidata": {
     "id": "fuji.wikidata",

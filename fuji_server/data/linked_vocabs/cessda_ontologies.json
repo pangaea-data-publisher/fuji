@@ -27,10 +27,24 @@
     ],
     "uri_format": "http://rdf-vocabulary.ddialliance.org/cv/AnalysisUnit$1"
   },
+  "cessda.CESSDADataCatalogueCollections": {
+    "authority": "cessda",
+    "description": "This vocabulary holds the definitions and descriptions of the collections included in the CESSDA Data Catalogue.",
+    "homepage": "https://vocabularies.cessda.eu/vocabulary/CESSDADataCatalogueCollections",
+    "id": "cessda.CESSDADataCatalogueCollections",
+    "name": "CESSDA Data Catalogue Collections",
+    "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
+    "prefix": "CESSDADataCatalogueCollections",
+    "source": "https://vocabularies.cessda.eu/",
+    "subjects": [
+      "social sciences"
+    ],
+    "uri_format": "https://vocabularies.cessda.eu/vocabulary/CESSDADataCatalogueCollections$1"
+  },
   "cessda.CdcPublisherNames": {
     "authority": "cessda",
     "description": "Names of organisations providing metadata for CESSDA Data Catalogue.",
-    "homepage": "https://vocabularies.cessda.eu/vocabulary/CdcPublisherNames/6.0.0",
+    "homepage": "https://vocabularies.cessda.eu/vocabulary/CdcPublisherNames",
     "id": "cessda.CdcPublisherNames",
     "name": "CDC Publisher Names",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
@@ -39,7 +53,7 @@
     "subjects": [
       "social sciences"
     ],
-    "uri_format": "https://vocabularies.cessda.eu/vocabulary/CdcPublisherNames/6.0.0$1"
+    "uri_format": "https://vocabularies.cessda.eu/vocabulary/CdcPublisherNames$1"
   },
   "cessda.CessdaPersistentIdentifierTypes": {
     "authority": "cessda",
@@ -153,6 +167,20 @@
     ],
     "uri_format": "http://rdf-vocabulary.ddialliance.org/cv/DateType$1"
   },
+  "cessda.GLESMissingCodes": {
+    "authority": "cessda",
+    "description": "Missing values are uniformly coded in the GLES (German Longitudinal Election Study) using numerical values in the range from -71 to -99. The GLES provides syntax that defines these predefined codes as \u201cmissing\u201d in SPSS (as numerical values) and in Stata (as codes in the range from .a to .r). The codes are divided into three ranges: -70s codes: Codes in the range from -71 to -79 represent additional general missing values that include question- and mode-specific information. Not all -70s codes have been assigned yet. -80s codes: Codes in the range from -81 to -89 represent question-specific missing values that relate specifically to voting behavior. Not all -80s codes have been assigned yet. -90s codes: Codes in the range from -91 to -99 represent general missing values related to survey participation and the response process.",
+    "homepage": "https://www.gesis.org/vocabulary/GLESMissingCodes",
+    "id": "cessda.GLESMissingCodes",
+    "name": " GLES Missing Codes ",
+    "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
+    "prefix": "GLESMissingCodes",
+    "source": "https://vocabularies.cessda.eu/",
+    "subjects": [
+      "social sciences"
+    ],
+    "uri_format": "https://www.gesis.org/vocabulary/GLESMissingCodes$1"
+  },
   "cessda.GeneralDataFormat": {
     "authority": "cessda",
     "description": "Describes the physical format(s) of the data documented in the logical product(s) of a study unit.",
@@ -169,17 +197,17 @@
   },
   "cessda.KategorienschemaWahlstudien": {
     "authority": "cessda",
-    "description": "The Category Scheme Election Studies provides the ability to categorize election studies at the question and/or variable level.",
-    "homepage": "https://www.gesis.org/vocabulary/KategorienschemaWahlstudien/1.0",
+    "description": "The Elective Studies category scheme provides the ability to categorize elective studies at the variable level.",
+    "homepage": "https://www.gesis.org/vocabulary/KategorienschemaWahlstudien",
     "id": "cessda.KategorienschemaWahlstudien",
-    "name": "Category Scheme Election Studies ",
+    "name": "Elective Studies category scheme",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
     "prefix": "KategorienschemaWahlstudien",
     "source": "https://vocabularies.cessda.eu/",
     "subjects": [
       "social sciences"
     ],
-    "uri_format": "https://www.gesis.org/vocabulary/KategorienschemaWahlstudien/1.0$1"
+    "uri_format": "https://www.gesis.org/vocabulary/KategorienschemaWahlstudien$1"
   },
   "cessda.LanguageProficiency": {
     "authority": "cessda",
@@ -194,6 +222,20 @@
       "social sciences"
     ],
     "uri_format": "http://rdf-vocabulary.ddialliance.org/cv/LanguageProficiency$1"
+  },
+  "cessda.LiSST": {
+    "authority": "cessda",
+    "description": "LiSST is a controlled vocabulary specifically designed for assigning topics to question and variable texts.",
+    "homepage": "https://vocabularies.cessda.eu/vocabulary/LiSST",
+    "id": "cessda.LiSST",
+    "name": "Light Social Science Thesaurus",
+    "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
+    "prefix": "LiSST",
+    "source": "https://vocabularies.cessda.eu/",
+    "subjects": [
+      "social sciences"
+    ],
+    "uri_format": "https://vocabularies.cessda.eu/vocabulary/LiSST$1"
   },
   "cessda.LifecycleEventType": {
     "authority": "cessda",
@@ -436,7 +478,7 @@
   "cessda.Variables-Relations": {
     "authority": "cessda",
     "description": "As the variable is one of the most relevant entities to enhance data reuse in the Social Sciences, we provide a framework design to better semantics the variables' relations descriptions. These explicit relations between variables enable comparability and facilitate harmonization across waves. We provide a brief textual identification of the relation type, supported by a controlled vocabulary (CV) and an extended description of the relationship. These relations within variables include but are not limited to different versions, derived formats in new waves, new labels and name wording, and alternative response schema through questionnaires and surveys. For instance, a given variable label is changed from one wave to another, even though its concept remains the same. Their values also are subject to change, such as new cardinalities settings, their categorization, or response scheme and scale measurement. They change based on different conditions, e.g., values are updated by any constraints or modified to comply with the study evolution requirements or a new sociological approach. In the Social Sciences, Economics, and Behaviour Sciences, which investigate, for instance, the social structure of the population, political attitudes of voters and candidates, opinions on family, work, religion, politics and society or competencies of adults, those topics are highly subject to change to fit the empirical reality in a constantly changing world. Thus, we propose widening relations descriptions for Social Sciences variables within datasets beginning from the BasedOnObjectType DDI as a first approach. ",
-    "homepage": "null/1.0.0",
+    "homepage": "https://www.gesis.org/vocabulary/Variables-Relations",
     "id": "cessda.Variables-Relations",
     "name": "Variables relations for Social Sciences research data",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
@@ -445,12 +487,12 @@
     "subjects": [
       "social sciences"
     ],
-    "uri_format": "null/1.0.0$1"
+    "uri_format": "https://www.gesis.org/vocabulary/Variables-Relations$1"
   },
   "cessda.rexconcepts": {
     "authority": "cessda",
-    "description": "This CV, developed within the framework of the DP-R|EX joint project, maps the central concepts and theoretical approaches in research on racism and right-wing extremism. The compilation is based on a systematic evaluation of the relevant national and international empirical research literature. The CV equally takes into account the different thematic (racism, right-wing extremism, discrimination) as well as methodological (qualitative research, standardised surveys, data from social media and messaging services) research strands. ",
-    "homepage": "null/1.0.0/1.1.0/1.2.0",
+    "description": "This CV, developed within the framework of the DP-R|EX joint project, involving the partner institutions DeZIM, Qualiservice and GESIS, maps the central concepts and theoretical approaches in research on racism and right-wing extremism. The compilation is based on a systematic evaluation of the relevant national and international empirical research literature. The CV equally takes into account the different thematic (racism, right-wing extremism, discrimination) as well as methodological (qualitative research, standardised surveys, data from social media and messaging services) research strands. ",
+    "homepage": "https://www.gesis.org/vocabulary/rexconcepts",
     "id": "cessda.rexconcepts",
     "name": " Central concepts of R|EX research ",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
@@ -459,36 +501,65 @@
     "subjects": [
       "social sciences"
     ],
-    "uri_format": "null/1.0.0/1.1.0/1.2.0$1"
+    "uri_format": "https://www.gesis.org/vocabulary/rexconcepts$1"
+  },
+  "cessda.rexdatatype": {
+    "authority": "cessda",
+    "description": "This CV, developed as part of the DP-R|EX joint project, involving the partner institutions DeZIM, Qualiservice and GESIS, maps the data types relevant to the research field. The CV includes data types that can result from a variety of different collection methods. These include, for example, standardised or unstandardised surveys, individual or repeated observations, as well as process-produced or user-generated types of data generation. The data types can be subject-, event-, space- or time-related and refer to the individual or aggregate level.",
+    "homepage": "https://www.gesis.org/vocabulary/rexdatatype",
+    "id": "cessda.rexdatatype",
+    "name": "Data types in R|EX research",
+    "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
+    "prefix": "rexdatatype",
+    "source": "https://vocabularies.cessda.eu/",
+    "subjects": [
+      "social sciences"
+    ],
+    "uri_format": "https://www.gesis.org/vocabulary/rexdatatype$1"
   },
   "cessda.rexgroups": {
     "authority": "cessda",
-    "description": null,
-    "homepage": "null/1.0.0",
+    "description": "This CV, developed within the framework of the DP-R|EX joint project,  involving the partner institutions DeZIM, Qualiservice and GESIS, maps the dimensions of discrimination and racialised characteristics relevant to the research area. The compilation is based on a systematic evaluation of the relevant national and international empirical research literature. These include self-attributed characteristics as well as anticipated attributions by others. The characteristics do not necessarily correspond to the studied units in the data set, but can also be the subject of studied concepts or theories in the surveys, such as on specific prejudices and attitudes.",
+    "homepage": "https://www.gesis.org/vocabulary/rexgroups",
     "id": "cessda.rexgroups",
-    "name": "rexgroups",
+    "name": "Diversification criteria of R|EX research",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
     "prefix": "rexgroups",
     "source": "https://vocabularies.cessda.eu/",
     "subjects": [
       "social sciences"
     ],
-    "uri_format": "null/1.0.0$1"
+    "uri_format": "https://www.gesis.org/vocabulary/rexgroups$1"
   },
-  "cessda:CdcPublisherNames.v2": {
+  "cessda:CESSDADataCatalogueCollections.v2": {
     "authority": "cessda",
-    "description": "Names of organisations providing metadata for CESSDA Data Catalogue.",
-    "homepage": "https://vocabularies.cessda.eu/v2/vocabularies/CdcPublisherNames/6.0.0",
-    "id": "cessda:CdcPublisherNames.v2",
-    "name": "CDC Publisher Names",
+    "description": "This vocabulary holds the definitions and descriptions of the collections included in the CESSDA Data Catalogue.",
+    "homepage": "https://vocabularies.cessda.eu/v2/vocabularies/CESSDADataCatalogueCollections",
+    "id": "cessda:CESSDADataCatalogueCollections.v2",
+    "name": "CESSDA Data Catalogue Collections",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
-    "prefix": "CdcPublisherNames",
-    "sameas": "cessda:CdcPublisherNames",
+    "prefix": "CESSDADataCatalogueCollections",
+    "sameas": "cessda.CESSDADataCatalogueCollections",
     "source": "https://vocabularies.cessda.eu/",
     "subjects": [
       "social sciences"
     ],
-    "uri_format": "https://vocabularies.cessda.eu/v2/vocabularies/CdcPublisherNames/6.0.0$1"
+    "uri_format": "https://vocabularies.cessda.eu/v2/vocabularies/CESSDADataCatalogueCollections$1"
+  },
+  "cessda:CdcPublisherNames.v2": {
+    "authority": "cessda",
+    "description": "Names of organisations providing metadata for CESSDA Data Catalogue.",
+    "homepage": "https://vocabularies.cessda.eu/v2/vocabularies/CdcPublisherNames",
+    "id": "cessda:CdcPublisherNames.v2",
+    "name": "CDC Publisher Names",
+    "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
+    "prefix": "CdcPublisherNames",
+    "sameas": "cessda.CdcPublisherNames",
+    "source": "https://vocabularies.cessda.eu/",
+    "subjects": [
+      "social sciences"
+    ],
+    "uri_format": "https://vocabularies.cessda.eu/v2/vocabularies/CdcPublisherNames$1"
   },
   "cessda:CessdaPersistentIdentifierTypes.v2": {
     "authority": "cessda",
@@ -498,7 +569,7 @@
     "name": "CESSDA Persistent Identifier Types",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
     "prefix": "CessdaPersistentIdentifierTypes",
-    "sameas": "cessda:CessdaPersistentIdentifierTypes",
+    "sameas": "cessda.CessdaPersistentIdentifierTypes",
     "source": "https://vocabularies.cessda.eu/",
     "subjects": [
       "social sciences"
@@ -513,12 +584,27 @@
     "name": "Country Names and Codes",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
     "prefix": "CountryNamesAndCodes",
-    "sameas": "cessda:CountryNamesAndCodes",
+    "sameas": "cessda.CountryNamesAndCodes",
     "source": "https://vocabularies.cessda.eu/",
     "subjects": [
       "social sciences"
     ],
     "uri_format": "https://vocabularies.cessda.eu/v2/vocabularies/CountryNamesAndCodes$1"
+  },
+  "cessda:LiSST.v2": {
+    "authority": "cessda",
+    "description": "LiSST is a controlled vocabulary specifically designed for assigning topics to question and variable texts.",
+    "homepage": "https://vocabularies.cessda.eu/v2/vocabularies/LiSST",
+    "id": "cessda:LiSST.v2",
+    "name": "Light Social Science Thesaurus",
+    "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
+    "prefix": "LiSST",
+    "sameas": "cessda.LiSST",
+    "source": "https://vocabularies.cessda.eu/",
+    "subjects": [
+      "social sciences"
+    ],
+    "uri_format": "https://vocabularies.cessda.eu/v2/vocabularies/LiSST$1"
   },
   "cessda:TopicClassification.v2": {
     "authority": "cessda",
@@ -528,7 +614,7 @@
     "name": "CESSDA Topic Classification",
     "pattern": "\\/?(v\\=)?([0-9]\\.?)+",
     "prefix": "TopicClassification",
-    "sameas": "cessda:TopicClassification",
+    "sameas": "cessda.TopicClassification",
     "source": "https://vocabularies.cessda.eu/",
     "subjects": [
       "social sciences"

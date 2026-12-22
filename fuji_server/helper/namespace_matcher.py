@@ -44,11 +44,14 @@ class _Node:
 
 
 def _split(uri):
-    """Normalised segments of a URI: [root, segment, ...]; root is the host for URLs."""
+    """Normalised segments of a URI: [root, segment, ...]; root is the host for URLs. [] if it is malformed."""
     uri = str(uri).strip()
     if not uri:
         return []
-    parts = urllib.parse.urlsplit(uri)
+    try:
+        parts = urllib.parse.urlsplit(uri)
+    except ValueError:  # malformed URL found in metadata, e.g. "http://[example.org/x" (Invalid IPv6 URL)
+        return []
     scheme = parts.scheme.lower()
     if parts.netloc:
         host = parts.netloc.lower()

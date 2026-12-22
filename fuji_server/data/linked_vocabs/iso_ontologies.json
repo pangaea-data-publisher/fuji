@@ -76,6 +76,35 @@
     ],
     "uri_format": "http://def.isotc211.org/iso00639$1"
   },
+  "isotc.iso:03166.iso": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/03166",
+    "id": "isotc.iso:03166.iso",
+    "name": "Codes for the representation of names of countries and their subdivisions",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:03166",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/03166$1"
+  },
+  "isotc.iso:03166.iso2": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/03166",
+    "id": "isotc.iso:03166.iso2",
+    "name": "Codes for the representation of names of countries and their subdivisions",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:03166",
+    "sameas": "isotc.iso:03166.iso",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/iso03166$1"
+  },
   "isotc.iso:19101.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19101",
@@ -453,6 +482,35 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19118$1"
   },
+  "isotc.iso:19119.iso": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19119",
+    "id": "isotc.iso:19119.iso",
+    "name": "Geographic information -- Services",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19119",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/19119$1"
+  },
+  "isotc.iso:19119.iso2": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19119",
+    "id": "isotc.iso:19119.iso2",
+    "name": "Geographic information -- Services",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19119",
+    "sameas": "isotc.iso:19119.iso",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/iso19119$1"
+  },
   "isotc.iso:19123.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19123",
@@ -656,6 +714,35 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19132$1"
   },
+  "isotc.iso:19133.iso": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19133",
+    "id": "isotc.iso:19133.iso",
+    "name": "Geographic information -- Location-based services -- Tracking and navigation",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19133",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/19133$1"
+  },
+  "isotc.iso:19133.iso2": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19133",
+    "id": "isotc.iso:19133.iso2",
+    "name": "Geographic information -- Location-based services -- Tracking and navigation",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19133",
+    "sameas": "isotc.iso:19133.iso",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/iso19133$1"
+  },
   "isotc.iso:19134.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19134",
@@ -742,6 +829,35 @@
       "physical geography"
     ],
     "uri_format": "http://def.isotc211.org/iso19136$1"
+  },
+  "isotc.iso:19137.iso": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19137",
+    "id": "isotc.iso:19137.iso",
+    "name": "Geographic information -- Core profile of the spatial schema",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19137",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/19137$1"
+  },
+  "isotc.iso:19137.iso2": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19137",
+    "id": "isotc.iso:19137.iso2",
+    "name": "Geographic information -- Core profile of the spatial schema",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19137",
+    "sameas": "isotc.iso:19137.iso",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/iso19137$1"
   },
   "isotc.iso:19139.iso": {
     "authority": "isotc",
@@ -917,6 +1033,35 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19150$1"
   },
+  "isotc.iso:19154.iso": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19154",
+    "id": "isotc.iso:19154.iso",
+    "name": "Geographic information -- Ubiquitous public access -- Reference model",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19154",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/19154$1"
+  },
+  "isotc.iso:19154.iso2": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19154",
+    "id": "isotc.iso:19154.iso2",
+    "name": "Geographic information -- Ubiquitous public access -- Reference model",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19154",
+    "sameas": "isotc.iso:19154.iso",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/iso19154$1"
+  },
   "isotc.iso:19155.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19155",
@@ -1004,6 +1149,35 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19157$1"
   },
+  "isotc.iso:19159.iso": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19159",
+    "id": "isotc.iso:19159.iso",
+    "name": "Geographic information -- Calibration and validation of remote sensing imagery sensors and data",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19159",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/19159$1"
+  },
+  "isotc.iso:19159.iso2": {
+    "authority": "isotc",
+    "homepage": "https://def.isotc211.org/ontologies/iso19159",
+    "id": "isotc.iso:19159.iso2",
+    "name": "Geographic information -- Calibration and validation of remote sensing imagery sensors and data",
+    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "prefix": "iso:19159",
+    "sameas": "isotc.iso:19159.iso",
+    "source": "isotc211.org",
+    "subjects": [
+      "earth and related environmental sciences",
+      "physical geography"
+    ],
+    "uri_format": "http://def.isotc211.org/iso19159$1"
+  },
   "isotc.iso:19160.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19160",
@@ -1060,6 +1234,6 @@
       "earth and related environmental sciences",
       "physical geography"
     ],
-    "uri_format": "http://def.isotc211.org/iso19160$1"
+    "uri_format": "http://def.isotc211.org/orphans$1"
   }
 }

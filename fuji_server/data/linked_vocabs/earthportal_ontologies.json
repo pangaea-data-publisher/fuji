@@ -1,0 +1,551 @@
+{
+  "earthportal.actris_cl": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/ACTRIS_CL",
+    "id": "earthportal.actris_cl",
+    "name": "ACTRIS Controlled List",
+    "prefix": "ACTRIS_CL",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocabulary.actris.nilu.no/actris_controlled_lists/$1"
+  },
+  "earthportal.actris_vocab": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/ACTRIS_VOCAB",
+    "id": "earthportal.actris_vocab",
+    "name": "ACTRIS Vocabulary",
+    "prefix": "ACTRIS_VOCAB",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocabulary.actris.nilu.no/actris_vocab/$1"
+  },
+  "earthportal.aer_ins": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/AER_INS",
+    "id": "earthportal.aer_ins",
+    "name": "AERIS Instruments",
+    "prefix": "AER_INS",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.aeris-data.fr/instrument/$1"
+  },
+  "earthportal.aer_pfm": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/AER_PFM",
+    "id": "earthportal.aer_pfm",
+    "name": "AERIS Platforms",
+    "prefix": "AER_PFM",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.aeris-data.fr/platform/$1"
+  },
+  "earthportal.aer_pjt": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/AER_PJT",
+    "id": "earthportal.aer_pjt",
+    "name": "AERIS Projects",
+    "prefix": "AER_PJT",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.aeris-data.fr/project/$1"
+  },
+  "earthportal.aer_prm": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/AER_PRM",
+    "id": "earthportal.aer_prm",
+    "name": "AERIS Parameters",
+    "prefix": "AER_PRM",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.aeris-data.fr/parameter/$1"
+  },
+  "earthportal.aeris_thes": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/AERIS_THES",
+    "id": "earthportal.aeris_thes",
+    "name": "AERIS Thesaurus",
+    "prefix": "AERIS_THES",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/earthsemantics/AERIS_THES/$1"
+  },
+  "earthportal.aws": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/AWS",
+    "id": "earthportal.aws",
+    "name": "Ontology for Meteorological sensors",
+    "prefix": "AWS",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://purl.oclc.org/NET/ssnx/qu/dim#$1"
+  },
+  "earthportal.aws.3": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/AWS",
+    "id": "earthportal.aws.3",
+    "name": "Ontology for Meteorological sensors",
+    "prefix": "AWS",
+    "sameas": "earthportal.aws",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://www.loa-cnr.it/ontologies/DUL.owl#$1"
+  },
+  "earthportal.brgm_lth": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/BRGM_LTH",
+    "id": "earthportal.brgm_lth",
+    "name": "Lithology",
+    "prefix": "BRGM_LTH",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/litho/$1"
+  },
+  "earthportal.brgm_obsprop": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/BRGM_OBSPROP",
+    "id": "earthportal.brgm_obsprop",
+    "name": "Observed Properties",
+    "prefix": "BRGM_OBSPROP",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/ObsProp/$1"
+  },
+  "earthportal.brgm_uom": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/BRGM_UOM",
+    "id": "earthportal.brgm_uom",
+    "name": "Units of measure",
+    "prefix": "BRGM_UOM",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/uom/$1"
+  },
+  "earthportal.calathe": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/CALATHE",
+    "id": "earthportal.calathe",
+    "name": "Cadastre and Land Administration Thesaurus",
+    "prefix": "CALATHE",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://www.cadastralvocabulary.org/CaLAThe/$1"
+  },
+  "earthportal.divchronostrat": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/DIVCHRONOSTRAT",
+    "id": "earthportal.divchronostrat",
+    "name": "Chronostratigraphic divisions",
+    "prefix": "DIVCHRONOSTRAT",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/DivChronoStrat/$1"
+  },
+  "earthportal.divgeochrono": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/DIVGEOCHRONO",
+    "id": "earthportal.divgeochrono",
+    "name": "Geochronological divisions",
+    "prefix": "DIVGEOCHRONO",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/DivGeoChrono/$1"
+  },
+  "earthportal.easy_data_vocab": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/EASY_DATA_VOCAB",
+    "id": "earthportal.easy_data_vocab",
+    "name": "EaSy Data Unified Thesaurus",
+    "prefix": "EASY_DATA_VOCAB",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://terra-vocabulary.org/ncl/DataTerraRepositoryFairIncubator/Voc_thematique/$1"
+  },
+  "earthportal.easy_data_vocab.2": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/EASY_DATA_VOCAB",
+    "id": "earthportal.easy_data_vocab.2",
+    "name": "EaSy Data Unified Thesaurus",
+    "prefix": "EASY_DATA_VOCAB",
+    "sameas": "earthportal.easy_data_vocab",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://terra-vocabulary.org/ncl/DataTerraRepositoryFairIncubator/InfraRecherche/$1"
+  },
+  "earthportal.easydata_kw": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/EASYDATA_KW",
+    "id": "earthportal.easydata_kw",
+    "name": "Vocabulaire des mots clefs",
+    "prefix": "EASYDATA_KW",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://terra-vocabulary.org/ncl/DataTerraRepositoryFairIncubator/motsClefs/$1"
+  },
+  "earthportal.elter_cl": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/ELTER_CL",
+    "id": "earthportal.elter_cl",
+    "name": "eLTER Controlled Lists",
+    "prefix": "ELTER_CL",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://vocabs.lter-europe.net/elter_cl/$1"
+  },
+  "earthportal.fmt_int": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/FMT_INT",
+    "id": "earthportal.fmt_int",
+    "name": "FormaTerre Instruments",
+    "prefix": "FMT_INT",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://service.poleterresolide.fr/voc/instrument/$1"
+  },
+  "earthportal.formater_vocab": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/FORMATER_VOCAB",
+    "id": "earthportal.formater_vocab",
+    "name": "FormaTerre Thesaurus",
+    "prefix": "FORMATER_VOCAB",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://gcmd.earthdata.nasa.gov/kms/concepts/concept_scheme/$1"
+  },
+  "earthportal.formater_vocab.2": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/FORMATER_VOCAB",
+    "id": "earthportal.formater_vocab.2",
+    "name": "FormaTerre Thesaurus",
+    "prefix": "FORMATER_VOCAB",
+    "sameas": "earthportal.formater_vocab",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://service.poleterresolide.fr/voc/variable/$1"
+  },
+  "earthportal.formater_vocab.3": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/FORMATER_VOCAB",
+    "id": "earthportal.formater_vocab.3",
+    "name": "FormaTerre Thesaurus",
+    "prefix": "FORMATER_VOCAB",
+    "sameas": "earthportal.formater_vocab",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://service.poleterresolide.fr/voc/FOI/$1"
+  },
+  "earthportal.formater_vocab.4": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/FORMATER_VOCAB",
+    "id": "earthportal.formater_vocab.4",
+    "name": "FormaTerre Thesaurus",
+    "prefix": "FORMATER_VOCAB",
+    "sameas": "earthportal.formater_vocab",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://service.poleterresolide.fr/voc/platform/$1"
+  },
+  "earthportal.formater_vocab.5": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/FORMATER_VOCAB",
+    "id": "earthportal.formater_vocab.5",
+    "name": "FormaTerre Thesaurus",
+    "prefix": "FORMATER_VOCAB",
+    "sameas": "earthportal.formater_vocab",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://service.poleterresolide.fr/voc/science_field/$1"
+  },
+  "earthportal.geofla.2": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/GEOFLA",
+    "id": "earthportal.geofla.2",
+    "name": "Ontology of administrative units at IGN-France",
+    "prefix": "GEOFLA",
+    "sameas": "earthportal.geofla",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://data.ign.fr/id/codes/geofla/typedecommune/$1"
+  },
+  "earthportal.geolts": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/GEOLTS",
+    "id": "earthportal.geolts",
+    "name": "Chronostratigraphy ",
+    "prefix": "GEOLTS",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/GeolTs/$1"
+  },
+  "earthportal.geoltsbound": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/GEOLTSBOUND",
+    "id": "earthportal.geoltsbound",
+    "name": "Chronostratigraphical / geochronological boundaries",
+    "prefix": "GEOLTSBOUND",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/GeolTsBound/$1"
+  },
+  "earthportal.geolunittype": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/GEOLUNITTYPE",
+    "id": "earthportal.geolunittype",
+    "name": "Geologic Units types",
+    "prefix": "GEOLUNITTYPE",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://data.geoscience.fr/ncl/GeolUnitType/$1"
+  },
+  "earthportal.n4e.2": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/N4E",
+    "id": "earthportal.n4e.2",
+    "name": "NFDI4Earth Ontology",
+    "prefix": "N4E",
+    "sameas": "earthportal.n4e",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://nfdi4earth.pages.rwth-aachen.de/knowledgehub/nfdi4earth-kh-schema/controlled-vocabulary/$1"
+  },
+  "earthportal.ocro": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/OCRO",
+    "id": "earthportal.ocro",
+    "name": "Observation Collection Resolution Ontology",
+    "prefix": "OCRO",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://www.semanticweb.org/degbelo/ontologies/observationcollectionresolution#$1"
+  },
+  "earthportal.osu-r": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/OSU-R",
+    "id": "earthportal.osu-r",
+    "name": "OSU-Reunion",
+    "prefix": "OSU-R",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/earthsemantics/OSU-R/$1"
+  },
+  "earthportal.sewernet": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SEWERNET",
+    "id": "earthportal.sewernet",
+    "name": "Sewer Network Ontology",
+    "prefix": "SEWERNET",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://sewernet.hsm.umontpellier.fr/SewerNet#$1"
+  },
+  "earthportal.sewernet.2": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SEWERNET",
+    "id": "earthportal.sewernet.2",
+    "name": "Sewer Network Ontology",
+    "prefix": "SEWERNET",
+    "sameas": "earthportal.sewernet",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#$1"
+  },
+  "earthportal.sih_tjdd": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SIH_TJDD",
+    "id": "earthportal.sih_tjdd",
+    "name": "SIH - Types de jeu de donn\u00e9es",
+    "prefix": "SIH_TJDD",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.ifremer.fr/scheme/SXT/sih_type_donnees/$1"
+  },
+  "earthportal.sxt_aob": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SXT_AOB",
+    "id": "earthportal.sxt_aob",
+    "name": "Area of benefit",
+    "prefix": "SXT_AOB",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.ifremer.fr/scheme/SXT/myocean.area-of-benefit/$1"
+  },
+  "earthportal.sxt_cdo": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SXT_CDO",
+    "id": "earthportal.sxt_cdo",
+    "name": "Centre de donn\u00e9es ODATIS",
+    "prefix": "SXT_CDO",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.ifremer.fr/scheme/SXT/odatis_centre_donnees/$1"
+  },
+  "earthportal.sxt_ir": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SXT_IR",
+    "id": "earthportal.sxt_ir",
+    "name": "Infrastructures de recherche",
+    "prefix": "SXT_IR",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.ifremer.fr/scheme/SXT/IR/$1"
+  },
+  "earthportal.sxt_sno": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SXT_SNO",
+    "id": "earthportal.sxt_sno",
+    "name": "Services Nationaux d'Observation",
+    "prefix": "SXT_SNO",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.ifremer.fr/scheme/SXT/SNO/$1"
+  },
+  "earthportal.sxt_tjd": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/SXT_TJD",
+    "id": "earthportal.sxt_tjd",
+    "name": "Type de jeux de donn\u00e9es ODATIS",
+    "prefix": "SXT_TJD",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://vocab.ifremer.fr/scheme/SXT/type_jeux_donnee/$1"
+  },
+  "earthportal.terra_vocabs_eft": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/TERRA_VOCABS_EFT",
+    "id": "earthportal.terra_vocabs_eft",
+    "name": "Earth Feature Type - TerraVocabulary",
+    "prefix": "TERRA_VOCABS_EFT",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://terra-vocabulary.org/ncl/FAIR-Incubator/earthfeaturetype/$1"
+  },
+  "earthportal.terra_vocabs_esp": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/TERRA_VOCABS_ESP",
+    "id": "earthportal.terra_vocabs_esp",
+    "name": "Earth science platforms - TerraVocabulary",
+    "prefix": "TERRA_VOCABS_ESP",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://terra-vocabulary.org/ncl/FAIR-Incubator/earthscienceplatforms/$1"
+  },
+  "earthportal.terra_vocabs_ess": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/TERRA_VOCABS_ESS",
+    "id": "earthportal.terra_vocabs_ess",
+    "name": "Earth Science Sensors - TerraVocabulary",
+    "prefix": "TERRA_VOCABS_ESS",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://terra-vocabulary.org/ncl/FAIR-Incubator/earthsciencesensors/$1"
+  },
+  "earthportal.terra_vocabs_esv": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/TERRA_VOCABS_ESV",
+    "id": "earthportal.terra_vocabs_esv",
+    "name": "Earth science variables - TerraVocabulary",
+    "prefix": "TERRA_VOCABS_ESV",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://terra-vocabulary.org/ncl/FAIR-Incubator/earthsciencevariables/$1"
+  },
+  "earthportal.theia_thes": {
+    "authority": "earthportal",
+    "homepage": "https://earthportal.eu/ontologies/THEIA_THES",
+    "id": "earthportal.theia_thes",
+    "name": "Thesaurus Theia",
+    "prefix": "THEIA_THES",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/ozcar-theia/$1"
+  }
+}

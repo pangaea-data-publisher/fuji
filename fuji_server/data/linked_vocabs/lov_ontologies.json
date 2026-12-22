@@ -12,6 +12,19 @@
     ],
     "uri_format": "https://w3id.org/arco/ontology/location/$1"
   },
+  "lov.a4bdg": {
+    "authority": "lov",
+    "description": "Ontology that defines the conceptual model for the Pilot 5 - Smart Building use case",
+    "homepage": "https://w3id.org/aerOS/building",
+    "id": "lov.a4bdg",
+    "name": "aerOS Building ontology",
+    "prefix": "a4bdg",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/aerOS/building#$1"
+  },
   "lov.ac": {
     "authority": "lov",
     "description": "This term list includes all currently valid terms that have been defined in the core Audubon Core namespace ac:.",
@@ -84,6 +97,30 @@
     "subjects": [],
     "uri_format": "http://www.w3.org/ns/adms#$1"
   },
+  "lov.aerdcat": {
+    "authority": "lov",
+    "description": "Ontology that defines concepts for representing the aerOS Data Catalog",
+    "homepage": "https://w3id.org/aerOS/data-catalog#",
+    "id": "lov.aerdcat",
+    "name": "aerOS Data Catalog Ontology",
+    "prefix": "aerdcat",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "other humanities"
+    ],
+    "uri_format": "http://www.w3.org/ns/dcat#$1"
+  },
+  "lov.aeros": {
+    "authority": "lov",
+    "description": "Ontology for the orchestration of the aerOS continuum.",
+    "homepage": "https://w3id.org/aerOS/continuum#",
+    "id": "lov.aeros",
+    "name": "aerOS Continuum Ontology",
+    "prefix": "aeros",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/aerOS/continuum#$1"
+  },
   "lov.af": {
     "authority": "lov",
     "description": "This vocabulary expresses some common concepts to represent some features of audio signals.",
@@ -115,8 +152,8 @@
     "prefix": "agr",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "political sciences",
-      "law"
+      "law",
+      "political sciences"
     ],
     "uri_format": "http://promsns.org/def/agr#$1"
   },
@@ -147,13 +184,13 @@
   "lov.airo": {
     "authority": "lov",
     "description": "AIRO represents AI risk concepts and relations based on the AI Act draft and ISO 31000 standard series.",
-    "homepage": "https://w3id.org/AIRO",
+    "homepage": "https://w3id.org/airo",
     "id": "lov.airo",
     "name": "AI Risk Ontology",
     "prefix": "airo",
     "source": "lov.linkeddata.es",
     "subjects": [],
-    "uri_format": "https://w3id.org/AIRO#$1"
+    "uri_format": "https://w3id.org/airo#$1"
   },
   "lov.airs": {
     "authority": "lov",
@@ -362,6 +399,17 @@
     "subjects": [],
     "uri_format": "https://data.nasa.gov/ontologies/atmonto/ATM#$1"
   },
+  "lov.attack": {
+    "authority": "lov",
+    "description": "An ontology to represent MITRE ATT & CK.\nThis ontology is developed based on the MITRE ATT & CK  (https://attack.mitre.org/)",
+    "homepage": "http://w3id.org/sepses/vocab/ref/attack",
+    "id": "lov.attack",
+    "name": "MITRE ATT&CK Ontology",
+    "prefix": "attack",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/sepses/vocab/ref/attack#$1"
+  },
   "lov.atts": {
     "authority": "lov",
     "description": "Defines temporal / spatial concepts and general-purpose datastructures",
@@ -371,11 +419,24 @@
     "prefix": "atts",
     "source": "lov.linkeddata.es",
     "subjects": [
+      "computer and information sciences",
       "earth and related environmental sciences",
-      "mathematics",
-      "computer and information sciences"
+      "mathematics"
     ],
     "uri_format": "https://data.nasa.gov/ontologies/atmonto/general#$1"
+  },
+  "lov.authn_provider": {
+    "authority": "lov",
+    "description": "Information about authentication providers which might be identity providers or other services such as ones providing JSON Web Tokens.",
+    "homepage": "https://w3id.org/inrupt/namespace/vocab/authn_provider/",
+    "id": "lov.authn_provider",
+    "name": "Authentication Provider",
+    "prefix": "authn_provider",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/inrupt/namespace/vocab/authn_provider/$1"
   },
   "lov.awol": {
     "authority": "lov",
@@ -399,8 +460,8 @@
     "prefix": "aws",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "http://purl.oclc.org/NET/ssnx/meteo/aws#$1"
   },
@@ -427,6 +488,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://def.seegrid.csiro.au/isotc211/iso19103/2005/basic#$1"
+  },
+  "lov.bato": {
+    "authority": "lov",
+    "description": "The Battery Testing Ontology (BTO) is an application-level ontology belonging to EMMO's ecosystem, meant to model battery testing methodologies and techniques, like the partial discharge test. BTO is connected and aligned with a number of EMMO-based ontologies, including CHAMEO, Battery Domain Ontology and Electrochemistry.",
+    "homepage": "http://w3id.org/emmo-bto/bto",
+    "id": "lov.bato",
+    "name": "Battery Testing Ontology",
+    "prefix": "bato",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/emmo-bto/bto#$1"
   },
   "lov.bbc": {
     "authority": "lov",
@@ -499,6 +571,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "https://w3id.org/bcom#$1"
+  },
+  "lov.bdi": {
+    "authority": "lov",
+    "description": "The BDI Ontology provides a formal framework to model the Belief-Desire-Intention (BDI) architecture for rational agents. It defines key mental states\u2014Beliefs, Desires, and Intentions\u2014and their relationships, capturing the agent\u2019s reasoning, motivation, and commitment to action. Supporting classes include Propositions (content of mental states), Justifications (rationale for mental states), Plans (action sequences for goals), and TimeIntervals (temporal validity of entities).\n\nKey properties like hasBelief, hasDesire, and hasIntention link agents to mental states, while fulfills, adoptsIntention, and motivatesDesire model dynamic interactions. Temporal properties enable reasoning about time-sensitive states and plans. Axioms ensure consistency, such as disjointness between mental states and domain-specific constraints.\n\nThis ontology supports reasoning, querying, and analysis of agent behaviour, enabling applications in AI, multi-agent systems, and decision support.",
+    "homepage": "https://w3id.org/fossr/ontology/bdi/",
+    "id": "lov.bdi",
+    "name": "Belief-Desire-Intention Ontology",
+    "prefix": "bdi",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/fossr/ontology/bdi/$1"
   },
   "lov.being": {
     "authority": "lov",
@@ -832,8 +917,8 @@
     "prefix": "cbs",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "political sciences",
-      "earth and related environmental sciences"
+      "earth and related environmental sciences",
+      "political sciences"
     ],
     "uri_format": "http://betalinkeddata.cbs.nl/def/cbs#$1"
   },
@@ -953,6 +1038,17 @@
     ],
     "uri_format": "http://purl.org/cld/cdtype/$1"
   },
+  "lov.ce": {
+    "authority": "lov",
+    "description": "This ontology models personalized tourist experiences by representing cities, points of interest, events, accommodations, restaurants, transportation, and their relationships. This ontology is part of a university project.",
+    "homepage": "https://purl.org/cityexplorer",
+    "id": "lov.ce",
+    "name": "CityExplorer Ontology",
+    "prefix": "ce",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://purl.org/cityexplorer#$1"
+  },
   "lov.cem": {
     "authority": "lov",
     "description": "The Crime Event Model is an ontology for the representation of crime events extracted from local newspapers. It could be employed for Crime Analysis purposes: extracting crime information from newspapers and enriching them with proper machine-readable semantics is a critical task to help law enforcement agencies at preventing crime, supporting criminal investigations and evaluating the action of law enforcement agencies themselves. The model is based on the fundamental 5W1H journalistic questions, that are Who?, What?, When?, Where?, Why? and How?. Another important requirement was the attempt to exploit existing knowledge graphs and ontologies such as the Simple Event Model (SEM) Ontology and the Schema.org data model for interoperability and interconnection.",
@@ -974,6 +1070,129 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://www.ebusiness-unibw.org/ontologies/consumerelectronics/v1#$1"
+  },
+  "lov.ceon-actor": {
+    "authority": "lov",
+    "description": "The Actor module of CEON (Circular Economy Ontology Network).",
+    "homepage": "http://w3id.org/CEON/ontology/actor/",
+    "id": "lov.ceon-actor",
+    "name": "Circular Economy Ontology Network (CEON) - Actor Module",
+    "prefix": "ceon-actor",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/actor/$1"
+  },
+  "lov.ceon-actorodp": {
+    "authority": "lov",
+    "description": "A core ODP of the CEON ontology network, defining aspects of the actor concept.",
+    "homepage": "http://w3id.org/CEON/ontology/actorODP/",
+    "id": "lov.ceon-actorodp",
+    "name": "Circular Economy Ontology Network (CEON) - Actor ODP",
+    "prefix": "ceon-actorODP",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/actorODP/$1"
+  },
+  "lov.ceon-cvn": {
+    "authority": "lov",
+    "description": "A core module of the CEON ontology network, defining aspects of the circular value network (CVN) itself.",
+    "homepage": "http://w3id.org/CEON/ontology/cvn/",
+    "id": "lov.ceon-cvn",
+    "name": "Circular Economy Ontology Network (CEON) - Circular Value Network Module",
+    "prefix": "ceon-cvn",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/cvn/$1"
+  },
+  "lov.ceon-energy": {
+    "authority": "lov",
+    "description": "A module of the CEON ontology network defining aspects of the energy concept.",
+    "homepage": "http://w3id.org/CEON/ontology/energy/",
+    "id": "lov.ceon-energy",
+    "name": "Circular Economy Ontology Network (CEON) - Energy Module",
+    "prefix": "ceon-energy",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://w3id.org/CEON/ontology/energy/$1"
+  },
+  "lov.ceon-material": {
+    "authority": "lov",
+    "description": "The Material module of CEON (Circular Economy Ontology Network).",
+    "homepage": "http://w3id.org/CEON/ontology/material/",
+    "id": "lov.ceon-material",
+    "name": "Circular Economy Ontology Network (CEON) - Material Module",
+    "prefix": "ceon-material",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/material/$1"
+  },
+  "lov.ceon-plan": {
+    "authority": "lov",
+    "description": "The Plan module of CEON (Circular Economy Ontology Network).",
+    "homepage": "http://w3id.org/CEON/ontology/plan/",
+    "id": "lov.ceon-plan",
+    "name": "Circular Economy Ontology Network (CEON) - Plan Module",
+    "prefix": "ceon-plan",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/plan/$1"
+  },
+  "lov.ceon-process": {
+    "authority": "lov",
+    "description": "The Process module of CEON (Circular Economy Ontology Network).",
+    "homepage": "http://w3id.org/CEON/ontology/process/",
+    "id": "lov.ceon-process",
+    "name": "Circular Economy Ontology Network (CEON) - Process Module",
+    "prefix": "ceon-process",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/process/$1"
+  },
+  "lov.ceon-processodp": {
+    "authority": "lov",
+    "description": "A core ODP of the CEON ontology network, defining aspects of the process concept.",
+    "homepage": "http://w3id.org/CEON/ontology/processODP/",
+    "id": "lov.ceon-processodp",
+    "name": "Circular Economy Ontology Network (CEON) - Process ODP",
+    "prefix": "ceon-processODP",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/processODP/$1"
+  },
+  "lov.ceon-product": {
+    "authority": "lov",
+    "description": "The Product module of CEON (Circular Economy Ontology Network).",
+    "homepage": "http://w3id.org/CEON/ontology/product/",
+    "id": "lov.ceon-product",
+    "name": "Circular Economy Ontology Network (CEON) - Product Module",
+    "prefix": "ceon-product",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/product/$1"
+  },
+  "lov.ceon-resourceodp": {
+    "authority": "lov",
+    "description": "A core ODP of the CEON ontology network defining aspects of the resource concept.",
+    "homepage": "http://w3id.org/CEON/ontology/resourceODP/",
+    "id": "lov.ceon-resourceodp",
+    "name": "Circular Economy Ontology Network (CEON) - Resource ODP",
+    "prefix": "ceon-resourceODP",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/resourceODP/$1"
+  },
+  "lov.ceon-value": {
+    "authority": "lov",
+    "description": "A core ODP of the CEON ontology network, defining aspects of the value concept.",
+    "homepage": "http://w3id.org/CEON/ontology/value/",
+    "id": "lov.ceon-value",
+    "name": "Circular Economy Ontology Network (CEON) - Value Module",
+    "prefix": "ceon-value",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/CEON/ontology/value/$1"
   },
   "lov.cerif": {
     "authority": "lov",
@@ -1032,8 +1251,8 @@
     "prefix": "cfp",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "http://purl.oclc.org/NET/ssnx/cf/cf-property#$1"
   },
@@ -1060,6 +1279,17 @@
       "political sciences"
     ],
     "uri_format": "http://reference.data.gov.uk/def/central-government/$1"
+  },
+  "lov.chameo": {
+    "authority": "lov",
+    "description": "CHAMEO is a domain ontology designed to model the common aspects across the different characterisation techniques and methodologies.",
+    "homepage": "https://w3id.org/emmo/domain/characterisation-methodology/chameo",
+    "id": "lov.chameo",
+    "name": "CHAracterisation MEthodology Ontology",
+    "prefix": "chameo",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/emmo/domain/characterisation-methodology/chameo#$1"
   },
   "lov.chord": {
     "authority": "lov",
@@ -1095,6 +1325,19 @@
       "political sciences"
     ],
     "uri_format": "http://dati.beniculturali.it/cis/$1"
+  },
+  "lov.citedcat": {
+    "authority": "lov",
+    "description": "CiteDCAT-AP is an extension of the DCAT application profile for data portals in Europe (DCAT-AP) for describing resources documented by using the DataCite metadata schema - the de facto standard for data citation, and used across scientific disciplines. Its basic use case is to make research data searchable on general data portals, thereby bridging the gap between scientific and public sector information. For this purpose, CiteDCAT-AP provides an RDF vocabulary and the corresponding RDF syntax binding for the metadata elements defined in DataCite.",
+    "homepage": "https://w3id.org/citedcat-ap",
+    "id": "lov.citedcat",
+    "name": "CiteDCAT-AP Vocabulary",
+    "prefix": "citedcat",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "other humanities"
+    ],
+    "uri_format": "https://w3id.org/citedcat-ap/$1"
   },
   "lov.cito": {
     "authority": "lov",
@@ -1146,6 +1389,17 @@
     ],
     "uri_format": "http://purl.org/cld/terms/$1"
   },
+  "lov.cmd": {
+    "authority": "lov",
+    "description": "This document is a vocabulary to describe compound measures, i.e. measures with several metric or item that are organized with serveral dimensions. The description of such a measure relies on a Tree-Structure of Requirement (TSoR): a set of requirements structured hierarchicaly with analysis element. A TSoR represents the main measure. Several information may be added to explicitely indicate how the overall score on the measure should be calculated based on the hierarchy, relative importance of the node of the hierarchy and an aggregation function. The measure can be described completely and unambiguously from the organisation to the requirements and the implementation.",
+    "homepage": "https://w3id.org/cmd#",
+    "id": "lov.cmd",
+    "name": "Compound Measure Description",
+    "prefix": "cmd",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/cmd#$1"
+  },
   "lov.cmo": {
     "authority": "lov",
     "description": "An ontology to tie classes and properties to SKOS concepts",
@@ -1180,6 +1434,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://purl.org/ontology/co/core#$1"
+  },
+  "lov.coach": {
+    "authority": "lov",
+    "description": "This ontology describes a person character as a vector of demographic traits, each dimension refers to a concept contained within a specific  taxonomy or to an instance of a  wikidata item.",
+    "homepage": "https://w3id.org/coach#",
+    "id": "lov.coach",
+    "name": "Character of a Character Ontology (COACH)",
+    "prefix": "coach",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/coach#$1"
   },
   "lov.cochrane": {
     "authority": "lov",
@@ -1317,6 +1582,19 @@
     "subjects": [],
     "uri_format": "https://w3id.org/mdo/core/$1"
   },
+  "lov.coreo": {
+    "authority": "lov",
+    "description": "An ontology to describe competences and human capabilities",
+    "homepage": "http://purl.org/coreo",
+    "id": "lov.coreo",
+    "name": "Core-o: Competence Reference Ontology",
+    "prefix": "coreo",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://purl.org/coreo#$1"
+  },
   "lov.coun": {
     "authority": "lov",
     "description": "Basic properties of a country as defined by ISO 3166 (code and name)",
@@ -1353,6 +1631,19 @@
       "earth and related environmental sciences"
     ],
     "uri_format": "http://meta.icos-cp.eu/ontologies/cpmeta/$1"
+  },
+  "lov.cpswatch": {
+    "authority": "lov",
+    "description": "This ontology defines a vocabulary for describing cyber physical systems for monitoring purpose. It contains two main concepts: CPSWatch#MonitoredSystem that is a top level description of a System that is modeled and CPSWatch#MonitoringSensor that is a top level description of a sensor used to monitor the CPSWatch#MonitoredSystem.",
+    "homepage": "https://w3id.org/CPSWatch",
+    "id": "lov.cpswatch",
+    "name": "The Cyber Physical System Watch Ontology",
+    "prefix": "CPSWatch",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/CPSWatch#$1"
   },
   "lov.crm": {
     "authority": "lov",
@@ -1540,6 +1831,19 @@
     "subjects": [],
     "uri_format": "http://sparql.cwrc.ca/ontologies/cwrc#$1"
   },
+  "lov.d2g": {
+    "authority": "lov",
+    "description": "Classes and properties of the knowledge graph DITA2Graph builds from a DITA publication resolved by DITA-OT.",
+    "homepage": "https://w3id.org/dita2graph/ns",
+    "id": "lov.d2g",
+    "name": "DITA2Graph vocabulary",
+    "prefix": "d2g",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "other humanities"
+    ],
+    "uri_format": "https://w3id.org/dita2graph/ns#$1"
+  },
   "lov.d2rq": {
     "authority": "lov",
     "description": "This document specifies the D2RQ mapping language. D2RQ is a declarative language to describe mappings between relational database schemata and OWL/RDFS ontologies.",
@@ -1630,9 +1934,9 @@
     "prefix": "dave",
     "source": "lov.linkeddata.es",
     "subjects": [
+      "computer and information sciences",
       "generic",
-      "mathematics",
-      "computer and information sciences"
+      "mathematics"
     ],
     "uri_format": "http://theme-e.adaptcentre.ie/dave#$1"
   },
@@ -2053,8 +2357,8 @@
     "prefix": "dogont",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "http://elite.polito.it/ontologies/dogont$1"
   },
@@ -2095,6 +2399,33 @@
     "subjects": [],
     "uri_format": "http://purl.org/dpn#$1"
   },
+  "lov.dpo": {
+    "authority": "lov",
+    "description": "The Diabetes Pharmacology Ontology contains the classes needed to describe antihyperglycemic therapies.",
+    "homepage": "http://purl.org/twc/dpo/ont/diabetes_pharmacology_ontology.ttl",
+    "id": "lov.dpo",
+    "name": "Diabetes Pharmacology Ontology",
+    "prefix": "dpo",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "biological sciences",
+      "health sciences"
+    ],
+    "uri_format": "http://purl.org/twc/dpo/ont/$1"
+  },
+  "lov.dpp": {
+    "authority": "lov",
+    "description": "Vocabulaire pour les Passeports Produit Num\u00e9rique (DPP) g\u00e9rant le cycle de vie des produits, garanties, r\u00e9parations et conformit\u00e9 avec les r\u00e9glementations europ\u00e9ennes (ESPR EU 2024/1781). Alignement avec les standards GS1 Digital Link, incluant GTIN, GLN, granularit\u00e9 (mod\u00e8le/lot/s\u00e9rie) et support des identifiants compos\u00e9s.",
+    "homepage": "https://ns.verisav.fr/dpp#",
+    "id": "lov.dpp",
+    "name": "Verisav Digital Product Passport Vocabulary",
+    "prefix": "dpp",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "agriculture, forestry, and fisheries"
+    ],
+    "uri_format": "https://ns.verisav.fr/dpp#$1"
+  },
   "lov.dprov": {
     "authority": "lov",
     "description": "This ontology is a reduced-in-scope version of the [W3C Decisions and Decision-Making Incubator Group](https://www.w3.org/2005/Incubator/decision/)'s Decision Ontology (DO) which can be found at <https://github.com/nicholascar/decision-o>. It has been re-worked to align entirely with the W3C's [PROV ontology](https://www.w3.org/TR/prov-o/) since it is widely recognised that analysing the elements of decisions *post hoc* is an exercise in provenance.\n\nUnlike the original DO, this ontology cannot be used for *normative* scenarios: it is only capable of recording decisions that have already been made (so-called *data-driven* use in the DO). This is because PROV, to which this ontology is completely mapped, does not have a templating system which can indicate what *should* occur in future scenarios.\n\nThis ontology introduces only one new element for decision modelling over that which was present in the DO: an Agent which allows agency in decision making to be recorded.",
@@ -2105,6 +2436,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://promsns.org/def/do#$1"
+  },
+  "lov.dpv": {
+    "authority": "lov",
+    "description": "The Data Privacy Vocabulary (DPV) provides terms (classes and properties) to represent information about processing of personal data, for example - purposes, processing operations, personal data, technical and organisational measures.",
+    "homepage": "https://w3id.org/dpv",
+    "id": "lov.dpv",
+    "name": "Data Privacy Vocabulary (DPV)",
+    "prefix": "dpv",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/dpv#$1"
   },
   "lov.dq": {
     "authority": "lov",
@@ -2207,10 +2549,23 @@
     "prefix": "dsd",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "other humanities",
-      "computer and information sciences"
+      "computer and information sciences",
+      "other humanities"
     ],
     "uri_format": "https://w3id.org/dsd#$1"
+  },
+  "lov.dseco": {
+    "authority": "lov",
+    "description": "The DNS Security Ontology (DSecO) project is a data model for representing and reasoning on Domain Name System (DNS) data.\nThe ontology is developed using web technologies (e.g. RDF, OWL, SKOS) and is intended as a structure for realizing a DNS Knowledge Graph (KG) for administration and security assessment applications. The model has been developed in collaboration with operational teams, and in connection with third parties linked vocabularies.\n\nAlignment with third parties vocabularies is implemented on a per class or per property basis when relevant (e.g. with `rdfs:subClassOf`, `owl:equivalentClass`).\nDirections for direct instanciation of these vocabularies are provided for cases where implementing a class/property alignment is redundant.\nAlignment holds for the following vocabulary releases:\n\n- [ORG](https://www.w3.org/TR/vocab-org/) 0.8\n- [UCO](https://github.com/ucoProject/uco) Release-0.8.0",
+    "homepage": "https://w3id.org/dseco/ontology/",
+    "id": "lov.dseco",
+    "name": "The DNS Security Ontology",
+    "prefix": "dseco",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/dseco/ontology/$1"
   },
   "lov.dsn": {
     "authority": "lov",
@@ -2235,6 +2590,54 @@
       "generic"
     ],
     "uri_format": "http://inference-web.org/2.0/ds.owl#$1"
+  },
+  "lov.dstv": {
+    "authority": "lov",
+    "description": "DSTV ontology",
+    "homepage": "http://w3id.org/dstv",
+    "id": "lov.dstv",
+    "name": "DSTV:Steel Construction Ontology",
+    "prefix": "dstv",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://w3id.org/dstv#$1"
+  },
+  "lov.dsv": {
+    "authority": "lov",
+    "description": "Data Specification Vocabulary (DSV) is a vocabulary for describing semantic data specifications, namely vocabularies and application profiles.",
+    "homepage": "https://w3id.org/dsv#",
+    "id": "lov.dsv",
+    "name": "Data Specification Vocabulary",
+    "prefix": "dsv",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/dsv#$1"
+  },
+  "lov.dt": {
+    "authority": "lov",
+    "description": "The Data Template (DT) Ontology is based on concepts and principles for creating templates from ISO 23387 and the associated XML data schema, which is currently under development.",
+    "homepage": "http://w3id.org/dt",
+    "id": "lov.dt",
+    "name": "Data Template (DT) Ontology",
+    "prefix": "dt",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/dt#$1"
+  },
+  "lov.dtw": {
+    "authority": "lov",
+    "description": "Digital Twin ontology used to define Digital Twins and Semantic Digital Twins and aggregations by dimensions using Web of Things.",
+    "homepage": "https://w3id.org/def/dtw#",
+    "id": "lov.dtw",
+    "name": "WoTDT: The WoT Digital Twin Ontology.",
+    "prefix": "dtw",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/def/dtw#$1"
   },
   "lov.dtx_srti": {
     "authority": "lov",
@@ -2332,6 +2735,17 @@
     ],
     "uri_format": "http://linked.earth/ontology#$1"
   },
+  "lov.eau": {
+    "authority": "lov",
+    "description": "The Eautonome Ontology provides an OWL representation of residential water end-use monitoring. It models domestic water uses, quality levels, and greywater reuse processes, specifically describing the monitoring and observations of the system to reduce water consumption.",
+    "homepage": "https://w3id.org/eautonome/",
+    "id": "lov.eau",
+    "name": "The Eautonome Ontology",
+    "prefix": "eau",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/eautonome/$1"
+  },
   "lov.ebg": {
     "authority": "lov",
     "description": "The euBusinessGraph (`ebg:`) ontology represents companies, type/status/economic classification, addresses, identifiers, company officers (e.g., directors and CEOs), and dataset offerings.\n\nIt uses `schema:domainIncludes/rangeIncludes` (which are polymorphic) to describe which properties are applicable to a class, \nrather than `rdfs:domain/range` (which are monomorphic) to prescribe what classes must be applied to each node using a property.\nWe find that this enables more flexible reuse and combination of different ontologies.\nWe reuse the following ontologies and nomenclatures, and extend them where appropriate with classes and properties:\n\n- W3C Org, W3C RegOrg (basic company data), \n\n- W3C Time (officer membership), \n\n- W3C Locn (addresses),\n\n- schema.org (domain/rangeIncludes and various properties)\n\n- DBpedia ontology (jurisdiction)\n\n- NGEO and Spatial (NUTS administrative divisions)\n\n- ADMS (identifiers), \n\n- FOAF, SIOC (blog posts),\n\n- RAMON, SKOS (NACE economic classifications and various nomenclatures),\n\n- VOID (dataset descriptions).\n\nThis is only a reference. See more detail in the [EBG Semantic Model](https://docs.google.com/document/d/1dhMOTlIOC6dOK_jksJRX0CB-GIRoiYY6fWtCnZArUhU/edit) google document, which includes an informative description of classes and properties, gives examples and data provider rules, and provides more schema and instance diagrams.",
@@ -2426,6 +2840,17 @@
     ],
     "uri_format": "http://ontology.cybershare.utep.edu/ELSEWeb/elseweb-edac.owl#$1"
   },
+  "lov.edifact-o": {
+    "authority": "lov",
+    "description": "An Ontology for representing EDIFACT Messages.",
+    "homepage": "https://purl.org/edifact/ontology",
+    "id": "lov.edifact-o",
+    "name": "EDIFACT Ontology",
+    "prefix": "edifact-o",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://purl.org/edifact/ontology#$1"
+  },
   "lov.edm": {
     "authority": "lov",
     "description": "The Europeana Data Model (EDM) is aimed at being an integration medium for collecting, connecting and enriching the descriptions provided by Europeana data providers.",
@@ -2500,6 +2925,28 @@
     ],
     "uri_format": "http://opendata.aragon.es/def/ei2a#$1"
   },
+  "lov.ekc": {
+    "authority": "lov",
+    "description": "EKC Data Model Ontology is a domain-specific vocabulary for modeling entities and relationships in Korean cultural heritage, especially historical facts, source documents, persons, places, institutions, and related knowledge structures. It has been developed at the Center for Digital Humanities, the Academy of Korean Studies (AKS), since 2016\u2014initially for the digitization of the Encyclopedic Archives of Korean Culture\u2014and has been further refined through subsequent digital humanities projects and researches at the Center.",
+    "homepage": "http://dh.aks.ac.kr/ontologies/ekc",
+    "id": "lov.ekc",
+    "name": "EKC Data Model Vocabulary: Ontology Design for the Encyclopedic Archives of Korean Culture (ekc)",
+    "prefix": "ekc",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://dh.aks.ac.kr/ontologies/ekc#$1"
+  },
+  "lov.ekcd": {
+    "authority": "lov",
+    "description": "A derivative ontology extending the EKC line for Korean cultural heritage knowledge modeling, with a particular focus on historical and cultural resources of Korea. It provides additional datatype properties for dates and URLs, local application guidelines for standard semantic mapping properties, and project-level semantic extensions.",
+    "homepage": "http://dh.aks.ac.kr/ontologies/ekcd",
+    "id": "lov.ekcd",
+    "name": "EKCD: An EKC-derived Ontology for Korean Cultural Heritage Knowledge Modeling",
+    "prefix": "ekcd",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://dh.aks.ac.kr/ontologies/ekcd#$1"
+  },
   "lov.elec": {
     "authority": "lov",
     "description": "El objetivo de este vocabulario es la creaci\u00f3n de un esquema que permita definir los contenidos de informaci\u00f3n relacionada con procesos electorales y sus resultados.  \t\t\tSe identifican ciertas variables en el dominio de las elecciones, que se modelan a trav\u00e9s de ciertos tipos de datos y de propiedades relacionadas entre los recursos.",
@@ -2522,10 +2969,21 @@
     "prefix": "eli",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "other humanities",
-      "law"
+      "law",
+      "other humanities"
     ],
     "uri_format": "http://data.europa.eu/eli/ontology#$1"
+  },
+  "lov.emmo": {
+    "authority": "lov",
+    "description": "Elementary Multiperspective Material Ontology (EMMO)\n\nEMMO is a multidisciplinary effort to develop a standard representational framework (the ontology) based on current materials modelling knowledge, including physical sciences, analytical philosophy and information and communication technologies.\n\nIt provides the connection between the physical world, materials characterisation world and materials modelling world.",
+    "homepage": "https://w3id.org/emmo",
+    "id": "lov.emmo",
+    "name": "Elementary Multiperspective Material Ontology (EMMO)",
+    "prefix": "emmo",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/emmo#$1"
   },
   "lov.emotion": {
     "authority": "lov",
@@ -2601,7 +3059,7 @@
   },
   "lov.era": {
     "authority": "lov",
-    "description": "This is the human and machine readable Vocabulary/Ontology governed by the European Union Agency for Railways. It represents the concepts and relationships linked to the sectorial legal framework and the use cases under the Agency\u00b4s remit. Currently, this vocabulary covers the European railway infrastructure and the vehicles authorized to operate over it. It is a semantic/browsable representation of the [RINF](https://www.era.europa.eu/sites/default/files/registers/docs/rinf_application_guide_for_register_en.pdf) and [ERATV](https://www.era.europa.eu/sites/default/files/registers/docs/iu-eratv_application_guide_for_register_2016-797_en.pdf) application guides that were built by domain experts in the RINF and ERATV working parties.\nSince version 2.6.0, the ontology includes the routebook concepts described in appendix D2 \\\"Elements the infrastructure manager has to provide to the railway undertaking for the Route Book\\\" (https://eur-lex.europa.eu/eli/reg_impl/2019/773/oj) and the appendix D3 \\\"ERTMS trackside engineering information relevant to operation that the infrastructure manager shall provide to the railway undertaking\\\".",
+    "description": "This is the human and machine readable Vocabulary/Ontology governed by the European Union Agency for Railways. It represents the concepts and relationships linked to the sectorial legal framework and the use cases under the Agency\u00b4s remit. Currently, this vocabulary covers the European railway infrastructure and the vehicles authorized to operate over it. It is a semantic/browsable representation of the RINF and ERATV application guides that were built by domain experts in the RINF and ERATV working parties.\nSince version 2.6.0, the ontology includes the routebook concepts described in appendix D2 \\\"Elements the infrastructure manager has to provide to the railway undertaking for the Route Book\\\" (https://eur-lex.europa.eu/eli/reg_impl/2019/773/oj) and the appendix D3 \\\"ERTMS trackside engineering information relevant to operation that the infrastructure manager shall provide to the railway undertaking\\\".",
     "homepage": "http://data.europa.eu/949/",
     "id": "lov.era",
     "name": "ERA vocabulary",
@@ -2645,6 +3103,19 @@
     ],
     "uri_format": "http://elite.polito.it/ontologies/eupont.owl#$1"
   },
+  "lov.eurio": {
+    "authority": "lov",
+    "description": "The EUropean Research Information Ontology (EURIO) conceptualises, formally encodes and makes available in an open, structured and machine-readable format data about resarch projects funded by the EU's framework programmes for research and innovation.",
+    "homepage": "http://data.europa.eu/s66#",
+    "id": "lov.eurio",
+    "name": "EURIO: EUropean Research Information Ontology",
+    "prefix": "eurio",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "educational sciences"
+    ],
+    "uri_format": "http://data.europa.eu/s66#$1"
+  },
   "lov.event": {
     "authority": "lov",
     "description": "This ontology deals with the notion of reified events - events seen as first-class objects.",
@@ -2678,6 +3149,17 @@
     "subjects": [],
     "uri_format": "http://www.w3.org/2003/12/exif/ns#$1"
   },
+  "lov.experts": {
+    "authority": "lov",
+    "description": "The MarketPlace Agent and Expert Ontology (MAEO) is an ontology for modeling experts, expertise, and more broadly, knowledge providers and knowledge seekers for the subject areas of Materials Modeling. MAEO is an EMMO-compliant application ontology, and has been loosely aligned with a number of existing ontologies, including Friend-Of-A-Friend (FOAF) and five recently-developed EMMO-based domain ontologies for the classification of materials, models, manufacturing processes, characterization methods and software products related to Materials Modeling.",
+    "homepage": "http://w3id.org/emmo-maeo/maeo",
+    "id": "lov.experts",
+    "name": "MAEO - MarketPlace Agent and Expert Ontology",
+    "prefix": "experts",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/emmo-maeo/maeo#$1"
+  },
   "lov.ext": {
     "authority": "lov",
     "description": "An OWL representation of parts of the Geographic Metadata model described in ISO 19115:2003 with Corrigendum 2006 - EX Package",
@@ -2703,6 +3185,17 @@
       "other humanities"
     ],
     "uri_format": "http://purl.org/spar/fabio/$1"
+  },
+  "lov.fairo": {
+    "authority": "lov",
+    "description": "The FAIR Assessment Ontology is designed to model the process and outcomes of evaluating digital objects according to the FAIR principles. It captures FAIR assessments as provenance-aware activities, linking evaluated resources to detailed results for each FAIR sub-principle.\n                    Each assessment can include multiple sub-principle results, associated evidence, quantitative scores, and test outcomes (e.g., pass, fail, indeterminate). The ontology also models the computational aspects of FAIR evaluation, including scoring functions, calculation algorithms, and aggregation methods used to derive higher-level scores.\n                    The ontology is aligned with the FAIR Vocabulary (https://w3id.org/fair/principles/terms/) for the definition of principles and sub-principles, and reuses established standards such as PROV-O for provenance and SKOS for controlled vocabularies. This ensures interoperability with existing FAIR tools and supports integration into automated FAIR assessment pipelines.",
+    "homepage": "https://w3id.org/fair-o",
+    "id": "lov.fairo",
+    "name": "FAIR-O: An Ontology for FAIR Assessment and Scoring",
+    "prefix": "fairo",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/fair-o#$1"
   },
   "lov.faldo": {
     "authority": "lov",
@@ -2802,6 +3295,20 @@
     "subjects": [],
     "uri_format": "https://w3id.org/seas/FeatureOfInterestOntology/$1"
   },
+  "lov.foo": {
+    "authority": "lov",
+    "description": "This ontology describes wildlife observations generated by sensors.",
+    "homepage": "https://w3id.org/def/foo#",
+    "id": "lov.foo",
+    "name": "Forest Observatory Ontology (FOO)",
+    "prefix": "foo",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "biological sciences",
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/def/foo#$1"
+  },
   "lov.food": {
     "authority": "lov",
     "description": "This ontology models the Food domain. It allows to describe ingredients and food products. Ontology used by the Open Food Facts dataset",
@@ -2827,6 +3334,17 @@
       "agriculture, forestry, and fisheries"
     ],
     "uri_format": "http://www.w3.org/TR/2003/PR-owl-guide-20031209/food#$1"
+  },
+  "lov.fpo": {
+    "authority": "lov",
+    "description": "The Flow Properties Ontology (FPO) represents capacity- and size-related properties of HVAC components, their interfaces and the flows between them, for use in the building design phase. FPO extends the Flow Systems Ontology (FSO): FSO describes which components a system has and how they are connected, FPO describes how large they are and what they can deliver. Every property is a node of its own (an fpo:Property) that carries a value and a unit, so that properties can be annotated, versioned and checked individually.",
+    "homepage": "https://w3id.org/fpo",
+    "id": "lov.fpo",
+    "name": "Flow Properties Ontology",
+    "prefix": "fpo",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/fpo#$1"
   },
   "lov.frad": {
     "authority": "lov",
@@ -2866,6 +3384,17 @@
       "earth and related environmental sciences"
     ],
     "uri_format": "http://streamreasoning.org/ontologies/frappe#$1"
+  },
+  "lov.fraternal": {
+    "authority": "lov",
+    "description": "Extension of the Membership Organisations Ontology (membership) for fraternal orders, lodges, fraternities and sororities: degree systems and their order, initiation and degree conferral, lodges and grand bodies, ceremonies, insignia, recognition and amity between orders, and assessments of whether an order of chivalry is genuine.",
+    "homepage": "https://w3id.org/fraternal",
+    "id": "lov.fraternal",
+    "name": "Fraternal Orders and Sororities Ontology",
+    "prefix": "fraternal",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/fraternal#$1"
   },
   "lov.frbr": {
     "authority": "lov",
@@ -2916,6 +3445,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://www.w3.org/2004/09/fresnel#$1"
+  },
+  "lov.fwo": {
+    "authority": "lov",
+    "description": "An ontology to model food donation logistics.",
+    "homepage": "https://w3id.org/foodwaste/ontology",
+    "id": "lov.fwo",
+    "name": "Food Wastage Ontology",
+    "prefix": "fwo",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "agriculture, forestry, and fisheries"
+    ],
+    "uri_format": "https://w3id.org/foodwaste/ontology#$1"
   },
   "lov.g50k": {
     "authority": "lov",
@@ -3126,6 +3668,30 @@
     ],
     "uri_format": "http://def.seegrid.csiro.au/isotc211/iso19109/2005/feature#$1"
   },
+  "lov.gist": {
+    "authority": "lov",
+    "description": "gist is a minimalist upper ontology created by Semantic Arts.",
+    "homepage": "https://w3id.org/semanticarts/ontology/gistCore",
+    "id": "lov.gist",
+    "name": "gist ontology",
+    "prefix": "gist",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "generic"
+    ],
+    "uri_format": "https://w3id.org/semanticarts/ns/ontology/gist/$1"
+  },
+  "lov.glc": {
+    "authority": "lov",
+    "description": "The GLACIATION platform develops a novel Distributed Knowledge Graph (DKG) that stretches across the edge-core-cloud architecture to reduce energy consumption, improving data processing and optimizing data movement operations. Towards this aim, the platform needs to consume the data and metadata that are fed into the DKG. The metadata can affect and inform the decision-making processes in the GLACIATION architecture and introduces the GLACIATION Metadata Reference Model that will be used for modelling the metadata in the DKG.\n\nThe GLACIATION Reference Metadata Model makes data ingestion and processing interoperable inside the GLACIATION platform. Linked Data allows for a high level of flexibility and to tackle the variety and merging issues that emerge in heterogenous environments, especially due to the wide range of sensors and other data sources that the platform may integrate. The GLACIATION Reference Metadata Model is tailored to fit the specific purposes of the GLACIATION platform, while the GLACIATION use cases define the scope of the model for better interoperability.\n\nThere are common metadata challenges for all use cases. This stems from the use of the Kubernetes orchestration system as a basis for the GLACIATION platform. In addition, common to the platform is the ingestion of data from other sources into the DKG that can then be used to affect processing decisions. There are direct data flows from sensors within the system, but also data and metadata from sources external to the system. This allows the system to react e.g. to environmental situations like weather or temperature, but also to requirements concerning security or privacy. Exemplary uses and specializations of the reference model to the GLACIATION use cases are also provided.\n\nThe GLACIATION Metadata Reference Model can be used for scheduling and performing tasks. The model can be considered as a general conceptualization of a tasks scheduling problem that considers various measuring indicators over the deployed resources. It captures the assignment of time-constrained tasks to time constrained and energy consuming resources, that can satisfy various hard and soft constraints, even compositions of such constraints. The tasks can be monitored through various measuring resources using a variety of single or aggregated, predicted or real measurements.\n\nThe model is generic, by being both domain and application independent, describing the scheduling tasks, without providing specific solutions on how they can be solved. It can be easily adjusted to each of the current three GLACIATION use cases, covering also the Kubernetes orchestration and its Telemetry System deployed by the project. The proposed model makes it feasible to answer the competency queries defined by each of the Glaciation's use case.",
+    "homepage": "https://glaciation-project.eu/MetadataReferenceModel",
+    "id": "lov.glc",
+    "name": "GLACIATION Metadata Reference Model",
+    "prefix": "glc",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://glaciation-project.eu/MetadataReferenceModel#$1"
+  },
   "lov.gleif-base": {
     "authority": "lov",
     "description": "Ontology defining generic concepts for reuse by other Global Legal Entity Identifier Foundation (GLEIF) ontologies. It defines generic classes for (legal) Entities and their relationships and statuses; and generic properties for different types of name and address. It makes use of the OMG Languages Countries and Codes (LCC) ontology (based on the ISO 3166 standard) for country and region information.",
@@ -3309,6 +3875,19 @@
     "subjects": [],
     "uri_format": "http://purl.org/goodrelations/v1#$1"
   },
+  "lov.graphql": {
+    "authority": "lov",
+    "description": "A vocabulary to annotate RDF schemas (in particular SHACL shapes) with metadata to define mappings to GraphQL.",
+    "homepage": "http://datashapes.org/graphql",
+    "id": "lov.graphql",
+    "name": "GraphQL Vocabulary",
+    "prefix": "graphql",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "http://datashapes.org/graphql#$1"
+  },
   "lov.grddl": {
     "authority": "lov",
     "description": "Gleaning Resource Descriptions from Dialects of Languages Vocabulary",
@@ -3319,6 +3898,28 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://www.w3.org/2003/g/data-view#$1"
+  },
+  "lov.gsn": {
+    "authority": "lov",
+    "description": "OntoGSN is an ontology for managing assurance cases in the Goal Structuring Notation (GSN). The goal of the ontology is to help users in linking the elements of their cases - claims and evidence - with the internationalized resource identifiers (IRIs) of represented concepts, events and data, and in evaluating the validity of their argument.",
+    "homepage": "https://w3id.org/OntoGSN/ontology",
+    "id": "lov.gsn",
+    "name": "OntoGSN",
+    "prefix": "gsn",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/OntoGSN/ontology#$1"
+  },
+  "lov.gsnaug": {
+    "authority": "lov",
+    "description": "OntoGSN-Augmentation is a container for the interfaces between the OntoGSN-Main assurance cases and the domain ontologies. It contains the terms that link a GSN assurance case to elements outside GSN. The current version has the elements that are common to software auditing processes: roles, mechanisms, issues and similar. Future iterations will improve and extend the interfaces.",
+    "homepage": "https://w3id.org/OntoGSN/augmentation",
+    "id": "lov.gsnaug",
+    "name": "OntoGSN-Augmentation",
+    "prefix": "gsnaug",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/OntoGSN/augmentation#$1"
   },
   "lov.gso": {
     "authority": "lov",
@@ -3354,6 +3955,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://vocab.gtfs.org/terms#$1"
+  },
+  "lov.gtm": {
+    "authority": "lov",
+    "description": "The Gouda Time Machine Ontology describes the geo-temporal classes and properties used within the Gouda Time Machine.",
+    "homepage": "https://www.goudatijdmachine.nl/def",
+    "id": "lov.gtm",
+    "name": "Gouda Time Machine Ontology",
+    "prefix": "gtm",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://www.goudatijdmachine.nl/def#$1"
   },
   "lov.gts": {
     "authority": "lov",
@@ -3436,6 +4050,19 @@
     "subjects": [],
     "uri_format": "http://www.samos.gr/ontologies/helpdeskOnto.owl#$1"
   },
+  "lov.hht": {
+    "authority": "lov",
+    "description": "The notion of territory plays a major role in human and social sciences. In an historical context, most approaches are irrelevant as they rely on geometric data, which is not available. In order to represent historical territories,we conceived the HHT ontology (Hierarchical Historical Territory) to represent hierarchical historical territorial divisions, without having to know their geometry. This approach relies on a notion of building blocks to replace polygonal geometry",
+    "homepage": "https://w3id.org/HHT",
+    "id": "lov.hht",
+    "name": "Historical Hierarchical Territories",
+    "prefix": "hht",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/HHT#$1"
+  },
   "lov.hifm": {
     "authority": "lov",
     "description": "An ontology for describing brand-name drugs.",
@@ -3488,6 +4115,17 @@
       "health sciences"
     ],
     "uri_format": "http://health.data.gov/def/hospital/$1"
+  },
+  "lov.hpo": {
+    "authority": "lov",
+    "description": "An ontology to capture the staggering diversity of polymeric materials and their applications.",
+    "homepage": "http://w3id.org/emmo-hpo/hpo",
+    "id": "lov.hpo",
+    "name": "Hyperdimensional Polymer Ontology",
+    "prefix": "hpo",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/emmo-hpo/hpo#$1"
   },
   "lov.hpont": {
     "authority": "lov",
@@ -3548,8 +4186,8 @@
     "prefix": "hw",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl$1"
   },
@@ -3600,6 +4238,30 @@
     "subjects": [],
     "uri_format": "http://ontology.eil.utoronto.ca/icontact.owl#$1"
   },
+  "lov.icb": {
+    "authority": "lov",
+    "description": "The goal of this ontology design pattern is to characterise a subject or group of subjects of interest by assigning qualifiable or quantifiable attributes or characteristics.",
+    "homepage": "https://w3id.org/isCharacterisedBy",
+    "id": "lov.icb",
+    "name": "isCharacterisedBy ontology design pattern",
+    "prefix": "icb",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "generic"
+    ],
+    "uri_format": "https://w3id.org/isCharacterisedBy#$1"
+  },
+  "lov.icon": {
+    "authority": "lov",
+    "description": "The ICON ontology deals with high granularity art interpretation. It was developed by conceptualizing Panofsky's theory of levels of interpretation, therefore artworks can be described according to Pre-iconographical, Iconographical and Iconological information.",
+    "homepage": "https://w3id.org/icon/ontology/",
+    "id": "lov.icon",
+    "name": "ICON Ontology",
+    "prefix": "icon",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/icon/ontology/$1"
+  },
   "lov.iddo": {
     "authority": "lov",
     "description": "The interconnected data dictionary ontology maps the data model of the ISO 23386 for the describing, creating, and maintenance of properties in interconnected data dictionaries.",
@@ -3644,9 +4306,9 @@
     "prefix": "ids",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "other humanities",
+      "computer and information sciences",
       "law",
-      "computer and information sciences"
+      "other humanities"
     ],
     "uri_format": "https://w3id.org/idsa/core/$1"
   },
@@ -3659,8 +4321,8 @@
     "prefix": "ifc",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://w3id.org/ifc/IFC4_ADD1#$1"
   },
@@ -3689,6 +4351,19 @@
       "earth and related environmental sciences"
     ],
     "uri_format": "http://data.ign.fr/def/ignf#$1"
+  },
+  "lov.iiot": {
+    "authority": "lov",
+    "description": "The Internet of Things taxonomy is extended with semantic ontologies for IoT layers, containing classes, properties, individuals, and rules specific to IoT technologies, tools, and applications",
+    "homepage": "https://w3id.org/IIoT",
+    "id": "lov.iiot",
+    "name": "Ontology for Industrial Internet of Things systems",
+    "prefix": "IIoT",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/IIoT#$1"
   },
   "lov.imo": {
     "authority": "lov",
@@ -3745,6 +4420,30 @@
     "subjects": [],
     "uri_format": "http://reference.data.gov.uk/def/intervals/$1"
   },
+  "lov.intro": {
+    "authority": "lov",
+    "description": "INTRO is an ontology for the fields of literary studies, art studies and intermediality studies for the representation of intertextual, interpictorial, and intermedial relations. It enables the presentation and categorization of diverse features of both textual and pictorial origin and their linking. Its subject area includes the scholarly discourse on these texts/images, interrelations, and features, insofar as research results are also understood as texts with features and relations.",
+    "homepage": "https://w3id.org/lso/intro/beta202408",
+    "id": "lov.intro",
+    "name": "INTRO: the intertextual, interpictorial, and intermedial relations ontology",
+    "prefix": "intro",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "other humanities"
+    ],
+    "uri_format": "https://w3id.org/lso/intro/beta202408#$1"
+  },
+  "lov.ioc": {
+    "authority": "lov",
+    "description": "The Internet of Construction Ontology (IoC) construction process ontology is intended to represent a comprehensive solution of how processes in the construction industry can be modelled. Due to the iterative nature of creating an ontology, the construction process ontology presented here can at best be considered a working state at the time of publication. Our approach emphasizes the simplest and most comprehensive mapping possible, which is only extended based on insights from practical use when otherwise compelling limitations in usability and applicability arise. Thus, the extension and refinement of the developed construction process ontology strongly depends on the integration of further areas of the construction value chain and the connection of further domain ontologies.",
+    "homepage": "http://w3id.org/ioc",
+    "id": "lov.ioc",
+    "name": "IOC: Internet of Construction Ontology",
+    "prefix": "ioc",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/ioc#$1"
+  },
   "lov.iol": {
     "authority": "lov",
     "description": "An ontology of information objects, encodings and realizations, as a plugin to DOLCE-Ultralite",
@@ -3767,23 +4466,10 @@
     "prefix": "iot-lite",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "http://purl.oclc.org/NET/UNIS/fiware/iot-lite#$1"
-  },
-  "lov.iot-tta": {
-    "authority": "lov",
-    "description": "The Internet of Things taxonomy is extended with semantic ontologies for IoT layers, containing classes, properties, individuals, and rules specific to IoT technologies, tools, and applications",
-    "homepage": "https://w3id.org/iot-tta",
-    "id": "lov.iot-tta",
-    "name": "Ontology for Internet of Things Technologies, Tools, and Applications",
-    "prefix": "iot-tta",
-    "source": "lov.linkeddata.es",
-    "subjects": [
-      "computer and information sciences"
-    ],
-    "uri_format": "https://w3id.org/iot-tta#$1"
   },
   "lov.ioto": {
     "authority": "lov",
@@ -3831,8 +4517,8 @@
     "prefix": "irao",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "other humanities",
-      "computer and information sciences"
+      "computer and information sciences",
+      "other humanities"
     ],
     "uri_format": "http://ontology.ethereal.cz/irao/$1"
   },
@@ -3871,6 +4557,17 @@
     ],
     "uri_format": "http://iflastandards.info/ns/isbd/elements/$1"
   },
+  "lov.ishi": {
+    "authority": "lov",
+    "description": "The Ishikawa ontology aims to provide a data and view model to manage data encoded in Ishikawa diagrams which are also known as fishbone or cause and effect diagram (CED).\nIshikawa diagrams result from (iterative) workshops. Thus, the ontology includes the basic modelling of workshops to create Ishikawa diagrams.",
+    "homepage": "https://w3id.org/ishikawa-diagram-ontology",
+    "id": "lov.ishi",
+    "name": "Ishikawa diagram ontology",
+    "prefix": "ishi",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/ishikawa-diagram-ontology#$1"
+  },
   "lov.iso-thes": {
     "authority": "lov",
     "description": "This vocabulary aims at providing interoperability between SKOS and ISO 25964 \u2010 1:2011, the new standard for thesauri",
@@ -3908,6 +4605,19 @@
     ],
     "uri_format": "http://reference.data.gov.au/def/ont/iso19160-1-address#$1"
   },
+  "lov.isoprops": {
+    "authority": "lov",
+    "description": "The ISO Property (ISOProps) ontology maps the data model of the ISO 23386 for the describing, creating, and maintenance of properties in interconnected data dictionaries.\n\nThe namespace for ISOProps terms is [https://w3id.org/isoprops](https://w3id.org/isoprops)\n\nThe preferred prefix for the ISOProps namespace is `isoprops`.\n\n## Ontology Overview \n![IDDO Ontology](Ontology_Overview.png \"Ontology\")\n\n## Assigning an ISOProps Property to a Feature of Interest\n![Property_Assignment](Property_Assignment.png \"Property_Assignment\")\n\n## Relation between DCAT vocabulary and the ISOProps ontology\n![DataCatalog_Overview](DataCatalog_Overview.png \"DataCatalog_Overview\")",
+    "homepage": "https://w3id.org/isoprops",
+    "id": "lov.isoprops",
+    "name": "ISO 23386 Property Ontology (ISOProps)",
+    "prefix": "isoprops",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "other humanities"
+    ],
+    "uri_format": "https://w3id.org/isoprops#$1"
+  },
   "lov.ispra": {
     "authority": "lov",
     "description": "L'ontologia ISPRA nasce dall'esigenza di pubblicazione dei dataset LOD ed \u00e8 finalizzata alla descrizione dei processi e delle attivit\u00e0 dell'Istituto negli ambiti circoscritti dai primi dataset pubblicati. Al momento sono descritte in modo analitico le classi e le propriet\u00e0 che insistono sul dominio specifico della rete ondametrica nazionale, della rete mareografica, del consumo del suolo e degli interventi di dissesto idrogeologico, ma l'obiettivo \u00e8 di estenderla parallelamente alla pubblicazione di nuovi dataset.",
@@ -3917,8 +4627,8 @@
     "prefix": "ispra",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "other humanities",
-      "earth and related environmental sciences"
+      "earth and related environmental sciences",
+      "other humanities"
     ],
     "uri_format": "http://dati.isprambiente.it/ontology/core#$1"
   },
@@ -4052,6 +4762,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://purl.org/NET/c4dm/keys.owl#$1"
+  },
+  "lov.kgc": {
+    "authority": "lov",
+    "description": "This vocabulary set can represent 5W1H (Who, What, When, Where, Why, How) in event (scene) descriptions. This file is also provided in Knowledge Graph Reasoning Challenge.",
+    "homepage": "http://kgc.knowledge-graph.jp/ontology/kgc.owl",
+    "id": "lov.kgc",
+    "name": "KGRC Ontology",
+    "prefix": "kgc",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "educational sciences"
+    ],
+    "uri_format": "http://kgc.knowledge-graph.jp/ontology/kgc.owl#$1"
   },
   "lov.km4c": {
     "authority": "lov",
@@ -4393,6 +5116,17 @@
     "subjects": [],
     "uri_format": "http://www.w3.org/2000/10/swap/log#$1"
   },
+  "lov.loin": {
+    "authority": "lov",
+    "description": "The Level of Information Need (LOIN) Ontology is defined for specifying information requirements for delivery of data in a buildings' life cycle. The LOIN ontology is based on the standard BS EN 17412-1 (2020). Furthermore, it is extended with vocabulary for connecing Information Delivery Specifications (IDS) and Information containers for linked document delivery (ICDD) as per ISO 21597-1 (2020).",
+    "homepage": "https://w3id.org/loin",
+    "id": "lov.loin",
+    "name": "Level of Information Need (LOIN) Ontology",
+    "prefix": "loin",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/loin#$1"
+  },
   "lov.lom": {
     "authority": "lov",
     "description": "An ontology and vocabulary used for exposing IEEE LOM, a metadata standard for educational contents, as Linked Data. \nIt is intended as a bridge for linkage of educational metadata into Linked Open Data (LOD). In this ontology, we designed a mapping of IEEE LOM elements to RDF based on Linked Data principles.",
@@ -4505,6 +5239,20 @@
     "subjects": [],
     "uri_format": "http://ontology.cybershare.utep.edu/ELSEWeb/elseweb-lifemapper-parameters.owl#$1"
   },
+  "lov.lto": {
+    "authority": "lov",
+    "description": "A FAIR-compliant metadata vocabulary (MV), the Library Transaction Ontology (LTO), is designed and developed for representing and managing library transaction data (LTD), including circulation, interlibrary loan, hold requests, and fiscal information. Our investigation revealed that despite significant focus on bibliographic and authority data, no standardized vocabulary exists for LTD, resulting in data loss, mapping errors, and interoperability challenges during system migration and integration. LTO supports machine processing and automated reasoning for data-driven decision making. Additionally, it supports interoperability across heterogeneous library platforms by providing mappings for the circulation metadata of multiple Library Management Systems (LMS), including Koha, Virtua, Evergreen, SOUL, etc. It is also compliant with the Library of Congress's (LOC) BIBFRAME model and extends the bibliographic Linked Data (LD) framework to support the standardized representation of library transaction LD. LTO?s elements were validated through expert evaluation by LIS professionals, and its effectiveness in information processing and retrieval was successfully assessed.",
+    "homepage": "https://w3id.org/lto",
+    "id": "lov.lto",
+    "name": "Library Transaction Ontology",
+    "prefix": "lto",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "educational sciences",
+      "other humanities"
+    ],
+    "uri_format": "https://w3id.org/lto#$1"
+  },
   "lov.ludo": {
     "authority": "lov",
     "description": "Ludo is an ontology created to enable the description and representation of Serious Games that use structured data published on the Web through the Linked Data as a knowledge base. From the representation of the players\u2019 profile and their contextual information whithin the game, it is possible to generate personalized recommendations of related educational resources in order to stimulate the learning process while playing.",
@@ -4597,6 +5345,17 @@
     "subjects": [],
     "uri_format": "http://purl.org/linkingyou/$1"
   },
+  "lov.m150onto": {
+    "authority": "lov",
+    "description": "An OWL ontology of the DWA-M 150 data exchange format for the condition assessment of drain and sewer systems (Type B). It models pipe sections and nodes, their inspection and condition reports, the reference tables and the related geometry, people and media as classes, properties and named individuals, and is the target vocabulary of the OntoParser, which converts DWA-M 150 XML files into OWL individuals. It is imported by SDCO, the Sewer Damage Classification Ontology.",
+    "homepage": "https://w3id.org/m150-onto",
+    "id": "lov.m150onto",
+    "name": "M150-Onto",
+    "prefix": "m150onto",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/m150-onto#$1"
+  },
   "lov.m3lite": {
     "authority": "lov",
     "description": "M3 lite taxonomy is designed for the FIESTA-IOT H2020 EU project. We refactor, clean and simplify the M3 ontology designed by Eurecom (Amelie Gyrard). M3 ontology lite is currently aligned with the quantity taxonomy used by several testbeds: SmartSantander (Spain), University of Surrey (United Kingdom), KETI (Korea) and Com4Innov (France).",
@@ -4666,6 +5425,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://securitytoolbox.appspot.com/MASO#$1"
+  },
+  "lov.mbr": {
+    "authority": "lov",
+    "description": "Generic ontology for membership organisations of every kind, closed or open ? from private clubs, societies, student nations and (through the fraternal extension) fraternal orders to hobby and supporters' clubs, associations, political parties and trade unions: memberships and their lifecycle, admission and fees, offices and terms of office, gatherings and participation, distinctions and their conferral, premises and reciprocity between organisations.",
+    "homepage": "https://w3id.org/membership",
+    "id": "lov.mbr",
+    "name": "Membership Organisations Ontology",
+    "prefix": "mbr",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/membership#$1"
   },
   "lov.md": {
     "authority": "lov",
@@ -4891,6 +5661,17 @@
     "subjects": [],
     "uri_format": "http://www.isibang.ac.in/ns/mod#$1"
   },
+  "lov.modp": {
+    "authority": "lov",
+    "description": "Metadata for Ontology Description and publication",
+    "homepage": "https://w3id.org/mod",
+    "id": "lov.modp",
+    "name": "Metadata for Ontology Description and publication",
+    "prefix": "modp",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/mod#$1"
+  },
   "lov.modsci": {
     "authority": "lov",
     "description": "ModSci is a reference ontology for modelling different types of modern sciences and related entities, such as scientific discoveries, renowned scientists, instruments, phenomena ... etc.",
@@ -4927,6 +5708,20 @@
       "computer and information sciences"
     ],
     "uri_format": "http://iserve.kmi.open.ac.uk/ns/msm#$1"
+  },
+  "lov.mso-em": {
+    "authority": "lov",
+    "description": "MSO-EM is a system of ontologies for documenting the knowledge status of models and data; the aim is to make models and data explainable-AI-ready (XAIR).",
+    "homepage": "https://www.purl.org/mso-em",
+    "id": "lov.mso-em",
+    "name": "MSO-EM: Ontologies for modelling, simulation, optimization (MSO) and epistemic metadata (EM)",
+    "prefix": "mso-em",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences",
+      "generic"
+    ],
+    "uri_format": "https://www.purl.org/mso-em#$1"
   },
   "lov.msr": {
     "authority": "lov",
@@ -5077,6 +5872,19 @@
     "subjects": [],
     "uri_format": "https://w3id.org/nen2660/def#$1"
   },
+  "lov.nen3610": {
+    "authority": "lov",
+    "description": "NEN 3610 - Basismodel geo-informatie - Termen, definities, relaties en algemene regels voor de uitwisseling van informatie over aan de aarde gerelateerd ruimtelijke objecten\u201d",
+    "homepage": "http://modellen.geostandaarden.nl/def/nen3610",
+    "id": "lov.nen3610",
+    "name": "NEN 3610 - Basismodel geo-informatie",
+    "prefix": "nen3610",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://modellen.geostandaarden.nl/def/nen3610#$1"
+  },
   "lov.nfo": {
     "authority": "lov",
     "description": "Part of Nepomuk Information Element Ontology Framework",
@@ -5226,6 +6034,17 @@
     "subjects": [],
     "uri_format": "http://ns.inria.fr/nicetag/2010/09/09/voc#$1"
   },
+  "lov.nyon": {
+    "authority": "lov",
+    "description": "An ontology that represents concepts in the legal domain.",
+    "homepage": "https://w3id.org/def/nyon#",
+    "id": "lov.nyon",
+    "name": "NyOn: A Multilingual Legal Ontology for Globalized Judicial System",
+    "prefix": "nyon",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/def/nyon#$1"
+  },
   "lov.oa": {
     "authority": "lov",
     "description": "The Open Annotation Core Data Model specifies an interoperable framework for creating associations between related resources, annotations, using a methodology that conforms to the Architecture of the World Wide Web.  This ontology is a non-normative OWL formalization of the textual OA specification at http://www.openannotation.org/spec/core/20130208/index.html",
@@ -5260,6 +6079,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://www.ics.forth.gr/isl/oae/core#$1"
+  },
+  "lov.oake": {
+    "authority": "lov",
+    "description": "OAKE is a lightweight, modular and reuse-first ontology designed to connect the worldwide astronomy ecosystem. It provides a shared semantic foundation for describing and interlinking actors, organisations, observing networks, infrastructures, instruments, activities, observations and dark sky protection initiatives. It supports semantic interoperability, knowledge graph federation, provenance and temporal traceability across professional, amateur and participatory astronomy.",
+    "homepage": "https://w3id.org/astrosemantics/oake/",
+    "id": "lov.oake",
+    "name": "Ontology for the Astronomical Knowledge Ecosystem",
+    "prefix": "oake",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/astrosemantics/oake/$1"
   },
   "lov.oan": {
     "authority": "lov",
@@ -5348,6 +6178,30 @@
       "law"
     ],
     "uri_format": "http://purl.org/onto-ocds/ocds#$1"
+  },
+  "lov.och": {
+    "authority": "lov",
+    "description": "An ontology for describing changes between OWL ontology versions",
+    "homepage": "https://w3id.org/def/och#",
+    "id": "lov.och",
+    "name": "OWL Change Ontology",
+    "prefix": "och",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/def/och#$1"
+  },
+  "lov.ocmv": {
+    "authority": "lov",
+    "description": "Specification of the metadata used to describe models in the OntoUML/UFO Catalog.",
+    "homepage": "https://w3id.org/ontouml-models/vocabulary",
+    "id": "lov.ocmv",
+    "name": "OntoUML/UFO Catalog Metadata Vocabulary",
+    "prefix": "ocmv",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "generic"
+    ],
+    "uri_format": "https://w3id.org/ontouml-models/vocabulary#$1"
   },
   "lov.odapp": {
     "authority": "lov",
@@ -5488,6 +6342,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://semweb.mmlab.be/ns/oh#$1"
+  },
+  "lov.okh": {
+    "authority": "lov",
+    "description": "Used for indexing, searching and comparing Open Source Hardware projects",
+    "homepage": "https://w3id.org/oseg/ont/okh",
+    "id": "lov.okh",
+    "name": "Open Know How (OKH) ontology",
+    "prefix": "okh",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/oseg/ont/okh#$1"
   },
   "lov.olca": {
     "authority": "lov",
@@ -5702,8 +6567,8 @@
     "prefix": "opm",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://w3id.org/opm#$1"
   },
@@ -5750,6 +6615,20 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://online-presence.net/opo/ns#$1"
+  },
+  "lov.opti": {
+    "authority": "lov",
+    "description": "Esta ontolog?a describe los componentes, fallos, sensores y eventos relacionados con las plataformas e?licas offshore.",
+    "homepage": "https://w3id.org/optimar",
+    "id": "lov.opti",
+    "name": "Offshore Wind Power Platform Ontology for OPTiMAR",
+    "prefix": "opti",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences",
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/optimar#$1"
   },
   "lov.opus": {
     "authority": "lov",
@@ -5859,6 +6738,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://purl.org/oslo/ns/localgov#$1"
+  },
+  "lov.oso": {
+    "authority": "lov",
+    "description": "Ontology describing the relationships between Regional Facilities, Sites, Platforms, Research Infrastructures, Organisations, Cruises, and the persons in charge of each level.",
+    "homepage": "http://www.w3.org/ns/prov-o",
+    "id": "lov.oso",
+    "name": "Observatories of the Seas Ontology (OSO)",
+    "prefix": "oso",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/earthsemantics/OSO#$1"
   },
   "lov.osp": {
     "authority": "lov",
@@ -6076,6 +6968,17 @@
     ],
     "uri_format": "http://purl.org/procurement/public-contracts#$1"
   },
+  "lov.pd": {
+    "authority": "lov",
+    "description": "Extension to the Data Privacy Vocabulary (DPV) providing additional categories of personal data",
+    "homepage": "https://w3id.org/dpv/pd",
+    "id": "lov.pd",
+    "name": "Personal Data Categories",
+    "prefix": "pd",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/dpv/pd#$1"
+  },
   "lov.pdo": {
     "authority": "lov",
     "description": "The Project Documents Ontology models the inherent structure and concepts of various documents in a project-specific setting, like meeting minutes, status reports etc.",
@@ -6133,6 +7036,19 @@
     "subjects": [],
     "uri_format": "http://www.ontotext.com/proton/protonext#$1"
   },
+  "lov.pghdprovo": {
+    "authority": "lov",
+    "description": "Patient Generated Health Data (PGHD) refer to health data collected by patient or their relatives. This ontology seeks to capture information about the data, the provenance and data quality associated with PGHD shared with an EHR.",
+    "homepage": "https://w3id.org/pghdprovo",
+    "id": "lov.pghdprovo",
+    "name": "Patient Generated Health Data Provenance Ontology",
+    "prefix": "pghdprovo",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "health sciences"
+    ],
+    "uri_format": "https://w3id.org/pghdprovo#$1"
+  },
   "lov.phdd": {
     "authority": "lov",
     "description": "Physical data description (PHDD) of existing or published data (tables) in a rectangular format. The data could be either represented in records with character-separated values (CSV) or in records with fixed length.",
@@ -6167,6 +7083,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://www.molmod.info/semantics/pims-ii.ttl#$1"
+  },
+  "lov.pko": {
+    "authority": "lov",
+    "description": "The Procedural Knowledge Ontology (PKO) addresses the Procedural Knowledge (PK) domain, and models procedures, their executions, and related resources and agents.",
+    "homepage": "https://w3id.org/pko",
+    "id": "lov.pko",
+    "name": "Procedural Knowledge Ontology (PKO)",
+    "prefix": "pko",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/pko#$1"
   },
   "lov.place": {
     "authority": "lov",
@@ -6552,6 +7479,17 @@
     "subjects": [],
     "uri_format": "http://ns.inria.fr/probabilistic-shacl/$1"
   },
+  "lov.psn": {
+    "authority": "lov",
+    "description": "A small ontology to model supply networks (supply chains) from all industries through products that are interlinked based on derivational dependencies.",
+    "homepage": "https://purl.org/psn/vocab#",
+    "id": "lov.psn",
+    "name": "Product Supply Network Vocabulary",
+    "prefix": "psn",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://purl.org/psn/vocab#$1"
+  },
   "lov.pso": {
     "authority": "lov",
     "description": "an ontology for describing the status held by a bibliographic document or other publication entity at each of the various stages in the publishing process. It forms part of SPAR, a suite of Semantic Publishing and Referencing Ontologies",
@@ -6759,6 +7697,17 @@
     ],
     "uri_format": "https://w3id.org/riverbench/schema/documentation#$1"
   },
+  "lov.rcao": {
+    "authority": "lov",
+    "description": "The RCAO aims to provide a common knowledge model of the resilient collective awareness on automated driving domain.",
+    "homepage": "https://www.w3id.org/rcao",
+    "id": "lov.rcao",
+    "name": "Resilient Collective Awareness Ontology",
+    "prefix": "rcao",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://www.w3id.org/rcao#$1"
+  },
   "lov.rdaa": {
     "authority": "lov",
     "description": "The Agent properties element set consists of properties representing the attributes and relationships of the RDA Agent, Person, Family, and Corporate Body entities. Each property in the element set has a domain of the class representing one of these entities.",
@@ -6953,6 +7902,19 @@
     "subjects": [],
     "uri_format": "http://www.w3.org/ns/rdfa#$1"
   },
+  "lov.rdfc": {
+    "authority": "lov",
+    "description": "An ontology for describing programming language-specific runners, processors and pipelines in RDF-based data processing frameworks.",
+    "homepage": "https://w3id.org/rdf-connect/ontology",
+    "id": "lov.rdfc",
+    "name": "RDF Connect Ontology",
+    "prefix": "rdfc",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "other humanities"
+    ],
+    "uri_format": "https://w3id.org/rdf-connect#$1"
+  },
   "lov.rdfg": {
     "authority": "lov",
     "description": "Properties allowing statement of intensional equivalence between RDF graphs",
@@ -7008,8 +7970,8 @@
     "prefix": "react",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://w3id.org/react#$1"
   },
@@ -7119,6 +8081,85 @@
       "computer and information sciences"
     ],
     "uri_format": "http://persistence.uni-leipzig.org/nlp2rdf/ontologies/rlog#$1"
+  },
+  "lov.rma": {
+    "authority": "lov",
+    "description": "Vocabulaire pour les Autorisations de Retour de Marchandise (RMA) et la gestion de tickets SAV, standardisant la communication entre consommateurs, distributeurs et r\u00e9parateurs.",
+    "homepage": "https://ns.verisav.fr/rma#",
+    "id": "lov.rma",
+    "name": "Verisav RMA / Ticketing Vocabulary",
+    "prefix": "rma",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "agriculture, forestry, and fisheries"
+    ],
+    "uri_format": "https://ns.verisav.fr/rma#$1"
+  },
+  "lov.rml-cc": {
+    "authority": "lov",
+    "description": "RML module to generate RDF collections and containers",
+    "homepage": "http://w3id.org/rml/cc/",
+    "id": "lov.rml-cc",
+    "name": "RML-Containers",
+    "prefix": "rml-cc",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/rml/$1"
+  },
+  "lov.rml-core": {
+    "authority": "lov",
+    "description": "Generic Mapping Language for RDF (RDB/CSV/TSV/XML/JSON/... to RDF) - Vocabulary description",
+    "homepage": "http://w3id.org/rml/core",
+    "id": "lov.rml-core",
+    "name": "RML: Generic Mapping Language for RDF",
+    "prefix": "rml-core",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/rml/$1"
+  },
+  "lov.rml-fnml": {
+    "authority": "lov",
+    "description": "RML-FNML provides data transformations for generating knowledge graphs from (semi-)structured data",
+    "homepage": "http://w3id.org/rml/fnml/",
+    "id": "lov.rml-fnml",
+    "name": "RML-FNML",
+    "prefix": "rml-fnml",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/rml/$1"
+  },
+  "lov.rml-io": {
+    "authority": "lov",
+    "description": "RML-IO enables the description of input data sources and target output data serialization",
+    "homepage": "http://w3id.org/rml/io/",
+    "id": "lov.rml-io",
+    "name": "RML-IO: Source and Target",
+    "prefix": "rml-io",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/rml/$1"
+  },
+  "lov.rml-lv": {
+    "authority": "lov",
+    "description": "RML Logical Views flatten nested data, allow flexible joining of data sources, and handle mix source formats.",
+    "homepage": "http://w3id.org/rml/lv/",
+    "id": "lov.rml-lv",
+    "name": "RML Logical Views",
+    "prefix": "rml-lv",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/rml/$1"
+  },
+  "lov.rml-star": {
+    "authority": "lov",
+    "description": "RML module for generating RDF-star graphs",
+    "homepage": "http://w3id.org/rml/star/",
+    "id": "lov.rml-star",
+    "name": "RML-star",
+    "prefix": "rml-star",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://w3id.org/rml/$1"
   },
   "lov.ro": {
     "authority": "lov",
@@ -7287,8 +8328,8 @@
     "prefix": "s4city",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "political sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "political sciences"
     ],
     "uri_format": "https://saref.etsi.org/saref4city/$1"
   },
@@ -7327,8 +8368,8 @@
     "prefix": "s4envi",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://saref.etsi.org/saref4envi/$1"
   },
@@ -7367,8 +8408,8 @@
     "prefix": "s4watr",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://saref.etsi.org/saref4watr/$1"
   },
@@ -7581,6 +8622,28 @@
     "subjects": [],
     "uri_format": "http://www.w3.org/ns/sparql-service-description#$1"
   },
+  "lov.sdc": {
+    "authority": "lov",
+    "description": "An Ontology for the Statbarn Framework used in Output Statistical Disclosure Control (OSDC).",
+    "homepage": "https://w3id.org/statbarnsdc",
+    "id": "lov.sdc",
+    "name": "StatbarnSDC Ontology",
+    "prefix": "sdc",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/statbarnsdc#$1"
+  },
+  "lov.sdco": {
+    "authority": "lov",
+    "description": "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning.",
+    "homepage": "https://w3id.org/sdco",
+    "id": "lov.sdco",
+    "name": "Sewer Damage Classification Ontology (SDCO)",
+    "prefix": "sdco",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/sdco#$1"
+  },
   "lov.sdm": {
     "authority": "lov",
     "description": "A small vocabulary for representing SPARQL endpoint metadata on the web",
@@ -7637,6 +8700,28 @@
       "other humanities"
     ],
     "uri_format": "http://salt.semanticauthoring.org/ontologies/sdo#$1"
+  },
+  "lov.sdom": {
+    "authority": "lov",
+    "description": "The Software Description Ontology for Models (SDM) expands the software description ontology (SD) to add information about scientific software models. Examples of scientific software models are hydrology models, agriculture models or economy models.",
+    "homepage": "https://w3id.org/okn/o/sdm",
+    "id": "lov.sdom",
+    "name": "The Software Description Ontology for Models",
+    "prefix": "sdom",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/okn/o/sdm#$1"
+  },
+  "lov.sdont": {
+    "authority": "lov",
+    "description": "An ontology for describing software and their links to inputs, outputs and variables. The ontology extends schema.org and codemeta vocabularies",
+    "homepage": "https://w3id.org/okn/o/sd",
+    "id": "lov.sdont",
+    "name": "The Software Description Ontology",
+    "prefix": "sdont",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/okn/o/sd#$1"
   },
   "lov.sealit": {
     "authority": "lov",
@@ -7737,8 +8822,8 @@
     "prefix": "seasb",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://w3id.org/seas/$1"
   },
@@ -7764,8 +8849,8 @@
     "prefix": "seasd",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://w3id.org/seas/$1"
   },
@@ -7778,8 +8863,8 @@
     "prefix": "seasfo",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://w3id.org/seas/$1"
   },
@@ -7792,8 +8877,8 @@
     "prefix": "seast",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://w3id.org/seas/$1"
   },
@@ -7867,6 +8952,17 @@
     "subjects": [],
     "uri_format": "http://purl.org/SemSur/$1"
   },
+  "lov.semts": {
+    "authority": "lov",
+    "description": "SemTS is an ontology designed to identify and describe segments within time series data, which are specific data points or intervals that can overlap. These segments encompass characteristic knowledge about the time interval they cover, including common time series features, structural anomalies, motifs, or information provided by domain experts. By classifying and semantically representing this knowledge, SemTS promotes organized reusability and efficient propagation, potentially reducing resource expenditure while enhancing future analyses. It employs established semantic approaches. Examples are DCAT to reference associated time series data, OWL-Time to define the index structure of time series data and segments or ML-Schema to expand the expressiveness regarding data analysis task information. SemTS's design involves categorizing time series knowledge and mapping it to specific intervals and dimensions of time series data. It introduces a class called TimeSeriesSegment to model these segments, extending the DCAT Dataset class to enable segments to be part of other segments. This structure allows for the association of knowledge, such as anomalies, with particular intervals or data points. TimeIndex specifications extend OWL-Time classes, while dimensional details are represented by DataDimension. The segment-wise consideration of knowledge indirectly serves as an index structure, linking meaningful time series data with categorized knowledge. At the highest level of abstraction, time series knowledge is divided into three categories: DataKnowledge, ScenarioKnowledge, and MethodKnowledge. DataKnowledge refers to insights extracted directly from the data or through analytical methods, such as class membership from time series clustering. ScenarioKnowledge describes verified contexts, including data annotations or domain-specific process knowledge, often equating to expert-provided a priori information and can also define facts derived from inferred knowledge. MethodKnowledge encompasses effective analytical method presets or mathematical/logical equivalents of established process information.",
+    "homepage": "https://w3id.org/semts/ontology#",
+    "id": "lov.semts",
+    "name": "The Semantic Time Series Ontology",
+    "prefix": "semts",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/semts/ontology#$1"
+  },
   "lov.seo": {
     "authority": "lov",
     "description": "The vocabulary allows for the description of data about scientific events such as conferences, symposiums and workshops.",
@@ -7890,6 +8986,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://www.ontologydesignpatterns.org/cp/owl/sequence.owl#$1"
+  },
+  "lov.server": {
+    "authority": "lov",
+    "description": "Ontology that defines core concepts for representing YANG servers, including connection details and the available YANG datastores, along with operations for retrieving YANG data from a YANG server. The goal of this ontology is to enable the declarative and abstract of the interactions with YANG servers for monitoring and configuration purposes. In this sense, the ontology can become the basis for building a knowledge graph from YANG data obtained from YANG servers.",
+    "homepage": "https://w3id.org/yang/server#",
+    "id": "lov.server",
+    "name": "YANG Server Ontology",
+    "prefix": "server",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/yang/server#$1"
   },
   "lov.service": {
     "authority": "lov",
@@ -7946,8 +9055,8 @@
     "prefix": "shw",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "http://paul.staroch.name/thesis/SmartHomeWeather.owl#$1"
   },
@@ -8089,10 +9198,21 @@
     "prefix": "sosa",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "http://www.w3.org/ns/sosa/$1"
+  },
+  "lov.sou": {
+    "authority": "lov",
+    "description": "QUDT VOCAB Systems of Units Release 2.1.34",
+    "homepage": "http://qudt.org/2.1/vocab/sou",
+    "id": "lov.sou",
+    "name": "QUDT VOCAB Systems of Units Release 2.1.34",
+    "prefix": "sou",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "http://qudt.org/2.1/vocab/sou/$1"
   },
   "lov.sp": {
     "authority": "lov",
@@ -8128,6 +9248,17 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://spi-fm.uca.es/spdef/models/deployment/spcm/1.0#$1"
+  },
+  "lov.spectra": {
+    "authority": "lov",
+    "description": "OWL 2 ontology modeling the 3GPP RAN standardization document lifecycle (Tdoc, Resolution, CR, LS, Section, Spec, TechnicalReport, TRImpact, Meeting, Company, WorkingGroup). Designed from RAN1 competency questions and validated by cross-WG instantiation against RAN2-RAN5 with no additional process-layer classes required. Also declares six entity-layer classes (RRCParameter, CapabilityItem, Feature, Procedure, PerformanceRequirement, ConformanceTest) modeling spec-body entities: ASN.1 IEs, UE capability items, named standardization features, protocol procedures, performance requirements, and conformance test specifications.",
+    "homepage": "https://w3id.org/spectra",
+    "id": "lov.spectra",
+    "name": "SPECTRA: A Traceability Ontology for 3GPP RAN Standardization",
+    "prefix": "spectra",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/spectra#$1"
   },
   "lov.spfood": {
     "authority": "lov",
@@ -8201,6 +9332,19 @@
     ],
     "uri_format": "http://ns.inria.fr/ast/sql#$1"
   },
+  "lov.sri": {
+    "authority": "lov",
+    "description": "A vocabulary specifying concepts and structures needed to represent different data cubes needed for the Smart Readiness Indicator.",
+    "homepage": "https://w3id.org/sri",
+    "id": "lov.sri",
+    "name": "Smart Readiness Indicator Vocabulary",
+    "prefix": "sri",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/sri#$1"
+  },
   "lov.ssn": {
     "authority": "lov",
     "description": "This ontology describes sensors and observations, and related concepts.  It does not describe domain concepts, time, locations, etc. these are intended to be included from other ontologies via OWL imports.",
@@ -8238,6 +9382,19 @@
     "subjects": [],
     "uri_format": "http://purl.org/ontology/ssso#$1"
   },
+  "lov.sstim": {
+    "authority": "lov",
+    "description": "An OWL 2 ontology for describing parameter-specified delivery of structured sensory input, including techniques, protocols, implementations, exposure conditions, observations, safety metadata, and evidence-qualified claims.",
+    "homepage": "https://w3id.org/sstim",
+    "id": "lov.sstim",
+    "name": "Sensory Stimulation Ontology (SSTIM)",
+    "prefix": "sstim",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "health sciences"
+    ],
+    "uri_format": "https://w3id.org/sstim#$1"
+  },
   "lov.st": {
     "authority": "lov",
     "description": "This ontology provides the predicates necessary to describe an arrival of a transit vehicle and its departure at a certain Stop.",
@@ -8259,6 +9416,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://securitytoolbox.appspot.com/stac#$1"
+  },
+  "lov.stax": {
+    "authority": "lov",
+    "description": "RDF-STaX is an OWL 2 DL ontology that enables describing the types of RDF streams and defines relations between them.",
+    "homepage": "https://w3id.org/stax/ontology",
+    "id": "lov.stax",
+    "name": "RDF Stream Taxonomy (RDF-STaX)",
+    "prefix": "stax",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://w3id.org/stax/ontology#$1"
   },
   "lov.step": {
     "authority": "lov",
@@ -8294,6 +9464,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://purl.org/ontology/stories/$1"
+  },
+  "lov.sulo": {
+    "authority": "lov",
+    "description": "The Simplified Upper Level Ontology (SULO) is ontology with a minimal set of classes and relations to guide the development of a personal health knowledge graph.",
+    "homepage": "https://w3id.org/sulo/sulo/",
+    "id": "lov.sulo",
+    "name": "Simplified Upper Level Ontology",
+    "prefix": "sulo",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "health sciences"
+    ],
+    "uri_format": "https://w3id.org/sulo/$1"
   },
   "lov.summa": {
     "authority": "lov",
@@ -8677,6 +9860,17 @@
     "subjects": [],
     "uri_format": "http://www.ontologydesignpatterns.org/cp/owl/timeinterval.owl#$1"
   },
+  "lov.tido": {
+    "authority": "lov",
+    "description": "The TIDO ontology can be used to describe the decision processes within the threat intelligence domain",
+    "homepage": "https://w3id.org/tido#",
+    "id": "lov.tido",
+    "name": "The Threat Intelligence Decision Ontology",
+    "prefix": "tido",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tido#$1"
+  },
   "lov.time": {
     "authority": "lov",
     "description": "This vocabulary defines temporal entities such as time intervals, their properties and relationships.",
@@ -8872,6 +10066,72 @@
     ],
     "uri_format": "https://liidr.org/trust-recommendation-in-social-internet-of-things/$1"
   },
+  "lov.tribont": {
+    "authority": "lov",
+    "description": "The goal  is to represent the tribological experiments by relaying on the representation included in the core,,  sample and equipment modules.",
+    "homepage": "https://w3id.org/tribont",
+    "id": "lov.tribont",
+    "name": "TribOnt ontology",
+    "prefix": "tribont",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tribont#$1"
+  },
+  "lov.tribont-core": {
+    "authority": "lov",
+    "description": "The goal of this module is to represent the common classes, and object and data properties included in two or more modules of the TribOnt ontology.",
+    "homepage": "https://w3id.org/tribont/core",
+    "id": "lov.tribont-core",
+    "name": "Core module",
+    "prefix": "tribont-core",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tribont/core#$1"
+  },
+  "lov.tribont-equipment": {
+    "authority": "lov",
+    "description": "The goal of this module is to represent the equipment hierarchy model involved in the tribological experiments.",
+    "homepage": "https://w3id.org/tribont/equipment",
+    "id": "lov.tribont-equipment",
+    "name": "Equipment module",
+    "prefix": "tribont-equipment",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tribont/equipment#$1"
+  },
+  "lov.tribont-material": {
+    "authority": "lov",
+    "description": "The goal of this module is to represent the materials  that can be involved in the tribological experiments as part of the tested samples.",
+    "homepage": "https://w3id.org/tribont/material",
+    "id": "lov.tribont-material",
+    "name": "Material module",
+    "prefix": "tribont-material",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tribont/material#$1"
+  },
+  "lov.tribont-sample": {
+    "authority": "lov",
+    "description": "The goal of this module is to represent the sample systems , and the undelaying samples, involved in the tribological experiments.",
+    "homepage": "https://w3id.org/tribont/sample",
+    "id": "lov.tribont-sample",
+    "name": "Sample module",
+    "prefix": "tribont-sample",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tribont/sample#$1"
+  },
+  "lov.tro": {
+    "authority": "lov",
+    "description": "A vocabulary to represent relations that should be more transparent, usually between powerfull people or institutions",
+    "homepage": "https://w3id.org/TRO",
+    "id": "lov.tro",
+    "name": "Transparent Relations Ontology",
+    "prefix": "tro",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/TRO#$1"
+  },
   "lov.tsioc": {
     "authority": "lov",
     "description": "Extends the SIOC Core Ontology (Semantically-Interlinked Online Communities) by defining subclasses and subproperties of SIOC terms.",
@@ -8892,9 +10152,9 @@
     "prefix": "tsn",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "political sciences",
       "earth and related environmental sciences",
-      "mathematics"
+      "mathematics",
+      "political sciences"
     ],
     "uri_format": "http://purl.org/net/tsn#$1"
   },
@@ -8907,9 +10167,9 @@
     "prefix": "tsnc",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "political sciences",
       "earth and related environmental sciences",
-      "mathematics"
+      "mathematics",
+      "political sciences"
     ],
     "uri_format": "http://purl.org/net/tsnchange#$1"
   },
@@ -9136,6 +10396,17 @@
     "subjects": [],
     "uri_format": "http://www.essepuntato.it/2013/10/vagueness/$1"
   },
+  "lov.vair": {
+    "authority": "lov",
+    "description": "VAIR is a taxonomy of AI and risk concepts.",
+    "homepage": "https://w3id.org/vair",
+    "id": "lov.vair",
+    "name": "Vocabulary of AI Risks",
+    "prefix": "vair",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/vair#$1"
+  },
   "lov.vann": {
     "authority": "lov",
     "description": "A vocabulary for annotating descriptions of vocabularies with examples and usage notes.",
@@ -9157,6 +10428,19 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://www.w3.org/ns/lemon/vartrans#$1"
+  },
+  "lov.vas": {
+    "authority": "lov",
+    "description": "The VAS ontological model enables the semantic integration of the heterogeneous observations used in ASOTVAS project ( https://robotica.uv.es/proyectos/ASOTVAS/ ), including ground measurements, UAV acquisitions and satellite products. Built as an extension of the W3C SOSA ontology (Janowicz et al., 2018), it incorporates a domain-specific vocabulary tailored to the needs of the Valencia Anchor Station as a CEOS LPV supersite.\nThe model provides additional classes and properties to represent, in a homogeneous way, the different observational platforms: field sensors installed at VAS stations, UAVs equipped with multispectral cameras, and satellite missions such as Sentinel-2 and Sentinel-3. All observations follow a common SOSA pattern and share the same structure for results, units and timestamps.\nBy aligning field, UAV and satellite observations under a unified semantic framework, the VAS ontology supports interoperable data access, consistent representation across scales, and integrated analysis of the multi-source measurements collected in ASOTVAS.",
+    "homepage": "https://robotica.uv.es/proyectos/ASOTVAS/def/ciencia-tecnologia/vas",
+    "id": "lov.vas",
+    "name": "VAS. A Semantic Model for Earth Observation Remote Sensing",
+    "prefix": "vas",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "https://robotica.uv.es/proyectos/ASOTVAS/def/ciencia-tecnologia/vas#$1"
   },
   "lov.vcard": {
     "authority": "lov",
@@ -9320,6 +10604,17 @@
     "subjects": [],
     "uri_format": "http://www.ics.forth.gr/isl/VoIDWarehouse/VoID_Extension_Schema.owl$1"
   },
+  "lov.vpa": {
+    "authority": "lov",
+    "description": "ERA ontology for verified permissions, as applied in vehicle(type) authorisations, registrations and approvals",
+    "homepage": "https://w3id.org/vpa",
+    "id": "lov.vpa",
+    "name": "ERA ontology for verified permissions",
+    "prefix": "vpa",
+    "source": "lov.linkeddata.es",
+    "subjects": [],
+    "uri_format": "https://w3id.org/vpa#$1"
+  },
   "lov.vra": {
     "authority": "lov",
     "description": "Le VRA Core est un ensemble de propri\u00e9t\u00e9s de m\u00e9tadonn\u00e9es pour d\u00e9crire les oeuvres d'art visuelles et les images qui les documentent.",
@@ -9395,8 +10690,8 @@
     "prefix": "w3c-ssn",
     "source": "lov.linkeddata.es",
     "subjects": [
-      "earth and related environmental sciences",
-      "computer and information sciences"
+      "computer and information sciences",
+      "earth and related environmental sciences"
     ],
     "uri_format": "https://www.w3.org/ns/ssn/$1"
   },
@@ -9456,6 +10751,20 @@
     "source": "lov.linkeddata.es",
     "subjects": [],
     "uri_format": "http://purl.org/net/wf-motifs#$1"
+  },
+  "lov.wfont": {
+    "authority": "lov",
+    "description": "The Wind Farm Ontology (wfont) describes wind farms and their components. It is inspired by the SANDIA Report SAND2009-1171 and DAEKIN project outcomes. It reuses the AffectedBy and EEP (Execution-Executor-Procedure) ontology design patterns to discover sensors or actuators that observe or act on a given quality or feature of interest.",
+    "homepage": "https://w3id.org/wfont",
+    "id": "lov.wfont",
+    "name": "Wind Farm Ontology (wfont)",
+    "prefix": "wfont",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences",
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "https://w3id.org/wfont#$1"
   },
   "lov.wfprov": {
     "authority": "lov",
@@ -9585,6 +10894,33 @@
       "computer and information sciences"
     ],
     "uri_format": "https://www.w3.org/2019/wot/security#$1"
+  },
+  "lov.ws": {
+    "authority": "lov",
+    "description": "This ontology is for use in describing\nWorkspaces.  Workspaces are places where data is stored and associated policies of privacy.\nA given application typically stores information in several different\nworkspaces, some being user private, some shared, and some public.\nit is crucial that the user has easy control over the destiny of information.",
+    "homepage": "https://www.w3.org/ns/pim/space",
+    "id": "lov.ws",
+    "name": "An ontology for describing Workspaces.",
+    "prefix": "ws",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "computer and information sciences"
+    ],
+    "uri_format": "http://www.w3.org/ns/pim/space#$1"
+  },
+  "lov.wty": {
+    "authority": "lov",
+    "description": "Vocabulaire pour garanties et contrats lisibles par machine, permettant l'automatisation compl\u00e8te des d\u00e9cisions de paiement et \u00e9valuation de couverture dans le service apr\u00e8s-vente.",
+    "homepage": "https://ns.verisav.fr/wty#",
+    "id": "lov.wty",
+    "name": "Verisav Warranty & Contracts Vocabulary",
+    "prefix": "wty",
+    "source": "lov.linkeddata.es",
+    "subjects": [
+      "agriculture, forestry, and fisheries",
+      "law"
+    ],
+    "uri_format": "https://ns.verisav.fr/wty#$1"
   },
   "lov.xapi": {
     "authority": "lov",
