@@ -52,6 +52,32 @@ abcd-access-biological-collection-data:
   - http://www.tdwg.org/schemas/abcd/2.1
   - https://abcd.tdwg.org/xml/ABCD_2.06.xsd
   - http://www.tdwg.org/schemas/abcd/2.06
+abcd-zoology:
+  acronym: ABCD Zoology
+  field_of_science:
+  - biological sciences
+  - natural sciences
+  - zoology
+  identifier:
+  - type: local
+    value: msc:m110
+  - type: homepage
+    value: https://abcd.tdwg.org/xml/
+  - type: schema
+    value: https://abcd.tdwg.org/xml/ABCD_3.0_zoology.xsd
+  - type: namespace
+    value: http://www.tdwg.org/schemas/abcd/3.0_zoology
+  mappings: []
+  subject_areas:
+  - Zoology
+  - Biological diversity
+  title: ABCD Zoology
+  urls:
+  - msc:m110
+  - https://abcd.tdwg.org/xml/
+  - https://abcd.tdwg.org/xml/documentation/ABCD_3.0_zoology
+  - https://abcd.tdwg.org/xml/ABCD_3.0_zoology.xsd
+  - http://www.tdwg.org/schemas/abcd/3.0_zoology
 abcddna:
   acronym: ABCDDNA
   field_of_science:
@@ -216,6 +242,25 @@ agris-application-profile:
   - https://doi.org/10.25504/FAIRsharing.32e620
   - http://www.fao.org/docrep/008/ae909e/ae909e00.htm
   - http://www.fao.org/agris
+amb:
+  acronym: AMB
+  field_of_science: []
+  identifier:
+  - type: local
+    value: msc:m126
+  - type: homepage
+    value: https://w3id.org/kim/amb/latest/
+  - type: namespace
+    value: https://w3id.org/kim/amb/
+  mappings: []
+  subject_areas:
+  - Education
+  title: General metadata profile for educational resources (AMB)
+  urls:
+  - msc:m126
+  - https://w3id.org/kim/amb/latest/
+  - https://w3id.org/kim/amb/latest/schemas/schema.json
+  - https://w3id.org/kim/amb/
 amf-academic-metadata-format:
   acronym: AMF
   field_of_science:
@@ -486,6 +531,30 @@ bibtex-format:
   - http://lindat.mff.cuni.cz/ns/experimental/bibtex
   - http://repository.clarin.dk/ns/experimental/bibtex
   - http://purl.org/net/nknouf/ns/bibtex#
+bids-brain-imaging-data-structure:
+  acronym: BIDS
+  field_of_science:
+  - biological sciences
+  - medical and health sciences
+  - physiology
+  identifier:
+  - type: local
+    value: msc:m113
+  - type: homepage
+    value: https://bids.neuroimaging.io/index.html
+  - type: homepage
+    value: https://bids.neuroimaging.io/
+  mappings: []
+  subject_areas:
+  - Biomedical Sciences
+  - Physiology
+  title: Brain Imaging Data Structure
+  urls:
+  - msc:m113
+  - https://bids.neuroimaging.io/index.html
+  - https://bids.neuroimaging.io/
+  - https://bids-specification.readthedocs.io/en/stable/01-introduction.html
+  - https://bids-specification.readthedocs.io/en/stable/
 bioschemas:
   acronym: bioschemas
   field_of_science:
@@ -654,6 +723,24 @@ cerif:
   - urn:xmlns:org:eurocris:cerif-1.4-0
   - http://www.eurocris.org/ontologies/cerif/1.3#
   - https://www.openaire.eu/cerif-profile/1.1/
+cessda-data-catalogue-ddi-profiles:
+  acronym: CDC DDI Profiles
+  field_of_science:
+  - social sciences
+  - sociology
+  identifier:
+  - type: local
+    value: msc:m121
+  - type: homepage
+    value: https://cmv.cessda.eu/documentation/profiles.html
+  mappings: []
+  subject_areas:
+  - Sociology
+  title: CESSDA Data Catalogue DDI Profiles
+  urls:
+  - msc:m121
+  - https://cmv.cessda.eu/documentation/profiles.html
+  - https://cmv.cessda.eu/profiles/cdc/
 cessda-mli-council-european-social-science-data-archives-minimum-level-inf:
   acronym:
   field_of_science:
@@ -728,6 +815,31 @@ chardm-astronomical-dataset-characterisation:
   - https://doi.org/10.25504/FAIRsharing.yYjZWb
   - https://www.ivoa.net/documents/cover/CharacterisationDM-20070530.html
   - http://www.ivoa.net/xml/Characterisation/Characterisation-v1.11.xsd
+cidoc-crm:
+  acronym: CIDOC CRM
+  field_of_science:
+  - archaeology
+  - history
+  - humanities
+  identifier:
+  - type: local
+    value: msc:m114
+  - type: homepage
+    value: https://cidoc-crm.org/
+  - type: namespace
+    value: http://www.cidoc-crm.org/cidoc-crm/
+  mappings: []
+  subject_areas:
+  - Cultural heritage
+  - Humanities
+  - History
+  - Archaeology
+  title: CIDOC Conceptual Reference Model
+  urls:
+  - msc:m114
+  - https://cidoc-crm.org/
+  - https://www.cidoc-crm.org/versions-of-the-cidoc-crm
+  - http://www.cidoc-crm.org/cidoc-crm/
 cif-crystallographic-information-framework:
   acronym: CIF
   field_of_science:
@@ -784,6 +896,25 @@ cim-common-information-model:
   - https://earthsystemcog.org/projects/es-doc-models/cim_versions
   - https://earthsystemcog.org/projects/es-doc-models/cim
   - https://github.com/ES-DOC/esdoc-cim/blob/v1.10.0/cim.xsd
+cimr:
+  acronym: CIMR
+  field_of_science:
+  - biochemistry
+  - cell metabolism
+  - natural sciences
+  identifier:
+  - type: local
+    value: msc:m130
+  - type: homepage
+    value: https://github.com/MSI-Metabolomics-Standards-Initiative/CIMR/
+  mappings: []
+  subject_areas:
+  - Biochemistry
+  - Metabolism
+  title: Core Information for Metabolomics Reporting
+  urls:
+  - msc:m130
+  - https://github.com/MSI-Metabolomics-Standards-Initiative/CIMR/
 clarivate-data-citation-index-schema:
   acronym: dci
   field_of_science:
@@ -811,6 +942,8 @@ cmd-component-metadata:
   - languages and literature
   - linguistics
   identifier:
+  - type: local
+    value: msc:m122
   - type: local
     value: fuji:m6
   - type: registry
@@ -840,6 +973,7 @@ cmd-component-metadata:
   - Languages
   title: Component MetaData Specification (CMDI)
   urls:
+  - msc:m122
   - fuji:m6
   - https://doi.org/10.25504/FAIRsharing.2e0599
   - http://www.clarin.eu/cmd/
@@ -904,6 +1038,101 @@ codemeta:
   - https://w3id.org/codemeta/
   - https://doi.org/10.5063/schema/codemeta-1.0
   - https://doi.org/10.5063/schema/codemeta-2.0
+crmarchaeo:
+  acronym: CRMarchaeo
+  field_of_science:
+  - archaeology
+  - humanities
+  identifier:
+  - type: local
+    value: msc:m118
+  - type: homepage
+    value: https://www.cidoc-crm.org/crmarchaeo/
+  - type: namespace
+    value: http://www.cidoc-crm.org/extensions/crmarchaeo/
+  mappings: []
+  subject_areas:
+  - Archaeology
+  - Cultural heritage
+  title: CRMarchaeo
+  urls:
+  - msc:m118
+  - https://www.cidoc-crm.org/crmarchaeo/
+  - http://www.cidoc-crm.org/extensions/crmarchaeo/
+crmdig:
+  acronym: CRMdig
+  field_of_science:
+  - humanities
+  identifier:
+  - type: local
+    value: msc:m116
+  - type: homepage
+    value: https://www.cidoc-crm.org/crmdig/
+  - type: namespace
+    value: http://www.cidoc-crm.org/extensions/crmdig/
+  - type: namespace
+    value: http://www.ics.forth.gr/isl/CRMdig/
+  - type: namespace
+    value: http://www.ics.forth.gr/isl/CRMext/CRMdig.rdfs/
+  mappings: []
+  subject_areas:
+  - Cultural heritage
+  - Humanities
+  title: CRMdig
+  urls:
+  - msc:m116
+  - https://www.cidoc-crm.org/crmdig/
+  - http://www.cidoc-crm.org/extensions/crmdig/
+  - http://www.ics.forth.gr/isl/CRMdig/
+  - http://www.ics.forth.gr/isl/CRMext/CRMdig.rdfs/
+crmsci:
+  acronym: CRMsci
+  field_of_science:
+  - humanities
+  identifier:
+  - type: local
+    value: msc:m115
+  - type: homepage
+    value: https://cidoc-crm.org/crmsci/
+  - type: namespace
+    value: http://www.cidoc-crm.org/extensions/crmsci/
+  - type: namespace
+    value: http://www.cidoc-crm.org/cidoc-crm/CRMsci/
+  - type: namespace
+    value: http://www.ics.forth.gr/isl/CRMsci/
+  mappings: []
+  subject_areas:
+  - Cultural heritage
+  - Humanities
+  title: CRMsci
+  urls:
+  - msc:m115
+  - https://cidoc-crm.org/crmsci/
+  - http://www.cidoc-crm.org/extensions/crmsci/
+  - http://www.cidoc-crm.org/cidoc-crm/CRMsci/
+  - http://www.ics.forth.gr/isl/CRMsci/
+crmtex:
+  acronym: CRMtex
+  field_of_science:
+  - archaeology
+  - humanities
+  identifier:
+  - type: local
+    value: msc:m119
+  - type: homepage
+    value: https://www.cidoc-crm.org/crmtex/
+  - type: namespace
+    value: http://www.cidoc-crm.org/extensions/crmtex/
+  mappings: []
+  subject_areas:
+  - Humanities
+  - Cultural heritage
+  - Archaeology
+  title: CRMtex
+  urls:
+  - msc:m119
+  - https://www.cidoc-crm.org/crmtex/
+  - http://www.cidoc-crm.org/extensions/crmtex/
 croissant:
   acronym: Croissant
   field_of_science:
@@ -1109,6 +1338,25 @@ csmd-cclrc-core-scientific-metadata-model:
   - http://icatproject-contrib.github.io/CSMD/
   - http://www.purl.org/net/CSMD/4.0#
   - http://www.escience.clrc.ac.uk/schemas/scientific
+csvw:
+  acronym: CSVW
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: msc:m125
+  - type: homepage
+    value: https://www.w3.org/TR/tabular-data-primer/
+  - type: namespace
+    value: http://www.w3.org/ns/csvw#
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  title: CSV on the Web
+  urls:
+  - msc:m125
+  - https://www.w3.org/TR/tabular-data-primer/
+  - http://www.w3.org/ns/csvw#
 csw-catalogue-schema:
   acronym: CSW
   field_of_science:
@@ -1464,6 +1712,8 @@ dcat-data-catalog-vocabulary:
   identifier:
   - type: local
     value: msc:m12
+  - type: local
+    value: msc:m124
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.h4j3qm
   - type: local
@@ -1488,6 +1738,7 @@ dcat-data-catalog-vocabulary:
   title: DCAT (Data Catalog Vocabulary)
   urls:
   - msc:m12
+  - msc:m124
   - https://doi.org/10.25504/FAIRsharing.h4j3qm
   - http://www.dcc.ac.uk/resources/metadata-standards/dcat-data-catalog-vocabulary
   - http://www.w3.org/TR/vocab-dcat/
@@ -2120,6 +2371,30 @@ eml-ecological-metadata-language:
   - https://eml.ecoinformatics.org/eml-2.2.0
   - https://eml.ecoinformatics.org/eml-2.2.1
   - https://eml.ecoinformatics.org/schema/eml_xsd
+engmeta:
+  acronym: EngMeta
+  field_of_science:
+  - computer and information sciences
+  - natural sciences
+  - physical sciences
+  identifier:
+  - type: local
+    value: msc:m100
+  - type: homepage
+    value: https://www.izus.uni-stuttgart.de/fokus/engmeta
+  - type: namespace
+    value: http://www.ub.uni-stuttgart.de/dipling
+  mappings: []
+  subject_areas:
+  - Engineering
+  - Physics
+  - Computer applications
+  title: EngMeta
+  urls:
+  - msc:m100
+  - https://www.izus.uni-stuttgart.de/fokus/engmeta
+  - https://doi.org/10.18419/darus-500
+  - http://www.ub.uni-stuttgart.de/dipling
 epicur-metadata-schema:
   acronym: epicur
   field_of_science: []
@@ -2143,6 +2418,33 @@ epicur-metadata-schema:
   - urn:nbn:de:1111-2004033116
   - https://files.dnb.de/Web/xepicur.xsd
   - https://wiki.dnb.de/display/URNSERVDOK/xepicur+-+XML-Datentransferformat+zur+Verwaltung+von+URN
+epidoc:
+  acronym: EpiDoc
+  field_of_science:
+  - archaeology
+  - history
+  - humanities
+  - languages and literature
+  identifier:
+  - type: local
+    value: msc:m120
+  - type: homepage
+    value: https://epidoc.stoa.org/
+  - type: homepage
+    value: https://github.com/EpiDoc
+  mappings: []
+  subject_areas:
+  - Archaeology
+  - History
+  - Humanities
+  - Languages
+  title: TEI/EpiDoc
+  urls:
+  - msc:m120
+  - https://epidoc.stoa.org/
+  - https://github.com/EpiDoc
+  - https://epidoc.stoa.org/schema/
+  - http://www.stoa.org/epidoc/schema/
 eprints-meta-tags:
   acronym: EPrints-Meta
   field_of_science:
@@ -2371,6 +2673,8 @@ fhir-fast-healthcare-interoperability-resources:
   - medical and health sciences
   identifier:
   - type: local
+    value: msc:m103
+  - type: local
     value: fuji:m47
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.25k4yp
@@ -2383,6 +2687,7 @@ fhir-fast-healthcare-interoperability-resources:
   - Clinical medicine
   title: Fast Healthcare Interoperability Resources
   urls:
+  - msc:m103
   - fuji:m47
   - https://doi.org/10.25504/FAIRsharing.25k4yp
   - https://hl7.org/fhir/
@@ -2510,6 +2815,26 @@ genome-metadata:
   - msc:m19
   - http://www.dcc.ac.uk/resources/metadata-standards/genome-metadata
   - http://enews.patricbrc.org/faqs/genome-metadata-faqs/
+geocore:
+  acronym: geocore
+  field_of_science:
+  - natural sciences
+  - physical geography
+  identifier:
+  - type: local
+    value: msc:m132
+  - type: homepage
+    value: https://canadian-geospatial-platform.github.io/geocore/docs/geocore-format/
+  - type: homepage
+    value: https://github.com/Canadian-Geospatial-Platform/geocore
+  mappings: []
+  subject_areas:
+  - Geography
+  title: geocore
+  urls:
+  - msc:m132
+  - https://canadian-geospatial-platform.github.io/geocore/docs/geocore-format/
+  - https://github.com/Canadian-Geospatial-Platform/geocore
 geodcat:
   acronym: GeoDCAT
   field_of_science:
@@ -2603,6 +2928,23 @@ gesmests-generic-statistical-message-time-series:
   urls:
   - msc:m62
   - http://www.ecb.int/stats/services/sdmx/html/index.en.html
+giate:
+  acronym: GIATE
+  field_of_science:
+  - biological sciences
+  - clinical medicine
+  - medical and health sciences
+  identifier:
+  - type: local
+    value: msc:m131
+  mappings: []
+  subject_areas:
+  - Clinical medicine
+  - Biomedical Sciences
+  title: Guidelines for Information About Therapy Experiments
+  urls:
+  - msc:m131
+  - https://doi.org/10.1186/1756-0500-5-10
 gsim-generic-statistical-information-model:
   acronym:
   field_of_science:
@@ -2681,6 +3023,27 @@ idf-international-doi-foundation-metadata-kernel:
   - https://www.doi.org/the-identifier/resources/handbook/doi_kernel_xml_schema/
   - https://www.doi.org/doi_schemas/DOIMetadataKernel.xsd
   - http://www.doi.org/2010/DOISchema
+ifdo:
+  acronym: iFDO
+  field_of_science:
+  - marine biology
+  - natural sciences
+  - oceanography
+  identifier:
+  - type: local
+    value: msc:m134
+  - type: homepage
+    value: https://marine-imaging.com/fair/
+  mappings: []
+  subject_areas:
+  - Marine biology
+  - Oceanography
+  title: iFDO - image FAIR Digital Object
+  urls:
+  - msc:m134
+  - https://marine-imaging.com/fair/
+  - https://marine-imaging.com/fair/schemas/
+  - https://datahub.pages.hzdr.de/marehub/ag-videosimages/fair-marine-images/
 imdi-metadata-schema:
   acronym: IMDI
   field_of_science:
@@ -2910,6 +3273,8 @@ iso-19115:
   identifier:
   - type: local
     value: msc:m22
+  - type: local
+    value: msc:m133
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.t7mby9
   - type: local
@@ -2963,6 +3328,7 @@ iso-19115:
   title: ISO 19115
   urls:
   - msc:m22
+  - msc:m133
   - https://doi.org/10.25504/FAIRsharing.t7mby9
   - http://www.dcc.ac.uk/resources/metadata-standards/iso-19115
   - http://standards.iso.org/iso/19115/-3/
@@ -3165,6 +3531,8 @@ lido-lightweight-information-describing-objects:
   - humanities
   identifier:
   - type: local
+    value: msc:m109
+  - type: local
     value: fuji:m18
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.73558b
@@ -3186,6 +3554,7 @@ lido-lightweight-information-describing-objects:
   - Cultural heritage
   title: LIDO, Lightweight Information Describing Objects
   urls:
+  - msc:m109
   - fuji:m18
   - https://doi.org/10.25504/FAIRsharing.73558b
   - www.lido-schema.org/schema/latest/lido.xsd
@@ -3228,6 +3597,31 @@ lom-higher-education-schema:
   - https://www.oerbw.de/hsoerlom
   - http://www.rdn.ac.uk/oai/lom/lom.xsd
   - https://w3id.org/kim/hs-oer-lom-profil/latest/schemas/hs-oer-lom.xsd
+lrmoo:
+  acronym: LRMoo
+  field_of_science:
+  - humanities
+  - library sciences
+  identifier:
+  - type: local
+    value: msc:m117
+  - type: homepage
+    value: https://cidoc-crm.org/lrmoo/
+  - type: namespace
+    value: http://iflastandards.info/ns/lrm/lrmoo/
+  - type: namespace
+    value: http://iflastandards.info/ns/fr/frbr/frbroo/
+  mappings: []
+  subject_areas:
+  - Bibliographic standards
+  - Information/library standards
+  - Cultural heritage
+  title: LRMoo
+  urls:
+  - msc:m117
+  - https://cidoc-crm.org/lrmoo/
+  - http://iflastandards.info/ns/lrm/lrmoo/
+  - http://iflastandards.info/ns/fr/frbr/frbroo/
 ma-ont:
   acronym: MA-ONT
   field_of_science:
@@ -3367,6 +3761,31 @@ marine-community-profile:
   - http://schemas.aodn.org.au/mcp-2.0
   - http://schemas.aodn.org.au
   - http://schemas.aodn.org.au/mcp-2.0/schema.xsd
+medin:
+  acronym: MEDIN
+  field_of_science:
+  - earth and related environmental sciences
+  - marine biology
+  - natural sciences
+  - oceanography
+  identifier:
+  - type: local
+    value: msc:m123
+  - type: homepage
+    value: https://medin.org.uk/data-standards/medin-discovery-metadata-standard
+  - type: namespace
+    value: http://vocab.nerc.ac.uk/collection/M25/current/MEDIN/
+  mappings: []
+  subject_areas:
+  - Oceanography
+  - Marine biology
+  - Earth sciences
+  title: MEDIN Discovery Metadata Standard
+  urls:
+  - msc:m123
+  - https://medin.org.uk/data-standards/medin-discovery-metadata-standard
+  - https://github.com/medin-marine/Discovery-Standard-public-content
+  - http://vocab.nerc.ac.uk/collection/M25/current/MEDIN/
 metashare-metadata:
   acronym: META-SHARE
   field_of_science:
@@ -3500,6 +3919,30 @@ midas-heritage:
   - https://historicengland.org.uk/images-books/publications/midas-heritage/
   - http://www.english-heritage.org.uk/publications/midas-heritage/
   - http://www.heritage-standards.org/midas/schema/1.0
+mixs:
+  acronym: MIxS
+  field_of_science:
+  - biological sciences
+  - genetics
+  - molecular biology
+  - natural sciences
+  identifier:
+  - type: local
+    value: msc:m108
+  - type: homepage
+    value: https://genomicsstandardsconsortium.github.io/mixs/
+  - type: namespace
+    value: https://w3id.org/mixs/
+  mappings: []
+  subject_areas:
+  - Genetics
+  - Molecular biology
+  - Biological diversity
+  title: Minimum Information about any (x) Sequence
+  urls:
+  - msc:m108
+  - https://genomicsstandardsconsortium.github.io/mixs/
+  - https://w3id.org/mixs/
 mod:
   acronym: MOD
   field_of_science:
@@ -3592,6 +4035,29 @@ museumdat-schema:
   - https://fairsharing.org/4671
   - http://museum.zib.de/museumdat/museumdat-v1.0.xsd
   - http://museum.zib.de/museumdat/
+nbo-q:
+  acronym: NBO-Q
+  field_of_science:
+  - biological sciences
+  - cell biology
+  - natural sciences
+  identifier:
+  - type: local
+    value: msc:m111
+  - type: homepage
+    value: https://github.com/WU-BIMAC/NBOMicroscopyMetadataSpecs
+  - type: namespace
+    value: http://www.NamespaceTest.org/Schemas/NBO/
+  mappings: []
+  subject_areas:
+  - Biology
+  - Cell biology
+  title: 4DN-BINA-OME-QUAREP Microscopy Metadata Specifications
+  urls:
+  - msc:m111
+  - https://github.com/WU-BIMAC/NBOMicroscopyMetadataSpecs
+  - https://github.com/WU-BIMAC/4DNMetadataSchemaXSD2JSONConverter/blob/master/latest/fullSchema.json
+  - http://www.NamespaceTest.org/Schemas/NBO/
 netcdf-attribute-convention-for-dataset-discovery:
   acronym:
   field_of_science: []
@@ -3813,12 +4279,14 @@ odam-datapackage:
   acronym:
   field_of_science: []
   identifier:
+  - type: local
+    value: msc:m127
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.ld9wne
   - type: local
     value: fuji:m56
   - type: homepage
-    value: https://inrae.github.io/ODAM/data-preparation/url
+    value: https://inrae.github.io/ODAM/data-preparation/
   mappings:
   subject_areas:
   - biochemistry
@@ -3828,9 +4296,59 @@ odam-datapackage:
   - bioengineering
   title: ODAM Structural Metadata
   urls:
+  - msc:m127
   - https://doi.org/10.25504/FAIRsharing.ld9wne
   - fuji:m56
-  - https://inrae.github.io/ODAM/data-preparation/url
+  - https://inrae.github.io/ODAM/data-preparation/
+odm-operational-data-model:
+  acronym: ODM
+  field_of_science:
+  - clinical medicine
+  - medical and health sciences
+  identifier:
+  - type: local
+    value: msc:m106
+  - type: homepage
+    value: https://www.cdisc.org/standards/data-exchange/odm
+  - type: namespace
+    value: http://www.cdisc.org/ns/odm/
+  mappings: []
+  subject_areas:
+  - Clinical medicine
+  title: CDISC Operational Data Model
+  urls:
+  - msc:m106
+  - https://www.cdisc.org/standards/data-exchange/odm
+  - http://www.cdisc.org/ns/odm/
+oemetadata:
+  acronym: OEMetadata
+  field_of_science:
+  - economics
+  - environmental sciences
+  - natural sciences
+  - social sciences
+  identifier:
+  - type: local
+    value: msc:m128
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.777897
+  - type: homepage
+    value: https://openenergyplatform.github.io/oemetadata/
+  - type: homepage
+    value: https://github.com/OpenEnergyPlatform/oemetadata
+  mappings: []
+  subject_areas:
+  - Energy
+  - Environmental sciences
+  - Economics
+  title: Open Energy Metadata
+  urls:
+  - msc:m128
+  - https://doi.org/10.25504/FAIRsharing.777897
+  - https://openenergyplatform.github.io/oemetadata/
+  - https://github.com/OpenEnergyPlatform/oemetadata
+  - https://openenergyplatform.github.io/oemetadata/latest/oemetadata/metadata_key_description/
+  - https://raw.githubusercontent.com/OpenEnergyPlatform/oemetadata/
 olac-metadata:
   acronym: OLAC
   field_of_science:
@@ -4095,6 +4613,27 @@ opengraph:
   - fuji:m46
   - https://ogp.me
   - https://ogp.me/ns#
+openpmd:
+  acronym: openPMD
+  field_of_science:
+  - computer and information sciences
+  - natural sciences
+  - physical sciences
+  identifier:
+  - type: local
+    value: msc:m107
+  - type: homepage
+    value: https://www.openpmd.org/
+  mappings: []
+  subject_areas:
+  - Physics
+  - Computer applications
+  title: Open Standard for Particle-Mesh Data
+  urls:
+  - msc:m107
+  - https://www.openpmd.org/
+  - https://github.com/openPMD/openPMD-standard/blob/latest/STANDARD.md
+  - https://doi.org/10.5281/zenodo.591699
 opensearch:
   acronym:
   field_of_science: []
@@ -4198,6 +4737,26 @@ pica-metadata-schema:
   - http://www.oclcpica.org/xmlns/ppxml-1.0
   - http://www.oclcpica.org/xml/picaplus.xsd
   - http://www.oclcpica.org
+plasma-mds:
+  acronym: Plasma-MDS
+  field_of_science:
+  - natural sciences
+  - physical sciences
+  identifier:
+  - type: local
+    value: msc:m105
+  - type: homepage
+    value: https://www.plasma-mds.org
+  mappings: []
+  subject_areas:
+  - Physics
+  title: Plasma Metadata Schema
+  urls:
+  - msc:m105
+  - https://www.plasma-mds.org
+  - https://doi.org/10.1038/s41597-020-00771-0
+  - https://purl.org/plasma-mds
+  - https://www.plasma-mds.org/schema/plasma-mds.json
 premis:
   acronym: premis
   field_of_science:
@@ -4431,6 +4990,8 @@ rda:
   - library sciences
   identifier:
   - type: local
+    value: msc:m104
+  - type: local
     value: fuji:m60
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.39ff0a
@@ -4469,6 +5030,7 @@ rda:
   - Cultural heritage
   title: Resource Description and Access
   urls:
+  - msc:m104
   - fuji:m60
   - https://doi.org/10.25504/FAIRsharing.39ff0a
   - http://www.rdaregistry.info/
@@ -4511,6 +5073,26 @@ rdf-data-cube-vocabulary:
   - https://doi.org/10.25504/FAIRsharing.c3b573
   - http://www.w3.org/TR/vocab-data-cube/
   - http://purl.org/linked-data/cube#
+rembi:
+  acronym: REMBI
+  field_of_science:
+  - biological sciences
+  - cell biology
+  - natural sciences
+  identifier:
+  - type: local
+    value: msc:m112
+  - type: homepage
+    value: https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/
+  mappings: []
+  subject_areas:
+  - Biology
+  - Cell biology
+  title: Recommended Metadata for Biological Images
+  urls:
+  - msc:m112
+  - https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/
+  - https://www.ebi.ac.uk/bioimage-archive/rembi-model-reference/
 resource-metadata-virtual-observatory:
   acronym:
   field_of_science:
@@ -5213,6 +5795,32 @@ waterml:
   - http://www.opengeospatial.org/standards/waterml
   - https://schemas.opengis.net/waterml/2.0/waterml2.xsd
   - http://www.opengis.net/waterml/2.0
+wildlife-disease-data-standard:
+  acronym: WDDS
+  field_of_science:
+  - agricultural sciences
+  - ecology
+  - natural sciences
+  - veterinary sciences
+  - zoology
+  identifier:
+  - type: local
+    value: msc:m135
+  - type: homepage
+    value: https://github.com/viralemergence/wdds
+  - type: namespace
+    value: https://w3id.org/wdds/
+  mappings: []
+  subject_areas:
+  - Animal diseases
+  - Zoology
+  - Ecology
+  title: Wildlife Disease Data Standard
+  urls:
+  - msc:m135
+  - https://github.com/viralemergence/wdds
+  - https://doi.org/10.5281/zenodo.15020049
+  - https://w3id.org/wdds/
 wmo-core-metadata-profile:
   acronym:
   field_of_science:
