@@ -645,16 +645,20 @@ class FAIRCheck:
         return logger_messages
 
     def get_assessment_status(self):
-        """complete, or incomplete if requests failed temporarily (429, timeout ...): the metadata may be available
-        then although they were not found. The scores are not changed. To be called before the log is read."""
+        """complete, or incomplete if metadata or data requests failed temporarily (429, timeout ...): metadata or
+        data may be available then although they were not found. The scores are not changed. To be called before the log is read."""
         failed = incomplete_requests(self.route_log_db)
         if not failed:
-            return {"status": "complete", "message": "All requests were answered", "failed_requests": []}
+            return {
+                "status": "complete",
+                "message": "No metadata or data request failed temporarily",
+                "failed_requests": [],
+            }
         reasons = {}
         for request in failed:
             reasons[request["reason"]] = reasons.get(request["reason"], 0) + 1
         message = (
-            f"{len(failed)} request(s) failed temporarily ("
+            f"{len(failed)} metadata or data request(s) failed temporarily ("
             + ", ".join(f"{reason}: {number}" for reason, number in sorted(reasons.items()))
             + "), scores may be too low, please repeat the assessment"
         )

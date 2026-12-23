@@ -32,6 +32,7 @@ class FAIRResults(Model):
         summary: dict | None = None,
         results: list[AnyOfFAIRResultsResultsItems] | None = None,
         harvested_metadata: list[HarvestResultsMetadata] | None = None,
+        assessment_status: dict | None = None,
     ):
         """FAIRResults - a model defined in Swagger
 
@@ -59,6 +60,8 @@ class FAIRResults(Model):
         :type results: List[AnyOfFAIRResultsResultsItems]
         :param harvested_metadata: The harvested_metadata of this FAIRResults.  # noqa: E501
         :type harvested_metadata: List[HarvestResultsMetadata]
+        :param assessment_status: The assessment_status of this FAIRResults.  # noqa: E501
+        :type assessment_status: Dict
         """
         self.swagger_types = {
             "test_id": str,
@@ -73,6 +76,7 @@ class FAIRResults(Model):
             "summary": dict,
             "results": list[AnyOfFAIRResultsResultsItems],
             "harvested_metadata": list[HarvestResultsMetadata],
+            "assessment_status": dict,
         }
 
         self.attribute_map = {
@@ -88,6 +92,7 @@ class FAIRResults(Model):
             "summary": "summary",
             "results": "results",
             "harvested_metadata": "harvested_metadata",
+            "assessment_status": "assessment_status",
         }
         self._test_id = test_id
         self._request = request
@@ -101,6 +106,7 @@ class FAIRResults(Model):
         self._summary = summary
         self._results = results
         self._harvested_metadata = harvested_metadata
+        self._assessment_status = assessment_status
 
     @classmethod
     def from_dict(cls, dikt) -> "FAIRResults":
@@ -364,3 +370,24 @@ class FAIRResults(Model):
         """
 
         self._harvested_metadata = harvested_metadata
+
+    @property
+    def assessment_status(self) -> dict:
+        """Gets the assessment_status of this FAIRResults.
+
+
+        :return: The assessment_status of this FAIRResults.
+        :rtype: Dict
+        """
+        return self._assessment_status
+
+    @assessment_status.setter
+    def assessment_status(self, assessment_status: dict):
+        """Sets the assessment_status of this FAIRResults.
+
+
+        :param assessment_status: The assessment_status of this FAIRResults.
+        :type assessment_status: Dict
+        """
+
+        self._assessment_status = assessment_status

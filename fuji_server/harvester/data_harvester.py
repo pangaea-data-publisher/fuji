@@ -21,8 +21,10 @@ from fuji_server.helper.mime_helper import identify_content_types, identify_file
 from fuji_server.helper.request_helper import (
     FUJIHTTPRedirectHandler,
     FUJIHTTPSHandler,
+    RequestHelper,
     decode_content,
     get_request_context,
+    network_error_status,
 )
 
 # data files are downloaded by a shared pool: limits the load on the servers,
@@ -119,6 +121,7 @@ class DataHarvester:
         self.data = {}
         self.landing_page = landing_page
         self.delay_time = 3
+        self.route_log_db = []  # one entry per download, like those of the RequestHelper
 
     def expand_url(self, url):
         # replace local urls with full path from landing_page URI
@@ -226,6 +229,11 @@ class DataHarvester:
                 for urldict in urls_to_check.values()
             ]
             wait(futures)
+            # taken over here, the pool threads do not run in the request_context of the assessment
+            ctx = get_request_context()
+            if ctx is not None:
+                ctx.route_log_db.extend(self.route_log_db)
+                self.route_log_db = []
             for future in futures:
                 if future.exception() is not None:
                     self.logger.warning(f"FsF-F3-01M : Data file retrieval failed -: {future.exception()!r}")
@@ -265,6 +273,19 @@ class DataHarvester:
         content = b"".join(chunks)
         return content[: self.max_download_size], (size > self.max_download_size or timed_out)
 
+    def _log_download(self, url, status, t_start, response=None):
+        """Entry of the route log for a download, used for assessment_status"""
+        entry = RequestHelper(url, self.logger, origin=self.landing_page)._new_route_log(
+            initiator="data_harvester", metric_id="FsF-F3-01M"
+        )
+        entry.update(
+            accept="*/*",
+            status=status,
+            duration_s=round(time.perf_counter() - t_start, 3),
+            redirect_url=response.geturl() if response is not None else None,
+        )
+        self.route_log_db.append(entry)
+
     def get_url_data_and_info(self, urldict, timeout=None, auth_hosts=None):
         timeout = timeout or self.timeout
         header = {"Accept": "*/*", "User-Agent": self.user_agent}
@@ -274,6 +295,8 @@ class DataHarvester:
                 url = self.expand_url(url)
             response = None
             tail_fetcher = None
+            t_start = time.perf_counter()
+            status = None  # for the route log
             redirect_status_list = []
             # the token only goes to allowed hosts, also after redirects
             auth_header = None
@@ -296,6 +319,7 @@ class DataHarvester:
                 )
                 request = urllib.request.Request(url, headers=header)
                 response = opener.open(request, timeout=timeout)
+                status = response.getcode()
                 redirect_status_list = redirect_handler.status_list
 
                 def tail_fetcher(nbytes):
@@ -308,8 +332,10 @@ class DataHarvester:
                 self.logger.warning(
                     f"FsF-R1.3-02D : Content identifier inaccessible -: {url}, HTTPError code {e.code} "
                 )
+                status = int(e.code)
                 redirect_status_list = [int(e.code)]
             except urllib.error.URLError as e:
+                status = network_error_status(e)
                 self.logger.exception(e.reason)
                 self.logger.warning(
                     f"FsF-F3-01M : Content identifier inaccessible -: {url}, URLError reason {e.reason} "
@@ -322,13 +348,18 @@ class DataHarvester:
                 )
                 redirect_status_list = redirect_handler.status_list
             except Exception as e:
+                status = network_error_status(e)
                 self.logger.warning("FsF-F3-01M : Content identifier inaccessible -:" + url + " E: " + str(e))
                 self.logger.warning("FsF-R1-01MD : Content identifier inaccessible -:" + url + " E: " + str(e))
                 self.logger.warning("FsF-R1.3-02D : Content identifier inaccessible -:" + url + " E: " + str(e))
                 redirect_status_list = redirect_handler.status_list
             try:
                 self.set_data_info(urldict, response, redirect_status_list, tail_fetcher=tail_fetcher)
+            except TimeoutError as e:  # while reading the file
+                status = network_error_status(e)
+                raise
             finally:
+                self._log_download(url, status, t_start, response)
                 if response is not None:
                     try:
                         response.close()

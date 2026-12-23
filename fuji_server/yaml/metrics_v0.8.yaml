@@ -421,7 +421,7 @@ metrics:
     metric_test_name: Metadata uses terms from registered vocabularies that are identified by their namespaces
     metric_test_score: 1
     metric_test_maturity: 3
-    metric_test_requirements:
+    metric_test_requirments:
     - expected_values: http://f-uji.net/vocab/semantic_resource
       modality: any
       comment: Semantic resources listed here are registered or indexed. Metadata schemas and databases are not accepted

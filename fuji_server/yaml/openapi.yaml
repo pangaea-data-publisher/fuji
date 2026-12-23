@@ -240,6 +240,32 @@ components:
           type: string
         total_metrics:
           type: integer
+        assessment_status:
+          type: object
+          description: >-
+            Tells if metadata or data requests of the assessment failed temporarily (e.g. HTTP 429, timeout). The
+            scores of an incomplete assessment may be too low, it should be repeated.
+          properties:
+            status:
+              type: string
+              enum:
+              - complete
+              - incomplete
+            message:
+              type: string
+            failed_requests:
+              type: array
+              items:
+                type: object
+                properties:
+                  url:
+                    type: string
+                  accept:
+                    type: string
+                  status:
+                    type: integer
+                  reason:
+                    type: string
         summary:
           type: object
           additionalProperties: true
