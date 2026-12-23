@@ -1,14 +1,14 @@
 abcd-access-biological-collection-data:
   acronym: ABCD
   field_of_science:
-  - geology
-  - zoology
+  - biological sciences
+  - botany
   - earth and related environmental sciences
   - genetics
-  - botany
-  - biological sciences
-  - palaeontology
+  - geology
   - natural sciences
+  - palaeontology
+  - zoology
   identifier:
   - type: local
     value: msc:m1
@@ -83,8 +83,8 @@ abcdefg-access-biological-collection-databases-extended-geosciences:
   field_of_science:
   - earth and related environmental sciences
   - mineralogy
-  - palaeontology
   - natural sciences
+  - palaeontology
   identifier:
   - type: local
     value: msc:m43
@@ -108,6 +108,30 @@ abcdefg-access-biological-collection-databases-extended-geosciences:
   - http://www.geocase.eu/efg
   - http://www.geocase.eu/sites/geocase.biodiv.naturkundemuseum-berlin.de/documentation/abcdefg.xsd
   - http://www.synthesys.info/ABCDEFG/1.0
+ac:
+  acronym: AC
+  field_of_science:
+  - biological sciences
+  - natural sciences
+  identifier:
+  - type: local
+    value: fuji:m66
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.md3e78
+  - type: homepage
+    value: https://github.com/tdwg/ac
+  - type: namespace
+    value: http://rs.tdwg.org/ac/terms/
+  mappings: []
+  subject_areas:
+  - Biological diversity
+  - Biology
+  title: Audubon Core Multimedia Resources Metadata Schema
+  urls:
+  - fuji:m66
+  - https://doi.org/10.25504/FAIRsharing.md3e78
+  - https://github.com/tdwg/ac
+  - http://rs.tdwg.org/ac/terms/
 agls-metadata-profile:
   acronym: AGLS
   field_of_science:
@@ -220,9 +244,9 @@ amf-academic-metadata-format:
 anzlic-metadata-profile:
   acronym: ANZLIC
   field_of_science:
-  - physical geography
   - cartography
   - natural sciences
+  - physical geography
   identifier:
   - type: local
     value: msc:m46
@@ -321,6 +345,8 @@ asset-description-metadata-schema-adms:
     value: http://www.w3.org/TR/vocab-adms/
   - type: namespace
     value: http://www.w3.org/ns/adms#
+  - type: namespace
+    value: http://data.europa.eu/w21/
   mappings:
   subject_areas:
   - Social policy
@@ -330,6 +356,7 @@ asset-description-metadata-schema-adms:
   - https://doi.org/10.25504/FAIRsharing.es2t25
   - http://www.w3.org/TR/vocab-adms/
   - http://www.w3.org/ns/adms#
+  - http://data.europa.eu/w21/
 atom-syndication-format:
   acronym: ATOM
   field_of_science:
@@ -383,6 +410,53 @@ avm-astronomy-visualization-metadata:
   - http://www.virtualastronomy.org/avm_metadata.php#2
   - http://www.virtualastronomy.org/avm_metadata.php
   - http://www.communicatingastronomy.org/avm/1.0/
+bibframe:
+  acronym: BIBFRAME
+  field_of_science:
+  - humanities
+  - library sciences
+  identifier:
+  - type: local
+    value: fuji:m68
+  - type: homepage
+    value: https://www.loc.gov/bibframe/
+  - type: namespace
+    value: http://id.loc.gov/ontologies/bibframe/
+  - type: namespace
+    value: http://id.loc.gov/ontologies/bflc/
+  mappings: []
+  subject_areas:
+  - Bibliographic standards
+  - Information/library standards
+  title: Bibliographic Framework
+  urls:
+  - fuji:m68
+  - https://www.loc.gov/bibframe/
+  - http://id.loc.gov/ontologies/bibframe/
+  - http://id.loc.gov/ontologies/bflc/
+bibo:
+  acronym: BIBO
+  field_of_science:
+  - humanities
+  - library sciences
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m58
+  - type: homepage
+    value: https://www.dublincore.org/specifications/bibo/
+  - type: namespace
+    value: http://purl.org/ontology/bibo/
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  - Bibliographic standards
+  - Information/library standards
+  title: Bibliographic Ontology
+  urls:
+  - fuji:m58
+  - https://www.dublincore.org/specifications/bibo/
+  - http://purl.org/ontology/bibo/
 bibtex-format:
   acronym: BibTeX
   field_of_science: []
@@ -399,6 +473,8 @@ bibtex-format:
     value: http://lindat.mff.cuni.cz/ns/experimental/bibtex
   - type: namespace
     value: http://repository.clarin.dk/ns/experimental/bibtex
+  - type: namespace
+    value: http://purl.org/net/nknouf/ns/bibtex#
   mappings:
   subject_areas:
   title: BibTeX
@@ -409,11 +485,12 @@ bibtex-format:
   - http://clarin-pl.eu/ns/experimental/bibtex
   - http://lindat.mff.cuni.cz/ns/experimental/bibtex
   - http://repository.clarin.dk/ns/experimental/bibtex
+  - http://purl.org/net/nknouf/ns/bibtex#
 bioschemas:
   acronym: bioschemas
   field_of_science:
-  - medical and health sciences
   - biological sciences
+  - medical and health sciences
   identifier:
   - type: local
     value: fuji:m51
@@ -423,6 +500,8 @@ bioschemas:
     value: http://bioschemas.org/
   - type: namespace
     value: https://bioschemas.org/profiles/Dataset/1.0-RELEASE
+  - type: namespace
+    value: https://bioschemas.org/profiles/
   - type: homepage
     value: https://bioschemas.org/
   mappings:
@@ -434,14 +513,15 @@ bioschemas:
   - https://doi.org/10.25504/FAIRsharing.c3eae6
   - http://bioschemas.org/
   - https://bioschemas.org/profiles/Dataset/1.0-RELEASE
+  - https://bioschemas.org/profiles/
   - https://bioschemas.org/
 carare-metadata-schema:
   acronym: CARARE
   field_of_science:
-  - architectural design
   - archaeology
-  - humanities
+  - architectural design
   - history
+  - humanities
   identifier:
   - type: local
     value: msc:m49
@@ -500,16 +580,16 @@ cdwa-lite-schema:
 cedar-template-model:
   acronym: CEDAR
   field_of_science:
-  - public administration
-  - engineering and technology
-  - agriculture
-  - earth and related environmental sciences
-  - social sciences
-  - medical and health sciences
   - agricultural sciences
-  - medical engineering
+  - agriculture
   - clinical medicine
+  - earth and related environmental sciences
+  - engineering and technology
+  - medical and health sciences
+  - medical engineering
   - natural sciences
+  - public administration
+  - social sciences
   identifier:
   - type: local
     value: msc:m94
@@ -605,8 +685,8 @@ cf-climate-and-forecast-metadata-conventions:
   field_of_science:
   - climatology
   - meteorology
-  - oceanography
   - natural sciences
+  - oceanography
   identifier:
   - type: local
     value: msc:m5
@@ -651,11 +731,11 @@ chardm-astronomical-dataset-characterisation:
 cif-crystallographic-information-framework:
   acronym: CIF
   field_of_science:
-  - materials engineering
-  - crystallography
-  - natural sciences
   - chemical sciences
+  - crystallography
   - engineering and technology
+  - materials engineering
+  - natural sciences
   identifier:
   - type: local
     value: msc:m6
@@ -707,8 +787,8 @@ cim-common-information-model:
 clarivate-data-citation-index-schema:
   acronym: dci
   field_of_science:
-  - library sciences
   - humanities
+  - library sciences
   identifier:
   - type: local
     value: fuji:m39
@@ -727,9 +807,9 @@ clarivate-data-citation-index-schema:
 cmd-component-metadata:
   acronym: CMDI
   field_of_science:
+  - humanities
   - languages and literature
   - linguistics
-  - humanities
   identifier:
   - type: local
     value: fuji:m6
@@ -777,8 +857,8 @@ coards-conventions:
   field_of_science:
   - climatology
   - meteorology
-  - oceanography
   - natural sciences
+  - oceanography
   identifier:
   - type: local
     value: msc:m51
@@ -796,11 +876,39 @@ coards-conventions:
   - msc:m51
   - https://doi.org/10.25504/FAIRsharing.9614ca
   - http://ferret.wrc.noaa.gov/noaa_coop/coop_cdf_profile.html
+codemeta:
+  acronym: CodeMeta
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m70
+  - type: homepage
+    value: https://codemeta.github.io/
+  - type: namespace
+    value: https://codemeta.github.io/terms/
+  - type: namespace
+    value: https://w3id.org/codemeta/
+  - type: namespace
+    value: https://doi.org/10.5063/schema/codemeta-1.0
+  - type: namespace
+    value: https://doi.org/10.5063/schema/codemeta-2.0
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  title: CodeMeta
+  urls:
+  - fuji:m70
+  - https://codemeta.github.io/
+  - https://codemeta.github.io/terms/
+  - https://w3id.org/codemeta/
+  - https://doi.org/10.5063/schema/codemeta-1.0
+  - https://doi.org/10.5063/schema/codemeta-2.0
 croissant:
   acronym: Croissant
   field_of_science:
-  - machine learning
   - artificial intelligence
+  - machine learning
   identifier:
   - type: local
     value: fuji:m52
@@ -880,13 +988,13 @@ crossref-schema:
 cruise-summary-reports:
   acronym: CSR
   field_of_science:
-  - oceanography
   - climatology
   - earth and related environmental sciences
-  - hydrology
   - glaciology
+  - hydrology
   - meteorology
   - natural sciences
+  - oceanography
   identifier:
   - type: local
     value: msc:m52
@@ -919,11 +1027,11 @@ cruise-summary-reports:
 csdgm-extensions-remote-sensing-metadata:
   acronym: CSDGM
   field_of_science:
-  - oceanography
   - climatology
   - hydrology
   - meteorology
   - natural sciences
+  - oceanography
   identifier:
   - type: local
     value: msc:m53
@@ -968,12 +1076,12 @@ csl-json:
 csmd-cclrc-core-scientific-metadata-model:
   acronym: CSMD
   field_of_science:
-  - materials engineering
   - biochemistry
-  - crystallography
-  - natural sciences
   - chemical sciences
+  - crystallography
   - engineering and technology
+  - materials engineering
+  - natural sciences
   identifier:
   - type: local
     value: msc:m8
@@ -1004,8 +1112,8 @@ csmd-cclrc-core-scientific-metadata-model:
 csw-catalogue-schema:
   acronym: CSW
   field_of_science:
-  - earth and related environmental sciences
   - cartography
+  - earth and related environmental sciences
   - natural sciences
   identifier:
   - type: local
@@ -1073,17 +1181,17 @@ dara-metadata-schema:
 darwin-core:
   acronym: DwC
   field_of_science:
-  - oceanography
-  - ecology
-  - zoology
-  - earth and related environmental sciences
-  - physical geography
-  - botany
   - biological sciences
-  - marine biology
-  - palaeontology
+  - botany
   - cartography
+  - earth and related environmental sciences
+  - ecology
+  - marine biology
   - natural sciences
+  - oceanography
+  - palaeontology
+  - physical geography
+  - zoology
   identifier:
   - type: local
     value: msc:m9
@@ -1127,9 +1235,9 @@ darwin-core-geospatial-extension:
   acronym: DwC-S
   field_of_science:
   - biological sciences
-  - physical geography
   - cartography
   - natural sciences
+  - physical geography
   identifier:
   - type: local
     value: msc:m54
@@ -1329,8 +1437,8 @@ datacite-metadata-schema:
 dats-data-tag-suite:
   acronym: DATS
   field_of_science:
-  - medical and health sciences
   - biological sciences
+  - medical and health sciences
   identifier:
   - type: local
     value: fuji:m50
@@ -1368,6 +1476,12 @@ dcat-data-catalog-vocabulary:
     value: https://www.w3.org/2017/dxwg/wiki/Main_Page
   - type: namespace
     value: http://www.w3.org/ns/dcat#
+  - type: namespace
+    value: http://data.europa.eu/r5r/
+  - type: namespace
+    value: http://data.europa.eu/s1n/
+  - type: namespace
+    value: http://data.europa.eu/it6/
   mappings:
   subject_areas:
   - Multidisciplinary
@@ -1380,22 +1494,25 @@ dcat-data-catalog-vocabulary:
   - https://www.w3.org/ns/dcat.ttl
   - https://www.w3.org/2017/dxwg/wiki/Main_Page
   - http://www.w3.org/ns/dcat#
+  - http://data.europa.eu/r5r/
+  - http://data.europa.eu/s1n/
+  - http://data.europa.eu/it6/
 ddi-data-documentation-initiative:
   acronym: DDI
   field_of_science:
   - demography
-  - statistics and probability
   - economics
-  - humanities
-  - social geography
-  - sociology
-  - social sciences
   - history
-  - medical and health sciences
-  - political sciences
+  - humanities
   - law
-  - public health
+  - medical and health sciences
   - natural sciences
+  - political sciences
+  - public health
+  - social geography
+  - social sciences
+  - sociology
+  - statistics and probability
   identifier:
   - type: local
     value: msc:m13
@@ -1519,17 +1636,17 @@ didl-digital-item-declaration-language:
 dif-directory-interchange-format:
   acronym: DIF
   field_of_science:
-  - oceanography
-  - ecology
-  - climatology
+  - agricultural sciences
   - agriculture
   - biochemistry
-  - hydrology
+  - climatology
+  - ecology
   - glaciology
-  - meteorology
-  - agricultural sciences
+  - hydrology
   - marine biology
+  - meteorology
   - natural sciences
+  - oceanography
   identifier:
   - type: local
     value: msc:m14
@@ -1757,8 +1874,8 @@ dwc-germplasm:
 ead-encoded-archival-description:
   acronym: ead
   field_of_science:
-  - humanities
   - history
+  - humanities
   identifier:
   - type: local
     value: msc:m96
@@ -1826,6 +1943,26 @@ ebank-uk-metadata-application-profile:
   - http://ecrystals.chem.soton.ac.uk
   - http://naca.central.cranfield.ac.uk/ethos-oai/2.0/uketd_dc.xsd
   - http://naca.central.cranfield.ac.uk/ethos-oai/uketd_dc/
+ebucore:
+  acronym: EBUCore
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m65
+  - type: homepage
+    value: https://tech.ebu.ch/metadata/ebucore
+  - type: namespace
+    value: http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  title: EBU Core Metadata Set
+  urls:
+  - fuji:m65
+  - https://tech.ebu.ch/metadata/ebucore
+  - http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#
+  - http://www.ebu.ch/metadata/ontologies/ebucore/ebucore.rdf
 edm-europeana-data-model:
   acronym: EDM
   field_of_science:
@@ -1858,16 +1995,16 @@ edm-europeana-data-model:
 edmed-metadata-profile:
   acronym:
   field_of_science:
-  - oceanography
-  - ecology
-  - soil sciences
   - climatology
-  - hydrogeology
-  - hydrology
+  - ecology
   - environmental sciences
   - glaciology
+  - hydrogeology
+  - hydrology
   - meteorology
   - natural sciences
+  - oceanography
+  - soil sciences
   identifier:
   - type: local
     value: msc:m58
@@ -1925,11 +2062,11 @@ emblem-metadata-schema:
 eml-ecological-metadata-language:
   acronym: EML
   field_of_science:
-  - ecology
-  - zoology
-  - botany
   - biological sciences
+  - botany
+  - ecology
   - natural sciences
+  - zoology
   identifier:
   - type: local
     value: msc:m16
@@ -2035,6 +2172,8 @@ eprints-xml:
     value: fuji:m23
   - type: namespace
     value: http://eprints.org/ep2/data/2.0
+  - type: namespace
+    value: http://eprints.org/ontology/
   - type: homepage
     value: https://wiki.eprints.org/w/XML_Export_Format
   mappings:
@@ -2045,6 +2184,7 @@ eprints-xml:
   urls:
   - fuji:m23
   - http://eprints.org/ep2/data/2.0
+  - http://eprints.org/ontology/
   - https://wiki.eprints.org/w/XML_Export_Format
 etdms-metadata-schema:
   acronym: ETD-MS
@@ -2101,6 +2241,32 @@ eurisco-descriptors:
   - msc:m85
   - http://www.ecpgr.cgiar.org/fileadmin/templates/ecpgr.org/upload/MISC/EURISCO_Descriptors.pdf
   - https://www.ecpgr.cgiar.org/resources/germplasm-databases/eurisco-catalogue
+fabio:
+  acronym: FaBiO
+  field_of_science:
+  - humanities
+  - library sciences
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m59
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.2f3180
+  - type: homepage
+    value: https://www.sparontologies.net/ontologies/fabio
+  - type: namespace
+    value: http://purl.org/spar/fabio/
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  - Bibliographic standards
+  - Information/library standards
+  title: FRBR-aligned Bibliographic Ontology
+  urls:
+  - fuji:m59
+  - https://doi.org/10.25504/FAIRsharing.2f3180
+  - https://www.sparontologies.net/ontologies/fabio
+  - http://purl.org/spar/fabio/
 fdsn-seismograph:
   acronym:
   field_of_science:
@@ -2147,17 +2313,17 @@ fgdccsdgm-biological-data-profile:
 fgdccsdgm-federal-geographic-data-committee-content-standard-digital-ge:
   acronym: fgdc
   field_of_science:
-  - oceanography
-  - climatology
-  - marine biology
   - biochemistry
+  - cartography
+  - climatology
   - hydrology
+  - marine biology
+  - meteorology
+  - natural sciences
+  - oceanography
+  - physical geography
   - social geography
   - social sciences
-  - meteorology
-  - physical geography
-  - cartography
-  - natural sciences
   identifier:
   - type: local
     value: msc:m17
@@ -2201,8 +2367,8 @@ fgdccsdgm-federal-geographic-data-committee-content-standard-digital-ge:
 fhir-fast-healthcare-interoperability-resources:
   acronym: FHIR
   field_of_science:
-  - medical and health sciences
   - clinical medicine
+  - medical and health sciences
   identifier:
   - type: local
     value: fuji:m47
@@ -2267,14 +2433,41 @@ fits-world-coordinate-system-wcs:
   urls:
   - msc:m60
   - http://fits.gsfc.nasa.gov/fits_wcs.html
+frbr:
+  acronym: FRBR
+  field_of_science:
+  - humanities
+  - library sciences
+  identifier:
+  - type: local
+    value: fuji:m69
+  - type: homepage
+    value: http://vocab.org/frbr/core.html
+  - type: namespace
+    value: http://purl.org/vocab/frbr/core#
+  - type: namespace
+    value: http://purl.org/vocab/frbr/extended#
+  - type: namespace
+    value: http://iflastandards.info/ns/fr/frbr/frbrer/
+  mappings: []
+  subject_areas:
+  - Bibliographic standards
+  - Information/library standards
+  title: Functional Requirements for Bibliographic Records
+  urls:
+  - fuji:m69
+  - http://vocab.org/frbr/core.html
+  - http://purl.org/vocab/frbr/core#
+  - http://purl.org/vocab/frbr/extended#
+  - http://iflastandards.info/ns/fr/frbr/frbrer/
 gbif-metadata-profile:
   acronym:
   field_of_science:
-  - ecology
-  - zoology
-  - botany
   - biological sciences
+  - botany
+  - ecology
   - natural sciences
+  - zoology
   identifier:
   - type: local
     value: msc:m61
@@ -2392,10 +2585,10 @@ gesmests-generic-statistical-message-time-series:
   acronym:
   field_of_science:
   - economics
-  - social sciences
-  - political sciences
-  - statistics and probability
   - natural sciences
+  - political sciences
+  - social sciences
+  - statistics and probability
   identifier:
   - type: local
     value: msc:m62
@@ -2413,8 +2606,8 @@ gesmests-generic-statistical-message-time-series:
 gsim-generic-statistical-information-model:
   acronym:
   field_of_science:
-  - statistics and probability
   - natural sciences
+  - statistics and probability
   identifier:
   - type: local
     value: msc:m63
@@ -2491,8 +2684,8 @@ idf-international-doi-foundation-metadata-kernel:
 imdi-metadata-schema:
   acronym: IMDI
   field_of_science:
-  - linguistics
   - humanities
+  - linguistics
   identifier:
   - type: local
     value: fuji:m15
@@ -2540,16 +2733,16 @@ impex-data-model:
 inspire-metadata-regulation:
   acronym:
   field_of_science:
-  - oceanography
-  - climatology
-  - hydrogeology
-  - earth and related environmental sciences
-  - hydrology
-  - glaciology
-  - meteorology
-  - physical geography
   - cartography
+  - climatology
+  - earth and related environmental sciences
+  - glaciology
+  - hydrogeology
+  - hydrology
+  - meteorology
   - natural sciences
+  - oceanography
+  - physical geography
   identifier:
   - type: local
     value: msc:m66
@@ -2601,15 +2794,15 @@ international-virtual-observatory-alliance-technical-specifications:
 isa-tab:
   acronym:
   field_of_science:
-  - cell biology
   - biochemistry
-  - genetics
-  - natural sciences
-  - cell metabolism
   - biological sciences
-  - molecular biology
   - biophysics
+  - cell biology
+  - cell metabolism
   - engineering and technology
+  - genetics
+  - molecular biology
+  - natural sciences
   identifier:
   - type: local
     value: msc:m21
@@ -2636,8 +2829,8 @@ isa-tab:
 isa-tab-nano:
   acronym:
   field_of_science:
-  - biological sciences
   - biochemistry
+  - biological sciences
   - engineering and technology
   - natural sciences
   identifier:
@@ -2660,9 +2853,9 @@ isaconfig-dixa:
   acronym:
   field_of_science:
   - genetics
-  - toxicology
   - medical and health sciences
   - natural sciences
+  - toxicology
   identifier:
   - type: local
     value: msc:m68
@@ -2676,20 +2869,44 @@ isaconfig-dixa:
   urls:
   - msc:m68
   - https://bitbucket.org/kanterae/isaconfig-dixa
+isbd:
+  acronym: ISBD
+  field_of_science:
+  - humanities
+  - library sciences
+  identifier:
+  - type: local
+    value: fuji:m61
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.df206a
+  - type: homepage
+    value: https://repository.ifla.org/handle/20.500.14598/786
+  - type: namespace
+    value: http://iflastandards.info/ns/isbd/elements/
+  mappings: []
+  subject_areas:
+  - Bibliographic standards
+  - Information/library standards
+  title: International Standard Bibliographic Description
+  urls:
+  - fuji:m61
+  - https://doi.org/10.25504/FAIRsharing.df206a
+  - https://repository.ifla.org/handle/20.500.14598/786
+  - http://iflastandards.info/ns/isbd/elements/
 iso-19115:
   acronym: ISO19115
   field_of_science:
-  - oceanography
-  - geology
-  - climatology
-  - hydrogeology
-  - earth and related environmental sciences
-  - hydrology
-  - glaciology
-  - meteorology
-  - physical geography
   - cartography
+  - climatology
+  - earth and related environmental sciences
+  - geology
+  - glaciology
+  - hydrogeology
+  - hydrology
+  - meteorology
   - natural sciences
+  - oceanography
+  - physical geography
   identifier:
   - type: local
     value: msc:m22
@@ -2715,6 +2932,20 @@ iso-19115:
     value: http://standards.iso.org/iso/19115/-3/mdb/2.0
   - type: namespace
     value: http://bluenet3.antcrc.utas.edu.au/mcp
+  - type: namespace
+    value: http://standards.iso.org/iso/19115/-3/mds/
+  - type: namespace
+    value: http://standards.iso.org/iso/19115/-3/mdb/
+  - type: namespace
+    value: http://def.isotc211.org/19115
+  - type: namespace
+    value: http://def.isotc211.org/iso19115
+  - type: namespace
+    value: http://def.isotc211.org/19139
+  - type: namespace
+    value: http://def.isotc211.org/iso19139
+  - type: namespace
+    value: http://def.seegrid.csiro.au/isotc211/iso19115/
   mappings:
   - XML_MAPPING_GCMD_ISO
   subject_areas:
@@ -2744,20 +2975,27 @@ iso-19115:
   - http://standards.iso.org/iso/19115/-3/mds/1.0
   - http://standards.iso.org/iso/19115/-3/mdb/2.0
   - http://bluenet3.antcrc.utas.edu.au/mcp
+  - http://standards.iso.org/iso/19115/-3/mds/
+  - http://standards.iso.org/iso/19115/-3/mdb/
+  - http://def.isotc211.org/19115
+  - http://def.isotc211.org/iso19115
+  - http://def.isotc211.org/19139
+  - http://def.isotc211.org/iso19139
+  - http://def.seegrid.csiro.au/isotc211/iso19115/
 iso-19115-2-imagery-and-gridded-data:
   acronym:
   field_of_science:
-  - oceanography
+  - cartography
   - climatology
   - earth and related environmental sciences
-  - hydrology
-  - social geography
   - glaciology
-  - social sciences
+  - hydrology
   - meteorology
-  - physical geography
-  - cartography
   - natural sciences
+  - oceanography
+  - physical geography
+  - social geography
+  - social sciences
   identifier:
   - type: local
     value: msc:m69
@@ -2791,9 +3029,9 @@ iso-19115-2-imagery-and-gridded-data:
 iso-19115-north-american-profile:
   acronym:
   field_of_science:
-  - physical geography
   - cartography
   - natural sciences
+  - physical geography
   identifier:
   - type: local
     value: msc:m70
@@ -2814,17 +3052,17 @@ iso-19115-north-american-profile:
 iso-19136:
   acronym:
   field_of_science:
-  - oceanography
-  - geology
-  - climatology
-  - hydrogeology
-  - earth and related environmental sciences
-  - hydrology
-  - glaciology
-  - meteorology
-  - physical geography
   - cartography
+  - climatology
+  - earth and related environmental sciences
+  - geology
+  - glaciology
+  - hydrogeology
+  - hydrology
+  - meteorology
   - natural sciences
+  - oceanography
+  - physical geography
   identifier:
   - type: local
     value: fuji:m3
@@ -2894,8 +3132,8 @@ ivoa-registry-metdata:
 jats-schema:
   acronym: jats
   field_of_science:
-  - library sciences
   - humanities
+  - library sciences
   identifier:
   - type: local
     value: fuji:m41
@@ -2990,6 +3228,52 @@ lom-higher-education-schema:
   - https://www.oerbw.de/hsoerlom
   - http://www.rdn.ac.uk/oai/lom/lom.xsd
   - https://w3id.org/kim/hs-oer-lom-profil/latest/schemas/hs-oer-lom.xsd
+ma-ont:
+  acronym: MA-ONT
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m64
+  - type: homepage
+    value: https://www.w3.org/TR/mediaont-10/
+  - type: namespace
+    value: http://www.w3.org/ns/ma-ont#
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  title: Ontology for Media Resources
+  urls:
+  - fuji:m64
+  - https://www.w3.org/TR/mediaont-10/
+  - http://www.w3.org/ns/ma-ont#
+mads:
+  acronym: MADS
+  field_of_science:
+  - humanities
+  - library sciences
+  identifier:
+  - type: local
+    value: fuji:m67
+  - type: homepage
+    value: https://id.loc.gov/ontologies/madsrdf/v1.html
+  - type: homepage
+    value: https://www.loc.gov/standards/mads/
+  - type: namespace
+    value: http://www.loc.gov/mads/rdf/v1#
+  - type: namespace
+    value: http://www.loc.gov/mads/
+  mappings: []
+  subject_areas:
+  - Bibliographic standards
+  - Information/library standards
+  title: Metadata Authority Description Schema
+  urls:
+  - fuji:m67
+  - https://id.loc.gov/ontologies/madsrdf/v1.html
+  - https://www.loc.gov/standards/mads/
+  - http://www.loc.gov/mads/rdf/v1#
+  - http://www.loc.gov/mads/
 mage-tab:
   acronym:
   field_of_science: []
@@ -3010,9 +3294,9 @@ mage-tab:
 marc-machine-readable-cataloging:
   acronym: MARC
   field_of_science:
-  - sciences
-  - library sciences
   - humanities
+  - library sciences
+  - sciences
   identifier:
   - type: local
     value: msc:m88
@@ -3046,13 +3330,13 @@ marc-machine-readable-cataloging:
 marine-community-profile:
   acronym: AODN
   field_of_science:
-  - oceanography
   - climatology
   - earth and related environmental sciences
-  - hydrology
   - glaciology
+  - hydrology
   - meteorology
   - natural sciences
+  - oceanography
   identifier:
   - type: local
     value: msc:m71
@@ -3086,8 +3370,8 @@ marine-community-profile:
 metashare-metadata:
   acronym: META-SHARE
   field_of_science:
-  - linguistics
   - humanities
+  - linguistics
   identifier:
   - type: local
     value: fuji:m12
@@ -3145,16 +3429,16 @@ mets-metadata-encoding-and-transmission-standard:
 mibbi-minimum-information-biological-and-biomedical-investigations:
   acronym:
   field_of_science:
-  - proteins
-  - cell biology
   - biochemistry
+  - biological sciences
+  - cell biology
+  - cell metabolism
+  - computer and information sciences
+  - engineering and technology
   - environmental sciences
   - genetics
   - natural sciences
-  - cell metabolism
-  - biological sciences
-  - computer and information sciences
-  - engineering and technology
+  - proteins
   identifier:
   - type: local
     value: msc:m23
@@ -3185,10 +3469,10 @@ mibbi-minimum-information-biological-and-biomedical-investigations:
 midas-heritage:
   acronym: MIDAS
   field_of_science:
-  - architectural design
   - archaeology
-  - humanities
+  - architectural design
   - history
+  - humanities
   identifier:
   - type: local
     value: msc:m24
@@ -3216,11 +3500,33 @@ midas-heritage:
   - https://historicengland.org.uk/images-books/publications/midas-heritage/
   - http://www.english-heritage.org.uk/publications/midas-heritage/
   - http://www.heritage-standards.org/midas/schema/1.0
+mod:
+  acronym: MOD
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: msc:m129
+  - type: homepage
+    value: https://github.com/FAIR-IMPACT/MOD
+  - type: namespace
+    value: https://w3id.org/mod#
+  - type: namespace
+    value: http://www.isibang.ac.in/ns/mod#
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  title: Metadata for Ontology Description and Publication
+  urls:
+  - msc:m129
+  - https://github.com/FAIR-IMPACT/MOD
+  - https://w3id.org/mod#
+  - http://www.isibang.ac.in/ns/mod#
 mods-metadata-object-description-schema:
   acronym: MODS
   field_of_science:
-  - library sciences
   - humanities
+  - library sciences
   identifier:
   - type: local
     value: msc:m97
@@ -3329,11 +3635,11 @@ nexml:
 nexus:
   acronym:
   field_of_science:
-  - materials engineering
-  - crystallography
-  - natural sciences
   - chemical sciences
+  - crystallography
   - engineering and technology
+  - materials engineering
+  - natural sciences
   identifier:
   - type: local
     value: msc:m25
@@ -3387,10 +3693,10 @@ oai-ore-open-archives-initiative-object-reuse-and-exchange:
   acronym: OAI-ORE
   field_of_science:
   - anthropology
-  - social sciences
   - history
-  - sciences
   - humanities
+  - sciences
+  - social sciences
   identifier:
   - type: local
     value: msc:m26
@@ -3463,12 +3769,12 @@ observ-om:
 observations-and-measurements:
   acronym:
   field_of_science:
-  - geology
-  - remote sensing
-  - natural sciences
-  - meteorology
   - chemical sciences
   - engineering and technology
+  - geology
+  - meteorology
+  - natural sciences
+  - remote sensing
   identifier:
   - type: local
     value: msc:m28
@@ -3528,8 +3834,8 @@ odam-datapackage:
 olac-metadata:
   acronym: OLAC
   field_of_science:
-  - linguistics
   - humanities
+  - linguistics
   identifier:
   - type: local
     value: fuji:m14
@@ -3555,15 +3861,15 @@ olac-metadata:
 ome-tiff-open-microscopy-environment-tiff:
   acronym:
   field_of_science:
-  - cell biology
-  - plant protection
-  - zoology
-  - physiology
-  - veterinary sciences
-  - medical and health sciences
-  - botany
   - agricultural sciences
+  - botany
+  - cell biology
+  - medical and health sciences
   - natural sciences
+  - physiology
+  - plant protection
+  - veterinary sciences
+  - zoology
   identifier:
   - type: local
     value: msc:m73
@@ -3587,15 +3893,15 @@ ome-tiff-open-microscopy-environment-tiff:
 ome-xml-open-microscopy-environment-xml:
   acronym:
   field_of_science:
-  - cell biology
-  - plant protection
-  - zoology
-  - physiology
-  - veterinary sciences
-  - medical and health sciences
-  - botany
   - agricultural sciences
+  - botany
+  - cell biology
+  - medical and health sciences
   - natural sciences
+  - physiology
+  - plant protection
+  - veterinary sciences
+  - zoology
   identifier:
   - type: local
     value: msc:m29
@@ -3689,8 +3995,8 @@ ome-xml-open-microscopy-environment-xml:
 onix-metadata-schema:
   acronym: onix
   field_of_science:
-  - library sciences
   - humanities
+  - library sciences
   identifier:
   - type: local
     value: fuji:m42
@@ -3838,13 +4144,13 @@ openurl-contextobject:
 pdbx-mmcif:
   acronym:
   field_of_science:
-  - crystallography
-  - physical sciences
-  - chemical sciences
   - biological sciences
+  - chemical sciences
   - computer and information sciences
+  - crystallography
   - molecular biology
   - natural sciences
+  - physical sciences
   identifier:
   - type: local
     value: msc:m30
@@ -3989,8 +4295,8 @@ prism-publishing-industry-standard-metadata:
 protocol-data-element-definitions:
   acronym:
   field_of_science:
-  - medical and health sciences
   - clinical medicine
+  - medical and health sciences
   identifier:
   - type: local
     value: msc:m32
@@ -4118,11 +4424,72 @@ qudex-qualitative-data-exchange-format:
   - http://www.data-archive.ac.uk/create-manage/projects/qudex?index=1
   - https://dam.data-archive.ac.uk/standards/qudex_v03_01.xsd
   - http://www.data-archive.ac.uk/dext/schema/draft
+rda:
+  acronym: RDA
+  field_of_science:
+  - humanities
+  - library sciences
+  identifier:
+  - type: local
+    value: fuji:m60
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.39ff0a
+  - type: homepage
+    value: http://www.rdaregistry.info/
+  - type: namespace
+    value: http://rdaregistry.info/Elements/a/
+  - type: namespace
+    value: http://rdaregistry.info/Elements/c/
+  - type: namespace
+    value: http://rdaregistry.info/Elements/e/
+  - type: namespace
+    value: http://rdaregistry.info/Elements/i/
+  - type: namespace
+    value: http://rdaregistry.info/Elements/m/
+  - type: namespace
+    value: http://rdaregistry.info/Elements/u/
+  - type: namespace
+    value: http://rdaregistry.info/Elements/w/
+  - type: namespace
+    value: http://rdvocab.info/Elements/
+  - type: namespace
+    value: http://rdvocab.info/ElementsGr2/
+  - type: namespace
+    value: http://rdvocab.info/ElementsGr3/
+  - type: namespace
+    value: http://rdvocab.info/RDARelationshipsWEMI/
+  - type: namespace
+    value: http://rdvocab.info/uri/schema/FRBRentitiesRDA/
+  - type: namespace
+    value: http://metadataregistry.org/uri/schema/RDARelationshipsGR2/
+  mappings: []
+  subject_areas:
+  - Bibliographic standards
+  - Information/library standards
+  - Cultural heritage
+  title: Resource Description and Access
+  urls:
+  - fuji:m60
+  - https://doi.org/10.25504/FAIRsharing.39ff0a
+  - http://www.rdaregistry.info/
+  - http://rdaregistry.info/Elements/a/
+  - http://rdaregistry.info/Elements/c/
+  - http://rdaregistry.info/Elements/e/
+  - http://rdaregistry.info/Elements/i/
+  - http://rdaregistry.info/Elements/m/
+  - http://rdaregistry.info/Elements/u/
+  - http://rdaregistry.info/Elements/w/
+  - http://rdvocab.info/Elements/
+  - http://rdvocab.info/ElementsGr2/
+  - http://rdvocab.info/ElementsGr3/
+  - http://rdvocab.info/RDARelationshipsWEMI/
+  - http://rdvocab.info/uri/schema/FRBRentitiesRDA/
+  - http://metadataregistry.org/uri/schema/RDARelationshipsGR2/
 rdf-data-cube-vocabulary:
   acronym:
   field_of_science:
-  - statistics and probability
   - natural sciences
+  - statistics and probability
   identifier:
   - type: local
     value: msc:m35
@@ -4164,6 +4531,28 @@ resource-metadata-virtual-observatory:
   - msc:m74
   - https://doi.org/10.25504/FAIRsharing.qSULus
   - http://www.ivoa.net/documents/latest/RM.html
+ric-o:
+  acronym: RiC-O
+  field_of_science:
+  - history
+  - humanities
+  identifier:
+  - type: local
+    value: fuji:m62
+  - type: homepage
+    value: https://github.com/ICA-EGAD/RiC-O
+  - type: namespace
+    value: https://www.ica.org/standards/RiC/ontology#
+  mappings: []
+  subject_areas:
+  - Cultural heritage
+  - History
+  - Humanities
+  title: Records in Contexts Ontology
+  urls:
+  - fuji:m62
+  - https://github.com/ICA-EGAD/RiC-O
+  - https://www.ica.org/standards/RiC/ontology#
 rif-cs-registry-interchange-format-collections-and-services:
   acronym: RIF-CS
   field_of_science:
@@ -4331,11 +4720,11 @@ sdmx-statistical-data-and-metadata-exchange:
   field_of_science:
   - demography
   - economics
+  - natural sciences
+  - political sciences
   - social geography
   - social sciences
-  - political sciences
   - statistics and probability
-  - natural sciences
   identifier:
   - type: local
     value: msc:m38
@@ -4380,9 +4769,9 @@ sdmx-statistical-data-and-metadata-exchange:
 shoreline-metadata-profile:
   acronym:
   field_of_science:
-  - oceanography
   - hydrology
   - natural sciences
+  - oceanography
   identifier:
   - type: local
     value: msc:m75
@@ -4547,9 +4936,9 @@ tabular-data-package:
 tei-text-encoding-initiative-guidelines:
   acronym: TEI
   field_of_science:
-  - languages and literature
-  - humanities
   - history
+  - humanities
+  - languages and literature
   identifier:
   - type: local
     value: msc:m99
@@ -4624,9 +5013,9 @@ tidcc-towards-international-data-commons-crystallography:
 uk-agmap-academic-geospatial-metadata-application-profile:
   acronym:
   field_of_science:
-  - physical geography
   - cartography
   - natural sciences
+  - physical geography
   identifier:
   - type: local
     value: msc:m79
@@ -4644,9 +5033,9 @@ uk-agmap-academic-geospatial-metadata-application-profile:
 uk-gemini:
   acronym:
   field_of_science:
-  - physical geography
   - cartography
   - natural sciences
+  - physical geography
   identifier:
   - type: local
     value: msc:m80
@@ -4667,16 +5056,16 @@ uk-gemini:
 ukeof:
   acronym:
   field_of_science:
-  - geology
-  - ecology
-  - soil sciences
-  - climatology
-  - hydrology
-  - remote sensing
-  - meteorology
   - biological sciences
+  - climatology
+  - ecology
   - engineering and technology
+  - geology
+  - hydrology
+  - meteorology
   - natural sciences
+  - remote sensing
+  - soil sciences
   identifier:
   - type: local
     value: msc:m40
@@ -4754,6 +5143,50 @@ varioml:
   - https://doi.org/10.25504/FAIRsharing.pxvkt0
   - http://www.ncbi.nlm.nih.gov/pubmed/23031277
   - http://varioml.org/xml/1.0
+void:
+  acronym: VoID
+  field_of_science:
+  - sciences
+  identifier:
+  - type: local
+    value: fuji:m57
+  - type: homepage
+    value: https://www.w3.org/TR/void/
+  - type: namespace
+    value: http://rdfs.org/ns/void#
+  mappings: []
+  subject_areas:
+  - Multidisciplinary
+  title: Vocabulary of Interlinked Datasets
+  urls:
+  - fuji:m57
+  - https://www.w3.org/TR/void/
+  - http://rdfs.org/ns/void#
+vra-core:
+  acronym: VRA Core
+  field_of_science:
+  - humanities
+  identifier:
+  - type: local
+    value: fuji:m63
+  - type: homepage
+    value: https://www.loc.gov/standards/vracore/
+  - type: namespace
+    value: http://www.vraweb.org/vracore4.htm
+  - type: namespace
+    value: http://simile.mit.edu/2003/10/ontologies/vraCore3#
+  mappings: []
+  subject_areas:
+  - Cultural heritage
+  - Humanities
+  title: VRA Core
+  urls:
+  - fuji:m63
+  - https://www.loc.gov/standards/vracore/
+  - http://www.vraweb.org/vracore4.htm
+  - http://simile.mit.edu/2003/10/ontologies/vraCore3#
+  - http://www.loc.gov/standards/vracore/vra.xsd
+  - http://www.loc.gov/standards/vracore/vra-strict.xsd
 waterml:
   acronym:
   field_of_science:
@@ -4803,9 +5236,9 @@ wmo-core-metadata-profile:
 xmetadiss-schema:
   acronym: xmetadiss
   field_of_science:
-  - sciences
-  - library sciences
   - humanities
+  - library sciences
+  - sciences
   identifier:
   - type: local
     value: fuji:m43
