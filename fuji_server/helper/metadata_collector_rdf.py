@@ -965,8 +965,8 @@ class MetaDataCollectorRdf(MetaDataCollector):
     def set_rdf_standard_evidence(self, graph, graph_namespaces):
         """declared: conformsTo of the main entity and of nodes about it (e.g. the RO-Crate metadata descriptor);
         root: JSON-LD context URLs and @vocab, namespaces of the main entity's types (all types if there is
-        no main entity); for an ontology or SKOS vocabulary as main entity also the namespaces of its own
-        properties, as OWL / SKOS are no metadata standards and the vocabulary metadata are given with other
+        no main entity); for a main entity without type the namespaces of its own properties, for an ontology or
+        SKOS vocabulary as main entity both, as OWL / SKOS are no metadata standards and the vocabulary metadata are given with other
         vocabularies (Dublin Core, VANN, MOD ...); secondary: namespaces of predicates and types used in the
         graph, JSON-LD prefixes. Namespaces of values (licenses, ORCIDs ...) are no evidence."""
         try:
@@ -976,11 +976,12 @@ class MetaDataCollectorRdf(MetaDataCollector):
             if main_item is not None:
                 main_types = sorted(str(t) for t in set(graph.objects(main_item, RDF.type)))
                 is_ontology = bool(ONTOLOGY_TYPES.intersection(graph.objects(main_item, RDF.type)))
-                if is_ontology:
+                if is_ontology or not main_types:
                     property_uris = [p for p in set(graph.predicates(main_item, None)) if p != RDF.type]
                 self.logger.info(
                     f"FsF-R1.3-01M : Main entity of RDF graph -: {main_item} (type: {main_types}"
-                    + (", ontology: namespaces of its properties count as used standards)" if is_ontology else ")")
+                    + (f", {'ontology' if is_ontology else 'no type'}" if property_uris else "")
+                    + (": namespaces of its properties count as used standards)" if property_uris else ")")
                 )
                 describing = {main_item}
                 for about in (SDO.about, SCHEMA_HTTP.about):
@@ -1014,6 +1015,32 @@ class MetaDataCollectorRdf(MetaDataCollector):
         result = self._get_main_entity(graph)
         self._main_entity_cache = (graph, result)
         return result
+
+    @staticmethod
+    def _untyped_root_entities(graph):
+        """Entities without rdf:type which refer to typed ones (e.g. to their authors) but are not referred to
+        themselves, as candidates for the main entity. A document which is only about a typed entity is none.
+        No candidates if a typed entity is not referred to, i.e. may be the main entity itself."""
+        typed = set(graph.subjects(RDF.type, None))
+        if any(not set(graph.subjects(None, item)) - {item} for item in typed):
+            return []
+        about = {FOAF.primaryTopic, FOAF.topic, SDO.about, SCHEMA_HTTP.about, SDO.mainEntity, SCHEMA_HTTP.mainEntity}
+        entities = []
+        for item in set(graph.subjects()) - typed:
+            references = {p for p, o in graph.predicate_objects(item) if o in typed}
+            if references and not references & about and not set(graph.subjects(None, item)) - {item}:
+                entities.append(
+                    {
+                        "item": item,
+                        "nosbj": 0,
+                        "noprp": len(list(graph.objects(subject=item))),
+                        "types": [],
+                        "ns": [],
+                        "score": 0,
+                        "creative_work": False,
+                    }
+                )
+        return sorted(entities, key=lambda entity: str(entity["item"]))
 
     def _get_main_entity(self, graph):
         main_entity_item, main_entity_type, main_entity_namespace = None, None, None
@@ -1054,6 +1081,9 @@ class MetaDataCollectorRdf(MetaDataCollector):
             # core metadata is only taken from creative works (and subtypes): if there are any, only they compete
             if creative_work_detected:
                 graph_entity_list = [gel for gel in graph_entity_list if gel["creative_work"]]
+            else:
+                # e.g. Crossref: the article has no type, only its authors (foaf:Person) have one
+                graph_entity_list = self._untyped_root_entities(graph) or graph_entity_list
             # score
             if graph_entity_list:
                 max_prp = max(graph_entity_list, key=lambda x: x["noprp"])["noprp"]
