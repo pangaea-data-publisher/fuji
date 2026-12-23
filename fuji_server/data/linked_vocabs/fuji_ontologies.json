@@ -1,4 +1,37 @@
 {
+  "fuji.bioschemas.profiles": {
+    "homepage": "https://bioschemas.org/",
+    "id": "fuji.bioschemas.profiles",
+    "name": "Bioschemas Profiles",
+    "prefix": "bioschemas",
+    "subjects": [
+      "biological sciences",
+      "medical and health sciences"
+    ],
+    "uri_format": "https://bioschemas.org/profiles/$1"
+  },
+  "fuji.bioschemas.terms": {
+    "homepage": "https://bioschemas.org/",
+    "id": "fuji.bioschemas.terms",
+    "name": "Bioschemas Terms",
+    "prefix": "bioschemas",
+    "subjects": [
+      "biological sciences",
+      "medical and health sciences"
+    ],
+    "uri_format": "https://bioschemas.org/terms/$1"
+  },
+  "fuji.bioschemas.types": {
+    "homepage": "https://bioschemas.org/",
+    "id": "fuji.bioschemas.types",
+    "name": "Bioschemas Types",
+    "prefix": "bioschemas",
+    "subjects": [
+      "biological sciences",
+      "medical and health sciences"
+    ],
+    "uri_format": "https://bioschemas.org/types/$1"
+  },
   "fuji.cmso": {
     "id": "fuji.cmso",
     "name": "Computational Material Sample Ontology (CMSO)",

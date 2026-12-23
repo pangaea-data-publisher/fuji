@@ -6,6 +6,7 @@
 
 import json
 import logging
+import re
 import threading
 import urllib.parse
 from pathlib import Path
@@ -18,11 +19,16 @@ logger = logging.getLogger(__name__)
 class LinkedVocabIndex:
     """Vocabulary entries (dicts with prefix, name, namespace, uri_format, regex, subjects) and their matchers."""
 
+    DEFAULT_REASON = "no semantic resource"  # of non-vocabularies given without reason
+
     def __init__(self, entries=(), non_vocabularies=()):
-        """non_vocabularies: registered namespaces which are no semantic resources (metadata schemas, databases);
+        """non_vocabularies: registered namespaces which are no semantic resources (metadata schemas, databases),
+        {namespace: reason} or only the namespaces;
         their entries stay in the index, see LinkedVocabHelper.get_linked_vocab_by_iri(vocabularies_only=True)"""
         self.entries = list(entries)
-        self.non_vocabularies = {normalize(namespace) for namespace in non_vocabularies}
+        if not isinstance(non_vocabularies, dict):
+            non_vocabularies = dict.fromkeys(non_vocabularies, self.DEFAULT_REASON)
+        self.non_vocabularies = {normalize(namespace): reason for namespace, reason in non_vocabularies.items()}
         self.namespaces = sorted({entry["namespace"] for entry in self.entries})
         self.term_matcher, self.namespace_matcher = NamespaceMatcher(), NamespaceMatcher()
         # several registries list the same namespace: the first entry added wins, so complete namespaces
@@ -49,6 +55,10 @@ class LinkedVocabIndex:
 
     def is_non_vocabulary(self, entry):
         return normalize(entry["namespace"]) in self.non_vocabularies
+
+    def non_vocabulary_reason(self, entry):
+        """Why this entry is no semantic resource (section of non_vocabulary_namespaces.txt); None: it is one"""
+        return self.non_vocabularies.get(normalize(entry["namespace"]))
 
     def __len__(self):
         return len(self.entries)
@@ -99,10 +109,17 @@ class LinkedVocabHelper:
 
     @classmethod
     def load_non_vocabularies(cls):
-        """Namespaces of non_vocabulary_namespaces.txt (one per line, lines starting with '#' are comments)."""
+        """{namespace: reason} of non_vocabulary_namespaces.txt: one namespace per line, lines starting with '#' are
+        comments, a comment '# [reason]' gives the reason of the namespaces below it"""
+        namespaces, reason = {}, LinkedVocabIndex.DEFAULT_REASON
         with open(cls.non_vocabularies_file, encoding="utf-8") as f:
-            lines = [line.strip() for line in f]
-        return [line for line in lines if line and not line.startswith("#")]
+            for line in map(str.strip, f):
+                if line.startswith("#"):
+                    section = re.match(r"#\s*\[(.+)\]", line)
+                    reason = section[1].strip() if section else reason
+                elif line:
+                    namespaces[line] = reason
+        return namespaces
 
     @classmethod
     def is_ignored_domain(cls, uri_format):

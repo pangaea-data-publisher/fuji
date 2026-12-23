@@ -80,39 +80,58 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
                 )
         return test_status
 
-    def testKnownSemanticResourcesUsed(self):
+    def classifyNamespaces(self, namespaces):
+        """Looks up the namespaces in the vocabulary registries.
+        -> ({namespace: name of the vocabulary}, {reason: [registered, but not counted]}, [not registered])"""
         lov_helper = LinkedVocabHelper(self.fuji.LINKED_VOCAB_INDEX)
+        counted, not_counted, not_registered = {}, {}, []
+        for ns_uri in namespaces:
+            lov_entry = lov_helper.get_linked_vocab_by_iri(ns_uri, isnamespaceIRI=True)
+            if not lov_entry:
+                not_registered.append(ns_uri)
+                continue
+            reason = lov_helper.linked_vocab_index.non_vocabulary_reason(lov_entry)
+            if reason:
+                not_counted.setdefault(reason, []).append(ns_uri)
+            else:
+                counted[ns_uri] = lov_entry.get("name") or lov_entry.get("prefix") or lov_entry["namespace"]
+        return counted, not_counted, not_registered
+
+    @staticmethod
+    def examples(namespaces, limit=20):
+        """The namespaces for the log, long lists are cut"""
+        namespaces = sorted(namespaces)
+        more = f" and {len(namespaces) - limit} more" if len(namespaces) > limit else ""
+        return f"{namespaces[:limit]}{more}"
+
+    def testKnownSemanticResourcesUsed(self):
         test_status = False
-        communityspecsdefined = False
         if self.isTestDefined(self.metric_identifier + "-2"):
             test_score = self.getTestConfigScore(self.metric_identifier + "-2")
-            if not self.fuji.namespace_uri and not self.fuji.linked_namespace_uri:
+            declared, linked = list(self.fuji.namespace_uri or []), list(self.fuji.linked_namespace_uri or [])
+            namespaces = list(dict.fromkeys(declared + linked))
+            if not namespaces:
                 self.logger.info(
-                    "{} : Skipping namespace lookup in LOD registry list since no namespaces available".format(
-                        self.metric_identifier
-                    )
+                    f"{self.metric_identifier} : Skipping lookup in vocabulary registries since no namespaces are left"
                 )
-            if self.fuji.namespace_uri:
+            else:
                 self.logger.info(
-                    "{} : Check if known namespace(s) are used in structured metadata (RDF, XML) which exist(s) in a LOD registry -: {}".format(
-                        self.metric_identifier, self.fuji.namespace_uri
-                    )
+                    f"{self.metric_identifier} : Looking up {len(namespaces)} remaining namespace(s) in the vocabulary "
+                    f"registries ({len(set(declared))} from structured metadata, {len(set(linked))} from links)"
                 )
-                for ns_uri in self.fuji.namespace_uri:
-                    lov_entry = lov_helper.get_linked_vocab_by_iri(ns_uri, isnamespaceIRI=True, vocabularies_only=True)
-                    if lov_entry and ns_uri not in self.knownnamespaceuris:
-                        self.knownnamespaceuris.append(ns_uri)
-
-            if self.fuji.linked_namespace_uri:
+            # each namespace is reported once: counted, registered but no semantic resource, or not registered
+            counted, not_counted, not_registered = self.classifyNamespaces(namespaces)
+            for reason, excluded in not_counted.items():
                 self.logger.info(
-                    "{} : Check if known namespace(s) are used in linked property URIs which exist(s) in a LOD registry -: {}".format(
-                        self.metric_identifier, self.fuji.linked_namespace_uri
-                    )
+                    f"{self.metric_identifier} : Not counted, registered but no semantic resource ({reason}) -: "
+                    + self.examples(excluded)
                 )
-                for ns_uri in self.fuji.linked_namespace_uri:
-                    lov_entry = lov_helper.get_linked_vocab_by_iri(ns_uri, isnamespaceIRI=True, vocabularies_only=True)
-                    if lov_entry and ns_uri not in self.knownnamespaceuris:
-                        self.knownnamespaceuris.append(ns_uri)
+            if not_registered:
+                self.logger.info(
+                    f"{self.metric_identifier} : Not counted, not listed in a vocabulary registry -: "
+                    + self.examples(not_registered)
+                )
+            self.knownnamespaceuris.extend(ns for ns in counted if ns not in self.knownnamespaceuris)
 
             communityspecsdefined = self.setCommunityRequirements()
             if self.knownnamespaceuris:
@@ -122,46 +141,32 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
                 self.setMetricTestResults(self.metric_identifier + "-2", test_score, "pass")
                 self.logger.log(
                     self.fuji.LOG_SUCCESS,
-                    f"{self.metric_identifier} : Namespace matches found -: {self.knownnamespaceuris}",
+                    f"{self.metric_identifier} : Registered vocabularies found -: "
+                    + self.examples(f"{counted.get(ns, ns)} ({ns})" for ns in self.knownnamespaceuris),
                 )
                 for e in self.knownnamespaceuris:
                     self.outputs.append(SemanticVocabularyOutputInner(namespace=e, is_namespace_active=True))
-                not_exists = [x for x in self.fuji.namespace_uri if x not in self.knownnamespaceuris]
-                if not_exists:
-                    self.logger.warning(
-                        "{} : Vocabulary namespace(s) or URIs specified but no match is found in LOD reference list (examples) -: {}".format(
-                            self.metric_identifier, not_exists[:10]
-                        )
-                    )
+            elif communityspecsdefined and counted:
+                self.logger.warning(
+                    f"{self.metric_identifier} : NO community specific vocabulary found, the registered vocabularies "
+                    "are not among those required by the metric -: " + self.examples(counted)
+                )
+            elif namespaces:
+                number_excluded = sum(len(excluded) for excluded in not_counted.values())
+                self.logger.warning(
+                    f"{self.metric_identifier} : NO registered vocabulary found: {number_excluded} namespace(s) are "
+                    f"registered but no semantic resources, {len(not_registered)} are not registered"
+                )
             else:
-                if communityspecsdefined:
-                    self.logger.warning(
-                        "{} : NO community specific vocabulary namespace URI is found which is listed in the LOD registry".format(
-                            self.metric_identifier
-                        )
-                    )
-                else:
-                    self.logger.warning(
-                        "{} : NO known vocabulary namespace URI is found which is listed in  the LOD registry".format(
-                            self.metric_identifier
-                        )
-                    )
+                self.logger.warning(f"{self.metric_identifier} : NO namespaces of vocabularies found in the metadata")
 
         return test_status
 
     def removeDefaultVocabularies(self, vocablist):
-        vocablist = list(set(vocablist))
-        vocablist = [x.strip().rstrip("/#") for x in vocablist]
-
-        excluded = []
-        for n in vocablist:
-            for i in self.fuji.DEFAULT_NAMESPACES:
-                if n.startswith(i):
-                    excluded.append(n)
-        vocablist[:] = [x for x in vocablist if x not in excluded]
-        if excluded:
-            self.logger.info(f"{self.metric_identifier} : Default vocabulary namespace(s) excluded -: {excluded}")
-        return vocablist
+        """-> (remaining namespaces, common namespaces of default_namespaces.txt), both without duplicates"""
+        vocablist = list(dict.fromkeys(x.strip().rstrip("/#") for x in vocablist))
+        excluded = [n for n in vocablist if any(n.startswith(i) for i in self.fuji.DEFAULT_NAMESPACES)]
+        return [n for n in vocablist if n not in excluded], excluded
 
     async def evaluate(self):
         self.result = SemanticVocabulary(
@@ -170,20 +175,14 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
 
         test_status = "fail"
         # remove duplicates and default namespaces
-        if len(self.fuji.namespace_uri) > 0:
+        self.fuji.namespace_uri, common = self.removeDefaultVocabularies(self.fuji.namespace_uri)
+        self.fuji.linked_namespace_uri, common_linked = self.removeDefaultVocabularies(self.fuji.linked_namespace_uri)
+        common = set(common + common_linked)
+        if common:
             self.logger.info(
-                "{} : Removing default namespaces from {} vocabulary namespaces found in structured metadata".format(
-                    self.metric_identifier, len(self.fuji.namespace_uri)
-                )
+                f"{self.metric_identifier} : Not counted, common namespaces (default_namespaces.txt) -: "
+                + self.examples(common)
             )
-            self.fuji.namespace_uri = self.removeDefaultVocabularies(self.fuji.namespace_uri)
-        if len(self.fuji.linked_namespace_uri) > 0:
-            self.logger.info(
-                "{} : Removing default namespaces from {} vocabulary namespaces extracted from links found in metadata".format(
-                    self.metric_identifier, len(self.fuji.linked_namespace_uri)
-                )
-            )
-            self.fuji.linked_namespace_uri = self.removeDefaultVocabularies(self.fuji.linked_namespace_uri)
 
         if self.testSemanticNamespaceURIsAvailable():
             test_status = "pass"

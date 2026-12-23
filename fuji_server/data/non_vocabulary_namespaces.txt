@@ -1,12 +1,16 @@
+# A comment starting with '[...]' begins a section, the text in brackets is the reason given in the F-UJI log.
 # DCAT-AP requires several of them, so nearly every DCAT-AP record would pass
 # EU authority tables which describe the record (format, language, frequency, publisher ...), not its content.
 # EU licence table) are controlled terms and count, although licences are also rewarded by FsF-R1.1-01M
 # Namespaces which are listed in the ontology registries (linked_vocabs/*.json) but do not count as
 # One namespace per line, '#' at the start of a line: comment. http/https, 'www.' and a trailing '/' or '#'
+# [EU authority table describing the record, not its content]
+# [database, encyclopedia or identifier registry]
+# [metadata schema or web technology, metadata standards are assessed in FsF-R1.3-01M]
+# [provenance vocabulary, assessed in FsF-R1.2-01M]
 # databases, encyclopedias, identifier registries: no vocabularies. Licence lists with an IRI per licence (SPDX,
 # make no difference. Only the listed namespaces are excluded, other registered namespaces below them count.
 # metadata schemas, application profiles and RDF/OWL/web technology (describe the record, not its subject)
-# provenance vocabularies, rewarded by FsF-R1.2-01M
 # semantic resources in FsF-I2-01M-2. Used by LinkedVocabHelper.get_linked_vocab_by_iri(vocabularies_only=True).
 http://bibliotek-o.org/1.1/ontology
 http://cellimagelibrary.org/images/
@@ -172,7 +176,6 @@ http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#
 http://www.wsmo.org/ns/wsmo-lite#
 http://xmlns.com/foaf/0.1/
 https://biomodels.net/vocab/idot.rdf#
-https://bioschemas.org/
 https://bitbucket.org/
 https://datashapes.org/graphql#
 https://gitlab.com/
