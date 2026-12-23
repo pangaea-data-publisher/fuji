@@ -1,6 +1,6 @@
 {
   "fhir.codesystem": {
-    "id": "fuji.euroscivoc",
+    "id": "fhir.codesystem",
     "name": "FHIR Code System",
     "prefix": "fhir_cs",
     "subjects": [
@@ -9,7 +9,7 @@
     "uri_format": "http://hl7.org/fhir/CodeSystem/$1"
   },
   "fhir.codesystem2": {
-    "id": "fuji.euroscivoc",
+    "id": "fhir.codesystem2",
     "name": "FHIR Code System",
     "prefix": "fhir_cs",
     "subjects": [
@@ -17,8 +17,116 @@
     ],
     "uri_format": "http://terminology.hl7.org/CodeSystem/$1"
   },
+  "fhir.sid.ca-hc-npn": {
+    "id": "fhir.sid.ca-hc-npn",
+    "name": "Health Canada Natural Product Number",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/ca-hc-npn/$1"
+  },
+  "fhir.sid.cvx": {
+    "id": "fhir.sid.cvx",
+    "name": "CVX (Vaccine Administered)",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/cvx/$1"
+  },
+  "fhir.sid.dsm5": {
+    "id": "fhir.sid.dsm5",
+    "name": "DSM-5",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/dsm5/$1"
+  },
+  "fhir.sid.icd-10": {
+    "id": "fhir.sid.icd-10",
+    "name": "ICD-10",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/icd-10/$1"
+  },
+  "fhir.sid.icd-10-cm": {
+    "id": "fhir.sid.icd-10-cm",
+    "name": "ICD-10-CM",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/icd-10-cm/$1"
+  },
+  "fhir.sid.icd-9-cm": {
+    "id": "fhir.sid.icd-9-cm",
+    "name": "ICD-9-CM",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/icd-9-cm/$1"
+  },
+  "fhir.sid.icf-nl": {
+    "id": "fhir.sid.icf-nl",
+    "name": "ICF NL (International Classification of Functioning, Disability and Health)",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/icf-nl/$1"
+  },
+  "fhir.sid.icpc-1": {
+    "id": "fhir.sid.icpc-1",
+    "name": "ICPC-1 (International Classification of Primary Care)",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/icpc-1/$1"
+  },
+  "fhir.sid.icpc-1-nl": {
+    "id": "fhir.sid.icpc-1-nl",
+    "name": "ICPC-1 NL (NHG Table 24)",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/icpc-1-nl/$1"
+  },
+  "fhir.sid.icpc-2": {
+    "id": "fhir.sid.icpc-2",
+    "name": "ICPC-2 (International Classification of Primary Care)",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/icpc-2/$1"
+  },
+  "fhir.sid.mvx": {
+    "id": "fhir.sid.mvx",
+    "name": "MVX (Manufacturers of Vaccines)",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/mvx/$1"
+  },
+  "fhir.sid.ndc": {
+    "id": "fhir.sid.ndc",
+    "name": "NDC/NHRIC Codes",
+    "prefix": "fhir_sid",
+    "subjects": [
+      "medical and health sciences"
+    ],
+    "uri_format": "http://hl7.org/fhir/sid/ndc/$1"
+  },
   "fhir.valueset": {
-    "id": "fuji.euroscivoc",
+    "id": "fhir.valueset",
     "name": "FHIR Value Set",
     "prefix": "fhir_vs",
     "subjects": [
@@ -27,7 +135,7 @@
     "uri_format": "http://hl7.org/fhir/ValueSet/$1"
   },
   "fhir.valueset2": {
-    "id": "fuji.euroscivoc",
+    "id": "fhir.valueset2",
     "name": "FHIR Value Set",
     "prefix": "fhir_vs",
     "subjects": [

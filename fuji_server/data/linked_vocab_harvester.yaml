@@ -1,0 +1,593 @@
+# Settings of fuji_server/helper/linked_vocab_harvester.py
+# suspicious: new namespaces containing one of these strings (or a bare host without id pattern) are identifier
+#             services, licences, code or literature platforms etc.: reported, but not written by default
+# subjects:   keywords of the registry -> EuroSciVoc labels
+# fixed:      entries which are always added
+suspicious:
+- handle.net
+- doi.org
+- identifiers.org/registry
+- iana.org/assignments/media-types
+- opensource.org/licen
+- creativecommons.org
+- spdx.org
+- /licen
+- dblp.org
+- scholar.google
+- books.google
+- npmjs.com
+- pypi.org
+- docker.com
+- github.com
+- gitlab.com
+- bitbucket.org
+- archive.org/web
+- web.archive.org
+- wikipedia.org
+- volupedia.org
+- wiktionary.org
+- /pubmed
+- europepmc.org
+- semanticscholar.org
+- arxiv.org
+- linkedin.com
+- twitter.com
+- /x.com/
+- facebook.com
+- youtube.com
+- researchgate.net
+- kaggle.com
+- huggingface.co
+- zenodo.org
+- figshare.com
+- osf.io
+- dataverse
+- bio2rdf.org
+- bioregistry.io
+- toolforge.org
+iso:
+  names:
+    '639': Codes for the representation of names of languages
+    '3166': Codes for the representation of names of countries and their subdivisions
+    '6709': Standard representation of geographic point location by coordinates
+    '19101': Geographic information -- Reference model
+    '19103': Geographic information -- Conceptual schema language
+    '19104': Geographic information -- Terminology
+    '19105': Geographic information -- Conformance and testing
+    '19106': Geographic information -- Profiles
+    '19107': Geographic information -- Spatial schema
+    '19108': Geographic information -- Temporal schema
+    '19109': Geographic information -- Rules for application schema
+    '19110': Geographic information -- Methodology for feature cataloguing
+    '19111': Geographic information -- Spatial referencing by coordinates
+    '19112': Geographic information -- Spatial referencing by geographic identifiers
+    '19113': Geographic information -- Quality principles
+    '19114': Geographic information -- Quality evaluation procedures
+    '19115': Geographic information -- Metadata
+    '19116': Geographic information -- Positioning services
+    '19117': Geographic information -- Portrayal
+    '19118': Geographic information -- Encoding
+    '19119': Geographic information -- Services
+    '19120': Geographic information -- Functional standards
+    '19121': Geographic information -- Imagery and gridded data
+    '19122': Geographic information/Geomatics -- Qualification and certification of personnel
+    '19123': Geographic information -- Schema for coverage geometry and functions
+    '19125': Geographic information -- Simple feature access
+    '19126': Geographic information -- Feature concept dictionaries and registers
+    '19127': Geographic information -- Geodetic codes and parameters
+    '19128': Geographic information -- Web map server interface
+    '19129': Geographic information -- Imagery, gridded and coverage data framework
+    '19130': Geographic information - Imagery sensor models for geopositioning
+    '19131': Geographic information -- Data product specifications
+    '19132': Geographic information -- Location-based services -- Reference model
+    '19133': Geographic information -- Location-based services -- Tracking and navigation
+    '19134': Geographic information -- Location-based services -- Multimodal routing and navigation
+    '19135': Geographic information -- Procedures for item registration
+    '19136': Geographic information -- Geography Markup Language (GML)
+    '19137': Geographic information -- Core profile of the spatial schema
+    '19138': Geographic information -- Data quality measures
+    '19139': Geographic information -- Metadata -- XML schema implementation
+    '19141': Geographic information -- Schema for moving features
+    '19142': Geographic information -- Web Feature Service
+    '19143': Geographic information -- Filter encoding
+    '19144': Geographic information -- Classification systems
+    '19145': Geographic information -- Registry of representations of geographic point location
+    '19146': Geographic information -- Cross-domain vocabularies
+    '19147': Geographic information -- Location based services -- Transfer Nodes
+    '19148': Geographic information -- Linear referencing
+    '19149': Geographic information -- Rights expression language for geographic information -- GeoREL
+    '19150': Geographic information -- Ontology
+    '19152': Geographic information -- Land Administration Domain Model (LADM)
+    '19153': Geospatial Digital Rights Management Reference Model (GeoDRM RM)
+    '19154': Geographic information -- Ubiquitous public access -- Reference model
+    '19155': Geographic information -- Place Identifier (PI) architecture
+    '19156': Geographic information -- Observations and measurements
+    '19157': Geographic information -- Data quality
+    '19158': Geographic information—Quality assurance of data supply
+    '19159': Geographic information -- Calibration and validation of remote sensing imagery sensors and data
+    '19160': Addressing
+  fixed:
+    iso.gmxcode:
+      name: gmxCodelists
+      prefix: iso.gmxcode
+      uri_format: https://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#$1
+      subjects:
+      - earth and related environmental sciences
+      - physical geography
+    iso.gmicode:
+      name: gmiCodelists
+      prefix: iso.gmicode
+      uri_format: https://www.isotc211.org/2005/resources/Codelist/gmiCodelists.xml#$1
+      subjects:
+      - earth and related environmental sciences
+      - physical geography
+    iso.gco:
+      uri_format: http://www.isotc211.org/2005/gco$1
+    iso.gfc:
+      uri_format: http://www.isotc211.org/2005/gfc$1
+    iso.gmd:
+      uri_format: http://www.isotc211.org/2005/gmd$1
+    iso.gmi:
+      uri_format: http://www.isotc211.org/2005/gmi$1
+    iso.gml:
+      uri_format: http://www.isotc211.org/2005/gml$1
+    iso.gmx:
+      uri_format: http://www.isotc211.org/2005/gmx$1
+    iso.gplr:
+      uri_format: http://www.isotc211.org/2005/gplr$1
+    iso.gsr:
+      uri_format: http://www.isotc211.org/2005/gsr$1
+    iso.gss:
+      uri_format: http://www.isotc211.org/2005/gss$1
+    iso.gts:
+      uri_format: http://www.isotc211.org/2005/gts$1
+sweet:
+  prefixes:
+    http://sweetontology.net/sweetAll: soall
+    http://sweetontology.net/human: sohu
+    http://sweetontology.net/humanAgriculture: sohua
+    http://sweetontology.net/humanCommerce: sohuc
+    http://sweetontology.net/humanDecision: sohud
+    http://sweetontology.net/humanEnvirAssessment: sohuea
+    http://sweetontology.net/humanEnvirConservation: sohuecons
+    http://sweetontology.net/humanEnvirControl: sohueccont
+    http://sweetontology.net/humanEnvirStandards: sohues
+    http://sweetontology.net/humanJurisdiction: sohuj
+    http://sweetontology.net/humanKnowledgeDomain: sohukd
+    http://sweetontology.net/humanResearch: sohur
+    http://sweetontology.net/humanTechReadiness: sohutr
+    http://sweetontology.net/humanTransportation: sohut
+    http://sweetontology.net/matr: soma
+    http://sweetontology.net/matrAerosol: somaae
+    http://sweetontology.net/matrAnimal: soman
+    http://sweetontology.net/matrBiomass: somab
+    http://sweetontology.net/matrCompound: somac
+    http://sweetontology.net/matrElement: somael
+    http://sweetontology.net/matrElementalMolecule: somaem
+    http://sweetontology.net/matrEnergy: somaen
+    http://sweetontology.net/matrEquipment: somaeq
+    http://sweetontology.net/matrFacility: somaf
+    http://sweetontology.net/matrIndustrial: somaind
+    http://sweetontology.net/matrInstrument: somains
+    http://sweetontology.net/matrIon: somaio
+    http://sweetontology.net/matrIsotope: somais
+    http://sweetontology.net/matrMicrobiota: somamic
+    http://sweetontology.net/matrMineral: somamin
+    http://sweetontology.net/matrNaturalResource: somanr
+    http://sweetontology.net/matrOrganicCompound: somaoc
+    http://sweetontology.net/matrParticle: somapa
+    http://sweetontology.net/matrPlant: somapl
+    http://sweetontology.net/matrRock: somarock
+    http://sweetontology.net/matrRockIgneous: somarocki
+    http://sweetontology.net/matrSediment: somas
+    http://sweetontology.net/matrWater: somaw
+    http://sweetontology.net/phen: soph
+    http://sweetontology.net/phenAtmo: sophatmo
+    http://sweetontology.net/phenAtmoCloud: sophatmoc
+    http://sweetontology.net/phenAtmoFog: sophatmofo
+    http://sweetontology.net/phenAtmoFront: sophatmofr
+    http://sweetontology.net/phenAtmoLightning: sophatmol
+    http://sweetontology.net/phenAtmoPrecipitation: sophatmopc
+    http://sweetontology.net/phenAtmoPressure: sophatmops
+    http://sweetontology.net/phenAtmoSky: sophatmos
+    http://sweetontology.net/phenAtmoTransport: sophatmot
+    http://sweetontology.net/phenAtmoWind: sophatmow
+    http://sweetontology.net/phenAtmoWindMesoscale: sophatmowm
+    http://sweetontology.net/phenBiol: sophb
+    http://sweetontology.net/phenCryo: sophcr
+    http://sweetontology.net/phenCycle: sophcy
+    http://sweetontology.net/phenCycleMaterial: sophcm
+    http://sweetontology.net/phenEcology: sophec
+    http://sweetontology.net/phenElecMag: sophel
+    http://sweetontology.net/phenEnergy: sophen
+    http://sweetontology.net/phenEnvirImpact: sophei
+    http://sweetontology.net/phenFluidDynamics: sophfd
+    http://sweetontology.net/phenFluidInstability: sophfi
+    http://sweetontology.net/phenFluidTransport: sophft
+    http://sweetontology.net/phenGeol: sophg
+    http://sweetontology.net/phenGeolFault: sophgf
+    http://sweetontology.net/phenGeolGeomorphology: sophgg
+    http://sweetontology.net/phenGeolSeismicity: sophgs
+    http://sweetontology.net/phenGeolTectonic: sophgt
+    http://sweetontology.net/phenGeolVolcano: sophgv
+    http://sweetontology.net/phenHelio: sophhe
+    http://sweetontology.net/phenHydro: sophhy
+    http://sweetontology.net/phenMixing: sophm
+    http://sweetontology.net/phenOcean: sopho
+    http://sweetontology.net/phenOceanCoastal: sophoc
+    http://sweetontology.net/phenOceanDynamics: sophod
+    http://sweetontology.net/phenPlanetClimate: sophpc
+    http://sweetontology.net/phenReaction: sophr
+    http://sweetontology.net/phenSolid: sophso
+    http://sweetontology.net/phenStar: sophst
+    http://sweetontology.net/phenSystem: sophsy
+    http://sweetontology.net/phenSystemComplexity: sophsyc
+    http://sweetontology.net/phenWave: sophw
+    http://sweetontology.net/phenWaveNoise: sophwn
+    http://sweetontology.net/proc: soproc
+    http://sweetontology.net/procChemical: soprocc
+    http://sweetontology.net/procPhysical: soprocp
+    http://sweetontology.net/procStateChange: soprocsc
+    http://sweetontology.net/procWave: soprocw
+    http://sweetontology.net/prop: soprop
+    http://sweetontology.net/propBinary: sopropb
+    http://sweetontology.net/propCapacity: sopropcap
+    http://sweetontology.net/propCategorical: sopropcat
+    http://sweetontology.net/propCharge: sopropcha
+    http://sweetontology.net/propChemical: sopropche
+    http://sweetontology.net/propConductivity: sopropcon
+    http://sweetontology.net/propCount: sopropcou
+    http://sweetontology.net/propDifference: sopropdife
+    http://sweetontology.net/propDiffusivity: sopropdifu
+    http://sweetontology.net/propDimensionlessRatio: sopropdr
+    http://sweetontology.net/propEnergy: soprope
+    http://sweetontology.net/propEnergyFlux: sopropef
+    http://sweetontology.net/propFraction: sopropfr
+    http://sweetontology.net/propFunction: sopropfu
+    http://sweetontology.net/propIndex: sopropi
+    http://sweetontology.net/propMass: sopropm
+    http://sweetontology.net/propMassFlux: sopropmf
+    http://sweetontology.net/propOrdinal: sopropo
+    http://sweetontology.net/propPressure: sopropp
+    http://sweetontology.net/propQuantity: sopropq
+    http://sweetontology.net/propRotation: sopropr
+    http://sweetontology.net/propSpace: soprops
+    http://sweetontology.net/propSpaceDirection: sopropsdir
+    http://sweetontology.net/propSpaceDistance: sopropsdis
+    http://sweetontology.net/propSpaceHeight: sopropsh
+    http://sweetontology.net/propSpaceLocation: sopropsl
+    http://sweetontology.net/propSpaceMultidimensional: sopropsm
+    http://sweetontology.net/propSpaceThickness: sopropst
+    http://sweetontology.net/propSpeed: sopropsp
+    http://sweetontology.net/propTemperature: sopropt
+    http://sweetontology.net/propTemperatureGradient: soproptg
+    http://sweetontology.net/propTime: sopropti
+    http://sweetontology.net/propTimeFrequency: soproptf
+    http://sweetontology.net/realm: sorea
+    http://sweetontology.net/realmAstroBody: soreaab
+    http://sweetontology.net/realmAstroHelio: soreaah
+    http://sweetontology.net/realmAstroStar: soreaas
+    http://sweetontology.net/realmAtmo: soreaa
+    http://sweetontology.net/realmAtmoBoundaryLayer: soreaabl
+    http://sweetontology.net/realmAtmoWeather: soreaaw
+    http://sweetontology.net/realmBiolBiome: soreabb
+    http://sweetontology.net/realmClimateZone: soreacz
+    http://sweetontology.net/realmCryo: soreac
+    http://sweetontology.net/realmEarthReference: soreaer
+    http://sweetontology.net/realmGeol: soreag
+    http://sweetontology.net/realmGeolBasin: soreagb
+    http://sweetontology.net/realmGeolConstituent: soreagcons
+    http://sweetontology.net/realmGeolContinental: soreagcont
+    http://sweetontology.net/realmGeolOceanic: soreagoc
+    http://sweetontology.net/realmGeolOrogen: soreagor
+    http://sweetontology.net/realmHydro: soreah
+    http://sweetontology.net/realmHydroBody: soreahb
+    http://sweetontology.net/realmLandAeolian: soreala
+    http://sweetontology.net/realmLandCoastal: sorealc
+    http://sweetontology.net/realmLandFluvial: sorealf
+    http://sweetontology.net/realmLandGlacial: sorealg
+    http://sweetontology.net/realmLandOrographic: sorealo
+    http://sweetontology.net/realmLandProtected: sorealp
+    http://sweetontology.net/realmLandTectonic: sorealt
+    http://sweetontology.net/realmLandVolcanic: sorealv
+    http://sweetontology.net/realmLandform: soreal
+    http://sweetontology.net/realmOcean: soreao
+    http://sweetontology.net/realmOceanFeature: soreaofe
+    http://sweetontology.net/realmOceanFloor: soreaofl
+    http://sweetontology.net/realmRegion: sorear
+    http://sweetontology.net/realmSoil: soreas
+    http://sweetontology.net/rela: sorel
+    http://sweetontology.net/relaChemical: sorelch
+    http://sweetontology.net/relaClimate: sorelcl
+    http://sweetontology.net/relaHuman: sorelh
+    http://sweetontology.net/relaMath: sorelm
+    http://sweetontology.net/relaPhysical: sorelph
+    http://sweetontology.net/relaProvenance: sorelpr
+    http://sweetontology.net/relaSci: sorelsc
+    http://sweetontology.net/relaSpace: sorelsp
+    http://sweetontology.net/relaTime: sorelt
+    http://sweetontology.net/repr: sorep
+    http://sweetontology.net/reprDataFormat: sorepdf
+    http://sweetontology.net/reprDataModel: sorepdm
+    http://sweetontology.net/reprDataProduct: sorepdp
+    http://sweetontology.net/reprDataService: sorepds
+    http://sweetontology.net/reprDataServiceAnalysis: sorepdsa
+    http://sweetontology.net/reprDataServiceGeospatial: sorepdsg
+    http://sweetontology.net/reprDataServiceReduction: sorepdsr
+    http://sweetontology.net/reprDataServiceValidation: sorepdsv
+    http://sweetontology.net/reprMath: sorepm
+    http://sweetontology.net/reprMathFunction: sorepmf
+    http://sweetontology.net/reprMathFunctionOrthogonal: sorepmfo
+    http://sweetontology.net/reprMathGraph: sorepmg
+    http://sweetontology.net/reprMathOperation: sorepmo
+    http://sweetontology.net/reprMathSolution: sorepmso
+    http://sweetontology.net/reprMathStatistics: sorepmst
+    http://sweetontology.net/reprSciComponent: sorepsc
+    http://sweetontology.net/reprSciFunction: sorepsf
+    http://sweetontology.net/reprSciLaw: sorepsl
+    http://sweetontology.net/reprSciMethodology: sorepsme
+    http://sweetontology.net/reprSciModel: sorepsmo
+    http://sweetontology.net/reprSciProvenance: sorepsp
+    http://sweetontology.net/reprSciUnits: sorepsu
+    http://sweetontology.net/reprSpace: soreps
+    http://sweetontology.net/reprSpaceCoordinate: sorepscd
+    http://sweetontology.net/reprSpaceDirection: sorepsd
+    http://sweetontology.net/reprSpaceGeometry: sorepsg
+    http://sweetontology.net/reprSpaceGeometry3D: sorepsg3
+    http://sweetontology.net/reprSpaceReferenceSystem: sorepsrs
+    http://sweetontology.net/reprTime: sorept
+    http://sweetontology.net/reprTimeDay: soreptd
+    http://sweetontology.net/reprTimeSeason: sorepts
+    http://sweetontology.net/state: sost
+    http://sweetontology.net/stateBiological: sostb
+    http://sweetontology.net/stateChemical: sostc
+    http://sweetontology.net/stateDataProcessing: sostdp
+    http://sweetontology.net/stateEnergyFlux: sostef
+    http://sweetontology.net/stateFluid: sostf
+    http://sweetontology.net/stateOrdinal: sosto
+    http://sweetontology.net/statePhysical: sostp
+    http://sweetontology.net/stateRealm: sostre
+    http://sweetontology.net/stateRole: sostro
+    http://sweetontology.net/stateRoleBiological: sostrb
+    http://sweetontology.net/stateRoleChemical: sostrc
+    http://sweetontology.net/stateRoleGeographic: sostrg
+    http://sweetontology.net/stateRoleImpact: sostri
+    http://sweetontology.net/stateRoleRepresentative: sostrr
+    http://sweetontology.net/stateRoleTrust: sostrt
+    http://sweetontology.net/stateSolid: sostso
+    http://sweetontology.net/stateSpace: sostsp
+    http://sweetontology.net/stateSpaceConfiguration: sostsc
+    http://sweetontology.net/stateSpaceScale: sostss
+    http://sweetontology.net/stateSpectralBand: sostsb
+    http://sweetontology.net/stateSpectralLine: sostsl
+    http://sweetontology.net/stateStorm: sostst
+    http://sweetontology.net/stateSystem: sostsy
+    http://sweetontology.net/stateThermodynamic: sostth
+    http://sweetontology.net/stateTime: sostti
+    http://sweetontology.net/stateTimeCycle: sosttc
+    http://sweetontology.net/stateTimeFrequency: sosttf
+    http://sweetontology.net/stateTimeGeologic: sosttg
+    http://sweetontology.net/stateVisibility: sostv
+lov:
+  subjects:
+    API: computer and information sciences
+    Academy: educational sciences
+    Biology: biological sciences
+    Catalogs: other humanities
+    Contracts: law
+    Environment: earth and related environmental sciences
+    FRBR: other humanities
+    Food: agriculture, forestry, and fisheries
+    General & Upper: generic
+    Geography: earth and related environmental sciences
+    Geometry: mathematics
+    Government: political sciences
+    Health: health sciences
+    IoT: computer and information sciences
+    SPAR: other humanities
+mmisw:
+  ignore:
+  - http://omv.ontoware.org/2005/05/ontology
+  - http://www.semanticweb.org/ontologies/2010/2/test.owl
+  - https://mmisw.org/ont//~layalgd/LG_syrian_cinema
+  - http://mmisw.org/ont/GMU/Test
+  prefixes:
+    http://ecoinformatics.org/oboe/oboe.1.0/oboe.owl: oboe
+    http://escience.rpi.edu/ontology/BCO-DMO/bcodmo/2/0: bcodmo
+    http://ics.forth.gr/Ontology/MarineTLO/core: mtloco
+    http://ics.forth.gr/Ontology/MarineTLO/imarine: mtloim
+    http://inspire-registry.jrc.ec.europa.eu/registers/GLOSSARY: inspgl
+    http://marinemetadata.org/2005/08/biomar: biomar
+    http://ontologies.ef-ears.eu/ears2/1#: ears
+    http://purl.oclc.org/NET/ssnx/ssn: ssnx
+    http://sweet.jpl.nasa.gov/2.3/human.owl: sweet.human
+    http://sweet.jpl.nasa.gov/2.3/matr.owl: sweet.matr
+    http://vocab.ndg.nerc.ac.uk/list/L221/current: sdn.L221
+    http://vocab.ndg.nerc.ac.uk/list/P021/current: sdn.P021
+    http://vocab.ndg.nerc.ac.uk/list/P061/current: sdn.P061
+    http://vocab.nerc.ac.uk/collection/L22/current: sdn.L22
+    http://vocab.nerc.ac.uk/collection/P02/current: sdn.P02
+    http://vocab.nerc.ac.uk/collection/P06/current: sdn.P06
+    http://vocab.nerc.ac.uk/standard_name: sdn.CF
+    http://www.coastalatlas.net/ont/20080701/theme/theme.owl: coath
+    http://www.coastalatlas.net/ont/coastal_erosion.owl: coaer
+    http://www.csiro.au/Ontologies/2009/SensorOntology.owl: csiro.sen
+    http://www.dadfha.com/ont/hls: hls
+    http://www.digoiduna.eu/digoiduna_ontology.owl: digoi
+    http://www.w3.org/2009/SSN-XG/Ontologies: ssnxg
+    http://www.w3.org/ns/ssn/: ssn
+    https://w3id.org/bmontology: bmonto
+    http://www.w3.org/ns/sosa/: sosa
+bioregistry:
+  subjects:
+    bioactivities: biological sciences
+    genes: genetics
+    health: health sciences
+    spectrometry: mass spectrometry
+    life sciences: natural sciences
+    environmental science: environmental sciences
+    oncology: oncology
+    biocuration: natural sciences
+    cells: cell biology
+    chemistry: chemical sciences
+    software and information systems: computer and information sciences
+    biochemistry: biochemistry
+    data science: computer and information sciences
+    knowledge and information systems: computer and information sciences
+    rna: genetics
+    clinical decision support systems: health sciences
+    structrual bioinformatics: structural biology
+    biology: biological sciences
+    structural bioinformatcs: structural biology
+    cell types: cell biology
+    data model: computer and information sciences
+    neurodegeneration: neurobiology
+    traits: biological sciences
+    cell lines: cell biology
+    cancer: oncology
+    structural bioinformatics: structural biology
+    neuroscience: neurobiology
+    proteins: biochemistry
+    protein families: biochemistry
+    vaccines: immunology
+    software engineering: computer and information sciences
+    cellular components: cell biology
+    mutations: mutation
+    bibliometrics: library sciences
+    life science: natural sciences
+    diseases: health sciences
+    knowledge graph: computer and information sciences
+    alleles: genetics
+    structural biochemistry: structural biology
+    anatomy: anatomy and morphology
+    ecology: ecology
+    health sciences: health sciences
+    semantic web: semantic web
+    disorders: medical and health sciences
+    histology: histology
+    organic chemistry: organic chemistry
+    genomics: genomes
+    physiology: physiology
+    taxonomy: biological sciences
+    transcriptomics: genetics
+    marine ecology: marine biology
+    protein structure: biochemistry
+    pesticides: agricultural sciences
+    cytology: cell biology
+    genetics: genetics
+    drugs: pharmacology and pharmacy
+    microarray: genetics
+    inhibitors: biochemistry
+    biopesticides: agricultural sciences
+    protein complexes: biochemistry
+    immunology: immunology
+    reagents: biochemistry
+    text mining: computer and information sciences
+    disease: health sciences
+    antibodies: immunology
+    drug-drug interactions: pharmacology and pharmacy
+    phenotypes: biological sciences
+    bibliography: library sciences
+    structural biology: structural biology
+    biologics: biological sciences
+    clinical data: medical and health sciences
+    microbiome: microbiology
+    clinical trials: medical and health sciences
+    metabolites: biochemistry
+    database: computer and information sciences
+    protein-protein interactions: biochemistry
+    brain regions: neurology
+    alzheimer's disease: neurology
+    aging: developmental biology
+    pathogen: immunology
+    longevity: developmental biology
+    vertebrate: zoology
+    post-transcriptional modification: genetics
+    molecules: biochemistry
+    DNA: genetics
+    allergen: allergology
+    proteomics: genetics
+    post-translational modification: genetics
+    worm: zoology
+    plasmid: molecular biology
+    dietary restriction: health sciences
+    phenotype: biological sciences
+    fly: zoology
+    gene expression: genetics
+    enzyme: biochemistry
+    mouse: zoology
+    gene: genetics
+    fungi: mycology
+    plant: botany
+    mass spectrometry: mass spectrometry
+    drug: pharmacology and pharmacy
+    mosquito: zoology
+    eukaryotic: cell biology
+    cell: cell biology
+    protein: biochemistry
+    microbial: microbiology
+    spider: zoology
+    mammalian: zoology
+    metabolite: biochemistry
+    genome: genetics
+    RNA: genetics
+    molecule: biochemistry
+    trait: biological sciences
+    lipid: biochemistry
+    pharmacogenomics: genetics
+    nucleic acid: molecular biology
+    nucleotide: molecular biology
+    fish: zoology
+    systems biology: biological sciences
+    chemical: chemical sciences
+    polysaccharide: biochemistry
+    vaccine: immunology
+    virus: microbiology
+    cell cycle: cell biology
+    sequence: genetics
+    zebrafish: zoology
+eu:
+  subjects:
+    country:
+    - physical geography
+    place:
+    - physical geography
+    continent:
+    - physical geography
+    atu:
+    - physical geography
+    language:
+    - languages and literature
+  fixed:
+    eu.eurovoc:
+      id: eu.eurovoc
+      prefix: eurovoc
+      name: EuroVoc
+      homepage: https://op.europa.eu/en/web/eu-vocabularies/eurovoc
+      uri_format: http://eurovoc.europa.eu/$1
+      pattern: ^\d+$
+      subjects: []
+      source: https://op.europa.eu/en/web/eu-vocabularies
+      authority: eu
+    geonames:
+      id: geonames
+      prefix: geonames
+      name: GeoNames
+      homepage: https://www.geonames.org/
+      uri_format: http://sws.geonames.org/$1
+      pattern: ^\d+(/[^/]*)?$
+      subjects:
+      - physical geography
+      source: https://semiceu.github.io/DCAT-AP/releases/3.0.0/
+      authority: geonames
+    geonames.www:
+      id: geonames.www
+      prefix: geonames
+      name: GeoNames
+      homepage: https://www.geonames.org/
+      uri_format: https://www.geonames.org/$1
+      pattern: ^\d+(/[^/]*)?$
+      subjects:
+      - physical geography
+      source: https://semiceu.github.io/DCAT-AP/releases/3.0.0/
+      authority: geonames

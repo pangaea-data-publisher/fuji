@@ -52,7 +52,7 @@
     "homepage": "https://def.isotc211.org/ontologies/00639",
     "id": "isotc.iso:00639.iso",
     "name": "Codes for the representation of names of languages",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:00639",
     "source": "isotc211.org",
     "subjects": [
@@ -66,7 +66,7 @@
     "homepage": "https://def.isotc211.org/ontologies/00639",
     "id": "isotc.iso:00639.iso2",
     "name": "Codes for the representation of names of languages",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:00639",
     "sameas": "isotc.iso:00639.iso",
     "source": "isotc211.org",
@@ -76,41 +76,12 @@
     ],
     "uri_format": "http://def.isotc211.org/iso00639$1"
   },
-  "isotc.iso:03166.iso": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/03166",
-    "id": "isotc.iso:03166.iso",
-    "name": "Codes for the representation of names of countries and their subdivisions",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:03166",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/03166$1"
-  },
-  "isotc.iso:03166.iso2": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/03166",
-    "id": "isotc.iso:03166.iso2",
-    "name": "Codes for the representation of names of countries and their subdivisions",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:03166",
-    "sameas": "isotc.iso:03166.iso",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/iso03166$1"
-  },
   "isotc.iso:19101.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19101",
     "id": "isotc.iso:19101.iso",
     "name": "Geographic information -- Reference model",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19101",
     "source": "isotc211.org",
     "subjects": [
@@ -124,7 +95,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19101",
     "id": "isotc.iso:19101.iso2",
     "name": "Geographic information -- Reference model",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19101",
     "sameas": "isotc.iso:19101.iso",
     "source": "isotc211.org",
@@ -139,7 +110,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19103",
     "id": "isotc.iso:19103.iso",
     "name": "Geographic information -- Conceptual schema language",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19103",
     "source": "isotc211.org",
     "subjects": [
@@ -153,7 +124,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19103",
     "id": "isotc.iso:19103.iso2",
     "name": "Geographic information -- Conceptual schema language",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19103",
     "sameas": "isotc.iso:19103.iso",
     "source": "isotc211.org",
@@ -168,7 +139,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19104",
     "id": "isotc.iso:19104.iso",
     "name": "Geographic information -- Terminology",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19104",
     "source": "isotc211.org",
     "subjects": [
@@ -182,7 +153,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19104",
     "id": "isotc.iso:19104.iso2",
     "name": "Geographic information -- Terminology",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19104",
     "sameas": "isotc.iso:19104.iso",
     "source": "isotc211.org",
@@ -197,7 +168,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19107",
     "id": "isotc.iso:19107.iso",
     "name": "Geographic information -- Spatial schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19107",
     "source": "isotc211.org",
     "subjects": [
@@ -211,7 +182,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19107",
     "id": "isotc.iso:19107.iso2",
     "name": "Geographic information -- Spatial schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19107",
     "sameas": "isotc.iso:19107.iso",
     "source": "isotc211.org",
@@ -226,7 +197,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19108",
     "id": "isotc.iso:19108.iso",
     "name": "Geographic information -- Temporal schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19108",
     "source": "isotc211.org",
     "subjects": [
@@ -240,7 +211,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19108",
     "id": "isotc.iso:19108.iso2",
     "name": "Geographic information -- Temporal schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19108",
     "sameas": "isotc.iso:19108.iso",
     "source": "isotc211.org",
@@ -255,7 +226,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19109",
     "id": "isotc.iso:19109.iso",
     "name": "Geographic information -- Rules for application schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19109",
     "source": "isotc211.org",
     "subjects": [
@@ -269,7 +240,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19109",
     "id": "isotc.iso:19109.iso2",
     "name": "Geographic information -- Rules for application schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19109",
     "sameas": "isotc.iso:19109.iso",
     "source": "isotc211.org",
@@ -284,7 +255,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19110",
     "id": "isotc.iso:19110.iso",
     "name": "Geographic information -- Methodology for feature cataloguing",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19110",
     "source": "isotc211.org",
     "subjects": [
@@ -298,7 +269,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19110",
     "id": "isotc.iso:19110.iso2",
     "name": "Geographic information -- Methodology for feature cataloguing",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19110",
     "sameas": "isotc.iso:19110.iso",
     "source": "isotc211.org",
@@ -313,7 +284,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19111",
     "id": "isotc.iso:19111.iso",
     "name": "Geographic information -- Spatial referencing by coordinates",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19111",
     "source": "isotc211.org",
     "subjects": [
@@ -327,7 +298,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19111",
     "id": "isotc.iso:19111.iso2",
     "name": "Geographic information -- Spatial referencing by coordinates",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19111",
     "sameas": "isotc.iso:19111.iso",
     "source": "isotc211.org",
@@ -342,7 +313,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19112",
     "id": "isotc.iso:19112.iso",
     "name": "Geographic information -- Spatial referencing by geographic identifiers",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19112",
     "source": "isotc211.org",
     "subjects": [
@@ -356,7 +327,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19112",
     "id": "isotc.iso:19112.iso2",
     "name": "Geographic information -- Spatial referencing by geographic identifiers",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19112",
     "sameas": "isotc.iso:19112.iso",
     "source": "isotc211.org",
@@ -371,7 +342,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19115",
     "id": "isotc.iso:19115.iso",
     "name": "Geographic information -- Metadata",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19115",
     "source": "isotc211.org",
     "subjects": [
@@ -385,7 +356,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19115",
     "id": "isotc.iso:19115.iso2",
     "name": "Geographic information -- Metadata",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19115",
     "sameas": "isotc.iso:19115.iso",
     "source": "isotc211.org",
@@ -400,7 +371,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19116",
     "id": "isotc.iso:19116.iso",
     "name": "Geographic information -- Positioning services",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19116",
     "source": "isotc211.org",
     "subjects": [
@@ -414,7 +385,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19116",
     "id": "isotc.iso:19116.iso2",
     "name": "Geographic information -- Positioning services",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19116",
     "sameas": "isotc.iso:19116.iso",
     "source": "isotc211.org",
@@ -429,7 +400,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19117",
     "id": "isotc.iso:19117.iso",
     "name": "Geographic information -- Portrayal",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19117",
     "source": "isotc211.org",
     "subjects": [
@@ -443,7 +414,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19117",
     "id": "isotc.iso:19117.iso2",
     "name": "Geographic information -- Portrayal",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19117",
     "sameas": "isotc.iso:19117.iso",
     "source": "isotc211.org",
@@ -458,7 +429,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19118",
     "id": "isotc.iso:19118.iso",
     "name": "Geographic information -- Encoding",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19118",
     "source": "isotc211.org",
     "subjects": [
@@ -472,7 +443,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19118",
     "id": "isotc.iso:19118.iso2",
     "name": "Geographic information -- Encoding",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19118",
     "sameas": "isotc.iso:19118.iso",
     "source": "isotc211.org",
@@ -482,41 +453,12 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19118$1"
   },
-  "isotc.iso:19119.iso": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19119",
-    "id": "isotc.iso:19119.iso",
-    "name": "Geographic information -- Services",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19119",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/19119$1"
-  },
-  "isotc.iso:19119.iso2": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19119",
-    "id": "isotc.iso:19119.iso2",
-    "name": "Geographic information -- Services",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19119",
-    "sameas": "isotc.iso:19119.iso",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/iso19119$1"
-  },
   "isotc.iso:19123.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19123",
     "id": "isotc.iso:19123.iso",
     "name": "Geographic information -- Schema for coverage geometry and functions",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19123",
     "source": "isotc211.org",
     "subjects": [
@@ -530,7 +472,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19123",
     "id": "isotc.iso:19123.iso2",
     "name": "Geographic information -- Schema for coverage geometry and functions",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19123",
     "sameas": "isotc.iso:19123.iso",
     "source": "isotc211.org",
@@ -545,7 +487,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19126",
     "id": "isotc.iso:19126.iso",
     "name": "Geographic information -- Feature concept dictionaries and registers",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19126",
     "source": "isotc211.org",
     "subjects": [
@@ -559,7 +501,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19126",
     "id": "isotc.iso:19126.iso2",
     "name": "Geographic information -- Feature concept dictionaries and registers",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19126",
     "sameas": "isotc.iso:19126.iso",
     "source": "isotc211.org",
@@ -574,7 +516,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19128",
     "id": "isotc.iso:19128.iso",
     "name": "Geographic information -- Web map server interface",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19128",
     "source": "isotc211.org",
     "subjects": [
@@ -588,7 +530,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19128",
     "id": "isotc.iso:19128.iso2",
     "name": "Geographic information -- Web map server interface",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19128",
     "sameas": "isotc.iso:19128.iso",
     "source": "isotc211.org",
@@ -603,7 +545,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19129",
     "id": "isotc.iso:19129.iso",
     "name": "Geographic information -- Imagery, gridded and coverage data framework",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19129",
     "source": "isotc211.org",
     "subjects": [
@@ -617,7 +559,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19129",
     "id": "isotc.iso:19129.iso2",
     "name": "Geographic information -- Imagery, gridded and coverage data framework",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19129",
     "sameas": "isotc.iso:19129.iso",
     "source": "isotc211.org",
@@ -632,7 +574,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19130",
     "id": "isotc.iso:19130.iso",
     "name": "Geographic information - Imagery sensor models for geopositioning",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19130",
     "source": "isotc211.org",
     "subjects": [
@@ -646,7 +588,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19130",
     "id": "isotc.iso:19130.iso2",
     "name": "Geographic information - Imagery sensor models for geopositioning",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19130",
     "sameas": "isotc.iso:19130.iso",
     "source": "isotc211.org",
@@ -661,7 +603,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19131",
     "id": "isotc.iso:19131.iso",
     "name": "Geographic information -- Data product specifications",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19131",
     "source": "isotc211.org",
     "subjects": [
@@ -675,7 +617,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19131",
     "id": "isotc.iso:19131.iso2",
     "name": "Geographic information -- Data product specifications",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19131",
     "sameas": "isotc.iso:19131.iso",
     "source": "isotc211.org",
@@ -690,7 +632,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19132",
     "id": "isotc.iso:19132.iso",
     "name": "Geographic information -- Location-based services -- Reference model",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19132",
     "source": "isotc211.org",
     "subjects": [
@@ -704,7 +646,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19132",
     "id": "isotc.iso:19132.iso2",
     "name": "Geographic information -- Location-based services -- Reference model",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19132",
     "sameas": "isotc.iso:19132.iso",
     "source": "isotc211.org",
@@ -714,41 +656,12 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19132$1"
   },
-  "isotc.iso:19133.iso": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19133",
-    "id": "isotc.iso:19133.iso",
-    "name": "Geographic information -- Location-based services -- Tracking and navigation",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19133",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/19133$1"
-  },
-  "isotc.iso:19133.iso2": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19133",
-    "id": "isotc.iso:19133.iso2",
-    "name": "Geographic information -- Location-based services -- Tracking and navigation",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19133",
-    "sameas": "isotc.iso:19133.iso",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/iso19133$1"
-  },
   "isotc.iso:19134.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19134",
     "id": "isotc.iso:19134.iso",
     "name": "Geographic information -- Location-based services -- Multimodal routing and navigation",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19134",
     "source": "isotc211.org",
     "subjects": [
@@ -762,7 +675,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19134",
     "id": "isotc.iso:19134.iso2",
     "name": "Geographic information -- Location-based services -- Multimodal routing and navigation",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19134",
     "sameas": "isotc.iso:19134.iso",
     "source": "isotc211.org",
@@ -777,7 +690,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19135",
     "id": "isotc.iso:19135.iso",
     "name": "Geographic information -- Procedures for item registration",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19135",
     "source": "isotc211.org",
     "subjects": [
@@ -791,7 +704,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19135",
     "id": "isotc.iso:19135.iso2",
     "name": "Geographic information -- Procedures for item registration",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19135",
     "sameas": "isotc.iso:19135.iso",
     "source": "isotc211.org",
@@ -806,7 +719,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19136",
     "id": "isotc.iso:19136.iso",
     "name": "Geographic information -- Geography Markup Language (GML)",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19136",
     "source": "isotc211.org",
     "subjects": [
@@ -820,7 +733,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19136",
     "id": "isotc.iso:19136.iso2",
     "name": "Geographic information -- Geography Markup Language (GML)",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19136",
     "sameas": "isotc.iso:19136.iso",
     "source": "isotc211.org",
@@ -830,41 +743,12 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19136$1"
   },
-  "isotc.iso:19137.iso": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19137",
-    "id": "isotc.iso:19137.iso",
-    "name": "Geographic information -- Core profile of the spatial schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19137",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/19137$1"
-  },
-  "isotc.iso:19137.iso2": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19137",
-    "id": "isotc.iso:19137.iso2",
-    "name": "Geographic information -- Core profile of the spatial schema",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19137",
-    "sameas": "isotc.iso:19137.iso",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/iso19137$1"
-  },
   "isotc.iso:19139.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19139",
     "id": "isotc.iso:19139.iso",
     "name": "Geographic information -- Metadata -- XML schema implementation",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19139",
     "source": "isotc211.org",
     "subjects": [
@@ -878,7 +762,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19139",
     "id": "isotc.iso:19139.iso2",
     "name": "Geographic information -- Metadata -- XML schema implementation",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19139",
     "sameas": "isotc.iso:19139.iso",
     "source": "isotc211.org",
@@ -893,7 +777,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19141",
     "id": "isotc.iso:19141.iso",
     "name": "Geographic information -- Schema for moving features",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19141",
     "source": "isotc211.org",
     "subjects": [
@@ -907,7 +791,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19141",
     "id": "isotc.iso:19141.iso2",
     "name": "Geographic information -- Schema for moving features",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19141",
     "sameas": "isotc.iso:19141.iso",
     "source": "isotc211.org",
@@ -922,7 +806,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19144",
     "id": "isotc.iso:19144.iso",
     "name": "Geographic information -- Classification systems",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19144",
     "source": "isotc211.org",
     "subjects": [
@@ -936,7 +820,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19144",
     "id": "isotc.iso:19144.iso2",
     "name": "Geographic information -- Classification systems",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19144",
     "sameas": "isotc.iso:19144.iso",
     "source": "isotc211.org",
@@ -951,7 +835,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19145",
     "id": "isotc.iso:19145.iso",
     "name": "Geographic information -- Registry of representations of geographic point location",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19145",
     "source": "isotc211.org",
     "subjects": [
@@ -965,7 +849,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19145",
     "id": "isotc.iso:19145.iso2",
     "name": "Geographic information -- Registry of representations of geographic point location",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19145",
     "sameas": "isotc.iso:19145.iso",
     "source": "isotc211.org",
@@ -980,7 +864,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19146",
     "id": "isotc.iso:19146.iso",
     "name": "Geographic information -- Cross-domain vocabularies",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19146",
     "source": "isotc211.org",
     "subjects": [
@@ -994,7 +878,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19146",
     "id": "isotc.iso:19146.iso2",
     "name": "Geographic information -- Cross-domain vocabularies",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19146",
     "sameas": "isotc.iso:19146.iso",
     "source": "isotc211.org",
@@ -1009,7 +893,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19150",
     "id": "isotc.iso:19150.iso",
     "name": "Geographic information -- Ontology",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19150",
     "source": "isotc211.org",
     "subjects": [
@@ -1023,7 +907,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19150",
     "id": "isotc.iso:19150.iso2",
     "name": "Geographic information -- Ontology",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19150",
     "sameas": "isotc.iso:19150.iso",
     "source": "isotc211.org",
@@ -1033,41 +917,12 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19150$1"
   },
-  "isotc.iso:19154.iso": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19154",
-    "id": "isotc.iso:19154.iso",
-    "name": "Geographic information -- Ubiquitous public access -- Reference model",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19154",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/19154$1"
-  },
-  "isotc.iso:19154.iso2": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19154",
-    "id": "isotc.iso:19154.iso2",
-    "name": "Geographic information -- Ubiquitous public access -- Reference model",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19154",
-    "sameas": "isotc.iso:19154.iso",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/iso19154$1"
-  },
   "isotc.iso:19155.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19155",
     "id": "isotc.iso:19155.iso",
     "name": "Geographic information -- Place Identifier (PI) architecture",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19155",
     "source": "isotc211.org",
     "subjects": [
@@ -1081,7 +936,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19155",
     "id": "isotc.iso:19155.iso2",
     "name": "Geographic information -- Place Identifier (PI) architecture",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19155",
     "sameas": "isotc.iso:19155.iso",
     "source": "isotc211.org",
@@ -1096,7 +951,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19156",
     "id": "isotc.iso:19156.iso",
     "name": "Geographic information -- Observations and measurements",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19156",
     "source": "isotc211.org",
     "subjects": [
@@ -1110,7 +965,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19156",
     "id": "isotc.iso:19156.iso2",
     "name": "Geographic information -- Observations and measurements",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19156",
     "sameas": "isotc.iso:19156.iso",
     "source": "isotc211.org",
@@ -1125,7 +980,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19157",
     "id": "isotc.iso:19157.iso",
     "name": "Geographic information -- Data quality",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19157",
     "source": "isotc211.org",
     "subjects": [
@@ -1139,7 +994,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19157",
     "id": "isotc.iso:19157.iso2",
     "name": "Geographic information -- Data quality",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19157",
     "sameas": "isotc.iso:19157.iso",
     "source": "isotc211.org",
@@ -1149,41 +1004,12 @@
     ],
     "uri_format": "http://def.isotc211.org/iso19157$1"
   },
-  "isotc.iso:19159.iso": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19159",
-    "id": "isotc.iso:19159.iso",
-    "name": "Geographic information -- Calibration and validation of remote sensing imagery sensors and data",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19159",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/19159$1"
-  },
-  "isotc.iso:19159.iso2": {
-    "authority": "isotc",
-    "homepage": "https://def.isotc211.org/ontologies/iso19159",
-    "id": "isotc.iso:19159.iso2",
-    "name": "Geographic information -- Calibration and validation of remote sensing imagery sensors and data",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
-    "prefix": "iso:19159",
-    "sameas": "isotc.iso:19159.iso",
-    "source": "isotc211.org",
-    "subjects": [
-      "earth and related environmental sciences",
-      "physical geography"
-    ],
-    "uri_format": "http://def.isotc211.org/iso19159$1"
-  },
   "isotc.iso:19160.iso": {
     "authority": "isotc",
     "homepage": "https://def.isotc211.org/ontologies/iso19160",
     "id": "isotc.iso:19160.iso",
     "name": "Addressing",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19160",
     "source": "isotc211.org",
     "subjects": [
@@ -1197,7 +1023,7 @@
     "homepage": "https://def.isotc211.org/ontologies/iso19160",
     "id": "isotc.iso:19160.iso2",
     "name": "Addressing",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "iso:19160",
     "sameas": "isotc.iso:19160.iso",
     "source": "isotc211.org",
@@ -1212,7 +1038,7 @@
     "homepage": "https://def.isotc211.org/ontologies/orphans",
     "id": "isotc.orphans.iso",
     "name": "Orphans",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "orphans",
     "source": "isotc211.org",
     "subjects": [
@@ -1226,7 +1052,7 @@
     "homepage": "https://def.isotc211.org/ontologies/orphans",
     "id": "isotc.orphans.iso2",
     "name": "Orphans",
-    "pattern": "(?:\\/[0-9]{5})(?:\\/[-0-9]+)?(?:\\/[0-9]+)?(?:.*?)#(.*?)$",
+    "pattern": "^/.+",
     "prefix": "orphans",
     "sameas": "isotc.orphans.iso",
     "source": "isotc211.org",
@@ -1234,6 +1060,6 @@
       "earth and related environmental sciences",
       "physical geography"
     ],
-    "uri_format": "http://def.isotc211.org/orphans$1"
+    "uri_format": "http://def.isotc211.org/iso19160$1"
   }
 }

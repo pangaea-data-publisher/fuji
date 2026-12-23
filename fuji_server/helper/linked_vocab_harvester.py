@@ -146,7 +146,8 @@ def harvest_iso(client, config):
             "prefix": prefix,
             "subjects": [EARTH, "physical geography"],
             "homepage": "https://def.isotc211.org/ontologies/" + directory,
-            "pattern": r"(?:\/[0-9]{5})(?:\/[-0-9]+)?(?:\/[0-9]+)?(?:.*?)#(.*?)$",
+            # the part after the number, compared with '/' instead of '#': /-1/2014/CitationAnd.../CI_RoleCode
+            "pattern": "^/.+",
             "source": "isotc211.org",
             "authority": "isotc",
         }
