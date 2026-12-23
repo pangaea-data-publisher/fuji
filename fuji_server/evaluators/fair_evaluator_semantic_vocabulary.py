@@ -24,6 +24,8 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
         excluded from the evaluation.
     """
 
+    namespace_classes = None  # result of lookupNamespaces
+
     def __init__(self, fuji_instance):
         FAIREvaluator.__init__(self, fuji_instance)
         self.set_metric("FsF-I2-01M")
@@ -65,24 +67,34 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
         return reqsdefined
 
     def testSemanticNamespaceURIsAvailable(self):
+        """Test 1. Since metric version 0.8 a namespace has to be listed in a vocabulary registry (metadata schemas and
+        databases are accepted), before any namespace was sufficient."""
         test_status = False
         if self.isTestDefined(self.metric_identifier + "-1"):
             test_score = self.getTestConfigScore(self.metric_identifier + "-1")
-            if self.fuji.namespace_uri or self.fuji.linked_namespace_uri:
+            if self.fuji.metric_helper.get_metric_version() >= 0.8:
+                counted, not_counted, _not_registered = self.lookupNamespaces()
+                number = len(counted) + sum(len(namespaces) for namespaces in not_counted.values())
+                found, what = number > 0, "registered resources"
+            else:
+                number = len({*(self.fuji.namespace_uri or []), *(self.fuji.linked_namespace_uri or [])})
+                found, what = number > 0, "vocabularies"
+            if found:
+                test_status = True
+                self.score.earned += test_score
                 self.maturity = self.getTestConfigMaturity(self.metric_identifier + "-1")
                 self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
-                self.score.earned += test_status
-                test_status = True
-                self.setMetricTestResults(self.metric_identifier + "-1", test_score, "pass")
-            else:
-                self.logger.warning(
-                    f"{self.metric_identifier} : NO namespaces of semantic vocabularies found in the metadata"
+                self.logger.log(
+                    self.fuji.LOG_SUCCESS,
+                    f"{self.metric_identifier} : Found {number} namespace(s) of {what} in the metadata",
                 )
+            else:
+                self.logger.warning(f"{self.metric_identifier} : NO namespaces of {what} found in the metadata")
         return test_status
 
     def classifyNamespaces(self, namespaces):
         """Looks up the namespaces in the vocabulary registries.
-        -> ({namespace: name of the vocabulary}, {reason: [registered, but not counted]}, [not registered])"""
+        -> ({namespace: name of the vocabulary}, {reason: [registered, but no vocabulary]}, [not registered])"""
         lov_helper = LinkedVocabHelper(self.fuji.LINKED_VOCAB_INDEX)
         counted, not_counted, not_registered = {}, {}, []
         for ns_uri in namespaces:
@@ -97,6 +109,34 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
                 counted[ns_uri] = lov_entry.get("name") or lov_entry.get("prefix") or lov_entry["namespace"]
         return counted, not_counted, not_registered
 
+    def lookupNamespaces(self):
+        """classifyNamespaces for the namespaces of the metadata, done and logged once for both tests:
+        each namespace is reported in one message which says what it is"""
+        if self.namespace_classes is None:
+            declared, linked = set(self.fuji.namespace_uri or []), set(self.fuji.linked_namespace_uri or [])
+            if declared or linked:
+                self.logger.info(
+                    f"{self.metric_identifier} : Looking up {len(declared | linked)} remaining namespace(s) in the "
+                    f"vocabulary registries ({len(declared)} from structured metadata, {len(linked)} from links)"
+                )
+            else:
+                self.logger.info(
+                    f"{self.metric_identifier} : Skipping lookup in vocabulary registries since no namespaces are left"
+                )
+            self.namespace_classes = self.classifyNamespaces(sorted(declared | linked))
+            _counted, not_counted, not_registered = self.namespace_classes
+            for reason, namespaces in not_counted.items():
+                self.logger.info(
+                    f"{self.metric_identifier} : Registered, but no semantic resource ({reason}) -: "
+                    + self.examples(namespaces)
+                )
+            if not_registered:
+                self.logger.info(
+                    f"{self.metric_identifier} : Ignored, not listed in a vocabulary registry -: "
+                    + self.examples(not_registered)
+                )
+        return self.namespace_classes
+
     @staticmethod
     def examples(namespaces, limit=20):
         """The namespaces for the log, long lists are cut"""
@@ -108,29 +148,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
         test_status = False
         if self.isTestDefined(self.metric_identifier + "-2"):
             test_score = self.getTestConfigScore(self.metric_identifier + "-2")
-            declared, linked = list(self.fuji.namespace_uri or []), list(self.fuji.linked_namespace_uri or [])
-            namespaces = list(dict.fromkeys(declared + linked))
-            if not namespaces:
-                self.logger.info(
-                    f"{self.metric_identifier} : Skipping lookup in vocabulary registries since no namespaces are left"
-                )
-            else:
-                self.logger.info(
-                    f"{self.metric_identifier} : Looking up {len(namespaces)} remaining namespace(s) in the vocabulary "
-                    f"registries ({len(set(declared))} from structured metadata, {len(set(linked))} from links)"
-                )
-            # each namespace is reported once: counted, registered but no semantic resource, or not registered
-            counted, not_counted, not_registered = self.classifyNamespaces(namespaces)
-            for reason, excluded in not_counted.items():
-                self.logger.info(
-                    f"{self.metric_identifier} : Not counted, registered but no semantic resource ({reason}) -: "
-                    + self.examples(excluded)
-                )
-            if not_registered:
-                self.logger.info(
-                    f"{self.metric_identifier} : Not counted, not listed in a vocabulary registry -: "
-                    + self.examples(not_registered)
-                )
+            counted, not_counted, not_registered = self.lookupNamespaces()
             self.knownnamespaceuris.extend(ns for ns in counted if ns not in self.knownnamespaceuris)
 
             communityspecsdefined = self.setCommunityRequirements()
@@ -151,7 +169,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
                     f"{self.metric_identifier} : NO community specific vocabulary found, the registered vocabularies "
                     "are not among those required by the metric -: " + self.examples(counted)
                 )
-            elif namespaces:
+            elif not_counted or not_registered:
                 number_excluded = sum(len(excluded) for excluded in not_counted.values())
                 self.logger.warning(
                     f"{self.metric_identifier} : NO registered vocabulary found: {number_excluded} namespace(s) are "
@@ -180,7 +198,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
         common = set(common + common_linked)
         if common:
             self.logger.info(
-                f"{self.metric_identifier} : Not counted, common namespaces (default_namespaces.txt) -: "
+                f"{self.metric_identifier} : Ignored, common namespaces (default_namespaces.txt) -: "
                 + self.examples(common)
             )
 
