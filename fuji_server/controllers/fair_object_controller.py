@@ -89,6 +89,7 @@ async def assess_by_id(body):
             # MAIN FAIR Assessment
             results = await ft.assess()
 
+        assessment_status = ft.get_assessment_status()  # logs a warning, therefore before the messages are read
         debug_messages = ft.get_log_messages_dict()
         summary = ft.get_assessment_summary(results)
         for res_k, res_v in enumerate(results):
@@ -141,6 +142,7 @@ async def assess_by_id(body):
             summary=summary,
             resolved_url=resolved_url,
             harvested_metadata=harvest_result,
+            assessment_status=assessment_status,
         )
         # first media type of the Accept header without parameters, missing header: */*
         accept_header = (connexion.request.headers.get("Accept") or "*/*").split(",")[0].split(";")[0].strip()

@@ -1016,6 +1016,32 @@ class MetaDataCollectorRdf(MetaDataCollector):
         self._main_entity_cache = (graph, result)
         return result
 
+    # DOI given as input of the assessment (normalised), set by the harvester
+    input_doi = None
+
+    @staticmethod
+    def normalized_doi(identifier):
+        """DOI in lower case without resolver or prefix, None if the identifier is no DOI
+        (a landing page URL which contains a DOI is none)"""
+        match = re.match(
+            r"(?:https?://(?:dx\.|www\.)?doi\.org/|info:doi/|doi:\s*)?(10\.\d{4,9}/\S+)$",
+            urllib.parse.unquote(str(identifier or "").strip()),
+            re.IGNORECASE,
+        )
+        return match[1].lower() if match else None
+
+    def _input_doi_entity(self, graph):
+        """The described entity (it has a title or name) whose IRI is the DOI given as input, or None"""
+        if not self.input_doi:
+            return None
+        titles = (DCTERMS.title, DC.title, SDO.name, SCHEMA_HTTP.name, SDO.headline, SCHEMA_HTTP.headline, RDFS.label)
+        items = {
+            s for s in graph.subjects() if isinstance(s, rdflib.URIRef) and self.normalized_doi(s) == self.input_doi
+        }
+        items = [i for i in items if any((i, title, None) in graph for title in titles)]
+        # several spellings of the DOI: the one with most statements
+        return max(items, key=lambda i: (len(list(graph.predicate_objects(i))), str(i)), default=None)
+
     @staticmethod
     def _untyped_root_entities(graph):
         """Entities without rdf:type which refer to typed ones (e.g. to their authors) but are not referred to
@@ -1052,6 +1078,18 @@ class MetaDataCollectorRdf(MetaDataCollector):
         # we aim to only test creative works and subtypes taking the terms (names) from schema.org
         creative_work_types = Preprocessor.get_schema_org_creativeworks()
         try:
+            input_entity = self._input_doi_entity(graph)
+            if input_entity is not None:
+                type_uris = list(dict.fromkeys(graph.objects(input_entity, RDF.type)))
+                type_names = [re.split(r"/|#", str(tp))[-1] for tp in type_uris]
+                self.main_entity_is_creative_work = any(
+                    tp in ONTOLOGY_TYPES or name.lower() in creative_work_types
+                    for tp, name in zip(type_uris, type_names, strict=True)
+                )
+                self.logger.info(
+                    f"FsF-F2-01M : Main entity in RDF is the DOI to be assessed -: {input_entity} (type: {type_names})"
+                )
+                return input_entity, type_names, type_uris
             for cw in list(graph.subjects(predicate=RDF.type)):
                 types = list(graph.objects(predicate=RDF.type, subject=cw))
                 types_names = []

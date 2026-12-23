@@ -1031,6 +1031,7 @@ class MetadataHarvester:
                         json_ld_content=ext_meta,
                         source=MetadataSources.SCHEMAORG_EMBEDDED,
                     )
+                    schemaorg_collector_embedded.input_doi = MetaDataCollectorRdf.normalized_doi(self.input_id)
                     source_schemaorg, schemaorg_dict = await schemaorg_collector_embedded.parse_metadata()
                     metaformat = schemaorg_collector_embedded.metadata_format
                     schemaorg_dict = self.exclude_null(schemaorg_dict)
@@ -1284,6 +1285,7 @@ class MetadataHarvester:
             + str(targeturl)
         )
         neg_rdf_collector = MetaDataCollectorRdf(loggerinst=self.logger, target_url=targeturl, source=source)
+        neg_rdf_collector.input_doi = MetaDataCollectorRdf.normalized_doi(self.input_id)
         # the target may be the PID resolver: share_auth_token() restricts the token to the repository hosts
         self.share_auth_token(neg_rdf_collector)
         # the origin URL is a target of its own (unless excluded on purpose, e.g. a DOI with use_datacite=False)
@@ -1340,6 +1342,7 @@ class MetadataHarvester:
         schemaorg_collector_negotiated = MetaDataCollectorRdf(
             loggerinst=self.logger, target_url=target_url, source=MetadataSources.SCHEMAORG_NEGOTIATED
         )
+        schemaorg_collector_negotiated.input_doi = MetaDataCollectorRdf.normalized_doi(self.input_id)
         schemaorg_collector_negotiated.setAcceptType(AcceptTypes.jsonld)
         self.share_auth_token(schemaorg_collector_negotiated)
         source_schemaorg, schemaorg_dict = await schemaorg_collector_negotiated.parse_metadata()
@@ -1697,6 +1700,7 @@ class MetadataHarvester:
             pref_mime_type=metadata_link["type"],
             response=response,
         )
+        typed_rdf_collector.input_doi = MetaDataCollectorRdf.normalized_doi(self.input_id)
         # the profile attribute of the link declares the standard of the linked document
         typed_rdf_collector.add_standard_evidence(self.link_profiles(metadata_link), EVIDENCE_DECLARED)
         self.share_auth_token(typed_rdf_collector)
@@ -2000,6 +2004,7 @@ class MetadataHarvester:
             rdfa_collector = MetaDataCollectorRdf(
                 loggerinst=self.logger, target_url=self.landing_url, source=MetadataSources.RDFA_EMBEDDED
             )
+            rdfa_collector.input_doi = MetaDataCollectorRdf.normalized_doi(self.input_id)
             self.share_auth_token(rdfa_collector)
 
             # remote DCAT distributions are retrieved asynchronously before the (sync) graph evaluation

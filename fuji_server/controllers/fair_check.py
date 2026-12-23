@@ -62,7 +62,7 @@ from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.metric_helper import MetricHelper
 from fuji_server.helper.preprocessor import Preprocessor
 from fuji_server.helper.repository_helper import RepositoryHelper
-from fuji_server.helper.request_helper import request_context
+from fuji_server.helper.request_helper import incomplete_requests, request_context
 
 # module logger for service messages; self.logger is the assessment logger whose messages go into the report
 logger = logging.getLogger(__name__)
@@ -643,6 +643,25 @@ class FAIRCheck:
         self.logger_message_stream = io.StringIO()
 
         return logger_messages
+
+    def get_assessment_status(self):
+        """complete, or incomplete if requests failed temporarily (429, timeout ...): the metadata may be available
+        then although they were not found. The scores are not changed. To be called before the log is read."""
+        failed = incomplete_requests(self.route_log_db)
+        if not failed:
+            return {"status": "complete", "message": "All requests were answered", "failed_requests": []}
+        reasons = {}
+        for request in failed:
+            reasons[request["reason"]] = reasons.get(request["reason"], 0) + 1
+        message = (
+            f"{len(failed)} request(s) failed temporarily ("
+            + ", ".join(f"{reason}: {number}" for reason, number in sorted(reasons.items()))
+            + "), scores may be too low, please repeat the assessment"
+        )
+        self.logger.warning(
+            "FsF-F2-01M : Assessment is incomplete, " + message + " -: " + str(sorted({r["url"] for r in failed}))
+        )
+        return {"status": "incomplete", "message": message, "failed_requests": failed}
 
     def get_assessment_summary(self, results):
         status_dict = {"pass": 1, "fail": 0}

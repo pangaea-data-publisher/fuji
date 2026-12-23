@@ -6,11 +6,13 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import contextvars
+import email.utils
 import gzip
 import http.client
 import http.cookiejar
 import mimetypes
 import os
+import random
 import re
 import ssl
 import sys
@@ -44,9 +46,18 @@ _HTTP_READ_CHUNK = 64 * 1024
 # request memo: how long a request waits for an identical request (same URL, Accept, credentials)
 # which is already running, before it sends its own
 REQUEST_MEMO_WAIT = float(os.environ.get("FUJI_REQUEST_MEMO_WAIT", "60"))
-# HTTP 429: one retry after Retry-After seconds, capped (the default if the header is missing or a date)
-RATE_LIMIT_MAX_WAIT = float(os.environ.get("FUJI_RATE_LIMIT_MAX_WAIT", "5"))
+# HTTP 429: retries after the time given by Retry-After (seconds or date), without the header after a growing time
+# starting with the default; a random part keeps parallel requests from coming back at the same moment
+RATE_LIMIT_MAX_WAIT = float(os.environ.get("FUJI_RATE_LIMIT_MAX_WAIT", "10"))  # seconds, limit of one wait
+RATE_LIMIT_MAX_TOTAL_WAIT = float(os.environ.get("FUJI_RATE_LIMIT_MAX_TOTAL_WAIT", "20"))  # of all waits of a request
+RATE_LIMIT_RETRIES = int(os.environ.get("FUJI_RATE_LIMIT_RETRIES", "3"))
 RATE_LIMIT_DEFAULT_WAIT = 2.0
+# Parallel requests of one assessment to the same host. DOIs one after another: Crossref allows only one
+# concurrent request per client (public pool, since December 2025)
+MAX_PARALLEL_REQUESTS_PER_HOST = int(os.environ.get("FUJI_MAX_PARALLEL_REQUESTS_PER_HOST", "2"))
+SEQUENTIAL_HOSTS = frozenset({"doi.org", "dx.doi.org", "www.doi.org"})
+# a request which does not get its turn within this time is sent nevertheless
+HOST_SLOT_MAX_WAIT = float(os.environ.get("FUJI_HOST_SLOT_MAX_WAIT", "20"))
 # HTTP 403 without anti-bot protection: retry once with a browser-like User-Agent.
 # Disable for strict assessments - a host blocking non-browser clients is then reported, not worked around.
 ALLOW_USER_AGENT_RETRY = os.environ.get("FUJI_ALLOW_USER_AGENT_RETRY", "true").strip().lower() not in (
@@ -83,6 +94,51 @@ class RequestContext:
         # request memo: (URL, Accept, Authorization, max size) -> _MemoEntry, see RequestHelper._request_content_sync
         self.request_memo = {}
         self.memo_lock = threading.Lock()
+        self._host_slots = {}  # host -> semaphore, see host_slot()
+
+    def host_slot(self, host):
+        """Semaphore which limits the parallel requests of this assessment to a host"""
+        host = "doi.org" if host in SEQUENTIAL_HOSTS else host
+        with self.memo_lock:
+            if host not in self._host_slots:
+                number = 1 if host in SEQUENTIAL_HOSTS else max(1, MAX_PARALLEL_REQUESTS_PER_HOST)
+                self._host_slots[host] = threading.BoundedSemaphore(number)
+            return self._host_slots[host]
+
+
+# host -> time (monotonic) until which no request should be sent after a 429, shared by all assessments
+_host_pauses = {}
+_host_pauses_lock = threading.Lock()
+
+
+def pause_host(host, seconds):
+    """No request to this host for some seconds"""
+    if not host:
+        return
+    now = time.monotonic()
+    with _host_pauses_lock:
+        for other in [h for h, until in _host_pauses.items() if until <= now]:
+            del _host_pauses[other]
+        _host_pauses[host] = max(_host_pauses.get(host, 0), now + min(seconds, RATE_LIMIT_MAX_WAIT))
+
+
+def host_pause(host):
+    """Remaining seconds of a pause"""
+    with _host_pauses_lock:
+        return max(0.0, _host_pauses.get(host, 0) - time.monotonic())
+
+
+def retry_after_seconds(value):
+    """Retry-After header (seconds or HTTP date) in seconds, None if missing or invalid"""
+    try:
+        return max(0.0, float(value))
+    except (TypeError, ValueError):
+        pass
+    try:
+        date = email.utils.parsedate_to_datetime(value)
+        return max(0.0, date.timestamp() - time.time())
+    except (TypeError, ValueError):
+        return None
 
 
 class _MemoEntry:
@@ -360,6 +416,36 @@ NO_RESPONSE_STATUS_REASONS = {
 }
 
 
+# failures which may be gone when the assessment is repeated -> reason in incomplete_requests()
+TEMPORARY_FAILURES = {
+    429: "too many requests",
+    408: "timeout",
+    STATUS_TIMEOUT: "timeout",
+    502: "server unavailable",
+    503: "server unavailable",
+    504: "server unavailable",
+}
+
+
+def incomplete_requests(route_log_db):
+    """Requests of a route log which failed temporarily and were not successful later on:
+    [{"url", "accept", "status", "reason"}]"""
+    last = {}
+    for entry in route_log_db or []:
+        if entry.get("method") == "http":
+            last[(entry.get("request_url"), entry.get("accept"))] = entry
+    return [
+        {
+            "url": url,
+            "accept": accept,
+            "status": entry.get("status"),
+            "reason": TEMPORARY_FAILURES.get(entry.get("status")) or "timeout",
+        }
+        for (url, accept), entry in last.items()
+        if entry.get("status") in TEMPORARY_FAILURES or entry.get("read_timeout")
+    ]
+
+
 def network_error_status(exc):
     """Status for a request that failed without HTTP response (URLError or its reason), never None:
     timeout 603, TLS error 605, else the errno of the reason (e.g. -2 name not resolved, 111 connection
@@ -469,6 +555,7 @@ class RequestHelper:
         self.tokentype = None
         self.origin = origin
         self.route_log = self._new_route_log()
+        self._held_slot = None  # semaphore of the host while a request is running
 
     def _new_route_log(self, initiator=None, metric_id=None):
         # one log entry per request (a helper may be reused for several Accept types)
@@ -492,6 +579,7 @@ class RequestHelper:
             "user_agent_retry": False,
             "user_agent_retry_success": None,
             "rate_limit_retry": False,
+            "rate_limit_retries": 0,
             "auth_sent": False,
             "render_timeout": False,
             "tls_verified": None,
@@ -628,37 +716,83 @@ class RequestHelper:
             self.logger.debug(f"{metric_id} : antibot detection failed -: {e!s}")
         return False
 
+    @contextlib.contextmanager
+    def _host_slot(self):
+        """Wait for a turn at the host of request_url and for the end of a pause after a 429"""
+        host = _hostname(self.request_url)
+        ctx = _request_context.get()
+        slot = ctx.host_slot(host) if ctx is not None and host else None
+        self._held_slot = slot if slot is not None and slot.acquire(timeout=HOST_SLOT_MAX_WAIT) else None
+        try:
+            pause = host_pause(host)
+            if pause:
+                time.sleep(pause)
+            yield
+        finally:
+            self._release_host_slot()
+
+    def _release_host_slot(self):
+        slot, self._held_slot = self._held_slot, None
+        if slot is not None:
+            slot.release()
+
     def _retry_after_rate_limit(self, opener, redirect_handler, request_headers, metric_id, retry_after):
-        """One retry after HTTP 429, waiting as requested by Retry-After (capped)."""
-        wait = RATE_LIMIT_DEFAULT_WAIT
-        try:
-            if retry_after is not None:
-                wait = float(retry_after)  # only the seconds form, an HTTP date falls back to the default
-        except ValueError:
-            pass
-        wait = max(0.0, min(wait, RATE_LIMIT_MAX_WAIT))
-        self.logger.warning(
-            "%s : Received HTTP 429 (too many requests), retrying once after %.1fs -: %s",
-            metric_id,
-            wait,
-            self.request_url,
-        )
-        time.sleep(wait)  # runs in the HTTP worker thread, the event loop is not blocked
-        redirect_handler.redirect_list = []
-        redirect_handler.redirect_status_list = []
-        redirect_handler.status_list = []
-        redirect_handler.redirect_url = None
-        self.route_log["rate_limit_retry"] = True
-        try:
-            retry_response = opener.open(urllib.request.Request(self.request_url, headers=request_headers), timeout=10)
-            self._set_response_object(retry_response, redirect_handler)
-        except urllib.error.HTTPError as e:
-            self._set_response_object(e, redirect_handler)
+        """Retries after HTTP 429: up to RATE_LIMIT_RETRIES, waiting as requested by Retry-After, without the header
+        2, 4, 8 ... seconds; limited per wait and in total. Other requests to the host are held back meanwhile."""
+        waited = 0.0
+        # the resolver (e.g. doi.org) and the host which sent the 429 (e.g. the API of Crossref)
+        hosts = {_hostname(self.request_url), _hostname(redirect_handler.redirect_url or self.request_url)}
+        for attempt in range(1, RATE_LIMIT_RETRIES + 1):
+            wait = retry_after_seconds(retry_after)
+            if wait is None:
+                wait = RATE_LIMIT_DEFAULT_WAIT * 2 ** (attempt - 1)
+            wait = min(wait, RATE_LIMIT_MAX_WAIT)
+            if waited + wait > RATE_LIMIT_MAX_TOTAL_WAIT:
+                break
+            for host in hosts:
+                pause_host(host, wait)
+            wait += random.uniform(0, 0.5)
             self.logger.warning(
-                "%s : Retry after HTTP 429 failed, status code -: %s, %s", metric_id, e.code, self.request_url
+                "%s : Received HTTP 429 (too many requests), retry %d of %d after %.1fs -: %s",
+                metric_id,
+                attempt,
+                RATE_LIMIT_RETRIES,
+                wait,
+                self.request_url,
             )
-        except Exception as e:
-            self.logger.warning("%s : Retry after HTTP 429 failed -: %s, %s", metric_id, e, self.request_url)
+            time.sleep(wait)  # runs in the HTTP worker thread, the event loop is not blocked
+            waited += wait
+            redirect_handler.redirect_list = []
+            redirect_handler.redirect_status_list = []
+            redirect_handler.status_list = []
+            redirect_handler.redirect_url = None
+            self.route_log["rate_limit_retry"] = True
+            self.route_log["rate_limit_retries"] = attempt
+            try:
+                with self._host_slot():
+                    retry_response = opener.open(
+                        urllib.request.Request(self.request_url, headers=request_headers), timeout=10
+                    )
+                self._set_response_object(retry_response, redirect_handler)
+                return
+            except urllib.error.HTTPError as e:
+                self._set_response_object(e, redirect_handler)
+                if e.code != 429:
+                    # answered, e.g. 406: the format is not available
+                    self.logger.warning(
+                        "%s : Request failed after HTTP 429 and retry, status code -: %s, %s",
+                        metric_id,
+                        e.code,
+                        self.request_url,
+                    )
+                    return
+                retry_after = e.headers.get("Retry-After")
+            except Exception as e:
+                self.logger.warning("%s : Retry after HTTP 429 failed -: %s, %s", metric_id, e, self.request_url)
+                return
+        self.logger.warning(
+            "%s : Host still answers with HTTP 429 (too many requests), giving up -: %s", metric_id, self.request_url
+        )
 
     @staticmethod
     def _header_content_type(headers):
@@ -983,6 +1117,8 @@ class RequestHelper:
                 return
             if self._memo_primary(entry) is own and own is not None:
                 return  # redirect loop back to a URL of this request
+        # the other request may need the turn at the host
+        self._release_host_slot()
         snapshot = self._memo_wait(memo_ctx, entry, own)
         if snapshot is not None:
             try:
@@ -1055,6 +1191,7 @@ class RequestHelper:
         self.route_log["accept"] = self.accept_type
         self._read_timed_out = False
         self._memo_entry = None
+        self._held_slot = None
         self._redirect_handler = None
         if self.request_url is None:
             return
@@ -1148,9 +1285,10 @@ class RequestHelper:
                         )
                 tp_request = urllib.request.Request(self.request_url, headers=request_headers)
                 try:
-                    tp_response = self._open_with_tls_fallback(
-                        opener, https_handler, redirect_handler, tp_request, metric_id
-                    )
+                    with self._host_slot():
+                        tp_response = self._open_with_tls_fallback(
+                            opener, https_handler, redirect_handler, tp_request, metric_id
+                        )
                     self._set_response_object(tp_response, redirect_handler)
                 except urllib.error.HTTPError as e:
                     self._set_response_object(e, redirect_handler)
