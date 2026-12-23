@@ -6,7 +6,7 @@ from tldextract import extract
 
 from fuji_server.evaluators.fair_evaluator import FAIREvaluator
 from fuji_server.helper.metadata_collector import EVIDENCE_DECLARED, EVIDENCE_ROOT, EVIDENCE_SECONDARY
-from fuji_server.helper.metadata_helper import MetadataHelper
+from fuji_server.helper.metadata_helper import STANDARD_CATALOGUES, MetadataHelper
 from fuji_server.helper.metadata_provider_csw import OGCCSWMetadataProvider
 from fuji_server.helper.metadata_provider_oai import OAIMetadataProvider
 from fuji_server.helper.metadata_provider_sparql import SPARQLMetadataProvider
@@ -319,12 +319,24 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                     ]
         return found_metadata_standards
 
+    def required_catalogues(self, testid):
+        """Catalogues given by the metrics file (required: source) one of which has to list a standard,
+        [] if there is no such requirement"""
+        requirements = self.metric_tests[self.metric_identifier + str(testid)].metric_test_requirements or [{}]
+        required = requirements[0].get("required")
+        sources = required.get("source") if isinstance(required, dict) else None
+        if isinstance(sources, str):
+            sources = [sources]
+        return [source for source in sources or [] if source in STANDARD_CATALOGUES]
+
     def testMultidisciplinarybutCommunityEndorsedMetadataDetected(self):
         test_status = False
         if self.isTestDefined(self.metric_identifier + "-3"):
             test_score = self.getTestConfigScore(self.metric_identifier + "-3")
             generic_found = False
             found_metadata_standards = self.filter_community_metadata_standards("-3", self.found_metadata_standards)
+            catalogues = self.required_catalogues("-3")
+            not_listed = []
             for found_standard in found_metadata_standards:
                 if self.fuji.metric_helper.get_metric_version() < 0.8:
                     if found_standard.get("type") == "generic":
@@ -333,18 +345,28 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                             self.valid_metadata_standards.append(found_standard)
                 else:
                     if found_standard.get("type") == "generic" and found_standard.get("source") == "ns":
+                        if catalogues and not set(catalogues) & set(found_standard.get("listed_in") or {}):
+                            not_listed.append(found_standard.get("name"))
+                            continue
                         generic_found = True
                         if found_standard not in self.valid_metadata_standards:
                             self.valid_metadata_standards.append(found_standard)
+            if not_listed:
+                self.logger.info(
+                    "FsF-R1.3-01M : Non-disciplinary standards not counted, not listed in {} -: {}".format(
+                        " or ".join(STANDARD_CATALOGUES[catalogue] for catalogue in catalogues),
+                        sorted(set(not_listed)),
+                    )
+                )
             if generic_found:
                 if self.fuji.metric_helper.get_metric_version() < 0.8:
                     self.logger.log(
                         self.fuji.LOG_SUCCESS,
-                        "FsF-R1.3-01M : Found non-disciplinary standards (but RDA listed) using namespaces or schemas found in re3data record or via provided metadata or metadata services outputs",
+                        "FsF-R1.3-01M : Found non-disciplinary standards using namespaces or schemas found in re3data record or via provided metadata or metadata services outputs",
                     )
                 else:
                     self.logger.info(
-                        "FsF-R1.3-01M : Found non-disciplinary standards (but RDA listed) using namespaces or schemas in provided metadata "
+                        "FsF-R1.3-01M : Found non-disciplinary but community endorsed standards using namespaces or schemas in provided metadata "
                     )
                 self.setMetricTestResults(self.metric_identifier + "-3", test_score, "pass")
                 self.maturity = self.metric_tests.get(self.metric_identifier + "-3").metric_test_maturity_config
@@ -419,8 +441,19 @@ class FAIREvaluatorCommunityMetadata(FAIREvaluator):
                 # evidence level and the document it was found in
                 how = f"{how}, {level}" + (f" in {document}" if document else "")
             if metadata_info.get("type") == "generic":
+                listed_in = [STANDARD_CATALOGUES[catalogue] for catalogue in metadata_info.get("listed_in") or {}]
                 self.logger.info(
-                    "FsF-R1.3-01M : Found non-disciplinary standard (but RDA listed) -: via {}:  {} - {} ({})".format(
+                    "FsF-R1.3-01M : Found non-disciplinary standard ({}) -: via {}: {} - {} ({})".format(
+                        "listed in " + " and ".join(listed_in) if listed_in else "not listed in a catalogue",
+                        str(source),
+                        metadata_info.get("name"),
+                        uri,
+                        how,
+                    )
+                )
+            elif metadata_info.get("type") is None:
+                self.logger.info(
+                    "FsF-R1.3-01M : Found standard without field of science, not counted -: via {}: {} - {} ({})".format(
                         str(source), metadata_info.get("name"), uri, how
                     )
                 )

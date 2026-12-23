@@ -11,6 +11,25 @@ from fuji_server.helper.preprocessor import Preprocessor
 PREFIX_IDENTIFIER_TYPES = ("namespace", "schema")
 
 
+# catalogues of metadata standards: name in a metrics file (required: source) -> name for the log
+STANDARD_CATALOGUES = {"rd-alliance.org": "RDA Metadata Standards Catalog", "fairsharing.org": "FAIRsharing"}
+
+
+def standard_catalogues(identifiers):
+    """Catalogues which list a standard, according to its identifiers in metadata_standards.yaml:
+    {"rd-alliance.org": url, "fairsharing.org": url}. An own number of F-UJI (fuji:m...) is no listing."""
+    listed = {}
+    for identifier in identifiers or []:
+        value = str(identifier.get("value") or "")
+        if value.lower().startswith("msc:"):
+            listed.setdefault("rd-alliance.org", "https://rdamsc.bath.ac.uk/msc/" + value.split(":")[-1])
+        elif value.lower().startswith("https://rdamsc.bath.ac.uk/msc/"):
+            listed.setdefault("rd-alliance.org", value)
+        elif value.lower().startswith(("https://doi.org/10.25504/fairsharing.", "https://fairsharing.org/")):
+            listed.setdefault("fairsharing.org", value)
+    return listed
+
+
 def build_standards_matcher(standards):
     """NamespaceMatcher for metadata_standards.yaml: all 'urls' match exactly (homepages, registry
     entries ...), identifiers of type namespace and schema also as prefix."""
@@ -78,6 +97,7 @@ class MetadataHelper:
                 "external_ids": std_ids,
                 "type": type,
                 "catalogue": metadatacatalogids,
+                "listed_in": standard_catalogues(std_ids),
             }
         return metadata_standard_info
 
