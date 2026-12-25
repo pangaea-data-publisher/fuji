@@ -1,19 +1,12 @@
-# A comment starting with '[...]' begins a section, the text in brackets is the reason given in the F-UJI log.
-# DCAT-AP requires several of them, so nearly every DCAT-AP record would pass
-# EU authority tables which describe the record (format, language, frequency, publisher ...), not its content.
-# EU licence table) are controlled terms and count, although licences are also rewarded by FsF-R1.1-01M
 # Namespaces which are listed in the ontology registries (linked_vocabs/*.json) but do not count as
-# One namespace per line, '#' at the start of a line: comment. http/https, 'www.' and a trailing '/' or '#'
-# [EU authority table describing the record, not its content]
-# [database, encyclopedia or identifier registry]
-# [metadata schema or web technology, metadata standards are assessed in FsF-R1.3-01M]
-# [provenance vocabulary, assessed in FsF-R1.2-01M]
-# databases, encyclopedias, identifier registries: no vocabularies. Licence lists with an IRI per licence (SPDX,
-# make no difference. Only the listed namespaces are excluded, other registered namespaces below them count.
-# metadata schemas, application profiles and RDF/OWL/web technology (describe the record, not its subject)
 # semantic resources in FsF-I2-01M-2. Used by LinkedVocabHelper.get_linked_vocab_by_iri(vocabularies_only=True).
+# One namespace per line, '#' at the start of a line: comment. http/https, 'www.' and a trailing '/' or '#'
+# make no difference. Only the listed namespaces are excluded, other registered namespaces below them count.
+# A comment starting with '[...]' begins a section, the text in brackets is the reason given in the F-UJI log.
+
+# [metadata schema or web technology, metadata standards are assessed in FsF-R1.3-01M]
+# metadata schemas, application profiles and RDF/OWL/web technology (describe the record, not its subject)
 http://bibliotek-o.org/1.1/ontology
-http://cellimagelibrary.org/images/
 http://d-nb.info/standards/elementset/dnb#
 http://data.europa.eu/930/
 http://data.europa.eu/it6/
@@ -22,7 +15,6 @@ http://data.europa.eu/s1n/
 http://data.europa.eu/w21/
 http://data.lirmm.fr/ontologies/vdpp#
 http://dataid.dbpedia.org/ns/core#
-http://dbpedia.org/page/
 http://def.isotc211.org/19139
 http://def.isotc211.org/iso19115/-1/2014/CitationAndResponsiblePartyInformation#
 http://def.isotc211.org/iso19115/-1/2014/CommonClasses#
@@ -34,7 +26,6 @@ http://def.isotc211.org/iso19139
 http://def.seegrid.csiro.au/isotc211/iso19115/2003/extent#
 http://def.seegrid.csiro.au/isotc211/iso19115/2003/lineage#
 http://def.seegrid.csiro.au/isotc211/iso19115/2003/metadata#
-http://en.wikipedia.org/wiki/
 http://eprints.org/ontology/
 http://id.loc.gov/ontologies/bflc
 http://iflastandards.info/ns/fr/frad/
@@ -55,21 +46,6 @@ http://onto.dm2e.eu/schemas/dm2e/
 http://persistence.uni-leipzig.org/nlp2rdf/ontologies/rlog#
 http://prismstandard.org/namespaces/basic/2.0
 http://protege.stanford.edu/ontologies/ChAO/changes.rdfs#
-http://publications.europa.eu/resource/authority/access-right
-http://publications.europa.eu/resource/authority/corporate-body
-http://publications.europa.eu/resource/authority/data-service-type
-http://publications.europa.eu/resource/authority/dataset-status
-http://publications.europa.eu/resource/authority/dataset-type
-http://publications.europa.eu/resource/authority/distribution-status
-http://publications.europa.eu/resource/authority/distribution-type
-http://publications.europa.eu/resource/authority/documentation-type
-http://publications.europa.eu/resource/authority/file-type
-http://publications.europa.eu/resource/authority/frequency
-http://publications.europa.eu/resource/authority/language
-http://publications.europa.eu/resource/authority/notation-type
-http://publications.europa.eu/resource/authority/planned-availability
-http://purl.org/NET/dady#
-http://purl.org/NET/schema-org-csv#
 http://purl.org/cld/terms/
 http://purl.org/ctic/dcat#
 http://purl.org/dc/dcam/
@@ -79,11 +55,12 @@ http://purl.org/dpn#
 http://purl.org/dsnotify/vocab/eventset/
 http://purl.org/iso25964/skos-thes#
 http://purl.org/linked-data/api/vocab#
+http://purl.org/NET/dady#
 http://purl.org/net/nknouf/ns/bibtex#
 http://purl.org/net/ns/ontology-annot#
+http://purl.org/NET/schema-org-csv#
 http://purl.org/net/vocab/2004/03/label#
 http://purl.org/ontology/bibo/
-http://purl.org/pav/
 http://purl.org/query/voidext#
 http://purl.org/rss/1.0/
 http://purl.org/twc/ontologies/cmo.owl#
@@ -154,7 +131,6 @@ http://www.w3.org/2006/vcard/ns#
 http://www.w3.org/2007/05/powder-s#
 http://www.w3.org/2008/05/skos-xl#
 http://www.w3.org/2011/http#
-http://www.w3.org/XML/1998/namespace
 http://www.w3.org/ns/adms#
 http://www.w3.org/ns/auth/acl#
 http://www.w3.org/ns/csvw#
@@ -164,7 +140,6 @@ http://www.w3.org/ns/dx/prof/
 http://www.w3.org/ns/hydra/core#
 http://www.w3.org/ns/ldp#
 http://www.w3.org/ns/pim/space#
-http://www.w3.org/ns/prov#
 http://www.w3.org/ns/r2rml#
 http://www.w3.org/ns/radion#
 http://www.w3.org/ns/rdfa#
@@ -172,17 +147,13 @@ http://www.w3.org/ns/rdftest#
 http://www.w3.org/ns/shacl#
 http://www.w3.org/ns/shex#
 http://www.w3.org/ns/sparql-service-description#
+http://www.w3.org/XML/1998/namespace
 http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#
 http://www.wsmo.org/ns/wsmo-lite#
 http://xmlns.com/foaf/0.1/
 https://biomodels.net/vocab/idot.rdf#
-https://bitbucket.org/
 https://datashapes.org/graphql#
-https://gitlab.com/
 https://glaciation-project.eu/MetadataReferenceModel#
-https://pubmed.ncbi.nlm.nih.gov/
-https://registry.identifiers.org/registry/
-https://viaf.org/viaf/
 https://vocab.eccenca.com/pubsub/
 https://vocab.eccenca.com/revision/
 https://w3id.org/cdc#
@@ -210,7 +181,40 @@ https://w3id.org/stax/ontology#
 https://w3id.org/tree#
 https://w3id.org/vocab/olca#
 https://w3id.org/vocab/sdm#
-https://www.kaggle.com/
-https://www.researchgate.net/profile/
 https://www.w3.org/2019/wot/hypermedia#
 https://www.w3.org/2019/wot/json-schema#
+
+# [provenance vocabulary, assessed in FsF-R1.2-01M]
+http://purl.org/pav/
+http://www.w3.org/ns/prov#
+
+# [database, encyclopedia or identifier registry]
+# databases, encyclopedias, identifier registries: no vocabularies. Licence lists with an IRI per licence (SPDX,
+# EU licence table) are controlled terms and count, although licences are also rewarded by FsF-R1.1-01M
+http://cellimagelibrary.org/images/
+http://dbpedia.org/page/
+http://en.wikipedia.org/wiki/
+https://bitbucket.org/
+https://gitlab.com/
+https://pubmed.ncbi.nlm.nih.gov/
+https://registry.identifiers.org/registry/
+https://viaf.org/viaf/
+https://www.kaggle.com/
+https://www.researchgate.net/profile/
+
+# [EU authority table describing the record, not its content]
+# EU authority tables which describe the record (format, language, frequency, publisher ...), not its content.
+# DCAT-AP requires several of them, so nearly every DCAT-AP record would pass
+http://publications.europa.eu/resource/authority/access-right
+http://publications.europa.eu/resource/authority/corporate-body
+http://publications.europa.eu/resource/authority/data-service-type
+http://publications.europa.eu/resource/authority/dataset-status
+http://publications.europa.eu/resource/authority/dataset-type
+http://publications.europa.eu/resource/authority/distribution-status
+http://publications.europa.eu/resource/authority/distribution-type
+http://publications.europa.eu/resource/authority/documentation-type
+http://publications.europa.eu/resource/authority/file-type
+http://publications.europa.eu/resource/authority/frequency
+http://publications.europa.eu/resource/authority/language
+http://publications.europa.eu/resource/authority/notation-type
+http://publications.europa.eu/resource/authority/planned-availability

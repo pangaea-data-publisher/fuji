@@ -131,8 +131,22 @@ class MetaDataCollectorDublinCore(MetaDataCollector):
                         meta_dc_soupresult = metasoup.find_all(
                             # unprefixed names only ("title"), not "eprints.title" or "citation_title"
                             "meta",
-                            attrs={"name": re.compile(r"^(" + "|".join(dc_core_base_props) + ")$")},
+                            attrs={
+                                "name": re.compile(
+                                    r"^(" + "|".join([*dc_core_base_props, "author"]) + ")$", re.IGNORECASE
+                                )
+                            },
                         )
+                        # names of HTML meta tags are case-insensitive; "author" (HTML standard) stands for the
+                        # creator unless a creator is given
+                        has_creator = any(str(m["name"]).lower() == "creator" for m in meta_dc_soupresult)
+                        for meta_tag in list(meta_dc_soupresult):
+                            meta_tag["name"] = str(meta_tag["name"]).lower()
+                            if meta_tag["name"] == "author":
+                                if has_creator:
+                                    meta_dc_soupresult.remove(meta_tag)
+                                else:
+                                    meta_tag["name"] = "creator"
                     for meta_tag in meta_dc_soupresult:
                         dc_name_parts = str(meta_tag["name"]).split(".")
                         if len(dc_name_parts) == 1 and dc_name_parts[0] in dc_core_base_props:

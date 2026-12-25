@@ -4680,6 +4680,27 @@ openurl-contextobject:
   - info:ofi/fmt:kev:mtx:ctx
   - https://groups.niso.org/apps/group_public/download.php/14833/z39_88_2004_r2010.pdf
   - https://www.oclc.org/research/activities/registry.html
+owl:
+  acronym: OWL
+  field_of_science:
+  - natural sciences
+  - semantic web
+  identifier:
+  - type: local
+    value: fuji:m71
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.atygwy
+  - type: namespace
+    value: http://www.w3.org/2002/07/owl#
+  mappings:
+  subject_areas:
+  - Semantic web
+  title: Web Ontology Language
+  urls:
+  - fuji:m71
+  - https://doi.org/10.25504/FAIRsharing.atygwy
+  - https://www.w3.org/TR/owl2-overview/
+  - http://www.w3.org/2002/07/owl#
 pdbx-mmcif:
   acronym:
   field_of_science:
@@ -5370,6 +5391,27 @@ shoreline-metadata-profile:
   - msc:m75
   - https://doi.org/10.25504/FAIRsharing.22041b
   - http://www.fgdc.gov/standards/projects/FGDC-standards-projects/metadata/shoreline-metadata/
+skos:
+  acronym: SKOS
+  field_of_science:
+  - natural sciences
+  - semantic web
+  identifier:
+  - type: local
+    value: fuji:m72
+  - type: registry
+    value: https://doi.org/10.25504/FAIRsharing.48e326
+  - type: namespace
+    value: http://www.w3.org/2004/02/skos/core#
+  mappings:
+  subject_areas:
+  - Semantic web
+  title: Simple Knowledge Organization System
+  urls:
+  - fuji:m72
+  - https://doi.org/10.25504/FAIRsharing.48e326
+  - https://www.w3.org/TR/skos-reference/
+  - http://www.w3.org/2004/02/skos/core#
 snrnasm-isa-tab:
   acronym:
   field_of_science:

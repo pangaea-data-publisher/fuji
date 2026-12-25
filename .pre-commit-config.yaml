@@ -14,6 +14,7 @@ repos:
     args: [--autofix]
   - id: file-contents-sorter
     files: ^fuji_server\/data\/.*.txt$
+    exclude: ^fuji_server\/data\/non_vocabulary_namespaces\.txt$
 - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
   rev: v2.16.0
   hooks:
