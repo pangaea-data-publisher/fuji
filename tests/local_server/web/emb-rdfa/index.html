@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>F-UJI Test Dataset (RDFa)</title>
+</head>
+<body prefix="dcterms: http://purl.org/dc/terms/ dcat: http://www.w3.org/ns/dcat# foaf: http://xmlns.com/foaf/0.1/">
+  <div about="{{LANDING}}" typeof="dcat:Dataset">
+    <h1 property="dcterms:title">F-UJI Test Dataset: Sea Surface Temperature Sample</h1>
+    <p property="dcterms:description">Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</p>
+    <p>Identifier: <span property="dcterms:identifier">{{LANDING}}</span></p>
+    <p>Creator:
+      <span property="dcterms:creator" resource="https://orcid.org/0000-0002-1825-0097" typeof="foaf:Person">
+        <span property="foaf:name">Jane Doe</span>
+      </span>
+    </p>
+    <p>Publisher: <span property="dcterms:publisher">F-UJI Test Repository</span></p>
+    <p>Issued: <span property="dcterms:issued" datatype="http://www.w3.org/2001/XMLSchema#date">2024-01-03</span></p>
+    <p>Keywords: <span property="dcat:keyword">sea surface temperature</span>, <span property="dcat:keyword">test data</span></p>
+    <p>License: <a property="dcterms:license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <div property="dcat:distribution" typeof="dcat:Distribution">
+      <a property="dcat:downloadURL" href="{{LANDING}}data.csv">data.csv</a>
+      (<span property="dcterms:format">text/csv</span>)
+    </div>
+  </div>
+</body>
+</html>

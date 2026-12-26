@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:dcat="http://www.w3.org/ns/dcat#"
+         xmlns:dcterms="http://purl.org/dc/terms/"
+         xmlns:foaf="http://xmlns.com/foaf/0.1/">
+  <dcat:Dataset rdf:about="{{LANDING}}">
+    <dcterms:identifier>{{LANDING}}</dcterms:identifier>
+    <dcterms:title xml:lang="en">F-UJI Test Dataset: Sea Surface Temperature Sample</dcterms:title>
+    <dcterms:description xml:lang="en">Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</dcterms:description>
+    <dcterms:creator>
+      <foaf:Person rdf:about="https://orcid.org/0000-0002-1825-0097"><foaf:name>Jane Doe</foaf:name></foaf:Person>
+    </dcterms:creator>
+    <dcterms:publisher>
+      <foaf:Organization rdf:about="{{BASE}}/#publisher"><foaf:name>F-UJI Test Repository</foaf:name></foaf:Organization>
+    </dcterms:publisher>
+    <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-01-03</dcterms:issued>
+    <dcterms:language rdf:resource="http://id.loc.gov/vocabulary/iso639-1/en"/>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <dcterms:accessRights rdf:resource="http://publications.europa.eu/resource/authority/access-right/PUBLIC"/>
+    <dcat:keyword>sea surface temperature</dcat:keyword>
+    <dcat:keyword>test data</dcat:keyword>
+    <dcat:landingPage rdf:resource="{{LANDING}}"/>
+    <dcat:distribution>
+      <dcat:Distribution rdf:about="{{LANDING}}#distribution-csv">
+        <dcat:downloadURL rdf:resource="{{LANDING}}data.csv"/>
+        <dcat:mediaType rdf:resource="https://www.iana.org/assignments/media-types/text/csv"/>
+        <dcterms:format>text/csv</dcterms:format>
+        <dcat:byteSize rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">138</dcat:byteSize>
+      </dcat:Distribution>
+    </dcat:distribution>
+  </dcat:Dataset>
+</rdf:RDF>

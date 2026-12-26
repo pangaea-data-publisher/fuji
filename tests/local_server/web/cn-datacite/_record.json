@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/vnd.datacite.datacite+xml": "datacite.xml",
+    "application/xml": "datacite.xml"
+  },
+  "description": "datacite XML only via content negotiation on the landing page"
+}

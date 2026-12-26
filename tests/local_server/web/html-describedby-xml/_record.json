@@ -1,0 +1,6 @@
+{
+  "description": "HTML <link rel=describedby> pointing to a .xml file (DataCite)",
+  "mime_types": {
+    "datacite.xml": "application/vnd.datacite.datacite+xml"
+  }
+}

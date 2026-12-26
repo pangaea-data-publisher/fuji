@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/xml": "oai_dc-openaire.xml",
+    "text/xml": "oai_dc-openaire.xml"
+  },
+  "description": "Issue #486: oai_dc following the OpenAIRE guidelines - access right (info:eu-repo/semantics/...) and licence URL, both as dc:rights"
+}

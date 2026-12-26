@@ -1,0 +1,4 @@
+{
+  "description": "local PID resolver (like doi.org): 302 to emb-jsonld-pid-id",
+  "redirect": "{{BASE}}/emb-jsonld-pid-id/"
+}

@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/ld+json": "dcat.jsonld"
+  },
+  "description": "Issue #284: DCAT (not schema.org) serialised as JSON-LD, via content negotiation"
+}

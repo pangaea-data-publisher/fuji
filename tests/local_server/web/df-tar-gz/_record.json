@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: gzip compressed TAR with a CSV table and a PDF",
+  "generated_files": {
+    "data.tar.gz": "tar_gz"
+  },
+  "mime_types": {
+    "data.tar.gz": "application/gzip"
+  }
+}

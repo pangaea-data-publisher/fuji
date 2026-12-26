@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/ld+json": "schemaorg.jsonld"
+  },
+  "content_type_suffix": "; charset=utf-8",
+  "description": "Issue #610: schema.org JSON-LD via content negotiation, Content-Type with '; charset=utf-8'"
+}

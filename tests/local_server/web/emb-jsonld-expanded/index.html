@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>F-UJI Test Dataset (emb-jsonld-expanded)</title>
+  <!-- fully expanded JSON-LD without @context -->
+  <script type="application/ld+json">
+  [
+    {
+      "@id": "{{LANDING}}",
+      "@type": [
+        "http://schema.org/Dataset"
+      ],
+      "http://schema.org/name": [
+        {
+          "@value": "F-UJI Test Dataset: Sea Surface Temperature Sample"
+        }
+      ],
+      "http://schema.org/description": [
+        {
+          "@value": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests."
+        }
+      ],
+      "http://schema.org/identifier": [
+        {
+          "@value": "{{LANDING}}"
+        }
+      ],
+      "http://schema.org/url": [
+        {
+          "@id": "{{LANDING}}"
+        }
+      ],
+      "http://schema.org/datePublished": [
+        {
+          "@value": "2024-01-03"
+        }
+      ],
+      "http://schema.org/keywords": [
+        {
+          "@value": "sea surface temperature"
+        },
+        {
+          "@value": "test data"
+        }
+      ],
+      "http://schema.org/license": [
+        {
+          "@id": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "http://schema.org/creator": [
+        {
+          "@id": "https://orcid.org/0000-0002-1825-0097",
+          "@type": [
+            "http://schema.org/Person"
+          ],
+          "http://schema.org/name": [
+            {
+              "@value": "Jane Doe"
+            }
+          ]
+        }
+      ],
+      "http://schema.org/publisher": [
+        {
+          "@id": "{{BASE}}/#publisher",
+          "@type": [
+            "http://schema.org/Organization"
+          ],
+          "http://schema.org/name": [
+            {
+              "@value": "F-UJI Test Repository"
+            }
+          ]
+        }
+      ],
+      "http://schema.org/distribution": [
+        {
+          "@id": "{{LANDING}}#distribution-csv",
+          "@type": [
+            "http://schema.org/DataDownload"
+          ],
+          "http://schema.org/contentUrl": [
+            {
+              "@id": "{{LANDING}}data.csv"
+            }
+          ],
+          "http://schema.org/encodingFormat": [
+            {
+              "@value": "text/csv"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body><h1>F-UJI Test Dataset (emb-jsonld-expanded)</h1><p>fully expanded JSON-LD without @context</p></body>
+</html>

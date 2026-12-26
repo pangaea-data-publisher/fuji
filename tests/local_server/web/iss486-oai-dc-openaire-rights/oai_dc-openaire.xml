@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+           xmlns:dc="http://purl.org/dc/elements/1.1/"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
+  <dc:identifier>{{LANDING}}</dc:identifier>
+  <dc:title>F-UJI Test Dataset: Sea Surface Temperature Sample</dc:title>
+  <dc:creator>Doe, Jane</dc:creator>
+  <dc:publisher>F-UJI Test Repository</dc:publisher>
+  <dc:date>2024-01-03</dc:date>
+  <dc:type>Dataset</dc:type>
+  <dc:subject>sea surface temperature</dc:subject>
+  <dc:subject>test data</dc:subject>
+  <dc:description>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</dc:description>
+  <dc:language>en</dc:language>
+  <dc:format>text/csv</dc:format>
+  <dc:rights>info:eu-repo/semantics/embargoedAccess</dc:rights>
+  <dc:rights>https://creativecommons.org/licenses/by/4.0/</dc:rights>
+</oai_dc:dc>

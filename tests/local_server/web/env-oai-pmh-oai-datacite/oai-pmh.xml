@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+  <responseDate>2024-01-03T00:00:00Z</responseDate>
+  <request verb="GetRecord" identifier="oai:fuji-test:record-1" metadataPrefix="oai_datacite">{{BASE}}/oai</request>
+  <GetRecord>
+    <record>
+      <header>
+        <identifier>oai:fuji-test:record-1</identifier>
+        <datestamp>2024-01-03</datestamp>
+      </header>
+      <metadata>
+        <oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/"
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:schemaLocation="http://schema.datacite.org/oai/oai-1.1/ http://schema.datacite.org/oai/oai-1.1/oai.xsd">
+          <schemaVersion>4.5</schemaVersion>
+          <datacentreSymbol>FUJI.TEST</datacentreSymbol>
+          <payload>
+            <resource xmlns="http://datacite.org/schema/kernel-4"
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.5/metadata.xsd">
+              <identifier identifierType="URL">{{LANDING}}</identifier>
+              <creators>
+                <creator>
+                  <creatorName nameType="Personal">Doe, Jane</creatorName>
+                  <givenName>Jane</givenName>
+                  <familyName>Doe</familyName>
+                  <nameIdentifier nameIdentifierScheme="ORCID" schemeURI="https://orcid.org">https://orcid.org/0000-0002-1825-0097</nameIdentifier>
+                </creator>
+              </creators>
+              <titles>
+                <title xml:lang="en">F-UJI Test Dataset: Sea Surface Temperature Sample</title>
+              </titles>
+              <publisher>F-UJI Test Repository</publisher>
+              <publicationYear>2024</publicationYear>
+              <resourceType resourceTypeGeneral="Dataset">Dataset</resourceType>
+              <subjects>
+                <subject>sea surface temperature</subject>
+                <subject>test data</subject>
+              </subjects>
+              <dates>
+                <date dateType="Created">2024-01-03</date>
+              </dates>
+              <language>en</language>
+              <relatedIdentifiers>
+                <relatedIdentifier relatedIdentifierType="URL" relationType="IsDocumentedBy">https://github.com/pangaea-data-publisher/fuji</relatedIdentifier>
+              </relatedIdentifiers>
+              <sizes>
+                <size>138 bytes</size>
+              </sizes>
+              <formats>
+                <format>text/csv</format>
+              </formats>
+              <version>1.0</version>
+              <rightsList>
+                <rights rightsURI="https://creativecommons.org/licenses/by/4.0/" rightsIdentifier="CC-BY-4.0" rightsIdentifierScheme="SPDX">Creative Commons Attribution 4.0 International</rights>
+                <rights rightsURI="info:eu-repo/semantics/openAccess">Open Access</rights>
+              </rightsList>
+              <descriptions>
+                <description descriptionType="Abstract">Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</description>
+              </descriptions>
+            </resource>
+          </payload>
+        </oai_datacite>
+      </metadata>
+    </record>
+  </GetRecord>
+</OAI-PMH>

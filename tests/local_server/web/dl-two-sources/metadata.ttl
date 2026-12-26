@@ -1,0 +1,13 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<{{LANDING}}> a dcat:Dataset ;
+    dcterms:title "F-UJI Test Dataset: Sea Surface Temperature Sample" ;
+    dcterms:description "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests." ;
+    dcat:distribution <{{LANDING}}#distribution-csv> .
+
+# size only, no media type
+<{{LANDING}}#distribution-csv> a dcat:Distribution ;
+    dcat:downloadURL <{{LANDING}}data.csv> ;
+    dcat:byteSize "138"^^xsd:nonNegativeInteger .

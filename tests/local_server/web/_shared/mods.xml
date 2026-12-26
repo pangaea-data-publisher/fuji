@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mods xmlns="http://www.loc.gov/mods/v3"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-7.xsd"
+      version="3.7">
+  <titleInfo>
+    <title>F-UJI Test Dataset: Sea Surface Temperature Sample</title>
+  </titleInfo>
+  <name type="personal">
+    <namePart>Doe, Jane</namePart>
+    <nameIdentifier type="orcid">https://orcid.org/0000-0002-1825-0097</nameIdentifier>
+    <role>
+      <roleTerm type="text" authority="marcrelator">Author</roleTerm>
+      <roleTerm type="code" authority="marcrelator">aut</roleTerm>
+    </role>
+  </name>
+  <genre authority="datacite">Dataset</genre>
+  <originInfo>
+    <publisher>F-UJI Test Repository</publisher>
+    <dateIssued encoding="w3cdtf" keyDate="yes">2024-01-03</dateIssued>
+  </originInfo>
+  <language>
+    <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+  </language>
+  <physicalDescription>
+    <internetMediaType>text/csv</internetMediaType>
+  </physicalDescription>
+  <abstract>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</abstract>
+  <subject>
+    <topic>sea surface temperature</topic>
+  </subject>
+  <subject>
+    <topic>test data</topic>
+  </subject>
+  <identifier type="uri">{{LANDING}}</identifier>
+  <location>
+    <url access="object in context">{{LANDING}}</url>
+    <url access="raw object">{{LANDING}}data.csv</url>
+  </location>
+  <accessCondition type="use and reproduction" xlink:href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</accessCondition>
+</mods>

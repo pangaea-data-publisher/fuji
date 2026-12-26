@@ -1,0 +1,9 @@
+{
+  "conneg": {
+    "application/vnd.datacite.datacite+json": "datacite.json"
+  },
+  "description": "DataCite JSON only via content negotiation",
+  "mime_types": {
+    "datacite.json": "application/vnd.datacite.datacite+json"
+  }
+}

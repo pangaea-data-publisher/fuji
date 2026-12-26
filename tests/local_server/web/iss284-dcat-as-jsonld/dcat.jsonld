@@ -1,0 +1,72 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "{{LANDING}}",
+      "@type": "dcat:Dataset",
+      "dcat:distribution": {
+        "@id": "{{LANDING}}#distribution-csv"
+      },
+      "dcat:keyword": [
+        "sea surface temperature",
+        "test data"
+      ],
+      "dcat:landingPage": {
+        "@id": "{{LANDING}}"
+      },
+      "dcterms:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+      },
+      "dcterms:creator": {
+        "@id": "https://orcid.org/0000-0002-1825-0097"
+      },
+      "dcterms:description": {
+        "@language": "en",
+        "@value": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests."
+      },
+      "dcterms:identifier": "{{LANDING}}",
+      "dcterms:issued": {
+        "@type": "xsd:date",
+        "@value": "2024-01-03"
+      },
+      "dcterms:language": {
+        "@id": "http://id.loc.gov/vocabulary/iso639-1/en"
+      },
+      "dcterms:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcterms:publisher": {
+        "@id": "{{BASE}}/#publisher"
+      },
+      "dcterms:title": {
+        "@language": "en",
+        "@value": "F-UJI Test Dataset: Sea Surface Temperature Sample"
+      }
+    },
+    {
+      "@id": "{{LANDING}}#distribution-csv",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "{{LANDING}}data.csv"
+      },
+      "dcat:mediaType": {
+        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-1825-0097",
+      "@type": "foaf:Person",
+      "foaf:name": "Jane Doe"
+    },
+    {
+      "@id": "{{BASE}}/#publisher",
+      "@type": "foaf:Organization",
+      "foaf:name": "F-UJI Test Repository"
+    }
+  ]
+}

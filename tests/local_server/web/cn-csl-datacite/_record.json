@@ -1,0 +1,9 @@
+{
+  "conneg": {
+    "application/vnd.citationstyles.csl+json": "csl.json"
+  },
+  "description": "CSL-JSON (DataCite flavour, as doi.org returns it) only via content negotiation",
+  "mime_types": {
+    "csl.json": "application/vnd.citationstyles.csl+json"
+  }
+}

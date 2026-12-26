@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/xml": "iso19115-2.xml",
+    "text/xml": "iso19115-2.xml"
+  },
+  "description": "Issue #210: ISO 19115-2 (gmi:MI_Metadata) via content negotiation"
+}

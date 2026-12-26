@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/ld+json": "schemaorg.jsonld"
+  },
+  "content_type_suffix": "; profile=\"https://w3id.org/ro/crate/1.1\"",
+  "description": "schema.org JSON-LD via content negotiation, the Content-Type declares the RO-Crate profile (profile parameter)"
+}

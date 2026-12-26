@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "ddi3-studyunit.xml"
+  },
+  "description": "DDI Lifecycle 3.2 DDIInstance/StudyUnit only via content negotiation"
+}

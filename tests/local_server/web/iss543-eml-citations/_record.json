@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/xml": "eml-citations.xml",
+    "text/xml": "eml-citations.xml"
+  },
+  "description": "Issue #543: EML 2.2.0 with related publications as usageCitation and literatureCited"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Data file test: ZIP of 3 MB with a JSON file at the end; read through the end of the file (range request)",
+  "generated_files": {
+    "data.zip": "zip_large_tail"
+  }
+}

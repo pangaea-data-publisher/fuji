@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "didl.xml"
+  },
+  "description": "MPEG-21 DIDL (as harvested from Dutch repositories) with a MODS record, via content negotiation"
+}

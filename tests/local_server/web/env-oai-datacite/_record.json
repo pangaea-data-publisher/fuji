@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "oai_datacite.xml"
+  },
+  "description": "DataCite record in the oai_datacite envelope (as DataCite and many repositories deliver it), via content negotiation"
+}

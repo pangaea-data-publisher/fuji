@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: no type in the metadata; the server declares application/x-netcdf for sst.nc, but the content is of no known format: neither the header nor the file name count as format (FsF-R1.3-02D)",
+  "generated_files": {
+    "sst.nc": "unknown_binary"
+  },
+  "mime_types": {
+    "sst.nc": "application/x-netcdf"
+  }
+}

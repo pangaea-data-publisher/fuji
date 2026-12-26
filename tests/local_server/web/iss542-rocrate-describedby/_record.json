@@ -1,0 +1,6 @@
+{
+  "description": "Issue #542: RO-Crate metadata file linked via <link rel=describedby type=application/ld+json>",
+  "mime_types": {
+    "ro-crate-metadata.json": "application/ld+json"
+  }
+}

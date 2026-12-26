@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org/",
+  "@id": "{{LANDING}}",
+  "@type": "Dataset",
+  "creator": {
+    "@type": "Person",
+    "name": "Jane Doe"
+  },
+  "datePublished": "2024-01-03",
+  "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+  "distribution": {
+    "@type": "DataDownload",
+    "contentUrl": "{{LANDING}}data.csv",
+    "encodingFormat": "text/csv"
+  },
+  "identifier": "{{LANDING}}",
+  "keywords": [
+    "sea surface temperature",
+    "test data"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-UJI Test Repository"
+  }
+}

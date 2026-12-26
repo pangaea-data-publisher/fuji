@@ -1,0 +1,35 @@
+{
+  "description": "schemaorg only via signposting (HTTP Link describedby)",
+  "link_header": [
+    {
+      "href": "{{LANDING}}",
+      "rel": "cite-as"
+    },
+    {
+      "href": "https://schema.org/Dataset",
+      "rel": "type"
+    },
+    {
+      "href": "https://schema.org/AboutPage",
+      "rel": "type"
+    },
+    {
+      "href": "https://orcid.org/0000-0002-1825-0097",
+      "rel": "author"
+    },
+    {
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "rel": "license"
+    },
+    {
+      "href": "data.csv",
+      "rel": "item",
+      "type": "text/csv"
+    },
+    {
+      "href": "schemaorg.jsonld",
+      "rel": "describedby",
+      "type": "application/ld+json"
+    }
+  ]
+}

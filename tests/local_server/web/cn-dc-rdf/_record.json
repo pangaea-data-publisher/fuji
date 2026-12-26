@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "dc-rdf.ttl"
+  },
+  "description": "plain Dublin Core RDF (no DCAT/schema.org) only via content negotiation"
+}

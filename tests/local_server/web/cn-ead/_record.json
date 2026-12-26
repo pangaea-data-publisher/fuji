@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "ead.xml"
+  },
+  "description": "EAD 2002 only via content negotiation"
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: ZIP behind a download URL without file extension, no type in the metadata, served as application/octet-stream",
+  "generated_files": {
+    "download": "zip_small"
+  },
+  "mime_types": {
+    "download": "application/octet-stream"
+  }
+}

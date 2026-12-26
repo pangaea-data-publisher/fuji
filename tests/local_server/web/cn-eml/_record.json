@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "eml.xml"
+  },
+  "description": "EML 2.2.0 only via content negotiation"
+}

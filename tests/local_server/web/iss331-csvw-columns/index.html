@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CSVW table schema columns (#331)</title>
+  <script type="application/ld+json">
+{
+  "@context": [
+    "https://schema.org/",
+    {
+      "csvw": "https://www.w3.org/ns/csvw#"
+    }
+  ],
+  "@type": "Dataset",
+  "@id": "{{LANDING}}",
+  "identifier": "{{LANDING}}",
+  "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+  "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+  "creator": {
+    "@type": "Person",
+    "name": "Jane Doe"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-UJI Test Repository"
+  },
+  "datePublished": "2024-01-03",
+  "keywords": [
+    "sea surface temperature",
+    "test data"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "mainEntity": {
+    "@type": "csvw:Table",
+    "csvw:tableSchema": {
+      "csvw:columns": [
+        {
+          "csvw:name": "time",
+          "csvw:datatype": "dateTime"
+        },
+        {
+          "csvw:name": "sea_surface_temperature",
+          "csvw:datatype": "number"
+        }
+      ]
+    }
+  }
+}
+  </script>
+</head>
+<body><h1>CSVW table schema columns (#331)</h1>
+
+</body>
+</html>

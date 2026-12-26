@@ -1,0 +1,9 @@
+{
+  "conneg": {
+    "application/vnd.datacite.datacite+json": "datacite-sizes.json"
+  },
+  "description": "Issues #550/#604/#310: DataCite JSON with sizes and formats",
+  "mime_types": {
+    "datacite-sizes.json": "application/vnd.datacite.datacite+json"
+  }
+}

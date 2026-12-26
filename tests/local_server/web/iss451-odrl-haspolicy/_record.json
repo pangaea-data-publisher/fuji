@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "Issue #451: rights given as odrl:hasPolicy (ODRL policy) instead of dcterms:accessRights"
+}

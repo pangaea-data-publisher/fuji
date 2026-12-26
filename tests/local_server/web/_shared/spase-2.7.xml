@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Spase xmlns="http://www.spase-group.org/data/schema"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.spase-group.org/data/schema https://spase-group.org/data/schema/spase-2_7_0.xsd">
+  <Version>2.7.0</Version>
+  <NumericalData>
+    <ResourceID>spase://FUJI-TEST/NumericalData/SST_Sample</ResourceID>
+    <NamingAuthority>FUJI-TEST</NamingAuthority>
+    <ResourceType>NumericalData</ResourceType>
+    <ResourceHeader>
+      <ResourceName>F-UJI Test Dataset: Sea Surface Temperature Sample</ResourceName>
+      <ReleaseDate>2024-01-03T00:00:00Z</ReleaseDate>
+      <Description>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</Description>
+      <PublicationInfo>
+        <Authors>Doe, Jane</Authors>
+        <PublicationDate>2024-01-03T00:00:00Z</PublicationDate>
+        <PublishedBy>F-UJI Test Repository</PublishedBy>
+        <LandingPageURL>{{LANDING}}</LandingPageURL>
+      </PublicationInfo>
+      <Contact>
+        <PersonID>spase://FUJI-TEST/Person/Jane.Doe</PersonID>
+        <Role>PrincipalInvestigator</Role>
+      </Contact>
+    </ResourceHeader>
+    <AccessInformation>
+      <RepositoryID>spase://FUJI-TEST/Repository/FUJI-TEST</RepositoryID>
+      <Availability>Online</Availability>
+      <AccessRights>Open</AccessRights>
+      <rightsList>
+        <rights>Creative Commons Attribution 4.0 International</rights>
+      </rightsList>
+      <AccessURL>
+        <URL>{{LANDING}}data.csv</URL>
+      </AccessURL>
+      <Format>CSV</Format>
+    </AccessInformation>
+    <MeasurementType>Profile</MeasurementType>
+    <TemporalDescription>
+      <TimeSpan>
+        <StartDate>2024-01-01T00:00:00Z</StartDate>
+        <StopDate>2024-01-03T00:00:00Z</StopDate>
+      </TimeSpan>
+    </TemporalDescription>
+    <ObservedRegion>Earth.Surface</ObservedRegion>
+    <Keyword>sea surface temperature</Keyword>
+    <Keyword>test data</Keyword>
+  </NumericalData>
+</Spase>

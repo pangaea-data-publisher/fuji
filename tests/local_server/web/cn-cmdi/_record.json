@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "cmdi.xml"
+  },
+  "description": "CLARIN CMDI 1.2 (OLAC-DcmiTerms profile) only via content negotiation"
+}

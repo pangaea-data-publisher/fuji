@@ -1,0 +1,11 @@
+{
+  "description": "schema.org JSON-LD only via signposting, the describedby link declares the RO-Crate profile (profile attribute)",
+  "link_header": [
+    {
+      "href": "schemaorg.jsonld",
+      "profile": "https://w3id.org/ro/crate/1.1",
+      "rel": "describedby",
+      "type": "application/ld+json"
+    }
+  ]
+}

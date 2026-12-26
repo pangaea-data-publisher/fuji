@@ -1,0 +1,34 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<{{LANDING}}> a dcat:Dataset ;
+    dcterms:identifier "{{LANDING}}" ;
+    dcterms:title "F-UJI Test Dataset: Sea Surface Temperature Sample"@en ;
+    dcterms:description "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests."@en ;
+    dcterms:creator <https://orcid.org/0000-0002-1825-0097> ;
+    dcterms:publisher <{{BASE}}/#publisher> ;
+    dcterms:issued "2024-01-03"^^xsd:date ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    odrl:hasPolicy <{{LANDING}}#policy> ;
+    dcat:keyword "sea surface temperature", "test data" ;
+    dcat:landingPage <{{LANDING}}> ;
+    dcat:distribution <{{LANDING}}#distribution-csv> .
+
+<{{LANDING}}#distribution-csv> a dcat:Distribution ;
+    dcat:downloadURL <{{LANDING}}data.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    dcterms:format "text/csv" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+<https://orcid.org/0000-0002-1825-0097> a foaf:Person ;
+    foaf:name "Jane Doe" .
+
+<{{BASE}}/#publisher> a foaf:Organization ;
+    foaf:name "F-UJI Test Repository" .
+
+<{{LANDING}}#policy> a odrl:Set ;
+    odrl:permission [ odrl:action odrl:use ; odrl:target <{{LANDING}}> ] .

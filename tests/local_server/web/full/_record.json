@@ -1,0 +1,56 @@
+{
+  "conneg": {
+    "application/ld+json": "schemaorg.jsonld",
+    "application/rdf+xml": "dcat.rdf",
+    "application/vnd.datacite.datacite+xml": "datacite.xml",
+    "application/xml": "datacite.xml",
+    "text/turtle": "dcat.ttl"
+  },
+  "description": "everything combined: embedded JSON-LD, content negotiation (DataCite, DCAT, schema.org) and signposting",
+  "link_header": [
+    {
+      "href": "{{LANDING}}",
+      "rel": "cite-as"
+    },
+    {
+      "href": "https://schema.org/Dataset",
+      "rel": "type"
+    },
+    {
+      "href": "https://schema.org/AboutPage",
+      "rel": "type"
+    },
+    {
+      "href": "https://orcid.org/0000-0002-1825-0097",
+      "rel": "author"
+    },
+    {
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "rel": "license"
+    },
+    {
+      "href": "data.csv",
+      "rel": "item",
+      "type": "text/csv"
+    },
+    {
+      "href": "datacite.xml",
+      "rel": "describedby",
+      "type": "application/vnd.datacite.datacite+xml"
+    },
+    {
+      "href": "iso19139.xml",
+      "rel": "describedby",
+      "type": "application/xml"
+    },
+    {
+      "href": "linkset.json",
+      "rel": "linkset",
+      "type": "application/linkset+json"
+    }
+  ],
+  "mime_types": {
+    "datacite.xml": "application/vnd.datacite.datacite+xml",
+    "linkset.json": "application/linkset+json"
+  }
+}

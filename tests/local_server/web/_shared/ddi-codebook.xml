@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<codeBook xmlns="ddi:codebook:2_5"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="ddi:codebook:2_5 http://www.ddialliance.org/Specification/DDI-Codebook/2.5/XMLSchema/codebook.xsd"
+          version="2.5">
+  <stdyDscr>
+    <citation>
+      <titlStmt>
+        <titl>F-UJI Test Dataset: Sea Surface Temperature Sample</titl>
+        <IDNo agency="URL">{{LANDING}}</IDNo>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty>Doe, Jane</AuthEnty>
+      </rspStmt>
+      <prodStmt>
+        <producer>F-UJI Test Repository</producer>
+        <prodDate date="2024-01-03">2024-01-03</prodDate>
+      </prodStmt>
+      <distStmt>
+        <distrbtr>F-UJI Test Repository</distrbtr>
+        <distDate date="2024-01-03">2024-01-03</distDate>
+      </distStmt>
+      <holdings URI="{{LANDING}}"/>
+    </citation>
+    <stdyInfo>
+      <subject>
+        <keyword>sea surface temperature</keyword>
+        <keyword>test data</keyword>
+      </subject>
+      <abstract>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</abstract>
+      <sumDscr>
+        <collDate date="2024-01-01" event="start"/>
+        <collDate date="2024-01-03" event="end"/>
+        <dataKind>Dataset</dataKind>
+      </sumDscr>
+    </stdyInfo>
+    <dataAccs>
+      <useStmt>
+        <conditions>https://creativecommons.org/licenses/by/4.0/</conditions>
+      </useStmt>
+    </dataAccs>
+  </stdyDscr>
+  <fileDscr ID="F1" URI="{{LANDING}}data.csv">
+    <fileTxt>
+      <fileName>data.csv</fileName>
+      <fileType>text/csv</fileType>
+    </fileTxt>
+  </fileDscr>
+</codeBook>

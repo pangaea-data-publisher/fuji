@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/xml": "eml-coverage.xml",
+    "text/xml": "eml-coverage.xml"
+  },
+  "description": "Issue #538: EML coverage (geographicCoverage with description and boundingCoordinates, temporalCoverage rangeOfDates)"
+}

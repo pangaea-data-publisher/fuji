@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>F-UJI Test Dataset: Sea Surface Temperature Sample</title>
+  <script type="application/ld+json">
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "wd": "https://www.wikidata.org/wiki/"
+  },
+  "@type": "sc:Dataset",
+  "@id": "{{LANDING}}",
+  "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+  "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "citeAs": "Doe, J. (2024). F-UJI Test Dataset: Sea Surface Temperature Sample. F-UJI Test Repository.",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Jane Doe"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "F-UJI Test Repository"
+  },
+  "datePublished": "2024-01-03",
+  "keywords": [
+    "sea surface temperature",
+    "test data"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "{{LANDING}}",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "data-archive",
+      "name": "data.zip",
+      "description": "All data files as a ZIP archive.",
+      "contentUrl": "{{LANDING}}data.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2048 B",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sst-table",
+      "name": "data.csv",
+      "description": "The sea surface temperature table.",
+      "contentUrl": "{{LANDING}}data.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "138 B",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "station-files",
+      "name": "station-files",
+      "description": "Station descriptions (JSON) inside the archive.",
+      "containedIn": {
+        "@id": "data-archive"
+      },
+      "encodingFormat": "application/json",
+      "includes": "stations/*.json"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sst",
+      "name": "sst",
+      "description": "Rows of the sea surface temperature table.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sst/time",
+          "name": "time",
+          "description": "Time of the measurement.",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "sst-table"
+            },
+            "extract": {
+              "column": "time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sst/sea_surface_temperature",
+          "name": "sea_surface_temperature",
+          "description": "Sea surface temperature in degree Celsius.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sst-table"
+            },
+            "extract": {
+              "column": "sea_surface_temperature"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body><h1>F-UJI Test Dataset: Sea Surface Temperature Sample</h1><p>Croissant 1.0 metadata (ML dataset description, as on Hugging Face, Kaggle or OpenML).</p></body>
+</html>

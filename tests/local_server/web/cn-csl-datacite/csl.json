@@ -1,0 +1,31 @@
+{
+  "DOI": "10.5072/fuji-test.csl",
+  "URL": "{{LANDING}}",
+  "abstract": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+  "author": [
+    {
+      "family": "Doe",
+      "given": "Jane"
+    }
+  ],
+  "categories": [
+    "sea surface temperature",
+    "test data"
+  ],
+  "copyright": "Creative Commons Attribution 4.0 International",
+  "id": "https://doi.org/10.5072/fuji-test.csl",
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        1,
+        3
+      ]
+    ]
+  },
+  "language": "en",
+  "publisher": "F-UJI Test Repository",
+  "title": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+  "type": "dataset",
+  "version": "1.0"
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PROV-O in schema.org JSON-LD (#452, #602)</title>
+  <script type="application/ld+json">
+{
+  "@context": [
+    "https://schema.org/",
+    {
+      "prov": "http://www.w3.org/ns/prov#"
+    }
+  ],
+  "@type": "Dataset",
+  "@id": "{{LANDING}}",
+  "identifier": "{{LANDING}}",
+  "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+  "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+  "creator": {
+    "@type": "Person",
+    "name": "Jane Doe"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-UJI Test Repository"
+  },
+  "datePublished": "2024-01-03",
+  "keywords": [
+    "sea surface temperature",
+    "test data"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "prov:wasRevisionOf": {
+    "@id": "https://doi.org/10.1234/fuji-test-v1"
+  },
+  "prov:wasAttributedTo": {
+    "@type": "prov:Agent",
+    "name": "George"
+  }
+}
+  </script>
+</head>
+<body><h1>PROV-O in schema.org JSON-LD (#452, #602)</h1>
+
+</body>
+</html>

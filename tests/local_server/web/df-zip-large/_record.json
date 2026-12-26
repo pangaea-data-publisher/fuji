@@ -1,0 +1,7 @@
+{
+  "description": "Data file test: ZIP larger than the download limit (1 MB): CSV and PDF first, then 3 MB data; the server does not support range requests",
+  "generated_files": {
+    "data.zip": "zip_large"
+  },
+  "no_range": true
+}

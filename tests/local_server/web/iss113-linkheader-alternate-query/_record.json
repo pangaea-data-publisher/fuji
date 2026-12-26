@@ -1,0 +1,13 @@
+{
+  "description": "Issue #113: HTTP Link header rel=alternate type=application/ld+json to '<landing>?format=JSONLD'",
+  "link_header": [
+    {
+      "href": "{{LANDING}}?format=JSONLD",
+      "rel": "alternate",
+      "type": "application/ld+json"
+    }
+  ],
+  "query_files": {
+    "format=JSONLD": "schemaorg.jsonld"
+  }
+}

@@ -1,0 +1,17 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Plain Dublin Core in RDF (DC-RDF), deliberately without DCAT or schema.org,
+# so F-UJI has to use its generic SPARQL mapping.
+<{{LANDING}}> a dcmitype:Dataset ;
+    dcterms:identifier "{{LANDING}}" ;
+    dcterms:title "F-UJI Test Dataset: Sea Surface Temperature Sample"@en ;
+    dcterms:description "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests."@en ;
+    dc:creator "Doe, Jane" ;
+    dc:publisher "F-UJI Test Repository" ;
+    dcterms:issued "2024-01-03"^^xsd:date ;
+    dc:subject "sea surface temperature", "test data" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:language "en" .

@@ -1,0 +1,6 @@
+{
+  "description": "<link rel=describedby type=application/xml> to DataCite XML, served as text/plain: parsed as XML because of its content",
+  "mime_types": {
+    "datacite.xml": "text/plain; charset=utf-8"
+  }
+}

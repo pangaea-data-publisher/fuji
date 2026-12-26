@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "Issue #187: dcterms:license from the purl.org/NET/rdflicense vocabulary"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "<link rel=describedby type=application/xml> to DCAT RDF/XML, served as application/xml: the XML collector hands the retrieved document to the RDF collector (no second request)",
+  "mime_types": {
+    "dcat.rdf": "application/xml"
+  }
+}

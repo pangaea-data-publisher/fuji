@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: NetCDF classic file",
+  "generated_files": {
+    "sst.nc": "netcdf"
+  },
+  "mime_types": {
+    "sst.nc": "application/x-netcdf"
+  }
+}

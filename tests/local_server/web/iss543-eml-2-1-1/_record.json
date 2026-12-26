@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/xml": "eml-211.xml",
+    "text/xml": "eml-211.xml"
+  },
+  "description": "Issue #543: EML 2.1.1 (as used by OBIS/GBIF) with the data link in distribution/online/url"
+}

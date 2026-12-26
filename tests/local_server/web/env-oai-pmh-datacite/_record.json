@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "oai-pmh.xml"
+  },
+  "description": "OAI-PMH GetRecord response with a DataCite record (metadataPrefix datacite), via content negotiation"
+}

@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "dif.xml"
+  },
+  "description": "NASA GCMD DIF 10 only via content negotiation"
+}

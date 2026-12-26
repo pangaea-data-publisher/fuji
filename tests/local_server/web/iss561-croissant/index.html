@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Croissant (MLCommons) JSON-LD (#561)</title>
+  <script type="application/ld+json">
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "conformsTo": "dct:conformsTo",
+    "recordSet": "cr:recordSet",
+    "field": "cr:field",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "source": "cr:source",
+    "fileObject": "cr:fileObject",
+    "extract": "cr:extract",
+    "column": "cr:column"
+  },
+  "@type": "sc:Dataset",
+  "@id": "{{LANDING}}",
+  "identifier": "{{LANDING}}",
+  "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+  "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+  "creator": {
+    "@type": "Person",
+    "name": "Jane Doe"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-UJI Test Repository"
+  },
+  "datePublished": "2024-01-03",
+  "keywords": [
+    "sea surface temperature",
+    "test data"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "url": "{{LANDING}}",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "data.csv",
+      "name": "data.csv",
+      "contentUrl": "{{LANDING}}data.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "observations",
+      "name": "observations",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "observations/sst",
+          "name": "sea_surface_temperature",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "data.csv"
+            },
+            "extract": {
+              "column": "sst"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body><h1>Croissant (MLCommons) JSON-LD (#561)</h1>
+
+</body>
+</html>

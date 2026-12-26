@@ -1,0 +1,6 @@
+{
+  "description": "Data file test: ZIP with a CSV table and a PDF",
+  "generated_files": {
+    "data.zip": "zip_small"
+  }
+}

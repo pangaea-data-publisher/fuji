@@ -1,0 +1,6 @@
+{
+  "description": "Issue #544: <link rel=describedby type=application/ld+json href=metadata.jsonld>; the server (like GitLab Pages for unknown extensions) sends application/octet-stream",
+  "mime_types": {
+    "metadata.jsonld": "application/octet-stream"
+  }
+}

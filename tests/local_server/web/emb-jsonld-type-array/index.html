@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>F-UJI Test Dataset (emb-jsonld-type-array)</title>
+  <!-- "@type": ["Dataset", "CreativeWork"] -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": [
+      "Dataset",
+      "CreativeWork"
+    ],
+    "@id": "{{LANDING}}",
+    "identifier": "{{LANDING}}",
+    "url": "{{LANDING}}",
+    "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+    "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+    "datePublished": "2024-01-03",
+    "keywords": [
+      "sea surface temperature",
+      "test data"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-1825-0097",
+      "name": "Jane Doe"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "{{BASE}}/#publisher",
+      "name": "F-UJI Test Repository"
+    },
+    "distribution": {
+      "@type": "DataDownload",
+      "@id": "{{LANDING}}#distribution-csv",
+      "contentUrl": "{{LANDING}}data.csv",
+      "encodingFormat": "text/csv"
+    }
+  }
+  </script>
+</head>
+<body><h1>F-UJI Test Dataset (emb-jsonld-type-array)</h1><p>"@type": ["Dataset", "CreativeWork"]</p></body>
+</html>

@@ -1,0 +1,1539 @@
+registry	namespace	name
+ardc	ands.poolparty.biz/ANDSVocabsforVocabSchema	Vocabularies for Vocabulary Schema
+ardc	editor.vocabs.ands.org.au/ADAANZLEADVocabulary	ANZLEAD_Parties
+ardc	id.plantphenomics.org.au/AU	APPN Adelaide University
+ardc	id.plantphenomics.org.au/LTU	APPN La Trobe University
+ardc	neii.gov.au/def/voc/NEII/neii-srs-name/http/www.opengis.net/def/crs/EPSG/0	NEII SRS Name
+ardc	opengis.net/def/crs/EPSG/0	NEII SRS Name
+ardc	pid.geoscience.gov.au/def/voc/ga/associationtype	Association Type
+ardc	pid.geoscience.gov.au/def/voc/ga/netcdfldtos	netCDF-LD example - Surface temperature
+ardc	pid.geoscience.gov.au/def/voc/ga/onlinefunction	OnLine Function
+ardc	pid.geoscience.gov.au/def/voc/ga/protocoltype	Protocol Type
+ardc	pid.geoscience.gov.au/def/voc/ga/servicetype	Service Type
+ardc	purl.org/au-research/vocabulary/RIFCS	Registry Interchange Format - Collections and Services (Vocabularies)
+ardc	vocabularies.coar-repositories.org	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/contributor.position.schema	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/contributor.role.id	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/description.type.schema	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/identifier.license	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/identifier.owner.servicePoint	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/organisation.role.schema	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/relatedObject.category.id	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/relatedObject.schemaUri	Research Activity Identifier (RAiD) Controlled Lists
+ardc	vocabulary.raid.org/traditionalKnowledgeNotice.schemaUri	Research Activity Identifier (RAiD) Controlled Lists
+ardc	w3id.org/env/nea/alum8-get	ALUM v8 to IUCN GET EFG crosswalk
+bioregistry	118.178.132.53/tsRNADisease/detail.php?entry_ID=	tsRNADisease
+bioregistry	130.88.97.239/cgi-bin/dbbrowser/sprint/searchprintss.cgi?display_opts=Prints&category=None&queryform=false&regexpr=off&prints_accn=	PRINTS
+bioregistry	165.194.60.211:9006/detail	UniProt Protein
+bioregistry	aber-owl.net/ontology	AberOWL
+bioregistry	abmgood.com/search?query=	Applied Biological Materials cell line products
+bioregistry	absd.pasteur.cloud/antibody	AntiBody Sequence Database
+bioregistry	acdb.plus/ABPDB/abp-search.php?keywords=	Data Repository of Antimicrobial Peptides
+bioregistry	acdb.plus/ABPDB/abp-search.php?keywords=dbAMP	Database of Anti-Microbial Peptides
+bioregistry	aftol.umn.edu/glossary?category=	Assembling the Fungal Tree of Life - Category
+bioregistry	agroportal.lirmm.fr/ontologies	AgroPortal
+bioregistry	alliancegenome.org/accession	Alliance of Genome Resources Knowledge Base
+bioregistry	alliancegenome.org/gene/MGI:	Mouse Genome Informatics
+bioregistry	alliancegenome.org/gene/RGD:	Rat Genome Database
+bioregistry	alliancegenome.org/gene/SGD:	Saccharomyces Genome Database
+bioregistry	alliancegenome.org/gene/WB:	WormBase
+bioregistry	amphibiaweb.org/species	AmphibiaWeb Species
+bioregistry	antibodypedia.com/gene	Antibodypedia gene
+bioregistry	antibodypedia.com/supplier_details.php?supplier_id=	Antibodypedia supplier
+bioregistry	anzctr.org.au/ACTRN	Australian New Zealand Clinical Trials Registry
+bioregistry	anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=	Australian New Zealand Clinical Trials Registry
+bioregistry	api.crossref.org/funders	FunderRegistry
+bioregistry	api.hymao.org/api/ref	Hymenoptera Anatomy Reference
+bioregistry	api.naturalproducts.net/latest/chem/descriptors?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/canonicalsmiles?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/cxsmiles?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/formats?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/inchi?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/inchikey?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/iupac?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/mol2D?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/mol3D?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/convert/selfies?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/depict/2D?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.naturalproducts.net/latest/depict/3D?smiles=	Simplified molecular-input line-entry system
+bioregistry	api.ohdsi.org/WebAPI/vocabulary/concept	Observational Medical Outcomes Partnership
+bioregistry	app.knetminer.com/genepage	KnetMiner
+bioregistry	apps.pathwaycommons.org/interactions?source=	HGNC Symbol
+bioregistry	apps.pathwaycommons.org/pathways?uri=http%3A%2F%2Fidentifiers.org%2Freactome%2F	Reactome
+bioregistry	ar5iv.org/abs	arXiv
+bioregistry	arabidopsis.org/locus?accession=	TAIR Locus
+bioregistry	arabidopsis.org/protein?key=	TAIR Protein
+bioregistry	archive.gramene.org/db/ontology/search?id=GR_tax:	Gramene Taxonomy
+bioregistry	asia.ensembl.org/id	Ensembl Gene
+bioregistry	athena.ohdsi.org/search-terms/terms	Observational Medical Outcomes Partnership
+bioregistry	autoicdapi.com/reference/icd-11	ICD 11 Codes
+bioregistry	awi.cuhk.edu.cn/dbAMP/information.php?db=dbamp_	Database of Anti-Microbial Peptides
+bioregistry	barnard59.zazuko.com/vocab	barnard59
+bioregistry	bartoc.org/en/node	Basic Register of Thesauri, Ontologies & Classifications
+bioregistry	bcrj.org.br/pesquisa/?search=	Banco de Celulas do Rio de Janeiro
+bioregistry	be.cabri.org/CABRI/srs-bin/wgetz?-e+-page+EntryPage+[	Common Access to Biological Resources and Information Project
+bioregistry	beilstein-strenda-db.org/strenda/public/doiQuery.xhtml?doi=10.22011/strenda_db.	Standards for Reporting Enzymology Data
+bioregistry	bfvd.foldseek.com/cluster	UniProt Protein
+bioregistry	bidd.group/NPASS/compound.php?compoundID=	Natural Product Activity and Species Source Database
+bioregistry	bigdatau.org/schema	Educational Resource Discovery Index Schema
+bioregistry	bindingdb.org/rwd/entry	BindingDB
+bioregistry	bio.liclab.net/diabetesOmicdb/RNA-seq?sampleId=	DiabetesOmic
+bioregistry	bio2rdf.org/3dmet:	3D Metabolites
+bioregistry	bio2rdf.org/4dn:	4D Nucleome Data Portal Biosource
+bioregistry	bio2rdf.org/aaindex:	AAindex
+bioregistry	bio2rdf.org/aao:	Amphibian gross anatomy
+bioregistry	bio2rdf.org/abs:	Annotated Regulatory Binding Sites
+bioregistry	bio2rdf.org/aceview.worm:	Aceview Worm
+bioregistry	bio2rdf.org/aclame:	Aclame
+bioregistry	bio2rdf.org/addgene:	Addgene Plasmid Repository
+bioregistry	bio2rdf.org/adw:	Animal natural history and life history
+bioregistry	bio2rdf.org/aero:	Adverse Event Reporting Ontology
+bioregistry	bio2rdf.org/affymetrix:	Affymetrix Probeset
+bioregistry	bio2rdf.org/agricola:	Agricultural Online Access
+bioregistry	bio2rdf.org/agsd:	Animal Genome Size Database
+bioregistry	bio2rdf.org/alfred:	The ALlele FREquency Database
+bioregistry	bio2rdf.org/allergome:	Allergome
+bioregistry	bio2rdf.org/alzgene:	Alzheimer Gene Database
+bioregistry	bio2rdf.org/amoebadb:	AmoebaDB
+bioregistry	bio2rdf.org/antweb:	AntWeb
+bioregistry	bio2rdf.org/apd:	Antimicrobial Peptide Database
+bioregistry	bio2rdf.org/aphidbase:	AphidBase Transcript
+bioregistry	bio2rdf.org/apollo.sv:	Apollo Structured Vocabulary
+bioregistry	bio2rdf.org/arachnoserver:	ArachnoServer
+bioregistry	bio2rdf.org/archdb:	ArchDB
+bioregistry	bio2rdf.org/arrayexpress:	ArrayExpress
+bioregistry	bio2rdf.org/arxiv:	arXiv
+bioregistry	bio2rdf.org/asap:	A Systematic Annotation Package for Community Analysis of Genomes
+bioregistry	bio2rdf.org/asrp:	Arabidopsis Small RNA Project
+bioregistry	bio2rdf.org/astd:	Alternative Splicing and Transcript Diversity database
+bioregistry	bio2rdf.org/atc:	Anatomical Therapeutic Chemical Classification System
+bioregistry	bio2rdf.org/atcc:	American Type Culture Collection
+bioregistry	bio2rdf.org/atfdb.family:	Animal TFDB Family
+bioregistry	bio2rdf.org/bactibase:	Bactibase
+bioregistry	bio2rdf.org/bao:	BioAssay Ontology
+bioregistry	bio2rdf.org/bdgp:	BDGP insertion DB
+bioregistry	bio2rdf.org/beetlebase:	BeetleBase
+bioregistry	bio2rdf.org/bgee:	Bgee gene
+bioregistry	bio2rdf.org/bind:	BIND accession number
+bioregistry	bio2rdf.org/bindingdb:	BindingDB
+bioregistry	bio2rdf.org/biocatalogue:	BioCatalogue Service
+bioregistry	bio2rdf.org/biocyc:	BioCyc
+bioregistry	bio2rdf.org/biogrid:	BioGRID
+bioregistry	bio2rdf.org/biomagresbank:	BioMagResBank
+bioregistry	bio2rdf.org/biomodels:	BioModels Database
+bioregistry	bio2rdf.org/bionumbers:	BioNumbers
+bioregistry	bio2rdf.org/biopixie:	biological Process Inference from eXperimental Interaction Evidence/Microarray Experiment Functional Integration Technology
+bioregistry	bio2rdf.org/bioportal:	BioPortal
+bioregistry	bio2rdf.org/biosystems:	BioSystems
+bioregistry	bio2rdf.org/biotop:	BioTop
+bioregistry	bio2rdf.org/bold:	BOLD Systems taxon
+bioregistry	bio2rdf.org/brenda:	BRENDA Enzyme
+bioregistry	bio2rdf.org/bto:	BRENDA Tissue Ontology
+bioregistry	bio2rdf.org/bykdb:	Bacterial Tyrosine Kinase Database
+bioregistry	bio2rdf.org/cas:	Chemical Abstracts Service Registry Number
+bioregistry	bio2rdf.org/cath:	CATH Protein Structural Domain Superfamily
+bioregistry	bio2rdf.org/cattleqtldb:	Animal Genome Cattle QTL
+bioregistry	bio2rdf.org/cazy:	Carbohydrate Active EnZYmes
+bioregistry	bio2rdf.org/ccd:	Chemical Component Dictionary
+bioregistry	bio2rdf.org/ccds:	Consensus CDS
+bioregistry	bio2rdf.org/cco:	Cell Cycle Ontology
+bioregistry	bio2rdf.org/cdd:	Conserved Domain Database
+bioregistry	bio2rdf.org/cellimage:	Cell Image Library
+bioregistry	bio2rdf.org/cgd:	Candida Genome Database
+bioregistry	bio2rdf.org/cgnc:	Chicken Gene Nomenclature Consortium
+bioregistry	bio2rdf.org/cgsc:	Coli Genetic Stock Center
+bioregistry	bio2rdf.org/chebi:	Chemical Entities of Biological Interest
+bioregistry	bio2rdf.org/chembank:	ChemBank
+bioregistry	bio2rdf.org/chembl:	ChEMBL
+bioregistry	bio2rdf.org/chemdb:	ChemDB
+bioregistry	bio2rdf.org/chemidplus:	ChemIDplus
+bioregistry	bio2rdf.org/chemspider:	ChemSpider
+bioregistry	bio2rdf.org/chickenqtldb:	Animal Genome Chicken QTL
+bioregistry	bio2rdf.org/citexplore:	CiteXplore
+bioregistry	bio2rdf.org/cito:	Citation Typing Ontology
+bioregistry	bio2rdf.org/cl:	Cell Ontology
+bioregistry	bio2rdf.org/clinicaltrials:	ClinicalTrials.gov
+bioregistry	bio2rdf.org/clo:	Cell Line Ontology
+bioregistry	bio2rdf.org/cmd:	Collagen Mutation Database
+bioregistry	bio2rdf.org/cog:	Cluster of orthologous genes
+bioregistry	bio2rdf.org/come:	The Bioinorganic Motif Database
+bioregistry	bio2rdf.org/complexportal:	Complex Portal
+bioregistry	bio2rdf.org/compluyeast2dpage:	Compluyeast-2D-DB
+bioregistry	bio2rdf.org/corum:	Comprehensive Resource of Mammalian protein complexes
+bioregistry	bio2rdf.org/cosmic:	COSMIC Gene
+bioregistry	bio2rdf.org/cryptodb:	CryptoDB
+bioregistry	bio2rdf.org/csa:	Catalytic Site Atlas
+bioregistry	bio2rdf.org/cst:	Cell Signaling Technology Antibody
+bioregistry	bio2rdf.org/ctcae:	Common Terminology Criteria for Adverse Events
+bioregistry	bio2rdf.org/cutg:	Codon Usage Tabulated from GenBank
+bioregistry	bio2rdf.org/dailymed:	DailyMed
+bioregistry	bio2rdf.org/datf:	Database of Arabidopsis Transcription Factors
+bioregistry	bio2rdf.org/dbd:	Transcription Factor Database
+bioregistry	bio2rdf.org/dbest:	dbEST
+bioregistry	bio2rdf.org/dbprobe:	dbProbe
+bioregistry	bio2rdf.org/dbsnp:	dbSNP
+bioregistry	bio2rdf.org/ddanat:	Dictyostelium discoideum anatomy
+bioregistry	bio2rdf.org/describe/?url=http:/bio2rdf.org/homologene:	HomoloGene
+bioregistry	bio2rdf.org/dictybase:	dictyBase
+bioregistry	bio2rdf.org/dip:	Database of Interacting Proteins
+bioregistry	bio2rdf.org/disprot:	DisProt
+bioregistry	bio2rdf.org/do:	Human Disease Ontology
+bioregistry	bio2rdf.org/doi:	Digital Object Identifier
+bioregistry	bio2rdf.org/door:	Database for Prokaryotic Operons
+bioregistry	bio2rdf.org/doqcs.model:	Database of Quantitative Cellular Signaling: Model
+bioregistry	bio2rdf.org/doqcs.pathway:	Database of Quantitative Cellular Signaling: Pathway
+bioregistry	bio2rdf.org/dpvweb:	Description of Plant Viruses
+bioregistry	bio2rdf.org/drugbank:	DrugBank
+bioregistry	bio2rdf.org/echobase:	EchoBASE
+bioregistry	bio2rdf.org/eco:	Evidence and Conclusion Ontology
+bioregistry	bio2rdf.org/ecogene:	EcoGene
+bioregistry	bio2rdf.org/ecoliwiki:	EcoliWiki
+bioregistry	bio2rdf.org/edam:	EDAM Ontology
+bioregistry	bio2rdf.org/eggnog:	Evolutionary genealogy of genes: Non-supervised Orthologous Groups
+bioregistry	bio2rdf.org/ehda:	Human developmental anatomy, timed version
+bioregistry	bio2rdf.org/ehdaa:	Human developmental anatomy, abstract version
+bioregistry	bio2rdf.org/emap.ontology:	Mouse gross anatomy and development, timed
+bioregistry	bio2rdf.org/emdb:	Electron Microscopy Data Bank
+bioregistry	bio2rdf.org/ena:	European Nucleotide Archive
+bioregistry	bio2rdf.org/ensembl.bacteria:	Ensembl Bacteria
+bioregistry	bio2rdf.org/ensembl.fungi:	Ensembl Fungi
+bioregistry	bio2rdf.org/ensembl.metazoa:	Ensembl Metazoa
+bioregistry	bio2rdf.org/ensembl.plant:	Ensembl Plants
+bioregistry	bio2rdf.org/ensembl.protist:	Ensembl Protists
+bioregistry	bio2rdf.org/ensembl:	Ensembl Gene
+bioregistry	bio2rdf.org/eo:	Plant Environment Ontology
+bioregistry	bio2rdf.org/eom:	Elements of Morphology
+bioregistry	bio2rdf.org/eropmoscow:	Endogenous Regulatory OligoPeptide knowledgebase-Moscow
+bioregistry	bio2rdf.org/esldb:	eukaryotic Subcellular Localization database
+bioregistry	bio2rdf.org/eugenes:	Eukaryotic Genes
+bioregistry	bio2rdf.org/evoc:	eVOC (Expressed Sequence Annotation for Humans)
+bioregistry	bio2rdf.org/faldo:	Feature Annotation Location Description Ontology
+bioregistry	bio2rdf.org/fao:	Fungal gross anatomy
+bioregistry	bio2rdf.org/fbbi:	Biological Imaging Methods Ontology
+bioregistry	bio2rdf.org/fbbt:	Drosophila gross anatomy
+bioregistry	bio2rdf.org/fbcv:	FlyBase Controlled Vocabulary
+bioregistry	bio2rdf.org/fbdv:	Drosophila development
+bioregistry	bio2rdf.org/fix:	Physico-chemical methods and properties
+bioregistry	bio2rdf.org/flybase.est:	Berkeley Drosophila Genome Project EST database
+bioregistry	bio2rdf.org/flybase:	FlyBase Gene
+bioregistry	bio2rdf.org/flymine:	FlyMine Chromosome Band
+bioregistry	bio2rdf.org/fma:	Foundational Model of Anatomy
+bioregistry	bio2rdf.org/fsnp:	F-SNP
+bioregistry	bio2rdf.org/gabi:	Genome Analysis of Plant Biological Systems Primary Database
+bioregistry	bio2rdf.org/genage:	The Ageing Gene Database
+bioregistry	bio2rdf.org/genatlas:	Genatlas
+bioregistry	bio2rdf.org/genbank:	GenBank
+bioregistry	bio2rdf.org/gendis:	Genomic Distribution of structural Superfamilies
+bioregistry	bio2rdf.org/gendr:	The Dietary Restriction Gene Database
+bioregistry	bio2rdf.org/geneannot:	GeneAnnot: Microarray Gene Annotation
+bioregistry	bio2rdf.org/genecards:	GeneCards Gene
+bioregistry	bio2rdf.org/genedb:	GeneDB
+bioregistry	bio2rdf.org/genefarm:	GeneFarm
+bioregistry	bio2rdf.org/geneloc:	Gene Location
+bioregistry	bio2rdf.org/genenote:	Gene Normal Tissue Expression
+bioregistry	bio2rdf.org/genetree:	GeneTree
+bioregistry	bio2rdf.org/geo:	Gene Expression Omnibus
+bioregistry	bio2rdf.org/ghr:	Genetics Home Reference
+bioregistry	bio2rdf.org/giardiadb:	GiardiaDB
+bioregistry	bio2rdf.org/glycomapsdb:	GlycoMapsDB
+bioregistry	bio2rdf.org/glycomedb:	GlycomeDB
+bioregistry	bio2rdf.org/gnd:	GPCR Natural Variants database
+bioregistry	bio2rdf.org/go:	Gene Ontology
+bioregistry	bio2rdf.org/goa:	Gene Ontology Annotation Database
+bioregistry	bio2rdf.org/gold:	Genomes Online Database
+bioregistry	bio2rdf.org/gpcrdb:	G protein-coupled receptor database
+bioregistry	bio2rdf.org/gramene.po:	Gramene Growth Stage Ontology
+bioregistry	bio2rdf.org/greengenes:	GreenGenes
+bioregistry	bio2rdf.org/grin:	Germplasm Resources Information Network
+bioregistry	bio2rdf.org/grsdb:	G-Rich Sequences Database
+bioregistry	bio2rdf.org/hamap:	High-quality Automated and Manual Annotation of microbial Proteomes
+bioregistry	bio2rdf.org/hbvar:	A Database of Human Hemoglobin Variants and Thalassemias
+bioregistry	bio2rdf.org/hcv:	Hepatitis C Virus Database Project
+bioregistry	bio2rdf.org/hdr:	Homeodomain Research
+bioregistry	bio2rdf.org/hgnc:	HUGO Gene Nomenclature Committee
+bioregistry	bio2rdf.org/hgvbase:	GWAS Central Study
+bioregistry	bio2rdf.org/hmdb:	Human Metabolome Database
+bioregistry	bio2rdf.org/hogenom:	Database of Complete Genome Homologous Genes Families
+bioregistry	bio2rdf.org/homd.seq:	HOMD Sequence Metainformation
+bioregistry	bio2rdf.org/homd.taxon:	HOMD Taxonomy
+bioregistry	bio2rdf.org/homologene:	HomoloGene
+bioregistry	bio2rdf.org/hovergen:	Homologous Vertebrate Genes Database
+bioregistry	bio2rdf.org/hpa:	Human Protein Atlas
+bioregistry	bio2rdf.org/hpmr:	Human Plasma Membrane Receptome Families
+bioregistry	bio2rdf.org/hprd:	Human Protein Reference Database
+bioregistry	bio2rdf.org/hssp:	Homology-derived Secondary Structures of Proteins Database
+bioregistry	bio2rdf.org/huge:	Human Unidentified Gene-Encoded
+bioregistry	bio2rdf.org/iao:	Information Artifact Ontology
+bioregistry	bio2rdf.org/icd:	International Classification of Diseases, 10th Revision
+bioregistry	bio2rdf.org/icdo:	International Classification of Diseases for Oncology
+bioregistry	bio2rdf.org/icf:	International Classification of Functioning, Disability and Health
+bioregistry	bio2rdf.org/iev:	Event (INOH pathway ontology)
+bioregistry	bio2rdf.org/imex:	International Molecular Exchange
+bioregistry	bio2rdf.org/img.gene:	Integrated Microbial Genomes Gene
+bioregistry	bio2rdf.org/img.taxon:	Integrated Microbial Genomes Taxon
+bioregistry	bio2rdf.org/imgt.ligm:	IMGT LIGM
+bioregistry	bio2rdf.org/imgt.primerdb:	IMGT/PRIMER-DB
+bioregistry	bio2rdf.org/imgthla:	IMGT HLA
+bioregistry	bio2rdf.org/imotdb:	Database of Spatially Interacting Motifs in Proteins
+bioregistry	bio2rdf.org/imr:	Molecule role (INOH Protein name/family name ontology)
+bioregistry	bio2rdf.org/innatedb:	A Knowledge Resource for Innate Immunity Interactions and Pathways
+bioregistry	bio2rdf.org/insdc:	Nucleotide Sequence Database
+bioregistry	bio2rdf.org/intact:	IntAct protein interaction
+bioregistry	bio2rdf.org/intenz:	Enzyme Nomenclature
+bioregistry	bio2rdf.org/interfil:	Human Intermediate Filament Database
+bioregistry	bio2rdf.org/interpro:	InterPro
+bioregistry	bio2rdf.org/ipi:	International Protein Index
+bioregistry	bio2rdf.org/ird.segment:	IRD Segment Sequence
+bioregistry	bio2rdf.org/irefweb:	iRefWeb
+bioregistry	bio2rdf.org/iresite:	Database of experimentally verified IRES structures
+bioregistry	bio2rdf.org/isbn:	International Standard Book Number
+bioregistry	bio2rdf.org/ised:	Influenza Sequence and Epitope Database
+bioregistry	bio2rdf.org/isfinder:	ISFinder
+bioregistry	bio2rdf.org/ivdb:	Influenza Virus Database
+bioregistry	bio2rdf.org/jcm:	Japan Collection of Microorganisms
+bioregistry	bio2rdf.org/jcvi.genprop:	Genome Properties
+bioregistry	bio2rdf.org/jws:	JWS Online
+bioregistry	bio2rdf.org/kegg.brite:	KEGG BRITE
+bioregistry	bio2rdf.org/kegg.compound:	KEGG Compound
+bioregistry	bio2rdf.org/kegg.disease:	KEGG Disease
+bioregistry	bio2rdf.org/kegg.drug:	KEGG Drug
+bioregistry	bio2rdf.org/kegg.gene:	KEGG gene
+bioregistry	bio2rdf.org/kegg.genome:	KEGG genome
+bioregistry	bio2rdf.org/kegg.glycan:	KEGG Glycan
+bioregistry	bio2rdf.org/kegg.metagenome:	KEGG Metagenome
+bioregistry	bio2rdf.org/kegg.orthology:	KEGG Orthology
+bioregistry	bio2rdf.org/kegg.pathway:	KEGG pathway
+bioregistry	bio2rdf.org/kegg.reaction:	KEGG Reaction
+bioregistry	bio2rdf.org/kegg:	Kyoto Encyclopedia of Genes and Genomes
+bioregistry	bio2rdf.org/kisao:	Kinetic Simulation Algorithm Ontology
+bioregistry	bio2rdf.org/lgicdb:	Ligand-Gated Ion Channel database
+bioregistry	bio2rdf.org/ligandbox:	LigandBox
+bioregistry	bio2rdf.org/ligandexpo:	Ligand Expo
+bioregistry	bio2rdf.org/lipidbank:	LipidBank
+bioregistry	bio2rdf.org/lipidmaps:	LIPID MAPS
+bioregistry	bio2rdf.org/lncipedia:	LNCipedia
+bioregistry	bio2rdf.org/loinc:	Logical Observation Identifiers Names and Codes
+bioregistry	bio2rdf.org/loqate:	The localization and quantitation atlas of the yeast proteome
+bioregistry	bio2rdf.org/ma:	Mouse adult gross anatomy
+bioregistry	bio2rdf.org/macie:	Mechanism, Annotation and Classification in Enzymes
+bioregistry	bio2rdf.org/maizegdb:	MaizeGDB Locus
+bioregistry	bio2rdf.org/mampol:	Mammalia Polymorphism Database
+bioregistry	bio2rdf.org/mao:	Multiple alignment
+bioregistry	bio2rdf.org/matrixdb:	MatrixDB
+bioregistry	bio2rdf.org/merops:	MEROPS Entry
+bioregistry	bio2rdf.org/mesh:	Medical Subject Headings
+bioregistry	bio2rdf.org/metnetdb:	Metabolic Network Exchange Database
+bioregistry	bio2rdf.org/mfo:	Medaka fish anatomy and development
+bioregistry	bio2rdf.org/mgi:	Mouse Genome Informatics
+bioregistry	bio2rdf.org/mgiid:	DBG2 Introns
+bioregistry	bio2rdf.org/microsporidia:	MicrosporidiaDB
+bioregistry	bio2rdf.org/mimodb:	MimoDB
+bioregistry	bio2rdf.org/mint:	Molecular Interaction Database
+bioregistry	bio2rdf.org/mipmod:	MIPModDB
+bioregistry	bio2rdf.org/mirbase.mature:	miRBase mature miRNA
+bioregistry	bio2rdf.org/mirbase:	miRBase pre-miRNA
+bioregistry	bio2rdf.org/miriam.resource:	MIRIAM Legacy Registry Identifier
+bioregistry	bio2rdf.org/mirnest:	miRNEST
+bioregistry	bio2rdf.org/mmdb:	Molecular Modeling Database
+bioregistry	bio2rdf.org/mmmp:	Melanoma Molecular Map Project Biomaps
+bioregistry	bio2rdf.org/mmsinc:	MMsINC
+bioregistry	bio2rdf.org/modeldb:	ModelDB
+bioregistry	bio2rdf.org/molmovdb:	Database of Macromolecular Movements
+bioregistry	bio2rdf.org/mp:	Mammalian Phenotype Ontology
+bioregistry	bio2rdf.org/mpath:	Mouse pathology ontology
+bioregistry	bio2rdf.org/mpi:	Microbial Protein Interaction Database
+bioregistry	bio2rdf.org/mtbd:	Mouse Tumor Biology Database
+bioregistry	bio2rdf.org/myco.lepra:	MycoBrowser leprae
+bioregistry	bio2rdf.org/myco.marinum:	MycoBrowser marinum
+bioregistry	bio2rdf.org/myco.smeg:	MycoBrowser smegmatis
+bioregistry	bio2rdf.org/mycobank:	MycoBank
+bioregistry	bio2rdf.org/napp:	Nucleic Acids Phylogenetic Profiling
+bioregistry	bio2rdf.org/nasc:	NASC code
+bioregistry	bio2rdf.org/nbrc:	NITE Biological Research Center Catalogue
+bioregistry	bio2rdf.org/ncbi.protein:	NCBI Protein
+bioregistry	bio2rdf.org/ncbigene:	NCBI Gene
+bioregistry	bio2rdf.org/ncit:	National Cancer Institute Thesaurus
+bioregistry	bio2rdf.org/ndc:	National Drug Code
+bioregistry	bio2rdf.org/ndfrt:	National Drug File - Reference Terminology
+bioregistry	bio2rdf.org/nembase:	Nematode & Neglected Genomics
+bioregistry	bio2rdf.org/neurolex:	NIF Standard Ontology: Neurolex
+bioregistry	bio2rdf.org/neuromorpho:	NeuroMorpho
+bioregistry	bio2rdf.org/neurondb:	NeuronDB
+bioregistry	bio2rdf.org/nextdb:	Nematode Expression Pattern Database
+bioregistry	bio2rdf.org/niaest:	NIAEST
+bioregistry	bio2rdf.org/nikkaji:	Japan Chemical Substance Dictionary
+bioregistry	bio2rdf.org/nmpdr:	National Microbial Pathogen Data Resource
+bioregistry	bio2rdf.org/nmr:	NMR-instrument specific component of metabolomics investigations
+bioregistry	bio2rdf.org/noncode:	NONCODE v3
+bioregistry	bio2rdf.org/norine:	Nonribosomal Peptides Database
+bioregistry	bio2rdf.org/nucleardb:	NucleaRDB
+bioregistry	bio2rdf.org/oae:	Ontology of Adverse Events
+bioregistry	bio2rdf.org/obi:	Ontology for Biomedical Investigations
+bioregistry	bio2rdf.org/oboe:	The Extensible Observation Ontology
+bioregistry	bio2rdf.org/omia:	Online Mendelian Inheritance in Animals
+bioregistry	bio2rdf.org/omim:	Online Mendelian Inheritance in Man
+bioregistry	bio2rdf.org/opb:	Ontology of Physics for Biology
+bioregistry	bio2rdf.org/ordb:	Olfactory Receptor Database
+bioregistry	bio2rdf.org/orphanet:	Orphanet
+bioregistry	bio2rdf.org/orthodb:	OrthoDB
+bioregistry	bio2rdf.org/otl:	Oryza Tag Line
+bioregistry	bio2rdf.org/p3db:	P3DB Protein
+bioregistry	bio2rdf.org/paleodb:	Paleobiology Database
+bioregistry	bio2rdf.org/pandit:	Protein and Associated NucleotideDomains with Inferred Trees
+bioregistry	bio2rdf.org/panther:	PANTHER Family
+bioregistry	bio2rdf.org/pass2:	Protein Alignment organised as Structural Superfamily
+bioregistry	bio2rdf.org/pathguide:	Pathguide
+bioregistry	bio2rdf.org/pathoplant:	PathoPlant®
+bioregistry	bio2rdf.org/pathwaycommons:	Pathway Commons
+bioregistry	bio2rdf.org/pato:	Phenotype And Trait Ontology
+bioregistry	bio2rdf.org/pazar:	Pazar Transcription Factor
+bioregistry	bio2rdf.org/pdbj:	PDB Structure
+bioregistry	bio2rdf.org/pdbligand:	PDB ligand
+bioregistry	bio2rdf.org/pdbsum:	PDBsum; at-a-glance overview of macromolecular structures
+bioregistry	bio2rdf.org/pepbank:	PepBank Peptide Database
+bioregistry	bio2rdf.org/peptideatlas:	PeptideAtlas Peptide
+bioregistry	bio2rdf.org/peroxibase:	Peroxibase
+bioregistry	bio2rdf.org/pfam:	Pfam protein family
+bioregistry	bio2rdf.org/pharmgkb.disease:	PharmGKB Disease
+bioregistry	bio2rdf.org/pharmgkb.drug:	PharmGKB Drug
+bioregistry	bio2rdf.org/pharmgkb.gene:	PharmGKB Gene
+bioregistry	bio2rdf.org/pharmgkb.pathways:	PharmGKB pathway
+bioregistry	bio2rdf.org/pharmgkb:	PharmGKB
+bioregistry	bio2rdf.org/pharmvar:	Pharmacogene Variation Consortium
+bioregistry	bio2rdf.org/phenx:	PhenX Toolkit
+bioregistry	bio2rdf.org/phylomedb:	PhylomeDB
+bioregistry	bio2rdf.org/pibase:	Database of structurally defined protein interfaces
+bioregistry	bio2rdf.org/pid:	NCI Pathway Interaction Database: Pathway
+bioregistry	bio2rdf.org/pigqtldb:	Animal Genome Pig QTL
+bioregistry	bio2rdf.org/pirsf:	PIR Superfamily Classification System
+bioregistry	bio2rdf.org/planttfdb:	Plant Transcription Factor Database
+bioregistry	bio2rdf.org/plasmodb:	PlasmoDB
+bioregistry	bio2rdf.org/pmap.cutdb:	CutDB
+bioregistry	bio2rdf.org/pmap.substratedb:	SubstrateDB
+bioregistry	bio2rdf.org/pmc:	PubMed Central
+bioregistry	bio2rdf.org/pmdb:	Protein Model Database
+bioregistry	bio2rdf.org/pmp:	Protein Model Portal
+bioregistry	bio2rdf.org/po:	Plant Ontology
+bioregistry	bio2rdf.org/pombase:	PomBase
+bioregistry	bio2rdf.org/pr:	Protein Ontology
+bioregistry	bio2rdf.org/pride:	Proteomics Identification Database Ontology
+bioregistry	bio2rdf.org/prodom:	ProDom
+bioregistry	bio2rdf.org/propreo:	Proteomics data and process provenance
+bioregistry	bio2rdf.org/prosite:	PROSITE
+bioregistry	bio2rdf.org/protclustdb:	ProtClustDB
+bioregistry	bio2rdf.org/protcom:	Database of protein-protein complexes
+bioregistry	bio2rdf.org/protonet.cluster:	ProtoNet Cluster
+bioregistry	bio2rdf.org/protonet.proteincard:	ProtoNet ProteinCard
+bioregistry	bio2rdf.org/pseudogene:	PseudoGene
+bioregistry	bio2rdf.org/psi.mi:	Molecular Interactions Controlled Vocabulary
+bioregistry	bio2rdf.org/psi.mod:	PSI-MOD Protein Modifications Ontology
+bioregistry	bio2rdf.org/pt:	Pathogen Transmission Ontology
+bioregistry	bio2rdf.org/pto:	Plant Trait Ontology
+bioregistry	bio2rdf.org/pubchem.bioassay:	PubChem bioassay
+bioregistry	bio2rdf.org/pubchem.compound:	PubChem compound
+bioregistry	bio2rdf.org/pubchem.substance:	PubChem substance
+bioregistry	bio2rdf.org/pubmed:	PubMed
+bioregistry	bio2rdf.org/pw:	Pathway ontology
+bioregistry	bio2rdf.org/rapdb:	Rice Annotation Project Database Transcript
+bioregistry	bio2rdf.org/ratmap:	Rat Genome Database RatMap
+bioregistry	bio2rdf.org/reactome:	Reactome
+bioregistry	bio2rdf.org/rebase:	Restriction Enzyme Database
+bioregistry	bio2rdf.org/redfly:	Regulatory Elements Database for Drosophila
+bioregistry	bio2rdf.org/refseq:	Reference Sequence Collection
+bioregistry	bio2rdf.org/resid:	Protein covalent bond
+bioregistry	bio2rdf.org/rex:	Physico-chemical process
+bioregistry	bio2rdf.org/rgap:	Rice Genome Annotation Project
+bioregistry	bio2rdf.org/rgd:	Rat Genome Database
+bioregistry	bio2rdf.org/rhea:	Rhea reaction
+bioregistry	bio2rdf.org/ricecyc:	Rice Metabolic Pathways
+bioregistry	bio2rdf.org/rna_sstrand:	RNA SSTRAND
+bioregistry	bio2rdf.org/rnajunction:	Database of RNA Junctions and Kissing loop Structures
+bioregistry	bio2rdf.org/rnamods:	RNA Modification Database
+bioregistry	bio2rdf.org/rnao:	RNA ontology
+bioregistry	bio2rdf.org/ro:	Relation Ontology
+bioregistry	bio2rdf.org/roleo:	Role Ontology
+bioregistry	bio2rdf.org/rouge:	Rodent Unidentified Gene-Encoded Large Proteins
+bioregistry	bio2rdf.org/rs:	Rat Strain Ontology
+bioregistry	bio2rdf.org/rvd:	RNA Virus Database
+bioregistry	bio2rdf.org/s_mart_db:	The S/MAR transaction DataBase
+bioregistry	bio2rdf.org/sabiork.ec:	SABIO-RK EC Record
+bioregistry	bio2rdf.org/sabiork.kinetic:	SABIO-RK Kinetic Record
+bioregistry	bio2rdf.org/sabiork.reaction:	SABIO-RK Reaction
+bioregistry	bio2rdf.org/sao:	Subcellular Anatomy Ontology
+bioregistry	bio2rdf.org/sbo:	Systems Biology Ontology
+bioregistry	bio2rdf.org/scop:	Structural Classification of Proteins - Unique Identifier
+bioregistry	bio2rdf.org/scpd:	Saccharomyces cerevisiae promoter database
+bioregistry	bio2rdf.org/sdap:	Structural Database of Allergenic Proteins
+bioregistry	bio2rdf.org/sep:	Sample processing and separation techniques
+bioregistry	bio2rdf.org/sgd.pathways:	Saccharomyces genome database pathways
+bioregistry	bio2rdf.org/sgd:	Saccharomyces Genome Database
+bioregistry	bio2rdf.org/sgn:	Sol Genomics Network
+bioregistry	bio2rdf.org/sheepqtldb:	Animal Genome Sheep QTL
+bioregistry	bio2rdf.org/shibase:	ShiBASE
+bioregistry	bio2rdf.org/signaling-gateway:	Signaling Gateway
+bioregistry	bio2rdf.org/signor:	Signaling Network Open Resource
+bioregistry	bio2rdf.org/sitex:	SitEx
+bioregistry	bio2rdf.org/smart:	Simple Modular Architecture Research Tool
+bioregistry	bio2rdf.org/smpdb:	Small Molecule Pathway Database
+bioregistry	bio2rdf.org/snomedct:	Systematized Nomenclature of Medicine - Clinical Terms
+bioregistry	bio2rdf.org/snornalbmedb:	snoRNABase
+bioregistry	bio2rdf.org/snp500cancer:	SNP500Cancer
+bioregistry	bio2rdf.org/so:	Sequence types and features ontology
+bioregistry	bio2rdf.org/soy:	SoyBase
+bioregistry	bio2rdf.org/spbase:	SpBase
+bioregistry	bio2rdf.org/spdo:	Spider Ontology
+bioregistry	bio2rdf.org/spike:	SPIKE Map
+bioregistry	bio2rdf.org/splicenest:	SpliceNest
+bioregistry	bio2rdf.org/sprint:	PRINTS
+bioregistry	bio2rdf.org/sstoss:	Sequence-Structural Templates of Single-member Superfamilies
+bioregistry	bio2rdf.org/stitch:	Search Tool for Interactions of Chemicals
+bioregistry	bio2rdf.org/string:	Search Tool for Retrieval of Interacting Genes/Proteins
+bioregistry	bio2rdf.org/subtilist:	SubtiList
+bioregistry	bio2rdf.org/subtiwiki:	SubtiWiki
+bioregistry	bio2rdf.org/superfamily:	SUPERFAMILY
+bioregistry	bio2rdf.org/swissmodel:	SWISS-MODEL Repository
+bioregistry	bio2rdf.org/swo:	Software Ontology
+bioregistry	bio2rdf.org/symptom:	Symptom Ontology
+bioregistry	bio2rdf.org/t3db:	Toxin and Toxin Target Database
+bioregistry	bio2rdf.org/tair.gene:	TAIR Gene
+bioregistry	bio2rdf.org/tair.locus:	TAIR Locus
+bioregistry	bio2rdf.org/tair.protein:	TAIR Protein
+bioregistry	bio2rdf.org/tao:	Teleost Anatomy Ontology
+bioregistry	bio2rdf.org/taxonomy:	NCBI Taxonomy
+bioregistry	bio2rdf.org/taxrank:	Taxonomic rank vocabulary
+bioregistry	bio2rdf.org/tccd:	The Cell Cycle DB
+bioregistry	bio2rdf.org/tcdb:	Transporter Classification Database
+bioregistry	bio2rdf.org/teddy:	Terminology for Description of Dynamics
+bioregistry	bio2rdf.org/tgma:	Mosquito gross anatomy ontology
+bioregistry	bio2rdf.org/tied:	Immune Epitope Database Epitopes
+bioregistry	bio2rdf.org/tigrfams:	TIGRFAMS
+bioregistry	bio2rdf.org/topdb:	Topology Data Bank of Transmembrane Proteins
+bioregistry	bio2rdf.org/transportdb:	TransportDB
+bioregistry	bio2rdf.org/tred:	Transcriptional Regulatory Element Database
+bioregistry	bio2rdf.org/treebase:	TreeBASE
+bioregistry	bio2rdf.org/treefam:	TreeFam
+bioregistry	bio2rdf.org/tto:	Teleost taxonomy ontology
+bioregistry	bio2rdf.org/tuberculist:	MycoBrowser tuberculosis
+bioregistry	bio2rdf.org/unigene:	UniGene
+bioregistry	bio2rdf.org/uniparc:	UniParc
+bioregistry	bio2rdf.org/unipathway:	Unipathway
+bioregistry	bio2rdf.org/uniprot.kw:	UniProt Keywords
+bioregistry	bio2rdf.org/uniprot:	UniProt Protein
+bioregistry	bio2rdf.org/uniref:	UniRef
+bioregistry	bio2rdf.org/unists:	UniSTS
+bioregistry	bio2rdf.org/unite:	Unite
+bioregistry	bio2rdf.org/uo:	Units of measurement ontology
+bioregistry	bio2rdf.org/vao:	Vertebrate Skeletal Anatomy Ontology
+bioregistry	bio2rdf.org/vbase2:	Vbase2
+bioregistry	bio2rdf.org/vbrc:	Viral Bioinformatics Resource Center
+bioregistry	bio2rdf.org/vectorbase:	VectorBase
+bioregistry	bio2rdf.org/vega:	Vertebrate Genome Annotation Database
+bioregistry	bio2rdf.org/vhog:	Vertebrate Homologous Organ Group Ontology
+bioregistry	bio2rdf.org/viperdb:	VIPERdb
+bioregistry	bio2rdf.org/virgen:	VirGen
+bioregistry	bio2rdf.org/virmirdb:	Vir-Mir db
+bioregistry	bio2rdf.org/viroligo:	VirOligo
+bioregistry	bio2rdf.org/virushostdb:	Virus-HostDB
+bioregistry	bio2rdf.org/vita:	Virus' miRNA target
+bioregistry	bio2rdf.org/vo:	Vaccine Ontology
+bioregistry	bio2rdf.org/vso:	Vital Sign Ontology
+bioregistry	bio2rdf.org/vt:	Vertebrate trait ontology
+bioregistry	bio2rdf.org/vz:	ViralZone
+bioregistry	bio2rdf.org/wbbt:	C. elegans Gross Anatomy Ontology
+bioregistry	bio2rdf.org/wbls:	C. elegans development ontology
+bioregistry	bio2rdf.org/wbphenotype:	C. elegans phenotype
+bioregistry	bio2rdf.org/webelements:	Web Elements
+bioregistry	bio2rdf.org/wikipathways:	WikiPathways
+bioregistry	bio2rdf.org/wikipedia:	Wikipedia
+bioregistry	bio2rdf.org/worfdb:	Worm ORFeome DataBase
+bioregistry	bio2rdf.org/world2dpage:	The World-2DPAGE database
+bioregistry	bio2rdf.org/wormbase:	WormBase
+bioregistry	bio2rdf.org/wormpep:	Wormpep
+bioregistry	bio2rdf.org/xco:	Experimental condition ontology
+bioregistry	bio2rdf.org/xenbase:	Xenbase
+bioregistry	bio2rdf.org/ydpm:	Yeast Deletion and the Mitochondrial Proteomics Project
+bioregistry	bio2rdf.org/yeastract:	Yeast Searching for Transcriptional Regulators and Consensus Tracking
+bioregistry	bio2rdf.org/ygob:	Yeast Genome Order Browser
+bioregistry	bio2rdf.org/yrc:	YRC PDR
+bioregistry	bio2rdf.org/zea:	Maize gross anatomy
+bioregistry	bio2rdf.org/zfa:	Zebrafish anatomy and development ontology
+bioregistry	bio2rdf.org/zfin:	Zebrafish Information Network Gene
+bioregistry	bio2rdf.org/zinc:	ZINC is not Commercial
+bioregistry	biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=	UK BioBank Data Field
+bioregistry	biobank.ndph.ox.ac.uk/crystal/field.cgi?id=	UK BioBank Data Field
+bioregistry	biobank.ndph.ox.ac.uk/showcase/label.cgi?id=	UK BioBank Category
+bioregistry	biocomputeobject.org/BCO_	Biocompute Object
+bioregistry	biodivportal.gfbio.org/ontologies	BiodivPortal
+bioregistry	biodolphin.chemistry.gatech.edu/detail	BioDolphin
+bioregistry	bioinfo-mml.sjtu.edu.cn/ICEberg2/browse_result.php?type=fam&fam_id=	ICEberg family
+bioregistry	bioinfo-mml.sjtu.edu.cn/ICEberg2/feature_page.php?ice_id=	ICEberg integrative and conjugative element
+bioregistry	bioinfo-mml.sjtu.edu.cn/ICEberg2/feature_page_CIME.php?cime_id=	ICEberg cis-integrative and mobilizable element
+bioregistry	bioinfo-mml.sjtu.edu.cn/ICEberg2/feature_page_IME.php?ime_id=	ICEberg integrative and mobilizable element
+bioregistry	bioinfo-scottgroup.med.usherbrooke.ca/snoDB/detailed_view	snoDB
+bioregistry	bioinfo.cristal.univ-lille.fr/norine/result.jsp?ID=	Nonribosomal Peptides Database
+bioregistry	biomarkerkb.org/biomarker	Biomarker Knowledgebase - Biomarker
+bioregistry	biomarkerkb.org/canonical	Biomarker Knowledgebase - Canonical Biomarker
+bioregistry	biomine.cs.vcu.edu/servers/DESCRIBEPROT/result_v2.php?uniprot=	UniProt Protein
+bioregistry	biomodels.org	BioModels Database
+bioregistry	bioportal.bioontology.org/ontologies/CCF/?p=classes&conceptid=http%3A%2F%2Fpurl.org%2Fccf%2F	Human Reference Atlas Common Coordinate Framework Ontology
+bioregistry	bioportal.bioontology.org/ontologies/CLO/?p=classes&conceptid=http:/purl.obolibrary.org/obo/CLO_	Cell Line Ontology
+bioregistry	bioportal.bioontology.org/ontologies/ITO/?p=classes&conceptid=https:/identifiers.org/ito:ITO_	Intelligence Task Ontology
+bioregistry	bioportal.bioontology.org/ontologies/LBO/?p=classes&conceptid=http:/purl.obolibrary.org/obo/LBO_	Livestock Breed Ontology
+bioregistry	bioportal.bioontology.org/ontologies/OPB/?p=classes&conceptid=http%3A%2F%2Fbhi.washington.edu%2FOPB%23OPB_	Ontology of Physics for Biology
+bioregistry	bioportal.bioontology.org/ontologies/WIKIPATHWAYS/?p=classes&conceptid=http%3A%2F%2Fvocabularies.wikipathways.org%2Fwp%23	WikiPathways Ontology
+bioregistry	biopragmatics.github.io/providers/bs	Biosapiens Protein Feature Ontology
+bioregistry	biopragmatics.github.io/providers/caloha	CALIPHO Group Ontology of Human Anatomy
+bioregistry	biopragmatics.github.io/providers/cemo	The COVID-19 epidemiology and monitoring ontology
+bioregistry	biopragmatics.github.io/providers/cvx	Vaccine administered code set
+bioregistry	biopragmatics.github.io/providers/dhba	Developing Human Brain Atlas
+bioregistry	biopragmatics.github.io/providers/diseaseclass	Disease Class
+bioregistry	biopragmatics.github.io/providers/dmba	Developing Mouse Brain Atlas
+bioregistry	biopragmatics.github.io/providers/goche	GO Chemicals
+bioregistry	biopragmatics.github.io/providers/hba	Human Brain Atlas
+bioregistry	biopragmatics.github.io/providers/hog	Homologous Organ Groups
+bioregistry	biopragmatics.github.io/providers/icepo	Ion Channel Electrophysiology Ontology
+bioregistry	biopragmatics.github.io/providers/mba	Mouse Brain Atlas
+bioregistry	biopragmatics.github.io/providers/msigdb	Molecular Signatures Database
+bioregistry	biopragmatics.github.io/providers/pba	Primate Brain Atlas
+bioregistry	biopragmatics.github.io/providers/peff	PSI Extended File Format
+bioregistry	biopragmatics.github.io/providers/schem	Selventa Chemicals
+bioregistry	biopragmatics.github.io/providers/scomp	Selventa Complexes
+bioregistry	biopragmatics.github.io/providers/sdis	Selventa Diseases
+bioregistry	biopragmatics.github.io/providers/sfam	Selventa Families
+bioregistry	biopragmatics.github.io/providers/uniprot.ptm	UniProt Post-Translational Modification
+bioregistry	bioregistry.io/metaregistry/biocontext	BioContext
+bioregistry	bioregistry.io/pseudogene:	PseudoGene
+bioregistry	bioregistry.io/resolve/github/issue	GitHub Issue
+bioregistry	bioregistry.io/resolve/github/pull	GitHub Pull Request
+bioregistry	bioregistry.io/vega:	Vertebrate Genome Annotation Database
+bioregistry	bioschemas.org/draft_terms	BioSchemas
+bioregistry	bioschemas.org/profiles	BioSchemas
+bioregistry	bioschemas.org/terms	BioSchemas
+bioregistry	biosino.org/rdbsb/bioparts_detail	Registry and database of bioparts for synthetic biology
+bioregistry	bluebutton.cms.gov/resources/codesystem	CMS Beneficiary FHIR Data Code System
+bioregistry	bluebutton.cms.gov/resources/identifier	CMS Beneficiary FHIR Data Identifier System
+bioregistry	bluebutton.cms.gov/resources/variables	CMS Chronic Conditions Data Warehouse Variable
+bioregistry	bluebutton.cms.gov/resources/variables/fiss	CMS Fiscal Intermediary Shared System Variable
+bioregistry	bluebutton.cms.gov/resources/variables/mcs	CMS Multi-Carrier System Variable
+bioregistry	bmrb.io/data_library/summary/index.php?bmrbId=	Biological Magnetic Resonance Data Bank
+bioregistry	books.google.com/books/?id=	Google Books
+bioregistry	books.google.com/books?isbn=	International Standard Book Number
+bioregistry	braininfo.rprc.washington.edu/Scripts/hiercentraldirectory.aspx?ID=	NeuroNames
+bioregistry	brics.ac.cn/cell/template/cell/cell_detail.html?id=	Suzhou Research Institute Cell Bank
+bioregistry	browser.planteome.org/amigo/term/PECO:	Plant Experimental Conditions Ontology
+bioregistry	browser.planteome.org/amigo/term/PO:	Plant Ontology
+bioregistry	bugguide.net/node/view	BugGuide taxon
+bioregistry	bugs.sgul.ac.uk/bugsbase/tabs/experiment.php?action=view&expt_id=	BugBase Expt
+bioregistry	bugs.sgul.ac.uk/bugsbase/tabs/protocol.php?action=view&protocol_id=	BugBase Protocol
+bioregistry	bv-brc.org/view/Feature	Bacterial and Viral Bioinformatics Resource Center feature
+bioregistry	bv-brc.org/view/Genome	Bacterial and Viral Bioinformatics Resource Center genome
+bioregistry	bykdb.lyon.inserm.fr/data/html/annotated	Bacterial Tyrosine Kinase Database
+bioregistry	cabi.org/cabebooks/ebook	CABI Digital Library
+bioregistry	cancerimagingarchive.net/collection	The Cancer Imaging Archive
+bioregistry	cannabisdatabase.ca/compounds/CDB	Cannabis Database
+bioregistry	capcelllines.ca:80/details.asp?id=	Prostate Cancer Cell Line Database
+bioregistry	caps.ncbs.res.in/gendis3/superfamily_display	Structural Classification of Proteins - Unique Identifier
+bioregistry	caps.ncbs.res.in/pass2.8/?q=superfamily	Protein Alignment organised as Structural Superfamily
+bioregistry	catalog.hathitrust.org/Record	Hathi Trust Digital Library
+bioregistry	catalog.integbio.jp/dbcatalog/en/record	Integbio
+bioregistry	catalogueoflife.org/data/taxon	Catalogue of Life
+bioregistry	cathdb.info/version/latest/funfam	CATH Functional Families
+bioregistry	cbcb.cdutcm.edu.cn/AGD/genome/details/?id=	Asteraceae Genome Database - Genome
+bioregistry	cbcb.cdutcm.edu.cn/AGD/plant/details/?id=	Asteraceae Genome Database - Plant
+bioregistry	cbgda.zhounan.org/geneinfo?gene=	HGNC Symbol
+bioregistry	cd-code.org/c-mods	CD-CODE condensate-modulating drug
+bioregistry	cd-code.org/condensates	CrowDsourcing COndensate Database and Encyclopedia
+bioregistry	cdb.iso.org/lg	CLAVAS: ISO 639-3 Language Codes
+bioregistry	cedar.iedb.org/assay	Immune Epitope Database Assays
+bioregistry	cedar.iedb.org/epitope	Immune Epitope Database Epitopes
+bioregistry	cedar.iedb.org/receptor	Immune Epitope Database Receptors
+bioregistry	cedar.iedb.org/reference	Immune Epitope Database References
+bioregistry	ceds.ed.gov/element/000928	CEDS Learning Resource Type
+bioregistry	cellxgene.cziscience.com/cellguide/CL_	Cell Ontology
+bioregistry	cellxgene.cziscience.com/cellguide/tissues/UBERON_	Uber Anatomy Ontology
+bioregistry	cellxgene.cziscience.com/collections	Chan Zuckerberg CELLxGENE Collection
+bioregistry	cellxgene.cziscience.com/e	Chan Zuckerberg CELLxGENE Dataset
+bioregistry	chemfont.ca/chemicals	ChemFOnt chemical
+bioregistry	chemicalbook.com/ChemicalProductProperty_IN_	Chemical Book
+bioregistry	chemprosquare.idrblab.net/data/competitor/details	ChemPro Competitor
+bioregistry	chemprosquare.idrblab.net/data/probe/details	ChemPro Probe
+bioregistry	chemprosquare.idrblab.net/data/target/details	ChemPro Target
+bioregistry	chemspider.com/search?params=	InChIKey
+bioregistry	chemsynthesis.com/base/chemical-structure-	ChemSynthesis
+bioregistry	chictr.org.cn/searchproj.html?title=&officialname=&subjectid=&regstatus=&regno=	Chinese Clinical Trial Registry
+bioregistry	ciliogenics.com/?page=General%20info&query=	Ensembl Gene
+bioregistry	civicdb.org/links/feature	CIViC Feature
+bioregistry	cleavageatlas.com/site	Cleavage Atlas
+bioregistry	clinicalgenome.org/affiliation	ClinGen Clinical Genome Expert Panel
+bioregistry	clinicaltrials.gov/study	ClinicalTrials.gov
+bioregistry	clinpgx.org/accession	PharmGKB
+bioregistry	cmc.umg.eu/cellmodel/cell-line/view?tab=internal&line=	Cell Model Catalogue Göttingen
+bioregistry	cn.dataone.org/cn/v2/resolve/%7B	DataONE
+bioregistry	codemeta.github.io/terms	CodeMeta
+bioregistry	cohesindb.iqb.u-tokyo.ac.jp/browsegene/eachgene	CohesinDB gene
+bioregistry	cohesindb.iqb.u-tokyo.ac.jp/browseloop/eachloop	CohesinDB - cohesin-related chromatin loop
+bioregistry	cohesindb.iqb.u-tokyo.ac.jp/browsepeak/eachpeak	CohesinDB - cohesin site
+bioregistry	coicatalogue.uc.pt/index.php?t=specimen&COINumber=	COI Catalogue
+bioregistry	commons.heartdata.baker.edu.au/ga4gh/drs/v1/objects	HeartData
+bioregistry	confident-conference.org/index.php/Event:	ConfIDent Event
+bioregistry	confident-conference.org/index.php/Event_Series:	ConfIDent Event Series
+bioregistry	cor.esipfed.org/ont/SWL_	Software Licenses Ontology
+bioregistry	cor.esipfed.org/ont/earthcube/AUT_	Audience Types Controlled Vocabulary
+bioregistry	cor.esipfed.org/ont/earthcube/srt_	Semantic Resource Types Vocabulary
+bioregistry	cor.esipfed.org/ont/earthcube/swl/SWL_	Software Licenses Ontology
+bioregistry	cordis.europa.eu/article/id	CORDIS article
+bioregistry	cordis.europa.eu/programme/id	CORDIS Legal Basis
+bioregistry	cordis.europa.eu/project/id	CORDIS Project
+bioregistry	cordis.europa.eu/project/rcn	Record Control Number
+bioregistry	corpusvitrearum.de/id	Corpus Vitrearum
+bioregistry	cran.r-project.org/web/packages	The Comprehensive R Archive Network
+bioregistry	crates.io/crates	Crates.io
+bioregistry	crd.york.ac.uk/PROSPERO/view	PROSPERO
+bioregistry	crdd.osdd.net/raghava/hemolytik/display_sub.php?details=	Hemolytik
+bioregistry	cropontology.org/ontology	Crop Ontology Curation Tool
+bioregistry	cthoyt.com/evr	Event Venue Registry
+bioregistry	cube.link	Cube schema
+bioregistry	cube.link/meta	Cube Schema meta data extension
+bioregistry	cube.link/relation	Cube Schema relation vocabulary
+bioregistry	cytion.com/search?q=	Cytion catalog
+bioregistry	data.chembiosys.de/assays	ChemBioSys Assay
+bioregistry	data.chembiosys.de/data_files	ChemBioSys Dataset
+bioregistry	data.chembiosys.de/institutions	ChemBioSys Institution
+bioregistry	data.chembiosys.de/investigations	ChemBioSys Investigation
+bioregistry	data.chembiosys.de/models	ChemBioSys Model
+bioregistry	data.chembiosys.de/organisms	ChemBioSys Organism
+bioregistry	data.chembiosys.de/projects	ChemBioSys Project
+bioregistry	data.chembiosys.de/publications	ChemBioSys Publication
+bioregistry	data.chembiosys.de/strains	ChemBioSys Strain
+bioregistry	data.chembiosys.de/studies	ChemBioSys Study
+bioregistry	data.chembiosys.de/tags	ChemBioSys Tag
+bioregistry	data.gesis.org/cvbrowser	GESIS Skosmos
+bioregistry	data.gesis.org/gesiskg/schema	GESIS Knowledge Graph Ontology
+bioregistry	data.legilux.public.lu/vocabulaires	Casemates
+bioregistry	data.nist.gov/od/dm/nmrr/vocab/?tema=	Simple Knowledge Organization System (SKOS) version of Materials Data Vocabulary
+bioregistry	database.factgrid.de/entity	Ontology of the historical German-language nomenclature for offices and professions
+bioregistry	database.factgrid.de/viewer/item	FactGrid
+bioregistry	database.factgrid.de/wiki/Item:	FactGrid
+bioregistry	datenportal.bmbf.de/portal/de	German Federal Ministry of Education and Research Glossary
+bioregistry	datu.ehess.fr	DATU
+bioregistry	db.idrblab.net/ttd/data/drug/details	TTD Drug
+bioregistry	db.idrblab.net/ttd/data/target/details	TTD Target
+bioregistry	db.indra.bio/statements/from_agents?&format=html&agent0=	HUGO Gene Nomenclature Committee
+bioregistry	dblp.org/inst	DBLP institution
+bioregistry	dblp.org/rdf/schema	DBLP Schema
+bioregistry	dblp.org/rec	DBLP publication
+bioregistry	dbpedia.org/property	DBPedia Property
+bioregistry	dbpedia.org/resource	DBPedia Resource
+bioregistry	dcmi.github.io/openwemi/ns	openWEMI Vocabulary
+bioregistry	ddbj.nig.ac.jp/resource/sra-experiment	Sequence Read Archive
+bioregistry	ddbj.nig.ac.jp/search/entry/biosample	BioSample
+bioregistry	ddinter.scbdd.com/ddinter/drug-detail	Curated Drug-Drug Interactions Database - Drug
+bioregistry	ddinter.scbdd.com/ddinter/interact	Curated Drug-Drug Interactions Database - Interaction
+bioregistry	deims.org	Dynamic Ecological Information Management System - Site and dataset registry
+bioregistry	deims.org/activity	Dynamic Ecological Information Management System - Site and Dataset Registry - Activity
+bioregistry	deims.org/api/activities	Dynamic Ecological Information Management System - Site and Dataset Registry - Activity
+bioregistry	deims.org/api/datasets	Dynamic Ecological Information Management System - Site and Dataset Registry - Dataset
+bioregistry	deims.org/api/locations	Dynamic Ecological Information Management System - Site and Dataset Registry - Locations
+bioregistry	deims.org/api/sensors	Dynamic Ecological Information Management System - Site and Dataset Registry - Sensor
+bioregistry	deims.org/api/sites	Dynamic Ecological Information Management System - Site and dataset registry
+bioregistry	deims.org/dataset	Dynamic Ecological Information Management System - Site and Dataset Registry - Dataset
+bioregistry	deims.org/locations	Dynamic Ecological Information Management System - Site and Dataset Registry - Locations
+bioregistry	deims.org/networks	Dynamic Ecological Information Management System - Site and Dataset Registry - Network
+bioregistry	deims.org/sensors	Dynamic Ecological Information Management System - Site and Dataset Registry - Sensor
+bioregistry	deims.org/taxonomy/term	Dynamic Ecological Information Management System - Site and Dataset Registry - Taxonomy
+bioregistry	depmap.org/portal/gene	HGNC Symbol
+bioregistry	devtox.org/nomenclature/ml_manus.php?mno=	DevTox
+bioregistry	dini-ag-kim.github.io/amb/20231019	Allgemeines Metadatenprofil für Bildungsressourcen
+bioregistry	discovery.biothings.io/view/bioschemastypes	BioSchemas
+bioregistry	dnasu.org/DNASU/GetCloneDetail.do?cloneid=	DNASU Plasmid Repository clone
+bioregistry	dnasu.org/DNASU/GetVectorDetail.do?vectorid=	DNASU Plasmid Repository vector
+bioregistry	docid.africapidalliance.org/docid	Digical Object Container Identifier
+bioregistry	docs.gaia-x.eu/ontology/development/classes	Gaia-X Trust Framework Ontology
+bioregistry	docs.ropensci.org/DoOR.data/reference	Database of Odor Responses
+bioregistry	doi.org/10.1186	International Clinical Trials Registry Platform
+bioregistry	doi.org/10.26434/CHEMRXIV.	ChemRxiv
+bioregistry	doi.org/10.29172	Physics Subject Headings
+bioregistry	dpvweb.net/dpv/showdpv/?dpvno=	Description of Plant Viruses
+bioregistry	dramp.cpu-bioinfor.org/browse/All_Information.php?id=	Data Repository of Antimicrobial Peptides
+bioregistry	drks.de/en/trial	German Clinical Trials Register
+bioregistry	drks.de/search/de/trial	German Clinical Trials Register
+bioregistry	drks.de/search/en/trial	German Clinical Trials Register
+bioregistry	drugbank.ca/categories	DrugBank Drug Category
+bioregistry	dsimb.inserm.fr/DIONYSUS/structure	PDB Structure
+bioregistry	dtp.cancer.gov/dtpstandard/servlet/ChemData?searchtype=NSC&searchlist=	USA National Service Center Number
+bioregistry	dublincore.org/specifications/dublin-core/dcmi-terms	DCMI Type Vocabulary
+bioregistry	dublincore.org/specifications/skos-thes/ns	SKOS Thesaurus Extension
+bioregistry	dx.doi.org/10.1101	bioRxiv
+bioregistry	dx.doi.org/10.13039	FunderRegistry
+bioregistry	dx.doi.org/10.1351/goldbook.	IUPAC Gold Book Compendium of Chemical Terminology
+bioregistry	dx.doi.org/10.26434/chemrxiv.	ChemRxiv
+bioregistry	dx.doi.org/doi:10.20348/STOREDB	StoreDB Study
+bioregistry	easychair.org/cfp	EasyChair Call for Paper
+bioregistry	easychair.org/cfp/topic.cgi?tid=	EasyChair Topic
+bioregistry	ebi.ac.uk/QuickGO/GTerm?id=GO:	Gene Ontology
+bioregistry	ebi.ac.uk/QuickGO/term/ECO:	Evidence and Conclusion Ontology
+bioregistry	ebi.ac.uk/QuickGO/term/GO:	Gene Ontology
+bioregistry	ebi.ac.uk/chebi/advancedSearchFT.do?searchString=	International Chemical Identifier
+bioregistry	ebi.ac.uk/chebi/backend/api/public/compound	Chemical Entities of Biological Interest
+bioregistry	ebi.ac.uk/chembl/explore/tissue	ChEMBL tissue
+bioregistry	ebi.ac.uk/chembl/id_lookup	ChEMBL
+bioregistry	ebi.ac.uk/ena/browser/api/xml/Taxon:	NCBI Taxonomy
+bioregistry	ebi.ac.uk/ena/browser/view/Taxon:	NCBI Taxonomy
+bioregistry	ebi.ac.uk/ena/data/view/Taxon:	NCBI Taxonomy
+bioregistry	ebi.ac.uk/enzymeportal/ec	Enzyme Nomenclature
+bioregistry	ebi.ac.uk/gene2phenotype/lgd	Gene2Phenotype
+bioregistry	ebi.ac.uk/intact/imex/main.xhtml?query=IM-	International Molecular Exchange
+bioregistry	ebi.ac.uk/intact/query/interaction_id:MPIDB-INT-	Microbial Protein Interaction Database
+bioregistry	ebi.ac.uk/intact/search?query=	IntAct Molecule
+bioregistry	ebi.ac.uk/intact/search?query=IM-	International Molecular Exchange
+bioregistry	ebi.ac.uk/interpro/entry/InterPro	InterPro
+bioregistry	ebi.ac.uk/interpro/entry/antifam	AntiFam
+bioregistry	ebi.ac.uk/interpro/entry/sfld	Structure Function Linkage Database
+bioregistry	ebi.ac.uk/interpro/set/pfam	Pfam protein clan
+bioregistry	ebi.ac.uk/ipd/imgt/hla/alleles/?query=eq(name,%22	IMGT HLA
+bioregistry	ebi.ac.uk/merops/cgi-bin/clansum?clan=	MEROPS Clan
+bioregistry	ebi.ac.uk/merops/cgi-bin/famsum?family=	MEROPS Family
+bioregistry	ebi.ac.uk/metagenomics/genomes	MGnify Genome
+bioregistry	ebi.ac.uk/metagenomics/proteins	MGnify Protein
+bioregistry	ebi.ac.uk/metagenomics/studies	MGnify Study
+bioregistry	ebi.ac.uk/ols/ontologies/efo/terms?short_form=EFO_	Experimental Factor Ontology
+bioregistry	ebi.ac.uk/ols4/ontologies	EBI Ontology Lookup Service
+bioregistry	ebi.ac.uk/ols4/ontologies/nmrcv/terms?curie=NMR:	NMR-instrument specific component of metabolomics investigations
+bioregistry	ebi.ac.uk/ontology-lookup/?termId=PAR:	Protein Affinity Reagents
+bioregistry	ebi.ac.uk/pdbe/entry/pdb	PDB Structure
+bioregistry	ebi.ac.uk/pride/archive/usi?usi=mzspec:	Universal Spectrum Identifier
+bioregistry	ebi.ac.uk/swo/license/SWO_	Software Ontology
+bioregistry	ebi.ac.uk/swo/maturity/SWO_	Software Ontology
+bioregistry	ebi.ac.uk/swo/organization/SWO_	Software Ontology
+bioregistry	ebi.ac.uk/swo/version/SWO_	Software Ontology
+bioregistry	ebi.ac.uk/thornton-srv/m-csa/search/?s=	Mechanism, Annotation and Classification in Enzymes
+bioregistry	ec.europa.eu/esco/lod/static/model.html	ESCO Ontology
+bioregistry	ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details	European Commission Participant Identification Code (PIC)
+bioregistry	ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details	CORDIS topic
+bioregistry	echa.europa.eu/information-on-chemicals/ec-inventory/-/dislist/details	EC number
+bioregistry	echinobase.org/entry/gene/showgene.do?method=display&geneId=	Echinobase
+bioregistry	ecocyc.org/gene?id=	EcoCyc
+bioregistry	ecoportal.lifewatch.eu/ontologies	EcoPortal
+bioregistry	ega-archive.org/identifiers	European Genome-phenome Archive
+bioregistry	eionet.europa.eu/gemet/en/group	General Multilingual Environmental Thesaurus Group
+bioregistry	eionet.europa.eu/gemet/en/relations	General Multilingual Environmental Thesaurus Relation
+bioregistry	eionet.europa.eu/gemet/en/theme	General Multilingual Environmental Thesaurus Theme
+bioregistry	elementsofmorphology.nih.gov/index.cgi?tid=	Elements of Morphology
+bioregistry	embryology.med.unsw.edu.au/embryology/index.php/Carnegie_Stages/Stage_	Carnegie Stage
+bioregistry	embryology.med.unsw.edu.au/embryology/index.php?title=Mouse_Stages/Theiler_Stage_	Theiler Stage
+bioregistry	emea.discoverx.com/catalog	DiscoverX cell line products
+bioregistry	emedicine.medscape.com/article	Medscape
+bioregistry	emouseatlas.org/emap/ema/DAOAnatomyJSP/anatomy.html?stage=TS	Theiler Stage
+bioregistry	emsl.pnnl.gov/project	Environmental Molecular Sciences Laboratory Project
+bioregistry	en.volupedia.org/wiki	Wikipedia
+bioregistry	en.wiktionary.org/wiki	Wiktionary
+bioregistry	endlessforms.info/graphics	EndlessForms Studio Graphic
+bioregistry	ensaiosclinicos.gov.br/rg	Brazilian Registry of Clinical Trials
+bioregistry	epd.expasy.org/cgi-bin/snp2tfbs/snpviewer_form_parser.cgi?snpid=	dbSNP
+bioregistry	epos-eu.org/epos-dcat-ap	EPOS-DCAT-AP
+bioregistry	euclinicaltrials.eu/app/view	Clinical Trials Information System
+bioregistry	euhcvdb.lyon.inserm.fr/euHCVdb/do/displayHCVEntry?primaryAC=	Hepatitis C Virus Database Project
+bioregistry	europepmc.org/abstract/MED	PubMed
+bioregistry	europepmc.org/article/AGR	Agricultural Online Access
+bioregistry	exbio.wzw.tum.de/digger/ID/gene/human	Ensembl Gene
+bioregistry	explorer.opentrials.net/trials	OpenTrials
+bioregistry	fairsharing.org	FAIRsharing
+bioregistry	fairsharing.org/ontology/domain/DRAO_	Domain Resource Application Ontology
+bioregistry	fairsharing.org/ontology/subject/SRAO_	FAIRsharing Subject Ontology
+bioregistry	fairsharing.org/organisations	FAIRsharing Organization
+bioregistry	fairsharing.org/users	FAIRsharing User
+bioregistry	fanta.bio/cre	Functional Genome Annotations with Transcriptional Activities
+bioregistry	fao.org/fishery/en/species	Aquatic Sciences and Fisheries Information System
+bioregistry	fda.report/applications	FDA Application
+bioregistry	ferr.gulab.org.cn/browse	FerroLigandDB
+bioregistry	finto.fi	Finto
+bioregistry	florabase.dpaw.wa.gov.au/browse/profile	FloraBase
+bioregistry	fluorophores.tugraz.at/substance	Fluorophores.org substance
+bioregistry	flymine.org/flymine/report/ChromosomeBand	FlyMine Chromosome Band
+bioregistry	fossilworks.org/?a=referenceInfo&reference_no=	Fossilworks Journal
+bioregistry	fpbase.org/protein	Fluorescent Protein Database
+bioregistry	fung-growth.org/page/Display%20page%20FG	Fungal Growth Database
+bioregistry	g2p.broadinstitute.org/gene	HGNC Symbol
+bioregistry	gateway.eubopen.org/compound	Enabling and Unlocking Biology in the Open
+bioregistry	gdo.endlessforms.info/view/classes?uuid=GDO_	Graphic Descriptor Ontology
+bioregistry	genecards.org/card	GeneCards Gene
+bioregistry	geneontology.org/GO:	Gene Ontology
+bioregistry	geneontology.org/GO_REF	Gene Ontology Reference
+bioregistry	geneontology.org/doc/GO.xrf_abbs:	Gene Ontology Registry
+bioregistry	geneontology.org/docs/gene-product-information-gpi-format	Gene Product Information Schema
+bioregistry	genetics.opentargets.org/gene	Ensembl Gene
+bioregistry	genome.jgi.doe.gov/portal/lookup?keyName=proposalId&groupOnly=1&app=Info&keyValue=	Joint Genome Institute Proposals
+bioregistry	gepris.dfg.de/gepris/projekt	Geförderte Projekte Informationssystem
+bioregistry	getentry.ddbj.nig.ac.jp/getentry/na	dbEST
+bioregistry	getentry.ddbj.nig.ac.jp/getentry?database=ddbj&accession_number=	Nucleotide Sequence Database
+bioregistry	github.com/cambridge-cares/TheWorldAvatar/blob/develop/JPS_Ontology/ontology/ontostation/OntoStation.owl	WorldAvatar station ontology
+bioregistry	github.com/geneontology/go-ontology/issues	Gene Ontology Issue Tracker
+bioregistry	github.com/geneontology/go-site/blob/master/metadata/gorefs/README.md/goref	Gene Ontology Reference
+bioregistry	github.com/geneontology/go-site/blob/master/metadata/rules/gorule-	Gene Ontology Rules
+bioregistry	github.com/information-artifact-ontology/IAO/issues	Information Artifact Ontology Issue Tracker
+bioregistry	github.com/monarch-initiative/mondo/issues	MONDO Issue Tracker
+bioregistry	github.com/monarch-initiative/vertebrate-breed-ontology/issues	Vertebrate Breed Ontology Issue Tracker
+bioregistry	github.com/obophenotype/uberon/issues	UBERON Issue Tracker
+bioregistry	github.com/tibonto/educor	An Educational and Career-Oriented Recommendation Ontology
+bioregistry	github.com/w3c/vsso-core	Vehicle Signal Specification Core Ontology
+bioregistry	glycosciences.de/database/start.php?action=explore_linucsid&linucsid=	Glycosciences.DB
+bioregistry	gnomad.broadinstitute.org/gene	Ensembl Gene
+bioregistry	gnomad.broadinstitute.org/variant	Genome Aggregation Database
+bioregistry	gnome.glyomics.org/CompositionBrowser.html?focus=	Glycan Naming and Subsumption Ontology
+bioregistry	gnome.glyomics.org/StructureBrowser.html?focus=	Glycan Naming and Subsumption Ontology
+bioregistry	gnps.ucsd.edu/ProteoSAFe/status.jsp?task=	Global Natural Products Social Molecular Networking Task
+bioregistry	go.drugbank.com/bio_entities	DrugBank Target v4
+bioregistry	go.drugbank.com/indications	DrugBank Condition
+bioregistry	go.drugbank.com/metabolites	DrugBank Metabolite
+bioregistry	go.drugbank.com/polypeptides	UniProt Protein
+bioregistry	go.drugbank.com/reactions	DrugBank Reaction
+bioregistry	graphics.endlessforms.info/element?id=	EndlessForms Studio Element
+bioregistry	graphics.endlessforms.info/library?id=	EndlessForms Studio Library
+bioregistry	graphics.endlessforms.info/unit?id=	EndlessForms Studio Unit
+bioregistry	gsea-msigdb.org/gsea/msigdb/human/geneset	Molecular Signatures Database
+bioregistry	gtdb.ecogenomic.org/tree?r=	Genome Taxonomy Database
+bioregistry	guolab.wchscu.cn/AnimalTFDB4/family_summary/TF	Animal TFDB Family
+bioregistry	gxy.io/GTN:	Galaxy Training Network
+bioregistry	hdl.handle.net	Handle
+bioregistry	hdl.handle.net/11459	CLARIN Concept Registry
+bioregistry	health-products.canada.ca/ctdb-bdec/brand/?submissionNo=	Health Canada Clinical Trials Database
+bioregistry	health-products.canada.ca/dpd-bdpp/info?lang=eng&code=	Canadian Drug Product Database
+bioregistry	hipsci.org/lines	Human Induced Pluripotent Stem Cells Initiative
+bioregistry	hl7.org/fhir/us	FHIR United States Implementation Guides
+bioregistry	hoelzel-biotech.com/de/casinfo/cas/index/number	Chemical Abstracts Service Registry Number
+bioregistry	hoelzel-biotech.com/de/catalogsearch/result/?q=	Hölzel Diagnostika
+bioregistry	hogenom.univ-lyon1.fr/query_sequence?Go=Submit+Query&seq=	Database of Complete Genome Homologous Genes Families
+bioregistry	holofooddata.org/animal	HoloFood animal
+bioregistry	holofooddata.org/sample	HoloFood sample
+bioregistry	homd.org/modules.php?op=modload&name=HOMD&view=dynamic&oraltaxonid=	HOMD Taxonomy
+bioregistry	horsetelex.com/horses/pedigree	Horsetelex
+bioregistry	hub.docker.com/u	DockerHub User
+bioregistry	hubmed.org/?term=	PubMed
+bioregistry	humap3.proteincomplexes.org/displayComplexes?complex_key=	Human Protein Complex Map
+bioregistry	i.uestc.edu.cn/AACDB/details.php?id=	Antibody-Antigen Complex Database
+bioregistry	i.uestc.edu.cn/DOTAD/detail.html?INN=	International Nonproprietary Names
+bioregistry	iana.org/assignments/media-types	Media Types
+bioregistry	ibdc.dbtindia.gov.in/icpd/study-view-home	Indian Crop Phenome Database Study
+bioregistry	icd.who.int/dev11/l-icf/en/http:/id.who.int/icd/entity	International Classification of Functioning, Disability and Health
+bioregistry	icd10data.com/search?s=	International Classification of Diseases, 10th Revision, Clinical Modification
+bioregistry	ice.ntp.niehs.nih.gov/api/v1/search?chemid=	Integrated Chemical Environment - Chemical data
+bioregistry	id.lincsproject.ca	Linked Infrastructure for Networked Cultural Scholarship Vocabularies
+bioregistry	id.loc.gov/datatypes	Library of Congress Datatype
+bioregistry	id.loc.gov/ontologies	Library of Congress Ontology
+bioregistry	id.loc.gov/ontologies/bibframe	Bibliographic Framework Initiative Vocabulary
+bioregistry	id.loc.gov/resources	Library of Congress Resource
+bioregistry	id.loc.gov/vocabulary	Library of Congress Vocabulary
+bioregistry	id.loc.gov/vocabulary/carriers	Library of Congress Carriers
+bioregistry	id.loc.gov/vocabulary/classSchemes	Library of Congress Classification Schemes
+bioregistry	id.loc.gov/vocabulary/contentTypes	Library of Congress Content Types
+bioregistry	id.loc.gov/vocabulary/descriptionConventions	Library of Congress Description Conventions
+bioregistry	id.loc.gov/vocabulary/genreFormSchemes	Library of Congress Genre/Form Schemes
+bioregistry	id.loc.gov/vocabulary/iso639-2	ISO 639 3-Letter Language Code
+bioregistry	id.loc.gov/vocabulary/menclvl	Library of Congress MARC Encoding Level
+bioregistry	id.loc.gov/vocabulary/mfiletype	Library of Congress MARC File Type
+bioregistry	id.loc.gov/vocabulary/millus	Library of Congress MARC Illustrative Content
+bioregistry	id.loc.gov/vocabulary/mvidformat	Library of Congress Video Format
+bioregistry	id.loc.gov/vocabulary/organizations	Library of Congress Cultural Heritage Organizations
+bioregistry	id.loc.gov/vocabulary/preservation	Preservation Schemes
+bioregistry	id.loc.gov/vocabulary/resourceTypes	Library of Congress Resource Types Scheme
+bioregistry	id.loc.gov/vocabulary/subjectSchemes	Library of Congress Subject Schemes
+bioregistry	id.nlm.nih.gov/mesh/vocab	Medical Subject Headings Vocabulary
+bioregistry	identifiers.org/DOI	Digital Object Identifier
+bioregistry	iedb.org/antigen/ChEBI:	Chemical Entities of Biological Interest
+bioregistry	iedb.org/antigen/UNIPROT:	UniProt Protein
+bioregistry	iedb.org/assay	Immune Epitope Database Assays
+bioregistry	iedb.org/epitope	Immune Epitope Database Epitopes
+bioregistry	iedb.org/mhc	Immune Epitope Database MHC Restrictions
+bioregistry	iedb.org/receptor	Immune Epitope Database Receptors
+bioregistry	iirds.tekom.de/iirds	International Standard for Intelligent Information Request and Delivery Core Ontology
+bioregistry	iirds.tekom.de/iirds/domain/machinery	International Standard for Intelligent Information Request and Delivery Machinery Ontology
+bioregistry	iirds.tekom.de/iirds/domain/software	International Standard for Intelligent Information Request and Delivery Software Ontology
+bioregistry	images.endlessforms.info/collection	EndlessForms Studio Image Collections
+bioregistry	images.endlessforms.info/image	EndlessForms Studio Image
+bioregistry	immport.org/shared/study	Immunology Database and Analysis Portal
+bioregistry	impi.omicsbio.info/detail?sorfid=	Integrative database for MicroProteins encoded by Introns
+bioregistry	inaturalist.org/users	iNaturalist User
+bioregistry	informatics.jax.org/marker/MGI:	Mouse Genome Informatics
+bioregistry	informatics.jax.org/searches/GO.cgi?id=GO:	Gene Ontology
+bioregistry	informatics.jax.org/vocab/gene_ontology/GO:	Gene Ontology
+bioregistry	informatics.jax.org/vocab/gxd/anatomy/EMAPS:	Mouse Developmental Anatomy Ontology with Theiler Stage
+bioregistry	infrafrontier.eu/emma/strain-search/straindetails/?q=	European Mouse Mutant Archive
+bioregistry	ins.gob.pe/ensayosclinicos/rpec/recuperarECPBNuevo.asp?val=&NroPag=1&flg=0&ver=EN&numEC=	Peruvian Clinical Trial Registry
+bioregistry	ipfs.io/ipfs	Interplanetary Filesystem
+bioregistry	ipni.org/a	International Plant Names Index author
+bioregistry	ipni.org/n	IPNI plant
+bioregistry	ipni.org/p	IPNI publication
+bioregistry	ipni.org/urn:lsid:ipni.org:names:	IPNI plant
+bioregistry	isbnsearch.org/isbn	International Standard Book Number
+bioregistry	isni.org	International Standard Name Identifier
+bioregistry	iso639-3.sil.org/code	ISO 639 3-Letter Language Code
+bioregistry	isrctn.com	International Clinical Trials Registry Platform
+bioregistry	istransbase.scbdd.com/database/trans	ISTransbase
+bioregistry	jrct.niph.go.jp/en-latest-detail	Japan Registry of Clinical Trials
+bioregistry	jrct.niph.go.jp/latest-detail	Japan Registry of Clinical Trials
+bioregistry	kdbirp.aiddlab.com/detail	Kinetic Data of RNA-Protein Interactions Database
+bioregistry	kegg.jp/brite	KEGG BRITE
+bioregistry	kegg.jp/pathway	KEGG pathway
+bioregistry	kgi.services.base4nfdi.de/entity	NFDI Knowledge Graph Registry
+bioregistry	knockrbp.xu-bioinfo.com/result_by_datasets/?DatasetID=	KnockRBP
+bioregistry	kyinno.com/?s=	KYinno cell lines
+bioregistry	kyotofly.kit.jp/cgi-bin/stocks/search_res_det.cgi?DB_NUM=1&DG_NUM=	Kyoto Stock Center
+bioregistry	langual.org/langual_thesaurus.asp?termid=	Langua aLimentaria Thesaurus
+bioregistry	lccn.loc.gov	Library of Congress Control Number
+bioregistry	leadscope.com/structure_search_results.php?ss_string=	Leadscope
+bioregistry	legacy.soybase.org/sbt/search/search_results.php?category=SNP&search_term=	SoyBase
+bioregistry	lincs.hms.harvard.edu/db/antibodies	HMS Library of Integrated Network-based Cellular Signatures Antibodies
+bioregistry	lincs.hms.harvard.edu/db/cells	HMS LINCS Cell
+bioregistry	lincs.hms.harvard.edu/db/datasets	HMS Library of Integrated Network-based Cellular Signatures Datasets
+bioregistry	lipidbank.jp/data	LipidBank
+bioregistry	lipidmaps.org/rdf	LIPID MAPS
+bioregistry	lipids.fairmd.org	FAIRMD Lipids
+bioregistry	lncrnadb.org	LNCipedia
+bioregistry	loc.gov/preservation/digital/formats/fdd	Library of Congress Format Description Document
+bioregistry	loc.gov/preservation/digital/formats/fddXML	Library of Congress Format Description Document
+bioregistry	localhost/plosthes.2017-1	PLOS Thesaurus
+bioregistry	loterre.istex.fr	Linked open terminology resources
+bioregistry	lov.linkeddata.es/dataset/lov/vocabs	Linked Open Vocabularies
+bioregistry	mamoura.eci.ufmg.br/tematres/vocab/index.php?tema=	COEXISTENCE
+bioregistry	mardi4nfdi.de/mathalgodb/0.1	Algorithm Knowledge Graph Ontology
+bioregistry	marrvel.org/model/gene	NCBI Gene
+bioregistry	massbank.jp/MassBank/RecordDisplay?id=	MassBank
+bioregistry	massbank.us/spectra/display	MoNA spectrum
+bioregistry	massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=	MassIVE
+bioregistry	mathscinet.ams.org/mathscinet/msc/msc2020.html?t=	Mathematics Subject Classification
+bioregistry	matrixdb.expasy.org/association	MatrixDB Association
+bioregistry	mavedb.org/experiments/urn:mavedb:	Multiplexed Assays of Variant Effect Database
+bioregistry	mb2.ddbj.nig.ac.jp/study	MetaboBank
+bioregistry	mediadive.dsmz.de/ingredients	MediaDive Ingredient
+bioregistry	mediadive.dsmz.de/solutions	MediaDive Solution
+bioregistry	medlineplus.gov/ency/article	MedlinePlus
+bioregistry	merckindex.rsc.org/monographs	Merck Index Monograph
+bioregistry	merriam-webster.com/dictionary	Merriam Webster Dictionary
+bioregistry	metabolicatlas.org/gotenzymes	KEGG Reaction
+bioregistry	metabolomicsworkbench.org/data/StructureData.php?RegNo=	Metabolomics Workbench Metabolite Database
+bioregistry	metabolomicsworkbench.org/databases/proteome/MGP_detail.php?MGP_ID=	Human Metabolome Gene/Protein Database
+bioregistry	metabolomicsworkbench.org/databases/refmet/refmet_details.php?REFMET_ID=	A Reference list of Metabolite names
+bioregistry	metacyc.org/META/NEW-IMAGE?object=	Metabolic Encyclopedia for Pathway/Genome Databases
+bioregistry	metadata.psdi.ac.uk/psdi-dcat-ext	PSDI DCAT extension
+bioregistry	metadata.psdi.ac.uk/psdi-voc	PSDI vocabulary
+bioregistry	metadatacatalogue.lifewatch.eu/srv/eng/catalog.search/metadata	LifeWatch Metadata Catalogue
+bioregistry	mgtbind.pkumdl.cn/citation	MGTBind citation
+bioregistry	mgtbind.pkumdl.cn/complex	MGTBind complex
+bioregistry	mgtbind.pkumdl.cn/compound	MGTBind compound
+bioregistry	mibig.secondarymetabolites.org/go	Minimum Information about a Biosynthetic Gene Cluster data repository
+bioregistry	mint.bio.uniroma2.it/index.php/detailed-curation/?id=MINT-	Molecular Interaction Database
+bioregistry	mint.bio.uniroma2.it/index.php/results-interactions/?id=	Molecular Interaction Database
+bioregistry	mips.helmholtz-muenchen.de/corum/?complex_id=	Comprehensive Resource of Mammalian protein complexes
+bioregistry	mirbase.org/mature	miRBase mature miRNA
+bioregistry	mirgenedb.org/browse?qtype=mgid&org=ALL&query=	microRNA Gene Database
+bioregistry	mirror.omim.org/entry	Online Mendelian Inheritance in Man
+bioregistry	mite.bioinformatics.nl/repository	Minimum Information about a Tailoring Enzyme data repository
+bioregistry	mite.lisc.univie.ac.at/repository	Minimum Information about a Tailoring Enzyme data repository
+bioregistry	mlcommons.org/croissant	Croissant Format Specification
+bioregistry	model.geneontology.org	Gene Ontology Causal Activity Model
+bioregistry	modeldb.science/modellist	ModelDB concept
+bioregistry	molbic.idrblab.net/data/cellline/details	MolBiC Cell Line
+bioregistry	molbic.idrblab.net/data/compound/details	MolBiC Compound
+bioregistry	molbic.idrblab.net/data/protein/details	MolBiC Protein
+bioregistry	molgluedb.com/browseDB	MolGlueDB
+bioregistry	moonlightingproteins.org/protein_detail/?mpid=	MoonProt
+bioregistry	mscr-release.2.rahtiapp.fi/schema/mscr:schema:	EOSC Metadata Schema and Crosswalk Registry
+bioregistry	mutalyzer.nl/api/description_to_model	Human Genome Variation Society Nomenclature
+bioregistry	mycobank.org/page/Name%20details%20page	MycoBank
+bioregistry	n2t.net/.info	Name-to-Thing
+bioregistry	nanocommons.github.io/erm-database/substance/erm	European Registry of Materials
+bioregistry	nanostardb.org/nanostar	NanostarDB
+bioregistry	nbn-resolving.org	National Bibliography Number
+bioregistry	ncbi.nlm.nih.gov/biosample?term=	BioSample
+bioregistry	ncbi.nlm.nih.gov/genome/annotation_prok/evidence	BlastRule
+bioregistry	ncbi.nlm.nih.gov/gtr/labs	Genetic Testing Registry Labs
+bioregistry	ncbi.nlm.nih.gov/gtr/tests	Genetic Testing Registry Tests
+bioregistry	ncbi.nlm.nih.gov/pubmedhealth	PubMed Health
+bioregistry	ncit.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NDFRT&code=	National Drug File - Reference Terminology
+bioregistry	nextprot.org/term	CALIPHO Group Ontology of Human Anatomy
+bioregistry	nextprot.org/term/CVCL_	Cellosaurus
+bioregistry	nextprot.org/term/GO:	Gene Ontology
+bioregistry	nextprot.org/term/MP:	Mammalian Phenotype Ontology
+bioregistry	nf.synapse.org/Explore/Tools/DetailsPage?resourceId=	Neurofibromatosis Data Portal Tools
+bioregistry	nfdi.fiz-karlsruhe.de/nfdi4dso	NFDI4DataScience Ontology
+bioregistry	nfdi.fiz-karlsruhe.de/ontology/NFDI_	NFDI Core Ontology
+bioregistry	nfdi4culture.de/id	NFDI4Culture Metadata API
+bioregistry	nfdi4earth.de/ontology	NFDI4Earth Ontology
+bioregistry	ngdc.cncb.ac.cn/genbase/search/gb	GenBase
+bioregistry	ngdc.cncb.ac.cn/gwh/Genome	CNCB Genome Warehouse
+bioregistry	ngdc.cncb.ac.cn/idog/breed/getBreedDetail.action?breedId=	Integrated Resource for Domestic Dog
+bioregistry	ngdc.cncb.ac.cn/lncbook/gene?geneid=	LncBook
+bioregistry	nlm.nih.gov/cgi/mesh/2008/MB_cgi?field=uid&term=	Medical Subject Headings
+bioregistry	nmrxiv.org/dataset	nmrXiv dataset
+bioregistry	nmrxiv.org/project	nmrXiv project
+bioregistry	nmrxiv.org/sample	nmrXiv sample
+bioregistry	nmrxiv.org/spectra?compound=	nmrXiv compound
+bioregistry	noctua.geneontology.org/editor/graph/gomodel:	Gene Ontology Causal Activity Model
+bioregistry	npatlas.org/explore/compounds	The Natural Products Atlas
+bioregistry	npgsweb.ars-grin.gov/gringlobal/taxon/taxonomydetail?id=	GRIN Plant Taxonomy
+bioregistry	npmjs.com/package	Node Package Manager
+bioregistry	nsf.gov/awardsearch/showAward?AWD_ID=	National Science Foundation Award
+bioregistry	nsrrc.missouri.edu/nsrrc	National Swine Resource and Research Center
+bioregistry	nwo.nl/en/projects	Dutch Research Council File Number
+bioregistry	obofoundry.org/ontology	OBO Foundry ontology
+bioregistry	oerschema.org	OER Schema
+bioregistry	oglcnac.mcw.edu/search/?query_protein=	UniProt Protein
+bioregistry	oid-base.com/get	ISO Object Identifier
+bioregistry	oid-base.com/get/2.16.840.1.113883.	HL7 External Code System
+bioregistry	oid-info.com/get	ISO Object Identifier
+bioregistry	oid-rep.orange-labs.fr/get	ISO Object Identifier
+bioregistry	omabrowser.org/cgi-bin/gateway.pl?f=DisplayEntry&p2=orthologs&p1=	UniProt Protein
+bioregistry	omabrowser.org/oma/vps	OMA Protein
+bioregistry	omia.org/phene/omia:	Online Mendelian Inheritance in Animals
+bioregistry	omia.org/variant/omia.variant:	OMIA variants
+bioregistry	omicsdi.org/dataset/arrayexpress-repository	ArrayExpress
+bioregistry	omicsdi.org/dataset/atlas-experiments	GXA Expt
+bioregistry	omicsdi.org/dataset/biomodels	BioModels Database
+bioregistry	omicsdi.org/dataset/ega	European Genome-phenome Archive Dataset
+bioregistry	omicsdi.org/dataset/gpmdb	Global Proteome Machine Database
+bioregistry	omicsdi.org/dataset/lincs	LINCS Data
+bioregistry	omicsdi.org/dataset/metabolights_dataset	MetaboLights Compound
+bioregistry	omicsdi.org/dataset/metabolome_express/MEX	Metabolome Express
+bioregistry	omicsdi.org/dataset/metabolomics_workbench	Metabolomics Workbench Study
+bioregistry	omicsdi.org/dataset/pride	PRIDE Project
+bioregistry	omim.org/MIM:	Online Mendelian Inheritance in Man
+bioregistry	omim.org/MIM:PS	OMIM Phenotypic Series
+bioregistry	omim.org/phenotypicSeries/PS	OMIM Phenotypic Series
+bioregistry	omnipathdb.org/interactions/?fields=sources,references&partners=	UniProt Protein
+bioregistry	oncomx.org/searchview/?gene=	HGNC Symbol
+bioregistry	onderzoekmetmensen.nl/en/trial	Overview of Medical Research in the Netherlands
+bioregistry	ontobee.org/ontology	OntoBee
+bioregistry	ontome.net/namespace	Ontology Management Environment Namespace
+bioregistry	ontome.net/ontology	Ontology Management Environment
+bioregistry	ontome.net/profile	Ontology Management Environment Profile
+bioregistry	ontome.net/project	Ontology Management Environment Project
+bioregistry	op.europa.eu/en/web/eu-vocabularies/concept/-/resource?uri=http:/data.europa.eu/nuts/code	Nomenclature des unités territoriales statistiques
+bioregistry	opencitations.net/index/ci	Open Citation Identifier
+bioregistry	opengis.net/def/function/geosparql	GeoSPARQL Function
+bioregistry	opengis.net/def/rule/geosparql	GeoSPARQL Rule
+bioregistry	opensource.org/license	Open Source Initiative License
+bioregistry	opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabdab/structureviewer/?pdb=	PDB Structure
+bioregistry	oprlm.org/proteins	Orientation of Proteins in Realistic Lipid Membranes
+bioregistry	ordb.biotech.ttu.edu/ORDB/Data	Olfactory Receptor Database
+bioregistry	ordb.biotech.ttu.edu/OdorDB/Data	Odor Molecules DataBase
+bioregistry	orpha.net/consor/cgi-bin/OC_Exp.php?Lng=en&Expert=	Orphanet Rare Disease Ontology
+bioregistry	osdr.nasa.gov/bio/repo/data/biospecimens	NASA Open Science Data Repository Biospecimen
+bioregistry	osdr.nasa.gov/bio/repo/data/experiments	NASA Open Science Data Repository Experiment
+bioregistry	osdr.nasa.gov/bio/repo/data/hardware	NASA Open Science Data Repository Hardware
+bioregistry	osdr.nasa.gov/bio/repo/data/missions	NASA Open Science Data Repository Mission
+bioregistry	osdr.nasa.gov/bio/repo/data/payloads	NASA Open Science Data Repository Payload
+bioregistry	osdr.nasa.gov/bio/repo/data/studies	NASA Open Science Data Repository Study
+bioregistry	osdr.nasa.gov/bio/repo/data/subjects	NASA Open Science Data Repository Subject
+bioregistry	packagist.org/packages	Packagist
+bioregistry	pahgncb.com/genomedb/public/genefamily	Phylogenomic Analysis of Human Genome
+bioregistry	pantherdb.org/panther/category.do?categoryAcc=GO:	Gene Ontology
+bioregistry	pathguide.org/fullrecord.php?DBID=	Pathguide
+bioregistry	pb.apf.edu.au/phenbank/strain.html?id=	NHMRC Australian PhenomeBank
+bioregistry	pdc.cancer.gov/pdc/study	Proteomic Data Commons
+bioregistry	pepbank.io/p	PepBank
+bioregistry	pephub.databio.org	PEPhub
+bioregistry	pfam.janelia.org/family	Pfam protein family
+bioregistry	phagedive.dsmz.de/strain	PhageDive
+bioregistry	pharmgkb.org/variant	PharmGKB Variant
+bioregistry	pharos.nih.gov/idg/targets	UniProt Protein
+bioregistry	phi-base.org/searchFacet.htm?queryTerm=PHI:	Pathogen-Host Interaction Database gene
+bioregistry	phinvads.cdc.gov/vads/ViewCodeSystemConcept.action?oid=2.16.840.1.113883.12.227&code=	Manufacturers of Vaccines
+bioregistry	phosphosite.org/curatedInfoAction.action?record=	PhosphoSite Curation
+bioregistry	php.med.unsw.edu.au/embryology/index.php?title=Mouse_Stages/Theiler_Stage_	Theiler Stage
+bioregistry	plantplus.cn/treehub/tree	TreeHub
+bioregistry	plantreactome.gramene.org/content/detail	Plant Reactome
+bioregistry	pmads-db.org/result/?id=	PMADS
+bioregistry	pneumowiki.med.uni-greifswald.de	PneumoWiki
+bioregistry	polytraits.lifewatchgreece.eu/traitspublic_traitdefinitions.php	Polytraits Trait Definitions
+bioregistry	portal.hubmapconsortium.org/browse/collection	Human BioMolecular Atlas Program Collection
+bioregistry	portal.hubmapconsortium.org/browse/dataset	Human BioMolecular Atlas Program Dataset
+bioregistry	portal.hubmapconsortium.org/browse/donor	Human BioMolecular Atlas Program Donor
+bioregistry	portal.hubmapconsortium.org/browse/sample	Human BioMolecular Atlas Program Sample
+bioregistry	portal.hubmapconsortium.org/genes	HGNC Symbol
+bioregistry	portal.issn.org/resource/issn	International Standard Serial Number
+bioregistry	portal.mardi4nfdi.de/entity	MathModDB Ontology and Knowledge Graph for Mathematical Models
+bioregistry	prefix.cc	Prefix.cc
+bioregistry	prefix.zazuko.com/prefix	Zazuko Prefix Server
+bioregistry	proconsortium.org/cgi-bin/entry_pro?id=PR:	Protein Ontology
+bioregistry	protege.stanford.edu/plugins/owl/protege	Protege Ontology
+bioregistry	proteininformationresource.org/cgi-bin/nbrfget?uid=	Protein Information Resource
+bioregistry	proteininformationresource.org/cgi-bin/show_obci?id=OBCI:	Ontology for Biomarkers of Clinical Interest
+bioregistry	proteins.plus	PDB Structure
+bioregistry	proteopedia.org/wiki/index.php	PDB Structure
+bioregistry	psskb.org/motif/card	Protein Structure and Stability Knowledge Base
+bioregistry	pubchem.ncbi.nlm.nih.gov/cell	PubChem cell line
+bioregistry	pubchem.ncbi.nlm.nih.gov/classification/hid=	PubChem classification
+bioregistry	publications.europa.eu/resource/dataset	European Union Publications Office dataset
+bioregistry	pubseed.theseed.org/SubsysEditor.cgi?page=FunctionalRolePage&fr=	The SEED
+bioregistry	pubseed.theseed.org/SubsysEditor.cgi?page=ShowSubsystem&subsystem=	SEED Subsystem
+bioregistry	purl.obolibrary.org/obo/EMPTY_	Experimental Measurements Purposes and Treatments ontologY
+bioregistry	purl.obolibrary.org/obo/PRIDE_	Proteomics Identification Database Ontology
+bioregistry	purl.obolibrary.org/obo/UniProtKB_	UniProt Isoform
+bioregistry	purl.obolibrary.org/obo/http:/sweet.jpl.nasa.gov/2.3/realm.owl	Semantic Web for Earth and Environment Technology Ontology
+bioregistry	purl.org/ao	Annotation Ontology
+bioregistry	purl.org/dcx/lrmi-terms	Learning Resource Metadata Innovation Terms
+bioregistry	purl.org/dcx/lrmi-vocabs/alignmentType	LRMI Alignment Type Vocabulary
+bioregistry	purl.org/dcx/lrmi-vocabs/educationalAudienceRole	LRMI Educational Audience Role Vocabulary
+bioregistry	purl.org/dcx/lrmi-vocabs/educationalUse	LRMI Educational Use Vocabulary
+bioregistry	purl.org/dcx/lrmi-vocabs/interactivityType	LRMI Interact Type Vocabulary
+bioregistry	purl.org/dcx/lrmi-vocabs/learningResourceType	LRMI Learning Resource Type Concept Scheme
+bioregistry	purl.org/iochem	ioChem-BD Schema
+bioregistry	purl.org/ontology/modalia	MoDALIA Ontology
+bioregistry	purl.uniprot.org/annotation/VAR_	UniProt Variants
+bioregistry	purl.uniprot.org/citations	PubMed
+bioregistry	purl.uniprot.org/geneid	NCBI Gene
+bioregistry	purl.uniprot.org/journals	UniProt journal
+bioregistry	purl.uniprot.org/proteomes	UniProt Proteomes
+bioregistry	purl.uniprot.org/pubmed	PubMed
+bioregistry	purl.uniprot.org/uniref	UniRef
+bioregistry	purls.helmholtz-metadaten.de	Persistent IDentifiers for Semantic Artifacts
+bioregistry	purls.helmholtz-metadaten.de/prima	Provenance Information for Materials Science Ontology
+bioregistry	purls.helmholtz-metadaten.de/prima/computational	Provenance Information for Materials Science Ontology - Computational Module
+bioregistry	purls.helmholtz-metadaten.de/prima/core	Provenance Information for Materials Science Ontology - Core Module
+bioregistry	purls.helmholtz-metadaten.de/prima/dal	Provenance Information for Materials Science Ontology - Data Analysis Lifecycle Module
+bioregistry	purls.helmholtz-metadaten.de/prima/dataset	Provenance Information for Materials Science Ontology - Dataset Module
+bioregistry	purls.helmholtz-metadaten.de/prima/experiment	Provenance Information for Materials Science Ontology - Experiment Module
+bioregistry	qsproteome.org/entry	Quaternary Structural Proteome Repository
+bioregistry	query.biodeep.cn/metabolite	BioDeep Database
+bioregistry	raid.org	Research Activity Identifier
+bioregistry	rapdb.dna.naro.go.jp/locus/?name=	Rice Annotation Project Database Locus
+bioregistry	rapdb.dna.naro.go.jp/transcript/?name=	Rice Annotation Project Database Transcript
+bioregistry	raras.org/class	Raras Class
+bioregistry	raras.org/id	Raras Brazilian Rare Disease Knowledge Graph
+bioregistry	raras.org/property	Raras Property
+bioregistry	rarediseases.info.nih.gov/?gard_id=	Genetic and Rare Diseases Information Center
+bioregistry	rarediseases.org/?p=	National Organization for Rare Disorders
+bioregistry	rdf.chemspider.com	ChemSpider
+bioregistry	rdf.ebi.ac.uk/resource/chembl/assay	ChEMBL assay
+bioregistry	rdf.ebi.ac.uk/resource/chembl/cell_line	ChEMBL database of bioactive drug-like small molecules - Cell lines section
+bioregistry	rdf.ebi.ac.uk/resource/chembl/molecule	ChEMBL Compound
+bioregistry	rdf.ebi.ac.uk/resource/ensembl	Ensembl Gene
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/anatomy/ANATOMYID	PubChem anatomy
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/author/MD5_	PubChem author
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/book	NCBI Bookshelf
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/cell/CELLID	PubChem cell line
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/conserveddomain	PubChem conserved domain
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/cooccurrence	PubChem co-occurrence
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/descriptor	PubChem descriptor
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/disease/DZID	PubChem disease
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/endpoint	PubChem endpoint
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/gene/GID	NCBI Gene
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/grant/MD5_	PubChem grant
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/inchikey	InChIKey
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/journal	PubChem journal
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/measuregroup	PubChem measure group
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/neighbor	PubChem neighbor
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/organization/MD5_	PubChem organization
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/patent	Google Patents
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/pathway/PWID	PubChem pathway
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/protein	PubChem protein
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/reference	PubChem reference
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/source	PubChem source
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/synonym/MD5_	PubChem synonym
+bioregistry	rdf.ncbi.nlm.nih.gov/pubchem/vocabulary.owl	PubChem Vocabulary
+bioregistry	rdf.openmolecules.net/?	International Chemical Identifier
+bioregistry	rdf.rhea-db.org	Rhea reaction
+bioregistry	rdf.webofcode.org/woc	Code Ontology
+bioregistry	rdfs.org/sioc/access	Semantically-Interlinked Online Communities Access Ontology
+bioregistry	rdfs.org/sioc/actions	Semantically-Interlinked Online Communities Actions Ontology
+bioregistry	rdfs.org/sioc/argument	Semantically-Interlinked Online Communities Argumentation Ontology
+bioregistry	rdfs.org/sioc/services	Semantically-Interlinked Online Communities Services Ontology - Quote Ontology
+bioregistry	rdfs.org/sioc/swan	Semantically-Interlinked Online Communities Services Ontology - SWAN Mapping
+bioregistry	re-solute.eu/knowledgebase/gene	HGNC Symbol
+bioregistry	redoxibase.toulouse.inrae.fr/display_perox/view_perox	Peroxibase
+bioregistry	registry.bio2kg.org/resource	Prefix Commons
+bioregistry	registry.dome-ml.org/review	DOME Registry
+bioregistry	registry.healthresearch.ph/index.php/registry?view=research&layout=details&cid=	Philippine Health Research Registry
+bioregistry	research.bioinformatics.udel.edu/iptmnet/entry	UniProt Protein
+bioregistry	research.bmh.manchester.ac.uk/informall/allergenic-food/?FoodId=	InformAll Allergenic Food Database
+bioregistry	researcherid.com/rid	Web of Science ResearcherID
+bioregistry	resolver.api.identifiers.org/resolveMirId	MIRIAM Legacy Registry Identifier
+bioregistry	rfam.sanger.ac.uk/family	RNA family database
+bioregistry	ribocentre.org/docs	Ribocentre
+bioregistry	ribocirc.com/rna_detail.php?circ_id=	riboCIRC
+bioregistry	rna.rega.kuleuven.be/rnamods/rnashow.pl?	RNA Modification Database
+bioregistry	rnajunction.ncifcrf.gov/JunctionPage.php?jid=	Database of RNA Junctions and Kissing loop Structures
+bioregistry	rnaloops.cs.put.poznan.pl/search/details	RNAloops
+bioregistry	rnaprodb.usc.edu	PDB Structure
+bioregistry	rpcec.sld.cu/en/trials	Cuban Registry of Clinical Trials
+bioregistry	rrrc.us/Strain/?x=	Rat Resource and Research Center
+bioregistry	rs.tdwg.org/acsubtype	Audubon Core Subtype Controlled Vocabulary
+bioregistry	rs.tdwg.org/format	format controlled vocabulary
+bioregistry	rsc.org/Merck-Index/reaction	Merck Index Reaction
+bioregistry	rssf.i2bc.paris-saclay.fr/NAPP/Niveau2.php?specie=	Nucleic Acids Phylogenetic Profiling
+bioregistry	rubygems.org/gems	RubyGems
+bioregistry	sabdab.opig.stats.ox.ac.uk/sabdab/sabdab2_	Structural Antibody Database
+bioregistry	sc-data.emsl.pnnl.gov/?projectId=	Environmental Molecular Sciences Laboratory Project
+bioregistry	scancerrna.com/toDetail?id=	SCancerRNA
+bioregistry	scholar.google.com/scholar?cluster=	Google Scholar paper
+bioregistry	scholia.toolforge.org	Wikidata
+bioregistry	scholia.toolforge.org/arxiv	arXiv
+bioregistry	scholia.toolforge.org/biorxiv	bioRxiv
+bioregistry	scholia.toolforge.org/cas	Chemical Abstracts Service Registry Number
+bioregistry	scholia.toolforge.org/doi	Digital Object Identifier
+bioregistry	scholia.toolforge.org/inchikey	InChIKey
+bioregistry	scholia.toolforge.org/lipidmaps	LIPID MAPS
+bioregistry	scholia.toolforge.org/ncbi-gene	NCBI Gene
+bioregistry	scholia.toolforge.org/ncbi-taxon	NCBI Taxonomy
+bioregistry	scholia.toolforge.org/orcid	Open Researcher and Contributor
+bioregistry	scholia.toolforge.org/pubchem	PubChem compound
+bioregistry	scholia.toolforge.org/pubmed	PubMed
+bioregistry	scholia.toolforge.org/uniprot	UniProt Protein
+bioregistry	scholia.toolforge.org/viaf	Virtual International Authority File
+bioregistry	scholia.toolforge.org/wikipathways	WikiPathways
+bioregistry	scicrunch.org/resolver/RRID:AGSC_	Ambystoma Genetic Stock Center
+bioregistry	scicrunch.org/resolver/RRID:BCBC_	Beta Cell Biology Consortium
+bioregistry	scicrunch.org/resolver/RRID:IMSR_TAC_	Taconic Biosciences
+bioregistry	scicrunch.org/resolver/RRID:NXR_	National Xenopus Resource
+bioregistry	scicrunch.org/resolver/SCR_	SciCrunch Registry
+bioregistry	scop.berkeley.edu/sccs=	SCOP(e) concise classification string
+bioregistry	scop.berkeley.edu/sid=	Structural Classification of Protein - Stable Domain Identifier
+bioregistry	scop.mrc-lmb.cam.ac.uk/term	Structural Classification of Proteins - Unique Identifier
+bioregistry	sdbs.db.aist.go.jp/CompoundView.aspx?sdbsno=	Spectral Database for Organic Compounds
+bioregistry	search.catalog.loc.gov/search?option=keyword&query=	International Standard Serial Number
+bioregistry	search.clinicalgenome.org/CCID:	ClinGen Curation
+bioregistry	search.clinicalgenome.org/kb/conditions/MONDO:	Mondo Disease Ontology
+bioregistry	search.dalia.education/communities	DALIA Community
+bioregistry	search.dalia.education/items	DALIA Open Educational Resource
+bioregistry	search.thegencc.org/genes/HGNC:	HUGO Gene Nomenclature Committee
+bioregistry	seipid.com	Scholarly Entity International Persistent Identifier Infrastructure
+bioregistry	semanticdesktop.org/ontologies/2007/11/01/pimo	Personal Information Model
+bioregistry	semanticweb.org/ontologies/2011/9/Ontology1317751904226.owl/IAO_	Information Artifact Ontology
+bioregistry	seq2fun.dcmb.med.umich.edu/furna/pdb.cgi?pdbid=	PDB Structure
+bioregistry	service.tib.eu/terminology/collections	TIB Terminology Collection
+bioregistry	services.scicrunch.io/sparc/drs/v1/package	SPARC DRS
+bioregistry	sfb1002.med.uni-goettingen.de/production/cellmodel/cell-line/view?tab=internal&line=	Cell Model Catalogue Göttingen
+bioregistry	shareloc.xyz/ontology/vocabulary/SHARELOC_	ShareLoc
+bioregistry	sharkipedia.org/species	Sharkipedia Species
+bioregistry	sharkipedia.org/traits	Sharkipedia Trait
+bioregistry	sharkipedia.org/trends	Sharkipedia Trend
+bioregistry	shop.vbc.ac.at/vdrc_store	Vienna Drosophila Resource Center
+bioregistry	si-digital-framework.org/SI	International System of Units Reference Point
+bioregistry	si-digital-framework.org/SI/decisions	International System of Units - Decisions
+bioregistry	si-digital-framework.org/kcdb-sc	International System of Units - Service Categories
+bioregistry	skm.nib.si/search/identifiers	Stress Knowledge Map
+bioregistry	skohub.io/dini-ag-kim/value-lists/heads/main/w3id.org/kim/conditionsOfAccess	Conditions of Access
+bioregistry	smartpatients.com/trials	ClinicalTrials.gov
+bioregistry	smc.jgi.doe.gov/bgc	Secondary Metabolism Collaboratory - biosynthetic gene cluster
+bioregistry	smc.jgi.doe.gov/sources	Secondary Metabolism Collaboratory - taxon
+bioregistry	smid-db.org/detail	C. elegans Small Molecule Identifier Database symbol
+bioregistry	spdx.org/rdf/3.0/terms	System Package Data Exchange
+bioregistry	spdx.org/rdf/3.1/terms	System Package Data Exchange
+bioregistry	spdx.org/rdf/3/terms	System Package Data Exchange
+bioregistry	spdx.org/rdf/terms	Software Package Data Exchange RDF Vocabulary
+bioregistry	stemcellbank.bu.edu/Catalog/Item/Details	CReM iPSC Catalog
+bioregistry	stirdf.jst.go.jp/cde/nikkaji	Japan Chemical Substance Dictionary
+bioregistry	storedb.org/?STOREDB:DATASET	StoreDB Dataset
+bioregistry	storedb.org/store_v3/download.jsp?fileId=	StoreDB File
+bioregistry	storedb.org/store_v3/study.jsp?studyId=	StoreDB Study
+bioregistry	streptomedb.vm.uni-freiburg.de/streptomedb/get_drugcard	StreptomeDB
+bioregistry	string-db.org/cgi/network?identifier=	Search Tool for Retrieval of Interacting Genes/Proteins
+bioregistry	string.embl.de/cgi/network?identifier=	Search Tool for Retrieval of Interacting Genes/Proteins
+bioregistry	suprabank.org/additives	SupraBank Additive
+bioregistry	suprabank.org/buffers	SupraBank Buffer
+bioregistry	suprabank.org/interactions	SupraBank Interaction
+bioregistry	suprabank.org/molecules	SupraBank Molecule
+bioregistry	suprabank.org/solvents	SupraBank Solvent
+bioregistry	surechembl.org/chemical	SureChEMBL
+bioregistry	swisslipids.org/rdf/SLM_	SwissLipid
+bioregistry	swrl.stanford.edu/ontologies/3.3/swrla.owl	Protégé SWRL API
+bioregistry	synapse.org/Synapse:syn	Synapse Data Repository
+bioregistry	synbip.idrblab.net/data/bts/details	Synthetic Binding Proteins Binding Target
+bioregistry	synbip.idrblab.net/data/sbp-target-complex/details	Synthetic Binding Protein Epitope
+bioregistry	synbip.idrblab.net/data/sbp/details	Synthetic Binding Protein
+bioregistry	synbip.idrblab.net/data/scaffold/details	Synthetic Binding Protein Protein Scaffold
+bioregistry	syndromefinder.ncchd.go.jp/UR-DBMS/SyndromeDetail.php?winid=1&recid=	UR-DBMS Syndrome Finder
+bioregistry	tdwg.org/standards/642	Vocabulary Maintenance Standard
+bioregistry	terminology.lido-schema.org	Lightweight Information Describing Objects
+bioregistry	terminology.lido-schema.org/identifier_type	LIDO Terminology Identifier Type
+bioregistry	terminology.lido-schema.org/recordMetadataDate_type	LIDO Terminology Record Metadata Date Type
+bioregistry	terminology.lido-schema.org/recordType	LIDO Terminology Record Type
+bioregistry	terminology.lido-schema.org/repositorySet_type	LIDO Terminology Repository Set Type
+bioregistry	terminology.lido-schema.org/resourceRepresentation_type	LIDO Terminology Resource Representation Type
+bioregistry	terminology.tib.eu/ts/ontologies	TIB Terminology Service
+bioregistry	terms.codata.org/rdmt	CODATA Research Data Management Terminology
+bioregistry	test.alliancegenome.org/gene/ZFIN:	Zebrafish Information Network Gene
+bioregistry	tetrahymena.vet.cornell.edu/display.php?stockid=	Tetrahymena Stock Center
+bioregistry	thaiclinicaltrials.org/show	Thai Clinical Trials Registry
+bioregistry	theworldavatar.io/kg/ontochangelog	WorldAvatar changelog ontology
+bioregistry	togoid.dbcls.jp/ontology	TogoID Ontology
+bioregistry	trialsearch.who.int/Trial2.aspx?TrialID=	India Clinical Trials Registry
+bioregistry	trialsearch.who.int/Trial2.aspx?TrialID=PER-	Peruvian Clinical Trial Registry
+bioregistry	tripod.nih.gov/bioplanet/detail.jsp?pid=bioplanet_	National Center for Advancing Translation Sciences BioPlanet
+bioregistry	ubigene.us/product/?cate=0&mykeyword=	UbiGene
+bioregistry	umgear.org/p?id=	Gene Expression Analysis Resource
+bioregistry	unicarb-db.expasy.org/msData	UniCarb-DB
+bioregistry	uniprot.org/database	UniProt Resource
+bioregistry	uniprot.org/proteomes	UniProt Proteomes
+bioregistry	uniprot.org/uniprotkb	UniProt
+bioregistry	uri.gbv.de/terminology/datacite-contributortype	DataCite Contributor Type
+bioregistry	uri.gbv.de/terminology/datacite-datetype	DataCite Date Type
+bioregistry	uri.gbv.de/terminology/datacite-descriptiontype	DataCite Description Type
+bioregistry	uri.gbv.de/terminology/datacite-nametype	DataCite Name Type
+bioregistry	uri.gbv.de/terminology/datacite-relatedidentifiertype	DataCite Related Identifier Type
+bioregistry	uri.gbv.de/terminology/datacite-relationtype	DataCite Relation Type
+bioregistry	uri.gbv.de/terminology/datacite-resourcetypegeneral	DataCite Resource Type (General)
+bioregistry	useast.ensembl.org/Homo_sapiens/LRG/Summary?lrg=	Locus Reference Genomic
+bioregistry	uts.nlm.nih.gov/uts/umls/concept	Unified Medical Language System Concept Unique Identifier
+bioregistry	uts.nlm.nih.gov/uts/umls/vocabulary/MTH	Metathesaurus Names
+bioregistry	v31.homd.org/genome/genome_description?gid=	HOMD Sequence Metainformation
+bioregistry	vac.niaid.nih.gov/view?id=	Vaccine Adjuvant Compendium
+bioregistry	viaf.org	Virtual International Authority File
+bioregistry	vietherb.com.vn/metabolites	Vietherb metabolite
+bioregistry	vietherb.com.vn/species	Vietherb species
+bioregistry	viperdb.org/Info_Page.php?VDB=	VIPERdb
+bioregistry	vitro.mannlib.cornell.edu/ns/vitro/0.7	Vitro Application Ontology
+bioregistry	vocab.danielberanek.cz/dio-odi	Digital Identity Optimization and Ontology of Digital Identity Reference Vocabulary
+bioregistry	vocab.getty.edu/resource/ontology	Getty Vocabulary Program ontology
+bioregistry	vocab.lincsproject.ca/Skosmos	Linked Infrastructure for Networked Cultural Scholarship Vocabularies
+bioregistry	vocab.org/vann	A vocabulary for annotating vocabulary descriptions
+bioregistry	vocabs.acdh.oeaw.ac.at	ACDH-CH Vocabulary Service
+bioregistry	vocabs.ilc4clarin.ilc.cnr.it/skosmos	ILC4CLARIN
+bioregistry	vocabs.leibniz-psychology.org	Leibniz Institute for Psychology Vocabularies
+bioregistry	vocabs.sshopencloud.eu/browse	Social Sciences and Humanities OpenCloud Vocabularies
+bioregistry	vocabularies.bridgedb.org/ops	BridgeDb Vocabulary
+bioregistry	vocabularies.cessda.eu/vocabulary	Consortium of European Social Science Data Archives Vocabulary
+bioregistry	vocabularies.cessda.eu/vocabulary/AggregationMethod?lang=en/code_	Aggregation Method
+bioregistry	vocabularies.cessda.eu/vocabulary/AnalysisUnit?lang=en/code_	Analysis Unit
+bioregistry	vocabularies.cessda.eu/vocabulary/CESSDADataCatalogueCollections?lang=en/code_	CESSDA Data Catalogue Collections
+bioregistry	vocabularies.cessda.eu/vocabulary/CdcPublisherNames?lang=en/code_	CDC Publisher Names
+bioregistry	vocabularies.cessda.eu/vocabulary/CessdaPersistentIdentifierTypes?lang=en/code_	CESSDA Persistent Identifier Types
+bioregistry	vocabularies.cessda.eu/vocabulary/CharacterSet?lang=en/code_	Character Set
+bioregistry	vocabularies.cessda.eu/vocabulary/CommonalityType?lang=en/code_	Commonality Type
+bioregistry	vocabularies.cessda.eu/vocabulary/ContributorRole?lang=en/code_	Contributor Role
+bioregistry	vocabularies.cessda.eu/vocabulary/CountryNamesAndCodes?lang=en/code_	Country Names and Codes
+bioregistry	vocabularies.cessda.eu/vocabulary/DataSourceType?lang=en/code_	Data Source Type
+bioregistry	vocabularies.cessda.eu/vocabulary/DataType?lang=en/code_	Data Type
+bioregistry	vocabularies.cessda.eu/vocabulary/DateType?lang=en/code_	Date Type
+bioregistry	vocabularies.cessda.eu/vocabulary/GeneralDataFormat?lang=en/code_	General Data Format
+bioregistry	vocabularies.cessda.eu/vocabulary/KategorienschemaWahlstudien?lang=en/code_	Category Scheme Election Studies
+bioregistry	vocabularies.cessda.eu/vocabulary/LanguageProficiency?lang=en/code_	Language Proficiency
+bioregistry	vocabularies.cessda.eu/vocabulary/LifecycleEventType?lang=en/code_	Lifecycle Event Type
+bioregistry	vocabularies.cessda.eu/vocabulary/ModeOfCollection?lang=en/code_	Mode Of Collection
+bioregistry	vocabularies.cessda.eu/vocabulary/NumericType?lang=en/code_	Numeric Type
+bioregistry	vocabularies.cessda.eu/vocabulary/ResponseUnit?lang=en/code_	Response Unit
+bioregistry	vocabularies.cessda.eu/vocabulary/SamplingProcedure?lang=en/code_	Sampling Procedure
+bioregistry	vocabularies.cessda.eu/vocabulary/SoftwarePackage?lang=en/code_	Software Package
+bioregistry	vocabularies.cessda.eu/vocabulary/SummaryStatisticType?lang=en/code_	Summary Statistic Type
+bioregistry	vocabularies.cessda.eu/vocabulary/TimeMethod?lang=en/code_	Time Method
+bioregistry	vocabularies.cessda.eu/vocabulary/TimeZone?lang=en/code_	Time Zone
+bioregistry	vocabularies.cessda.eu/vocabulary/TopicClassification?lang=en/code_	CESSDA Topic Classification
+bioregistry	vocabularies.cessda.eu/vocabulary/TypeOfAddress?lang=en/code_	Type of Address
+bioregistry	vocabularies.cessda.eu/vocabulary/TypeOfConceptGroup?lang=en/code_	Type of Concept Group
+bioregistry	vocabularies.cessda.eu/vocabulary/TypeOfFrequency?lang=en/code_	Type of Frequency
+bioregistry	vocabularies.cessda.eu/vocabulary/TypeOfInstrument?lang=en/code_	Type of Instrument
+bioregistry	vocabularies.cessda.eu/vocabulary/TypeOfNote?lang=en/code_	Type of Note
+bioregistry	vocabularies.cessda.eu/vocabulary/TypeOfTelephone?lang=en/code_	Type of Telephone
+bioregistry	vocabularies.cessda.eu/vocabulary/TypeOfTranslationMethod?lang=en/code_	Type of Translation Method
+bioregistry	vocabularies.cessda.eu/vocabulary/Variables-Relations?lang=en/code_	Variables relations for Social Sciences research data
+bioregistry	vocabularies.cessda.eu/vocabulary/rexconcepts?lang=en/code_	Central concepts of REX research
+bioregistry	vocabularies.cessda.eu/vocabulary/rexdatatype?lang=en/code_	Data types in REX research
+bioregistry	vocabularies.cessda.eu/vocabulary/rexgroups?lang=en/code_	Diversification criteria of REX research
+bioregistry	w3.org/1999/xhtml/datatypes	XHTML Datatypes
+bioregistry	w3.org/2000/10/swap/grammar/bnf	Backus-Naur form
+bioregistry	w3.org/2000/10/swap/math	Math Vocabulary
+bioregistry	w3.org/2002/01/bookmark	Bookmark Schema
+bioregistry	w3.org/2002/12/cal/icaltzd	iCalendar with Time Zone
+bioregistry	w3.org/2003/05/owl-xml	OWL XML Syntax
+bioregistry	w3.org/2003/11/swrlb	SWRL Builtins
+bioregistry	w3.org/2003/11/swrlx	SWRL XML Concrete Syntax
+bioregistry	w3.org/2005/Atom	Atom Syndication Format
+bioregistry	w3.org/2007/05/powder	Protocol for Web Description Resources (POWDER) Schema
+bioregistry	w3.org/2009/pointers	Pointer Methods in RDF
+bioregistry	w3.org/2022/wot/tm	Web of Things Thing Model
+bioregistry	w3.org/TR/owl-time/time:	Time Ontology in OWL
+bioregistry	w3.org/ns/formats	File Formats
+bioregistry	w3.org/ns/i18n	Internationalization Namespace
+bioregistry	w3.org/ns/pim/space	Workspace Ontology
+bioregistry	w3.org/ns/posix/stat	POSIX Statistics Operations
+bioregistry	w3.org/ns/shacl-node-expr	SHACL Node Expression
+bioregistry	w3.org/ns/shacl-shacl	SHACL in SHACL
+bioregistry	w3.org/ns/solid/oidc	Solid OpenID Connect vocabulary
+bioregistry	w3.org/ns/sparql	SPARQL Operation
+bioregistry	w3.org/ns/wsdl-rdf	Web Services Description Language
+bioregistry	w3id.org/GHGA	GHGA Metadata Schema
+bioregistry	w3id.org/babelon	Babelon
+bioregistry	w3id.org/bioschemas/terms	BioSchemas
+bioregistry	w3id.org/citedcat-ap	DataCite to DCAT-AP Mapping
+bioregistry	w3id.org/fair-map	FAIR Mappings Schema
+bioregistry	w3id.org/fair/principles/terms	FAIR Vocabulary
+bioregistry	w3id.org/gaia-x/development	Gaia-X Trust Framework Ontology
+bioregistry	w3id.org/gaidet	Generative Artificial Intelligence Delegation Taxonomy
+bioregistry	w3id.org/information-resource-registry	Information Resource Registry
+bioregistry	w3id.org/kim/educationalLevel/level_	KIM Education Level
+bioregistry	w3id.org/kim/hcrt	Higher Education Resource Types
+bioregistry	w3id.org/kim/isced-1997/level	International Standard Classification of Education, 1997 Edition
+bioregistry	w3id.org/kim/isced-2011/level	International Standard Classification of Education, 2011 Edition
+bioregistry	w3id.org/kim/license	KIM License
+bioregistry	w3id.org/kim/schularten	KIM German School Types
+bioregistry	w3id.org/listdb/onto	ListDB Ontology
+bioregistry	w3id.org/nfdi-de/dcat-ap-linkml	DCAT-AP conversion to LinkML Schema
+bioregistry	w3id.org/nfdi-de/dcat-ap-plus/latest/class	DCAT-AP Plus
+bioregistry	w3id.org/nfdi4ing/pro-research	PRO Research: An ontology for describing RDM-Policies in a structured way
+bioregistry	w3id.org/nkos	Networked Knowledge Organization Systems/Services/Structures
+bioregistry	w3id.org/okn/o/sd	The Software Description Ontology
+bioregistry	w3id.org/openeduhub/vocabs/educationalContext	Educational Context
+bioregistry	w3id.org/openeduhub/vocabs/educationalLevel	OpenEduHub Education Level
+bioregistry	w3id.org/owlstar	Ontological Interpretations for Web Property Graphs
+bioregistry	w3id.org/scholarlydata/ontology/conference-ontology.owl	Conference Ontology
+bioregistry	w3id.org/semapv/vocab	Semantic Mapping Vocabulary
+bioregistry	w3id.org/sssom	Simple Standard for Sharing Ontological Mappings
+bioregistry	web.archive.org/web/1/https:/www.semion.io/Author	Semion author
+bioregistry	web.archive.org/web/20150602153556/http:/capcelllines.ca:80/details.asp?id=	Prostate Cancer Cell Line Database
+bioregistry	web.resource.org/cc	Creative Commons Schema
+bioregistry	webprod.hc-sc.gc.ca/nhpid-bdipsn/ingredReq.do?id=	Health Canada Natural Product Number
+bioregistry	wikidata-externalid-url.toolforge.org/index.php?url=https%3A%2F%2Fec.europa.eu%2Ftaxation_customs%2Fvies%2Frest-api%2Fms%2F%251%2Fvat%2F%252&exp=(%5BA-Z%5D%5BA-Z%5D)(.*)&id=	Value Added Tax identification number
+bioregistry	worfdb.dfci.harvard.edu/html/index.php?search_type=name&page=showresultrc&race_query=	Worm ORFeome DataBase
+bioregistry	worldcat.org/isbn	International Standard Book Number
+bioregistry	wormbase.org/species/c_elegans/gene	WormBase
+bioregistry	wwpdb.org/pdb?id=pdb_0000	PDB Structure
+bioregistry	xframework.id	XframeworkID
+bioregistry	xkcd.com	XKCD
+bioregistry	zbw.eu/beta/skosmos	Leibnitz Information Centre for Economics Vocabularies
+bioregistry	zobodat.at/arten.php?id=	ZOBODAT taxon
+bioregistry	zobodat.at/personen.php?id=	ZOBODAT person
+earthportal	nfdi4earth.de/ontology	NFDI4Earth Ontology
+earthportal	org.semanticweb.owlapi/error	FormaTerre Networks
+earthportal	purl.org/linked-data/registry	FormaTerre Thesaurus
+earthportal	theia-spatial	Thesaurus Theia
+tib	brickschema.org/schema/Brick/ref	Brick Ontology
+tib	brickschema.org/schema/BrickShape	Brick Ontology
+tib	cso.kmi.open.ac.uk/schema/cso	Computer Science Ontology
+tib	data.europa.eu/bkc/label_	ECLAS
+tib	data.europa.eu/bkc/note_	ECLAS
+tib	data.europa.eu/ett/kos/conceptScheme_	EDCC Taxonomy
+tib	data.europa.eu/ett/kos/xl_en_	EDCC Taxonomy
+tib	data.europa.eu/snb/dcf/label_	Digital Competence Framework
+tib	data.europa.eu/snb/dcf/notation_	Digital Competence Framework
+tib	data.europa.eu/snb/dcf/note_	Digital Competence Framework
+tib	data.europa.eu/snb/dcf/xl_en_	Digital Competence Framework
+tib	database.factgrid.de/entity	Ontology of the historical German-language nomenclature for offices and professions | OhdAB
+tib	database.factgrid.de/wiki/Property:	Ontology of the historical German-language nomenclature for offices and professions | OhdAB
+tib	dblp.org/rdf/schema	dblp RDF schema
+tib	doi.org/10.29172	PhySH - Physics Subject Headings
+tib	eionet.europa.eu/gemet/source	GEMET - General Multilingual Environmental Thesaurus
+tib	github.com/w3c/vsso-core	VSSo Core: Vehicle Signal Specification Core Ontology. W3C First Public Working Draft 03 March 2022
+tib	id.loc.gov/ontologies/bibframe	BIBFRAME vocabulary
+tib	iirds.tekom.de/iirds	IIRDS CORE Ontology
+tib	iirds.tekom.de/iirds/domain/machinery	IIRDS Machinery Ontology
+tib	iirds.tekom.de/iirds/domain/software	IIRDS Software Ontology
+tib	mardi4nfdi.de/mathalgodb/0.1	Algorithm Knowledge Graph Ontology
+tib	nfdi.fiz-karlsruhe.de/ontology	NFDIcore Ontology
+tib	nfdi4earth.de/ontology	NFDI4EarthOntology
+tib	physh.org/rdf/2018/01/01/core	PhySH - Physics Subject Headings
+tib	portal.mardi4nfdi.de/entity	MathModDB Knowledge Graph of Mathematical Models
+tib	purl.allotrope.org/voc/afo/merged/REC/2026/03/merged-without-qudt-and-inferred	Allotrope Foundation Ontology Merged Without QUDT And Inferred (REC/2025/03)
+tib	purl.dataone.org/odo/ECSO8.owl	The Ecosystems Ontology
+tib	purl.obolibrary.org/obo/msio.owl	Metabolomics Standards Initiative Ontology (MSIO)
+tib	purl.org/ontology/modalia	MoDalia Ontology
+tib	qudt.org/3.2.1/schema/datatype	QUDT SCHEMA - Datatypes
+tib	qudt.org/vocab/datatype	QUDT Vocabulary of Datatypes v3.2.1
+tib	rs.tdwg.org/format	format controlled vocabulary
+tib	spec.edmcouncil.org/fibo/ontology/AboutFIBOProd	Financial Industry Business Ontology
+tib	tdwg.org/standards/147	Standards Documentation Standard
+tib	tdwg.org/standards/642	Vocabulary Maintenance Standard
+tib	vocab.danielberanek.cz/dio-odi	DIO/ODI Reference Vocabulary
+tib	w3.org/ns	Standards Ontology
+tib	w3id.org/nfdi4ing/pro-research	PRO Research: An ontology for describing RDM-Policies in a structured way
+tib	w3id.org/tib/datacite/class	DataCite Metadata Schema 4.7
+tib	w3id.org/tib/datacite/property	DataCite Metadata Schema 4.7

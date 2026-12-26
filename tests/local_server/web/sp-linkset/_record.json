@@ -1,0 +1,14 @@
+{
+  "description": "signposting only via a linkset (application/linkset+json)",
+  "link_header": [
+    {
+      "href": "linkset.json",
+      "rel": "linkset",
+      "type": "application/linkset+json"
+    }
+  ],
+  "mime_types": {
+    "datacite.xml": "application/vnd.datacite.datacite+xml",
+    "linkset.json": "application/linkset+json"
+  }
+}

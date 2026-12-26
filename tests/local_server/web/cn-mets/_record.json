@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "mets.xml"
+  },
+  "description": "METS envelope with embedded MODS and a fileSec, only via content negotiation"
+}

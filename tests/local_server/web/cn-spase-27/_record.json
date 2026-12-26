@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "spase-2.7.xml"
+  },
+  "description": "SPASE 2.7.0 (licence in lowercase rightsList/rights) only via content negotiation"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "<link rel=describedby type=application/rdf+xml>; the server returns an HTML error page as application/rdf+xml: skipped as no RDF, no metadata",
+  "mime_types": {
+    "metadata.rdf": "application/rdf+xml"
+  }
+}

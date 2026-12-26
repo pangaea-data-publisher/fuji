@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/vnd.datacite.datacite+xml": "datacite-coverage.xml",
+    "application/xml": "datacite-coverage.xml"
+  },
+  "description": "Issue #538: DataCite geoLocations (place + box) and date dateType=Collected (interval)"
+}

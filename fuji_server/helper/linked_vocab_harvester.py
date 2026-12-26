@@ -12,11 +12,10 @@ Not part of the server: run it by hand (e.g. before a release), read the report 
 - a source which fails or delivers far fewer entries than before (--min-ratio) keeps its old file
 - new namespaces which look like identifier services, licences ... are not written (--include-suspicious), see
   'suspicious' in data/linked_vocab_harvester.yaml
-- bioregistry contains mostly databases: only namespaces marked with '+' in data/linked_vocab_review_bioregistry.tsv
-  are added, and entries which Bioregistry dropped are kept (their URIs are still used, e.g. identifiers.org/taxonomy)
-- tib, ardc and earthportal work in the same way (linked_vocab_review_<source>.tsv). As long as such a file
-  does not exist, nothing is added. --draft writes a draft of the review file to the current directory: replace '?' by
-  '+' or '-' and move it to data/
+- bioregistry, tib, ardc and earthportal also contain databases, metadata schemas or portals. Their new namespaces are
+  only reported. Write those which are no vocabularies to data/rejected_namespaces.tsv (--draft creates the lines) and
+  add the others with --write --accept. Entries which the registry dropped are kept (their URIs are still used,
+  e.g. identifiers.org/taxonomy)
 - bioportal, fhir, semic, gesis and fuji_ontologies.json and bioregistry.json have no source here and are never changed
   (gesis: 3 vocabularies, the certificate chain of lod.gesis.org is incomplete)
 """
@@ -42,13 +41,15 @@ from fuji_server.helper.linked_vocab_helper import LinkedVocabHelper
 from fuji_server.helper.namespace_matcher import normalize
 
 CONFIG_FILE = LinkedVocabHelper.fuji_server_dir / "data/linked_vocab_harvester.yaml"
+REJECTED_FILE = LinkedVocabHelper.fuji_server_dir / "data/rejected_namespaces.tsv"
+REJECTED_HEADER = "registry\tnamespace\tname"
 EARTH = "earth and related environmental sciences"
 REVIEWED_SOURCES = (
     "bioregistry",
     "tib",
     "ardc",
     "earthportal",
-)  # only reviewed namespaces are added, current entries are kept
+)  # new namespaces are only added with --accept, current entries are kept
 
 
 class HarvestError(Exception):
@@ -569,7 +570,8 @@ class Update:
         non_vocabularies=(),
         known_elsewhere=(),
         include_suspicious=False,
-        review=None,
+        rejected=None,
+        accept=False,
     ):
         self.source = source
         self.harvested = {k: v for k, v in harvested.items() if v.get("uri_format")}
@@ -592,18 +594,18 @@ class Update:
         skip = set() if include_suspicious else set(self.suspicious)
         self.entries = {k: v for k, v in sorted(self.harvested.items()) if namespace(v) not in skip}
         self.unreviewed, self.kept, self.rejected = [], [], []
-        if review is not None:
-            self._apply_review(review)
+        if rejected is not None:
+            self._apply_rejected(rejected, accept)
 
-    def _apply_review(self, review):
-        """review: {namespace: accepted}. Current entries stay (except rejected ones), only accepted new namespaces
-        are added."""
-        self.unreviewed = [ns for ns in self.added if ns not in review]
-        self.added = [ns for ns in self.added if review.get(ns)]
+    def _apply_rejected(self, rejected, accept):
+        """rejected: namespaces which are never added and are removed from the current entries. The other current
+        entries stay, the other new namespaces are only added with accept."""
+        new = [ns for ns in self.added if ns not in rejected]
+        self.added, self.unreviewed = (new, []) if accept else ([], new)
         self.suspicious, self.removed_excluded = [], []
         self.kept, self.removed = self.removed, []
         accepted = set(self.added)
-        entries = {k: v for k, v in self.current.items() if review.get(namespace(v), True)}
+        entries = {k: v for k, v in self.current.items() if namespace(v) not in rejected}
         self.rejected = sorted({namespace(v) for v in self.current.values()} - {namespace(v) for v in entries.values()})
         for key, entry in self.harvested.items():
             if namespace(entry) in accepted:
@@ -615,18 +617,11 @@ class Update:
         self.entries = dict(sorted(entries.items()))
 
     def draft(self):
-        """Draft of the review file with the unreviewed namespaces"""
+        """Lines for rejected_namespaces.tsv with the unreviewed namespaces"""
         names = {}
         for entry in self.harvested.values():
             names.setdefault(namespace(entry), []).append(str(entry.get("name")))
-        lines = [
-            f"# Reviewed new namespaces of {self.source}, used by helper/linked_vocab_harvester.py:",
-            "# + vocabulary: is added     - database, metadata schema, portal ...: is not added     ? not reviewed yet",
-            "# Format: sign, tab, namespace, tab, name",
-            *["?\t{}\t{}".format(ns, " | ".join(dict.fromkeys(names[ns]))) for ns in self.unreviewed],
-            *[f"# without namespace:\t{name}" for name in self.without_namespace],
-        ]
-        return "\n".join(lines) + "\n"
+        return ["{}\t{}\t{}".format(self.source, ns, " | ".join(dict.fromkeys(names[ns]))) for ns in self.unreviewed]
 
     def too_small(self, min_ratio):
         return not self.harvested or len(self.harvested) < min_ratio * len(self.current)
@@ -645,8 +640,8 @@ class Update:
         lines += block("other new namespaces", [ns for ns in self.added if ns not in suspicious])
         lines += block("removed namespaces", self.removed)
         lines += block("removed, but still in non_vocabulary_namespaces.txt", self.removed_excluded)
-        lines += block("unreviewed new namespaces, not added (see the review file)", self.unreviewed)
-        lines += block("current namespaces rejected in the review file, removed", self.rejected)
+        lines += block("new namespaces, not added (--accept adds them)", self.unreviewed)
+        lines += block("current namespaces in rejected_namespaces.tsv, removed", self.rejected)
         lines += block("not in the registry any more, kept", self.kept)
         lines += block("without namespace, not usable", self.without_namespace)
         return "\n".join(lines)
@@ -661,18 +656,14 @@ def namespaces_of_other_files(directory, path):
     return found
 
 
-def load_review(source, has_file=True):
-    """{namespace: accepted} of data/linked_vocab_review_<source>.tsv, None for sources without review.
-    has_file: there is already a file of this source in linked_vocabs"""
+def load_rejected(source):
+    """Rejected namespaces of the source in data/rejected_namespaces.tsv, None for sources which are not reviewed."""
     if source not in REVIEWED_SOURCES:
         return None
-    path = CONFIG_FILE.with_name(f"linked_vocab_review_{source}.tsv")
-    if not path.exists():
-        if not has_file:  # new source: everything is reported as unreviewed
-            return {}
-        raise HarvestError(f"review file {path.name} is missing")
-    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
-    return {row[1].strip(): row[0] == "+" for row in rows if row[0] in ("+", "-") and len(row) > 1}
+    if not REJECTED_FILE.exists():
+        raise HarvestError(f"{REJECTED_FILE.name} is missing")
+    rows = [line.split("\t") for line in REJECTED_FILE.read_text(encoding="utf-8").splitlines()]
+    return {row[1].strip() for row in rows if len(row) > 1 and row[0].strip() == source}
 
 
 def load_config():
@@ -690,10 +681,11 @@ def run(
     include_suspicious=False,
     limit=20,
     draft=False,
+    accept=False,
     out=print,
 ):
     """Harvests the sources, returns the names of those which failed (their files are unchanged)."""
-    failed = []
+    failed, drafts = [], []
     non_vocabularies = LinkedVocabHelper.load_non_vocabularies()
     for source in sources:
         path = Path(directory) / f"{source}_ontologies.json"
@@ -701,8 +693,10 @@ def run(
         try:
             harvested = SOURCES[source](client, config)
             known = namespaces_of_other_files(directory, path)
-            review = load_review(source, path.exists())
-            update = Update(source, harvested, current, config, non_vocabularies, known, include_suspicious, review)
+            rejected = load_rejected(source)
+            update = Update(
+                source, harvested, current, config, non_vocabularies, known, include_suspicious, rejected, accept
+            )
             if update.too_small(min_ratio):
                 raise HarvestError(f"only {len(update.harvested)} entries instead of {len(current)}")
         except Exception as e:
@@ -710,12 +704,9 @@ def run(
             out(f"\n## {source}: FAILED, file unchanged ({len(current)} entries)\n{type(e).__name__}: {e}")
             continue
         out(update.report(limit))
-        if draft and source in REVIEWED_SOURCES:
-            draft_file = Path(f"linked_vocab_review_{source}.draft.tsv").resolve()
-            draft_file.write_text(update.draft(), encoding="utf-8")
-            out(f"\ndraft of the review file: {draft_file}")
+        drafts += update.draft()
         if write and not update.entries:
-            out("\nnothing to write, no namespace is accepted yet")
+            out("\nnothing to write, no namespace is accepted yet (--accept)")
         elif write:
             temporary = path.with_suffix(".tmp")
             temporary.write_text(
@@ -723,6 +714,10 @@ def run(
             )
             temporary.replace(path)
             out(f"\nwritten: {path.name}")
+    if draft and drafts:
+        draft_file = Path("new_namespaces.tsv").resolve()
+        draft_file.write_text("\n".join([REJECTED_HEADER, *drafts]) + "\n", encoding="utf-8")
+        out(f"\nnew namespaces: {draft_file}\nCopy the lines which are no vocabularies to {REJECTED_FILE.name}")
     if not write:
         out("\nNothing written (use --write).")
     return failed
@@ -735,7 +730,12 @@ def main(argv=None):
     parser.add_argument("--min-ratio", type=float, default=0.8, help="refuse a source with fewer entries (default 0.8)")
     parser.add_argument("--include-suspicious", action="store_true", help="also write suspicious new namespaces")
     parser.add_argument(
-        "--draft", action="store_true", help="write drafts of the review files (tib, ardc, earthportal ...)"
+        "--accept",
+        action="store_true",
+        help="add all new namespaces which are not in rejected_namespaces.tsv (" + ", ".join(REVIEWED_SOURCES) + ")",
+    )
+    parser.add_argument(
+        "--draft", action="store_true", help="write the new namespaces of these sources to new_namespaces.tsv"
     )
     parser.add_argument("--limit", type=int, default=20, help="lines per list in the report (0: all)")
     args = parser.parse_args(argv)
@@ -751,6 +751,7 @@ def main(argv=None):
         include_suspicious=args.include_suspicious,
         limit=args.limit,
         draft=args.draft,
+        accept=args.accept,
     )
     if failed:
         print("\nFailed sources: " + ", ".join(failed))

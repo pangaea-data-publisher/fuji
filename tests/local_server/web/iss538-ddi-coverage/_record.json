@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/xml": "ddi-coverage.xml",
+    "text/xml": "ddi-coverage.xml"
+  },
+  "description": "Issue #538: DDI Codebook sumDscr with timePrd, geogCover and geoBndBox"
+}

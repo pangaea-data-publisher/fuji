@@ -1,0 +1,46 @@
+{
+  "linkset": [
+    {
+      "anchor": "{{LANDING}}",
+      "author": [
+        {
+          "href": "https://orcid.org/0000-0002-1825-0097"
+        }
+      ],
+      "cite-as": [
+        {
+          "href": "{{LANDING}}"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "{{LANDING}}datacite.xml",
+          "type": "application/vnd.datacite.datacite+xml"
+        },
+        {
+          "href": "{{LANDING}}dcat.ttl",
+          "type": "text/turtle"
+        }
+      ],
+      "item": [
+        {
+          "href": "{{LANDING}}data.csv",
+          "type": "text/csv"
+        }
+      ],
+      "license": [
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "type": [
+        {
+          "href": "https://schema.org/Dataset"
+        },
+        {
+          "href": "https://schema.org/AboutPage"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: Word document (OOXML): technically a ZIP, but one file format",
+  "generated_files": {
+    "report.docx": "docx"
+  },
+  "mime_types": {
+    "report.docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+}

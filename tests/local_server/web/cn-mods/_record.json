@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "mods.xml"
+  },
+  "description": "MODS 3.7 only via content negotiation"
+}

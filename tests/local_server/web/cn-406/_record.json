@@ -1,0 +1,4 @@
+{
+  "conneg_fallback": "406",
+  "description": "no content negotiation offer, unacceptable requests -> 406"
+}

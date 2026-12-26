@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>F-UJI Test Dataset: Sea Surface Temperature Sample</title>
+        <author>Doe, Jane</author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>F-UJI Test Repository</publisher>
+        <date when="2024-01-03">2024-01-03</date>
+        <idno type="URI">{{LANDING}}</idno>
+        <availability status="free">
+          <licence target="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Born digital.</p>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <p>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</p>
+      </abstract>
+      <langUsage>
+        <language ident="en">English</language>
+      </langUsage>
+      <textClass>
+        <keywords>
+          <term>sea surface temperature</term>
+          <term>test data</term>
+        </keywords>
+      </textClass>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>time,latitude,longitude,sst_celsius</p>
+    </body>
+  </text>
+</TEI>

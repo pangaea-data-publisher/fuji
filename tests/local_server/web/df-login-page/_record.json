@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: The link promises a CSV table, the server returns an HTML login page",
+  "generated_files": {
+    "table.csv": "login_page"
+  },
+  "mime_types": {
+    "table.csv": "text/html; charset=utf-8"
+  }
+}

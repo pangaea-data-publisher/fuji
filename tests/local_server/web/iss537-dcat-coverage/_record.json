@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "dcat-coverage.ttl"
+  },
+  "description": "Issue #537: DCAT dcterms:spatial (dcterms:Location with locn:geographicName and dcat:bbox as WKT) and dcterms:temporal (PeriodOfTime with dcat:startDate/endDate)"
+}

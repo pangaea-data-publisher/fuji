@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "iso19115-3.xml"
+  },
+  "description": "ISO 19115-3 (mdb) only via content negotiation"
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cmd:CMD xmlns:cmd="http://www.clarin.eu/cmd/1"
+         xmlns:cmdp="http://www.clarin.eu/cmd/1/profiles/clarin.eu:cr1:p_1288172614026"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.clarin.eu/cmd/1 https://infra.clarin.eu/CMDI/1.x/xsd/cmd-envelop.xsd http://www.clarin.eu/cmd/1/profiles/clarin.eu:cr1:p_1288172614026 https://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/1.x/profiles/clarin.eu:cr1:p_1288172614026/xsd"
+         CMDVersion="1.2">
+  <cmd:Header>
+    <cmd:MdCreator>F-UJI Test Repository</cmd:MdCreator>
+    <cmd:MdCreationDate>2024-01-03</cmd:MdCreationDate>
+    <cmd:MdSelfLink>{{LANDING}}</cmd:MdSelfLink>
+    <cmd:MdProfile>clarin.eu:cr1:p_1288172614026</cmd:MdProfile>
+    <cmd:MdCollectionDisplayName>F-UJI Test Repository</cmd:MdCollectionDisplayName>
+  </cmd:Header>
+  <cmd:Resources>
+    <cmd:ResourceProxyList>
+      <cmd:ResourceProxy id="lp">
+        <cmd:ResourceType>LandingPage</cmd:ResourceType>
+        <cmd:ResourceRef>{{LANDING}}</cmd:ResourceRef>
+      </cmd:ResourceProxy>
+      <cmd:ResourceProxy id="data">
+        <cmd:ResourceType mimetype="text/csv">Resource</cmd:ResourceType>
+        <cmd:ResourceRef>{{LANDING}}data.csv</cmd:ResourceRef>
+      </cmd:ResourceProxy>
+    </cmd:ResourceProxyList>
+    <cmd:JournalFileProxyList/>
+    <cmd:ResourceRelationList/>
+  </cmd:Resources>
+  <cmd:Components>
+    <cmdp:OLAC-DcmiTerms>
+      <cmdp:creator>Doe, Jane</cmdp:creator>
+      <cmdp:date>2024-01-03</cmdp:date>
+      <cmdp:description>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</cmdp:description>
+      <cmdp:identifier>{{LANDING}}</cmdp:identifier>
+      <cmdp:language>en</cmdp:language>
+      <cmdp:license>https://creativecommons.org/licenses/by/4.0/</cmdp:license>
+      <cmdp:publisher>F-UJI Test Repository</cmdp:publisher>
+      <cmdp:subject>sea surface temperature</cmdp:subject>
+      <cmdp:subject>test data</cmdp:subject>
+      <cmdp:title>F-UJI Test Dataset: Sea Surface Temperature Sample</cmdp:title>
+      <cmdp:type>Dataset</cmdp:type>
+    </cmdp:OLAC-DcmiTerms>
+  </cmd:Components>
+</cmd:CMD>

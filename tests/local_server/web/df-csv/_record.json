@@ -1,0 +1,6 @@
+{
+  "description": "Data file test: CSV table",
+  "generated_files": {
+    "table.csv": "csv"
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>F-UJI Test Dataset (Microdata, repeated properties)</title></head>
+<body>
+  <!-- schema.org Microdata with repeated properties and nested items:
+       two creators, keywords repeated, identifier as PropertyValue, licence as CreativeWork, two distributions -->
+  <div itemscope itemtype="https://schema.org/Dataset" itemid="{{LANDING}}">
+    <h1 itemprop="name">F-UJI Test Dataset: Sea Surface Temperature Sample</h1>
+    <p itemprop="description">Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</p>
+    <div itemprop="identifier" itemscope itemtype="https://schema.org/PropertyValue">
+      <meta itemprop="propertyID" content="URL">
+      <meta itemprop="value" content="{{LANDING}}">
+    </div>
+    <div itemprop="creator" itemscope itemtype="https://schema.org/Person">
+      <span itemprop="name">Jane Doe</span>
+    </div>
+    <div itemprop="creator" itemscope itemtype="https://schema.org/Person">
+      <span itemprop="name">John Roe</span>
+    </div>
+    <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+      <span itemprop="name">F-UJI Test Repository</span>
+    </div>
+    <meta itemprop="datePublished" content="2024-01-03">
+    <meta itemprop="keywords" content="sea surface temperature">
+    <meta itemprop="keywords" content="test data">
+    <meta itemprop="inLanguage" content="en">
+    <div itemprop="license" itemscope itemtype="https://schema.org/CreativeWork">
+      <span itemprop="name">CC BY 4.0</span>
+      <link itemprop="url" href="https://creativecommons.org/licenses/by/4.0/">
+    </div>
+    <div itemprop="distribution" itemscope itemtype="https://schema.org/DataDownload">
+      <link itemprop="contentUrl" href="{{LANDING}}data.csv">
+      <meta itemprop="encodingFormat" content="text/csv">
+    </div>
+    <div itemprop="distribution" itemscope itemtype="https://schema.org/DataDownload">
+      <link itemprop="contentUrl" href="{{LANDING}}data.json">
+      <meta itemprop="encodingFormat" content="application/json">
+    </div>
+  </div>
+</body>
+</html>

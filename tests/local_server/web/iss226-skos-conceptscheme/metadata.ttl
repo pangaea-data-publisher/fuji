@@ -1,0 +1,21 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<{{LANDING}}> a skos:ConceptScheme ;
+    dcterms:title "F-UJI Test Vocabulary: Sea Surface Parameters"@en ;
+    dcterms:description "A small SKOS concept scheme used as a stable fixture for F-UJI tests."@en ;
+    dcterms:creator <https://orcid.org/0000-0002-1825-0097> ;
+    dcterms:publisher <{{BASE}}/#publisher> ;
+    dcterms:issued "2024-01-03"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept <{{LANDING}}sst> .
+
+<{{LANDING}}sst> a skos:Concept ;
+    skos:prefLabel "sea surface temperature"@en ;
+    skos:inScheme <{{LANDING}}> ;
+    skos:topConceptOf <{{LANDING}}> .
+
+<https://orcid.org/0000-0002-1825-0097> a foaf:Person ; foaf:name "Jane Doe" .
+<{{BASE}}/#publisher> a foaf:Organization ; foaf:name "F-UJI Test Repository" .

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>F-UJI Test Dataset (emb-jsonld-prefixed)</title>
+  <!-- prefixed form: {"schema": "http://schema.org/"} and schema:name -->
+  <script type="application/ld+json">
+  {
+    "@context": {
+      "schema": "http://schema.org/"
+    },
+    "@type": "schema:Dataset",
+    "@id": "{{LANDING}}",
+    "schema:identifier": "{{LANDING}}",
+    "schema:url": {
+      "@id": "{{LANDING}}"
+    },
+    "schema:name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+    "schema:description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+    "schema:datePublished": "2024-01-03",
+    "schema:keywords": [
+      "sea surface temperature",
+      "test data"
+    ],
+    "schema:license": {
+      "@id": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "schema:isAccessibleForFree": true,
+    "schema:creator": {
+      "@type": "schema:Person",
+      "@id": "https://orcid.org/0000-0002-1825-0097",
+      "schema:name": "Jane Doe"
+    },
+    "schema:publisher": {
+      "@type": "schema:Organization",
+      "@id": "{{BASE}}/#publisher",
+      "schema:name": "F-UJI Test Repository"
+    },
+    "schema:distribution": {
+      "@type": "schema:DataDownload",
+      "@id": "{{LANDING}}#distribution-csv",
+      "schema:contentUrl": "{{LANDING}}data.csv",
+      "schema:encodingFormat": "text/csv"
+    }
+  }
+  </script>
+</head>
+<body><h1>F-UJI Test Dataset (emb-jsonld-prefixed)</h1><p>prefixed form: {"schema": "http://schema.org/"} and schema:name</p></body>
+</html>

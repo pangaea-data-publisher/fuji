@@ -1,0 +1,90 @@
+{
+  "agency": "datacite",
+  "clientId": "fujitest.repo",
+  "contentUrl": [
+    "{{LANDING}}data.csv"
+  ],
+  "creators": [
+    {
+      "affiliations": [
+        {
+          "affiliation": "F-UJI Test Repository"
+        }
+      ],
+      "familyName": "Doe",
+      "givenName": "Jane",
+      "name": "Doe, Jane",
+      "nameIdentifiers": [
+        {
+          "nameIdentifier": "https://orcid.org/0000-0002-1825-0097",
+          "nameIdentifierScheme": "ORCID",
+          "schemeURI": "https://orcid.org"
+        }
+      ],
+      "nameType": "Personal"
+    }
+  ],
+  "dates": [
+    {
+      "date": "2024-01-03",
+      "dateType": "Issued"
+    },
+    {
+      "date": "2024-01-03",
+      "dateType": "Created"
+    }
+  ],
+  "descriptions": [
+    {
+      "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+      "descriptionType": "Abstract"
+    }
+  ],
+  "formats": [
+    "text/csv"
+  ],
+  "id": "{{LANDING}}",
+  "identifiers": [
+    {
+      "identifier": "{{LANDING}}",
+      "identifierType": "URL"
+    }
+  ],
+  "language": "en",
+  "providerId": "fujitest",
+  "publicationYear": "2024",
+  "publisher": "F-UJI Test Repository",
+  "rightsList": [
+    {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX",
+      "rightsURI": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "schemaVersion": "http://datacite.org/schema/kernel-4",
+  "sizes": [
+    "138 bytes"
+  ],
+  "state": "findable",
+  "subjects": [
+    {
+      "subject": "sea surface temperature"
+    },
+    {
+      "subject": "test data"
+    }
+  ],
+  "titles": [
+    {
+      "lang": "en",
+      "title": "F-UJI Test Dataset: Sea Surface Temperature Sample"
+    }
+  ],
+  "types": {
+    "resourceType": "Dataset",
+    "resourceTypeGeneral": "Dataset"
+  },
+  "url": "{{LANDING}}",
+  "version": "1.0"
+}

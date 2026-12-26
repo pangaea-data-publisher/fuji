@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: The data link redirects (302) to the file",
+  "file_redirects": {
+    "old.csv": "table.csv"
+  },
+  "generated_files": {
+    "table.csv": "csv"
+  }
+}

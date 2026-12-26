@@ -1,0 +1,9 @@
+{
+  "description": "embedded schema.org JSON-LD, the landing page declares the Croissant profile (Link rel=profile, RFC 6906)",
+  "link_header": [
+    {
+      "href": "http://mlcommons.org/croissant/1.0",
+      "rel": "profile"
+    }
+  ]
+}

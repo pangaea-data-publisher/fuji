@@ -1,0 +1,14 @@
+{
+  "description": "schema.org as @graph, only via signposting",
+  "link_header": [
+    {
+      "href": "{{LANDING}}",
+      "rel": "cite-as"
+    },
+    {
+      "href": "schemaorg-graph.jsonld",
+      "rel": "describedby",
+      "type": "application/ld+json"
+    }
+  ]
+}

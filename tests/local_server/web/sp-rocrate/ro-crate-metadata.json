@@ -1,0 +1,63 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "creator": {
+        "@id": "https://orcid.org/0000-0002-1825-0097"
+      },
+      "datePublished": "2024-01-03",
+      "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+      "hasPart": [
+        {
+          "@id": "data.csv"
+        }
+      ],
+      "identifier": "{{LANDING}}",
+      "keywords": [
+        "sea surface temperature",
+        "test data"
+      ],
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+      "publisher": {
+        "@id": "#publisher"
+      }
+    },
+    {
+      "@id": "data.csv",
+      "@type": "File",
+      "contentSize": "2048",
+      "encodingFormat": "text/csv",
+      "name": "Sea surface temperature table"
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-1825-0097",
+      "@type": "Person",
+      "name": "Jane Doe"
+    },
+    {
+      "@id": "#publisher",
+      "@type": "Organization",
+      "name": "F-UJI Test Repository"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "CC BY 4.0"
+    }
+  ]
+}

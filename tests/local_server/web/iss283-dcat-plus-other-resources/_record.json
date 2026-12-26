@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "Issue #283: DCAT plus another titled resource (the web page) - the generic SPARQL results must not overwrite the DCAT values"
+}

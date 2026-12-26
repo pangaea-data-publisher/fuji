@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/vnd.datacite.datacite+xml": "datacite-sizes.xml",
+    "application/xml": "datacite-sizes.xml"
+  },
+  "description": "Issues #604/#550/#310: DataCite XML with sizes ('2048 bytes') and formats ('text/csv')"
+}

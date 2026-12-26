@@ -1,0 +1,10 @@
+{
+  "description": "tombstone page (410) with embedded JSON-LD and a cite-as Link header: its metadata are read",
+  "landing_status": 410,
+  "link_header": [
+    {
+      "href": "{{LANDING}}",
+      "rel": "cite-as"
+    }
+  ]
+}

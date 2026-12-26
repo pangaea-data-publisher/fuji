@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "The same data file in two sources: embedded JSON-LD gives its type, the DCAT document (content negotiation) its size; the merged data link has both"
+}

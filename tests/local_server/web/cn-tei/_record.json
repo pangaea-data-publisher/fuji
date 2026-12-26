@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "tei.xml"
+  },
+  "description": "TEI P5 header only via content negotiation"
+}

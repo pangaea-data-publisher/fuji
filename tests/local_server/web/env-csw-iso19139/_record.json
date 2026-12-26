@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "csw.xml"
+  },
+  "description": "OGC CSW GetRecordById response with an ISO 19139 record, via content negotiation"
+}

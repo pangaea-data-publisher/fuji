@@ -1,0 +1,9 @@
+{
+  "conneg": {
+    "application/vnd.datacite.datacite+json": "datacite-4.3.json"
+  },
+  "description": "DataCite JSON as of kernel 4.3 (publisher as plain string) only via content negotiation",
+  "mime_types": {
+    "datacite-4.3.json": "application/vnd.datacite.datacite+json"
+  }
+}

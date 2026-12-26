@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "Issue #95: an OWL ontology described with DCTERMS and VANN (as in VOAF)"
+}

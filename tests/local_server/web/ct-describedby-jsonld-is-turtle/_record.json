@@ -1,0 +1,6 @@
+{
+  "description": "<link rel=describedby type=application/ld+json> to a DCAT Turtle document served as text/turtle: the Content-Type of the response decides, not the type attribute of the link",
+  "mime_types": {
+    "dcat.ttl": "text/turtle"
+  }
+}

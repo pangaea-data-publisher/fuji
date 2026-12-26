@@ -1,0 +1,14 @@
+{
+  "description": "signposting only via a JSON linkset, served as application/octet-stream: recognised as JSON by its content",
+  "link_header": [
+    {
+      "href": "linkset.json",
+      "rel": "linkset",
+      "type": "application/linkset+json"
+    }
+  ],
+  "mime_types": {
+    "datacite.xml": "application/vnd.datacite.datacite+xml",
+    "linkset.json": "application/octet-stream"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "Issue #226: a SKOS ConceptScheme (vocabulary) described with DCTERMS"
+}

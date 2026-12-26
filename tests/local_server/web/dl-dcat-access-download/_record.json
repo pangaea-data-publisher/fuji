@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "DCAT distribution with accessURL (the landing page, as DCAT-AP requires) and downloadURL (the file): only the downloadURL is a data link"
+}

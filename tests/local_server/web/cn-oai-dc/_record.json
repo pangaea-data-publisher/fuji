@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "oai_dc.xml"
+  },
+  "description": "oai-dc XML only via content negotiation on the landing page"
+}

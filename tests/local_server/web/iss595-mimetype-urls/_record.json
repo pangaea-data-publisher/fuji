@@ -1,0 +1,3 @@
+{
+  "description": "Issue #595: '@context': {'@vocab': ...}, encodingFormat as mime-type.com URLs, data access via potentialAction/target EntryPoint (contentType + ftps URL), as in the ESIP science-on-schema.org guide"
+}

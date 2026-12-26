@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "Issue #183: dcterms:accessRights pointing to a dcterms:RightsStatement with a description"
+}

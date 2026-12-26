@@ -1,0 +1,47 @@
+{
+  "@context": {
+    "@vocab": "http://schema.org/",
+    "conditionsOfAccess": {
+      "@id": "schema:conditionsOfAccess"
+    },
+    "contentUrl": {
+      "@id": "schema:contentUrl",
+      "@type": "@id"
+    },
+    "dateCreated": {
+      "@id": "schema:dateCreated",
+      "@type": "schema:Date"
+    },
+    "dateModified": {
+      "@id": "schema:dateModified",
+      "@type": "schema:Date"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished",
+      "@type": "schema:Date"
+    },
+    "id": "@id",
+    "identifier": {
+      "@id": "schema:identifier"
+    },
+    "isAccessibleForFree": {
+      "@id": "schema:isAccessibleForFree",
+      "@type": "schema:Boolean"
+    },
+    "license": {
+      "@id": "schema:license",
+      "@type": "@id"
+    },
+    "sameAs": {
+      "@id": "schema:sameAs",
+      "@type": "@id"
+    },
+    "schema": "http://schema.org/",
+    "type": "@type",
+    "url": {
+      "@id": "schema:url",
+      "@type": "@id"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  }
+}

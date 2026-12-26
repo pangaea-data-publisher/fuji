@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "iso19139.xml"
+  },
+  "description": "iso19139 XML only via content negotiation on the landing page"
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>F-UJI Test Dataset (emb-jsonld-haspart)</title>
+  <!-- Dataset with hasPart sub-datasets (several datasets on the page, parent @id = landing page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Dataset",
+    "@id": "{{LANDING}}",
+    "identifier": "{{LANDING}}",
+    "url": "{{LANDING}}",
+    "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+    "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+    "datePublished": "2024-01-03",
+    "keywords": [
+      "sea surface temperature",
+      "test data"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-1825-0097",
+      "name": "Jane Doe"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "{{BASE}}/#publisher",
+      "name": "F-UJI Test Repository"
+    },
+    "distribution": {
+      "@type": "DataDownload",
+      "@id": "{{LANDING}}#distribution-csv",
+      "contentUrl": "{{LANDING}}data.csv",
+      "encodingFormat": "text/csv"
+    },
+    "hasPart": [
+      {
+        "@type": "Dataset",
+        "@id": "{{LANDING}}part-1",
+        "name": "Part 1: January subset",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "@type": "Dataset",
+        "@id": "{{LANDING}}part-2",
+        "name": "Part 2: February subset"
+      }
+    ]
+  }
+  </script>
+</head>
+<body><h1>F-UJI Test Dataset (emb-jsonld-haspart)</h1><p>Dataset with hasPart sub-datasets (several datasets on the page, parent @id = landing page)</p></body>
+</html>

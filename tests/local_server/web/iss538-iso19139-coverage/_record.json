@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "application/vnd.iso19139.metadata+xml": "iso19139-coverage.xml",
+    "application/xml": "iso19139-coverage.xml"
+  },
+  "description": "Issue #538: ISO 19139 gmd:extent with geographic description, bounding box and gml:TimePeriod"
+}

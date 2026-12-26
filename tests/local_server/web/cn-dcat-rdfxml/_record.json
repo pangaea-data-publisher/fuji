@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/rdf+xml": "dcat.rdf"
+  },
+  "description": "dcat-rdfxml only via content negotiation on the landing page"
+}

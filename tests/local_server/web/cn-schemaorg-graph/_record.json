@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/ld+json": "schemaorg-graph.jsonld"
+  },
+  "description": "schema.org as @graph, only via content negotiation"
+}

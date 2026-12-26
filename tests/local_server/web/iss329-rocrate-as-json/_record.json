@@ -1,0 +1,7 @@
+{
+  "description": "Issues #329/#325/#542: the PID resolves directly to an RO-Crate metadata file served as application/json (no HTML landing page); the root Dataset './' must win over the descriptor",
+  "landing_page": "ro-crate-metadata.json",
+  "mime_types": {
+    "ro-crate-metadata.json": "application/json"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "text/turtle": "metadata.ttl"
+  },
+  "description": "Issue #186: size and type of the data in dcat:Distribution (dcat:byteSize, dcat:mediaType)"
+}

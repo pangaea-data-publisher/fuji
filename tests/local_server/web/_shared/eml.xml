@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0 https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd"
+         packageId="{{LANDING}}" system="https://fuji.test">
+  <dataset>
+    <alternateIdentifier>{{LANDING}}</alternateIdentifier>
+    <title>F-UJI Test Dataset: Sea Surface Temperature Sample</title>
+    <creator>
+      <individualName>
+        <givenName>Jane</givenName>
+        <surName>Doe</surName>
+      </individualName>
+      <userId directory="https://orcid.org">https://orcid.org/0000-0002-1825-0097</userId>
+    </creator>
+    <creator>
+      <individualName>
+        <surName>Roe</surName>
+      </individualName>
+    </creator>
+    <creator>
+      <organizationName>F-UJI Test Consortium</organizationName>
+    </creator>
+    <pubDate>2024-01-03</pubDate>
+    <language>en</language>
+    <abstract>
+      <para>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</para>
+    </abstract>
+    <keywordSet>
+      <keyword>sea surface temperature</keyword>
+      <keyword>test data</keyword>
+    </keywordSet>
+    <intellectualRights>
+      <para>https://creativecommons.org/licenses/by/4.0/</para>
+    </intellectualRights>
+    <licensed>
+      <licenseName>Creative Commons Attribution 4.0 International</licenseName>
+      <url>https://creativecommons.org/licenses/by/4.0/</url>
+      <identifier>CC-BY-4.0</identifier>
+    </licensed>
+    <distribution>
+      <online>
+        <url function="download">{{LANDING}}data.csv</url>
+      </online>
+    </distribution>
+    <contact>
+      <organizationName>F-UJI Test Repository</organizationName>
+    </contact>
+    <publisher>
+      <organizationName>F-UJI Test Repository</organizationName>
+      <onlineUrl>{{BASE}}/</onlineUrl>
+    </publisher>
+  </dataset>
+</eml:eml>

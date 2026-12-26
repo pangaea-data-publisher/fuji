@@ -1,0 +1,8 @@
+{
+  "conneg": {
+    "application/vnd.datacite.datacite+xml": "datacite.xml",
+    "application/xml": "datacite.xml"
+  },
+  "content_type_suffix": "; charset=utf-8",
+  "description": "Issue #610: DataCite XML via content negotiation, Content-Type with '; charset=utf-8'"
+}

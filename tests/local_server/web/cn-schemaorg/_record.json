@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/ld+json": "schemaorg.jsonld"
+  },
+  "description": "schemaorg only via content negotiation on the landing page"
+}

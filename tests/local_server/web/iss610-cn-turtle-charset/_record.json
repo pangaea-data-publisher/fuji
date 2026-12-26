@@ -1,0 +1,7 @@
+{
+  "conneg": {
+    "text/turtle": "dcat.ttl"
+  },
+  "content_type_suffix": "; charset=utf-8",
+  "description": "Issue #610: DCAT Turtle via content negotiation, Content-Type with '; charset=utf-8'"
+}

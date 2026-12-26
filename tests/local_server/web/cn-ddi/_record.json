@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "ddi-codebook.xml"
+  },
+  "description": "ddi XML only via content negotiation on the landing page"
+}

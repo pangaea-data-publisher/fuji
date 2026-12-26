@@ -1,0 +1,7 @@
+{
+  "content_type_suffix": "; charset=utf-8",
+  "description": "Issue #610: ISO 19139 linked via <link rel=describedby>, served as 'application/vnd.iso19139.metadata+xml; charset=utf-8'",
+  "mime_types": {
+    "iso19139.xml": "application/vnd.iso19139.metadata+xml"
+  }
+}

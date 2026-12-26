@@ -1,0 +1,6 @@
+{
+  "description": "Issue #402: <link rel=describedby href='getSchemaOrg.php?id=ZA3950'> (relative URL with query string)",
+  "mime_types": {
+    "getSchemaOrg.php": "application/ld+json"
+  }
+}

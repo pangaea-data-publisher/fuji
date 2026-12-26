@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>@context redeclared inside @graph (#304)</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@graph": [
+    {
+      "@context": "https://schema.org/",
+      "@type": "Dataset",
+      "@id": "{{LANDING}}",
+      "identifier": "{{LANDING}}",
+      "name": "F-UJI Test Dataset: Sea Surface Temperature Sample",
+      "description": "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.",
+      "creator": {
+        "@type": "Person",
+        "name": "Jane Doe"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "F-UJI Test Repository"
+      },
+      "datePublished": "2024-01-03",
+      "keywords": [
+        "sea surface temperature",
+        "test data"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{BASE}}/#org",
+      "name": "F-UJI Test Repository"
+    }
+  ]
+}
+  </script>
+</head>
+<body><h1>@context redeclared inside @graph (#304)</h1>
+
+</body>
+</html>

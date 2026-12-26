@@ -1,0 +1,9 @@
+{
+  "description": "Data file test: gzip compressed CSV table",
+  "generated_files": {
+    "table.csv.gz": "csv_gz"
+  },
+  "mime_types": {
+    "table.csv.gz": "application/gzip"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Issue #542: RO-Crate file served as text/plain (as raw.githubusercontent.com does)",
+  "mime_types": {
+    "ro-crate-metadata.json": "text/plain; charset=utf-8"
+  }
+}

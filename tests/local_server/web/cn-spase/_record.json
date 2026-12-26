@@ -1,0 +1,6 @@
+{
+  "conneg": {
+    "application/xml": "spase.xml"
+  },
+  "description": "SPASE 2.6 NumericalData only via content negotiation"
+}

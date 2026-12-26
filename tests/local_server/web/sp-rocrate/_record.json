@@ -1,0 +1,18 @@
+{
+  "description": "RO-Crate metadata file, only via signposting (describedby with the RO-Crate profile)",
+  "link_header": [
+    {
+      "href": "{{LANDING}}",
+      "rel": "cite-as"
+    },
+    {
+      "href": "ro-crate-metadata.json",
+      "profile": "https://w3id.org/ro/crate",
+      "rel": "describedby",
+      "type": "application/ld+json"
+    }
+  ],
+  "mime_types": {
+    "ro-crate-metadata.json": "application/ld+json"
+  }
+}

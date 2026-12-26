@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ddi:DDIInstance xmlns:ddi="ddi:instance:3_2"
+                 xmlns:s="ddi:studyunit:3_2"
+                 xmlns:r="ddi:reusable:3_2"
+                 xmlns:pi="ddi:physicalinstance:3_2"
+                 xmlns:a="ddi:archive:3_2"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="ddi:instance:3_2 http://www.ddialliance.org/Specification/DDI-Lifecycle/3.2/XMLSchema/instance.xsd"
+                 isMaintainable="true">
+  <r:URN>urn:ddi:fuji.test:instance-1:1.0.0</r:URN>
+  <r:Agency>fuji.test</r:Agency>
+  <r:ID>instance-1</r:ID>
+  <r:Version>1.0.0</r:Version>
+  <s:StudyUnit isMaintainable="true">
+    <r:URN>urn:ddi:fuji.test:study-1:1.0.0</r:URN>
+    <r:Agency>fuji.test</r:Agency>
+    <r:ID>study-1</r:ID>
+    <r:Version>1.0.0</r:Version>
+    <r:Citation>
+      <r:Title><r:String xml:lang="en">F-UJI Test Dataset: Sea Surface Temperature Sample</r:String></r:Title>
+      <r:Creator><r:CreatorName><r:String>Doe, Jane</r:String></r:CreatorName></r:Creator>
+      <r:Publisher><r:PublisherName><r:String>F-UJI Test Repository</r:String></r:PublisherName></r:Publisher>
+      <r:PublicationDate><r:SimpleDate>2024-01-03</r:SimpleDate></r:PublicationDate>
+      <r:Language>en</r:Language>
+      <r:InternationalIdentifier>
+        <r:IdentifierContent>{{LANDING}}</r:IdentifierContent>
+        <r:ManagingAgency>URL</r:ManagingAgency>
+      </r:InternationalIdentifier>
+      <r:Copyright><r:String>https://creativecommons.org/licenses/by/4.0/</r:String></r:Copyright>
+    </r:Citation>
+    <r:Abstract><r:Content xml:lang="en">Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</r:Content></r:Abstract>
+    <r:Coverage>
+      <r:TopicalCoverage>
+        <r:URN>urn:ddi:fuji.test:topcov-1:1.0.0</r:URN>
+        <r:Agency>fuji.test</r:Agency>
+        <r:ID>topcov-1</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <r:Subject>sea surface temperature</r:Subject>
+        <r:Subject>test data</r:Subject>
+        <r:Keyword>sea surface temperature</r:Keyword>
+        <r:Keyword>test data</r:Keyword>
+      </r:TopicalCoverage>
+    </r:Coverage>
+    <r:KindOfData>Dataset</r:KindOfData>
+    <pi:PhysicalInstance isMaintainable="true">
+      <r:URN>urn:ddi:fuji.test:physinst-1:1.0.0</r:URN>
+      <r:Agency>fuji.test</r:Agency>
+      <r:ID>physinst-1</r:ID>
+      <r:Version>1.0.0</r:Version>
+      <pi:DataFileIdentification>
+        <pi:DataFileURI>{{LANDING}}data.csv</pi:DataFileURI>
+      </pi:DataFileIdentification>
+    </pi:PhysicalInstance>
+    <a:Archive isMaintainable="true">
+      <r:URN>urn:ddi:fuji.test:archive-1:1.0.0</r:URN>
+      <r:Agency>fuji.test</r:Agency>
+      <r:ID>archive-1</r:ID>
+      <r:Version>1.0.0</r:Version>
+      <a:ArchiveSpecific>
+        <a:DefaultAccess>
+          <r:URN>urn:ddi:fuji.test:access-1:1.0.0</r:URN>
+          <r:Agency>fuji.test</r:Agency>
+          <r:ID>access-1</r:ID>
+          <r:Version>1.0.0</r:Version>
+          <a:AccessConditions>
+            <r:Content>https://creativecommons.org/licenses/by/4.0/</r:Content>
+          </a:AccessConditions>
+        </a:DefaultAccess>
+      </a:ArchiveSpecific>
+    </a:Archive>
+  </s:StudyUnit>
+</ddi:DDIInstance>

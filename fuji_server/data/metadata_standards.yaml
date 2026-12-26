@@ -250,6 +250,8 @@ amb:
     value: msc:m126
   - type: homepage
     value: https://w3id.org/kim/amb/latest/
+  - type: schema
+    value: https://w3id.org/kim/amb/latest/schemas/schema.json
   - type: namespace
     value: https://w3id.org/kim/amb/
   mappings: []
@@ -733,6 +735,8 @@ cessda-data-catalogue-ddi-profiles:
     value: msc:m121
   - type: homepage
     value: https://cmv.cessda.eu/documentation/profiles.html
+  - type: schema
+    value: https://cmv.cessda.eu/profiles/cdc/
   mappings: []
   subject_areas:
   - Sociology
@@ -2205,6 +2209,8 @@ ebucore:
     value: https://tech.ebu.ch/metadata/ebucore
   - type: namespace
     value: http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#
+  - type: schema
+    value: http://www.ebu.ch/metadata/ontologies/ebucore/ebucore.rdf
   mappings: []
   subject_areas:
   - Multidisciplinary
@@ -2432,6 +2438,10 @@ epidoc:
     value: https://epidoc.stoa.org/
   - type: homepage
     value: https://github.com/EpiDoc
+  - type: schema
+    value: https://epidoc.stoa.org/schema/
+  - type: schema
+    value: http://www.stoa.org/epidoc/schema/
   mappings: []
   subject_areas:
   - Archaeology
@@ -3034,6 +3044,10 @@ ifdo:
     value: msc:m134
   - type: homepage
     value: https://marine-imaging.com/fair/
+  - type: schema
+    value: https://marine-imaging.com/fair/schemas/
+  - type: schema
+    value: https://datahub.pages.hzdr.de/marehub/ag-videosimages/fair-marine-images/
   mappings: []
   subject_areas:
   - Marine biology
@@ -4046,6 +4060,8 @@ nbo-q:
     value: msc:m111
   - type: homepage
     value: https://github.com/WU-BIMAC/NBOMicroscopyMetadataSpecs
+  - type: schema
+    value: https://github.com/WU-BIMAC/4DNMetadataSchemaXSD2JSONConverter/blob/master/latest/fullSchema.json
   - type: namespace
     value: http://www.NamespaceTest.org/Schemas/NBO/
   mappings: []
@@ -4336,6 +4352,8 @@ oemetadata:
     value: https://openenergyplatform.github.io/oemetadata/
   - type: homepage
     value: https://github.com/OpenEnergyPlatform/oemetadata
+  - type: schema
+    value: https://raw.githubusercontent.com/OpenEnergyPlatform/oemetadata/
   mappings: []
   subject_areas:
   - Energy
@@ -4690,6 +4708,8 @@ owl:
     value: fuji:m71
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.atygwy
+  - type: homepage
+    value: https://www.w3.org/TR/owl2-overview/
   - type: namespace
     value: http://www.w3.org/2002/07/owl#
   mappings:
@@ -4768,6 +4788,10 @@ plasma-mds:
     value: msc:m105
   - type: homepage
     value: https://www.plasma-mds.org
+  - type: schema
+    value: https://purl.org/plasma-mds
+  - type: schema
+    value: https://www.plasma-mds.org/schema/plasma-mds.json
   mappings: []
   subject_areas:
   - Physics
@@ -5401,6 +5425,8 @@ skos:
     value: fuji:m72
   - type: registry
     value: https://doi.org/10.25504/FAIRsharing.48e326
+  - type: homepage
+    value: https://www.w3.org/TR/skos-reference/
   - type: namespace
     value: http://www.w3.org/2004/02/skos/core#
   mappings:
@@ -5799,6 +5825,10 @@ vra-core:
     value: http://www.vraweb.org/vracore4.htm
   - type: namespace
     value: http://simile.mit.edu/2003/10/ontologies/vraCore3#
+  - type: schema
+    value: http://www.loc.gov/standards/vracore/vra.xsd
+  - type: schema
+    value: http://www.loc.gov/standards/vracore/vra-strict.xsd
   mappings: []
   subject_areas:
   - Cultural heritage

@@ -1,0 +1,15 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<{{LANDING}}> a owl:Ontology ;
+    dcterms:title "F-UJI Test Ontology"@en ;
+    dcterms:description "A minimal OWL ontology used as a stable fixture for F-UJI tests."@en ;
+    dcterms:creator "Jane Doe" ;
+    dcterms:publisher "F-UJI Test Repository" ;
+    dcterms:issued "2024-01-03"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "fujitest" ;
+    vann:preferredNamespaceUri "{{LANDING}}#" ;
+    owl:versionInfo "1.0" .

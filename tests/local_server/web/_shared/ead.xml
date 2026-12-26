@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ead xmlns="urn:isbn:1-931666-22-9"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="urn:isbn:1-931666-22-9 http://www.loc.gov/ead/ead.xsd"
+     audience="external">
+  <eadheader langencoding="iso639-2b" countryencoding="iso3166-1" dateencoding="iso8601">
+    <eadid countrycode="DE" mainagencycode="DE-FUJI" url="{{LANDING}}">{{LANDING}}</eadid>
+    <filedesc>
+      <titlestmt>
+        <titleproper>F-UJI Test Dataset: Sea Surface Temperature Sample</titleproper>
+      </titlestmt>
+      <publicationstmt>
+        <publisher>F-UJI Test Repository</publisher>
+        <date normal="2024-01-03">2024-01-03</date>
+      </publicationstmt>
+    </filedesc>
+    <profiledesc>
+      <langusage>
+        <language langcode="eng">English</language>
+      </langusage>
+    </profiledesc>
+  </eadheader>
+  <archdesc level="collection">
+    <did>
+      <unittitle>F-UJI Test Dataset: Sea Surface Temperature Sample</unittitle>
+      <unitid>FUJI-TEST-SST</unitid>
+      <unitdate normal="2024-01-01/2024-01-03">2024-01-01 to 2024-01-03</unitdate>
+      <origination label="Creator">
+        <persname role="creator">Doe, Jane</persname>
+      </origination>
+      <repository>
+        <corpname>F-UJI Test Repository</corpname>
+      </repository>
+      <abstract>Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests.</abstract>
+      <langmaterial>
+        <language langcode="eng">English</language>
+      </langmaterial>
+      <dao xlink:type="simple" xlink:href="{{LANDING}}data.csv" xlink:role="text/csv"/>
+    </did>
+    <accessrestrict>
+      <p>Open access.</p>
+    </accessrestrict>
+    <userestrict>
+      <p>https://creativecommons.org/licenses/by/4.0/</p>
+    </userestrict>
+    <controlaccess>
+      <subject>sea surface temperature</subject>
+      <subject>test data</subject>
+    </controlaccess>
+  </archdesc>
+</ead>

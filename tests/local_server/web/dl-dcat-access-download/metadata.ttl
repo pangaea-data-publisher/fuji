@@ -1,0 +1,16 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<{{LANDING}}> a dcat:Dataset ;
+    dcterms:title "F-UJI Test Dataset: Sea Surface Temperature Sample" ;
+    dcterms:description "Synthetic sea surface temperature time series used as a stable fixture for F-UJI tests." ;
+    dcat:landingPage <{{LANDING}}> ;
+    dcat:distribution <{{LANDING}}#distribution-csv> .
+
+# DCAT-AP: accessURL is mandatory and often the landing page; downloadURL is the file itself
+<{{LANDING}}#distribution-csv> a dcat:Distribution ;
+    dcat:accessURL <{{LANDING}}> ;
+    dcat:downloadURL <{{LANDING}}data.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    dcat:byteSize "138"^^xsd:nonNegativeInteger .
