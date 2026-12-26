@@ -118,8 +118,6 @@ docker run -d -p 1071:1071 <tag_name>
 
 ### Notes
 
-To avoid Tika startup warning message, set environment variable `TIKA_LOG_PATH`. For more information, see [https://github.com/chrismattmann/tika-python](https://github.com/chrismattmann/tika-python)
-
 If you receive the exception `urllib2.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]` on macOS, run the install command shipped with Python:
 `./Install\ Certificates.command`.
 

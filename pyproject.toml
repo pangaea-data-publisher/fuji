@@ -46,11 +46,6 @@ dependencies = [
   "six~=1.17"
 ]
 description = "FUJI (FAIRsFAIR Data Objects Assessment Service), A service to evaluate FAIR data objects based on FAIRsFAIR Metrics"
-extra-dependencies = [
-  "pytest-asyncio~=1.5",
-  "pytest-recording~=0.13",
-  "pytest-github-actions-annotate-failures~=0.4"
-]
 keywords = [
   "PANGAEA",
   "FAIRsFAIR",
@@ -118,6 +113,7 @@ lint = "pre-commit run --all-files --color=always {args}"
 [tool.hatch.envs.hatch-test]
 # Ref: https://hatch.pypa.io/latest/config/internal/testing/
 extra-dependencies = [
+  "pytest-asyncio~=1.5",
   "pytest-recording~=0.13",
   "pytest-github-actions-annotate-failures~=0.4"
 ]

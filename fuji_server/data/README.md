@@ -2,7 +2,7 @@
 
 - [`linked_vocabs/*.json`](./linked_vocabs): Vocabularies of the ontology registries, used in FsF-I2-01M. Updated by hand with `python -m fuji_server.helper.linked_vocab_harvester` (report only; `--write` changes the files).
 - [`linked_vocab_harvester.yaml`](./linked_vocab_harvester.yaml): Settings of this script.
-- `linked_vocab_review_<source>.tsv` ([bioregistry](./linked_vocab_review_bioregistry.tsv), [tib](./linked_vocab_review_tib.tsv), [ardc](./linked_vocab_review_ardc.tsv), [earthportal](./linked_vocab_review_earthportal.tsv)): Reviewed new namespaces of these registries (`+` is added, `-` is not). Unreviewed namespaces are only reported; `--draft` writes them to a draft of the review file. The other sources (e.g. COAR, EU, CESSDA, LOV) have no review file.
+- [`rejected_namespaces.tsv`](./rejected_namespaces.tsv): Namespaces of Bioregistry, TIB, ARDC and EarthPortal which are no vocabularies (databases, metadata schemas, portals ...) and therefore not added to `linked_vocabs`. New namespaces of these registries are only reported: add those which are no vocabularies to this file (`--draft` creates the lines), `--write --accept` adds the others.
 - [`access_rights.yaml`](./access_rights.yaml): Lists COAR, EPRINTS, EU, OPENAIRE access rights. Used for evaluation of the data access level, FsF-A1-01M, which looks for metadata item `access_level`.
 - [`bioschemastypes.txt`](./bioschemastypes.txt)
 - [`creativeworktypes.txt`](./creativeworktypes.txt)
