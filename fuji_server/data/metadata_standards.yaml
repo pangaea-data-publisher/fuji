@@ -4701,7 +4701,8 @@ openurl-contextobject:
 owl:
   acronym: OWL
   field_of_science:
-  - sciences
+  - natural sciences
+  - semantic web
   identifier:
   - type: local
     value: fuji:m71
@@ -4713,7 +4714,7 @@ owl:
     value: http://www.w3.org/2002/07/owl#
   mappings:
   subject_areas:
-  - Multidisciplinary
+  - Semantic web
   title: Web Ontology Language
   urls:
   - fuji:m71
@@ -5417,7 +5418,8 @@ shoreline-metadata-profile:
 skos:
   acronym: SKOS
   field_of_science:
-  - sciences
+  - natural sciences
+  - semantic web
   identifier:
   - type: local
     value: fuji:m72
@@ -5429,7 +5431,7 @@ skos:
     value: http://www.w3.org/2004/02/skos/core#
   mappings:
   subject_areas:
-  - Multidisciplinary
+  - Semantic web
   title: Simple Knowledge Organization System
   urls:
   - fuji:m72
