@@ -220,7 +220,7 @@ def test_get_long_term_file_formats(temporary_preprocessor: Preprocessor):
 def test_get_open_file_formats(temporary_preprocessor: Preprocessor):
     assert not temporary_preprocessor.open_file_formats
     result = temporary_preprocessor.get_open_file_formats()
-    assert "audio/mp4" in result
+    assert "image/png" in result
     assert result == temporary_preprocessor.open_file_formats
 
 
