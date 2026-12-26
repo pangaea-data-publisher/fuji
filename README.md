@@ -11,7 +11,7 @@ Thanks to [Heinz-Alexander Fuetterer](https://github.com/afuetterer) for his con
 
 ## Overview
 
-F-UJI is a web service to programmatically assess FAIRness of research data objects based on [metrics](https://doi.org/10.5281/zenodo.3775793) developed during the [FAIRsFAIR](https://www.fairsfair.eu/) project. 
+F-UJI is a web service to programmatically assess FAIRness of research data objects based on [metrics](https://doi.org/10.5281/zenodo.3775793) developed during the [FAIRsFAIR](https://www.fairsfair.eu/) project.
 
 The service will be applied to demonstrate the evaluation of objects in repositories selected for in-depth collaboration with the project.
 
@@ -67,18 +67,10 @@ F-UJI uses Playwright for some automated assessments. After installing the Pytho
 playwright install chromium
 ```
 
-### Apache Tika
+### File Format Identification
 
-F-UJI uses [Apache Tika](https://tika.apache.org/) for detecting and analysing
-file formats during data object assessment.
-
-The `tika` Python package is installed automatically as part of F-UJI's
-Python dependencies.
-
-However, **Apache Tika itself must be installed separately** and requires a Java runtime.Tika requires a Java runtime.
-
-If necessary, a custom Tika log path can be configured using the
-`TIKA_LOG_PATH` environment variable.
+Since version 4.1.0 F-UJI no longer uses [Apache Tika](https://tika.apache.org/) for detecting and analysing
+file formats during data object assessment. Instead, [S-UJI](https://github.com/huberrob/s-uji-fair) is used to identify files types and associated mime types.
 
 ## Usage
 Before running the service, please set user details in the configuration file, see config/users.py.
