@@ -419,6 +419,20 @@ mmisw:
     https://w3id.org/bmontology: bmonto
     http://www.w3.org/ns/sosa/: sosa
 bioregistry:
+  # entries with the keyword 'registry' which are vocabularies themselves, the others are directories (OLS, LOV ...)
+  no_directories:
+  - cheminf
+  - ddi
+  - edam.data
+  - loc.authority
+  - loc.classschemes
+  - loc.datatype
+  - loc.ontology
+  - loc.vocabulary
+  - obo
+  - togoid
+  - wikidata.entity
+  - wikidata.property
   subjects:
     bioactivities: biological sciences
     genes: genetics

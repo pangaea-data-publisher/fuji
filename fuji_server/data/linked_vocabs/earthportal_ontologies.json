@@ -354,6 +354,17 @@
     ],
     "uri_format": "https://data.geoscience.fr/ncl/GeolUnitType/$1"
   },
+  "earthportal.linked-data-registry": {
+    "authority": "earthportal",
+    "id": "earthportal.linked-data-registry",
+    "name": "FormaTerre Thesaurus",
+    "prefix": "linked-data-registry",
+    "source": "https://earthportal.eu/",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://purl.org/linked-data/registry/$1"
+  },
   "earthportal.n4e.2": {
     "authority": "earthportal",
     "homepage": "https://earthportal.eu/ontologies/N4E",

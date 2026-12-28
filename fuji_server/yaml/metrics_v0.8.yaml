@@ -424,11 +424,11 @@ metrics:
     metric_test_requirements:
     - expected_values: http://f-uji.net/vocab/semantic_resource
       modality: any
-      comment: Semantic resources listed here are registered or indexed. Metadata schemas and databases are not accepted
+      comment: Semantic resources listed here are registered or indexed, including controlled lists and catalogues of named things (taxa, substances, genes ...). Terms of metadata schemas are accepted only if they are used as values. Links to publications, persons, projects, studies, datasets and software are not accepted
   created_by: FAIRsFAIR
   date_created: 2020-07-08
-  date_updated: 2026-12-23
-  version: 0.7
+  date_updated: 2026-12-27
+  version: 0.8
   total_score: 2
 
 - metric_identifier: FsF-I3-01M

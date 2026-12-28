@@ -55,7 +55,15 @@ ANSWERS = {
             "uri_format": "http://3dmet.example.org/$1",
             "providers": [{"code": "bio2rdf", "uri_format": "http://bio2rdf.org/3dmet:$1"}],
         },
-        "handle": {"name": "Handle", "pattern": "^.+/.+$", "uri_format": "https://hdl.handle.net/$1"},
+        "records": {"name": "Records", "pattern": "^.+/.+$", "uri_format": "https://records.example.org/$1"},
+        "handle": {"name": "Handle", "uri_format": "https://hdl.handle.net/$1"},
+        "ols": {"name": "OLS", "keywords": ["registry"], "uri_format": "http://ols.example.org/ontologies/$1"},
+        "obo": {"name": "OBO", "keywords": ["registry"], "uri_format": "http://obo.example.org/obo/$1"},
+        "loterre": {
+            "name": "Loterre",
+            "keywords": ["registry", "skosmos-server"],
+            "uri_format": "http://loterre.example.org/terms/$1",
+        },
         "no_uri": {"name": "without URI format"},
     },
     "https://api.terminology.tib.eu/api/ontologies": {
@@ -184,7 +192,10 @@ def config():
                 "bioregistry.geonames": "https://www.geonames.org/$1",
                 "bioregistry.3dmet": "http://3dmet.example.org/$1",
                 "bioregistry.3dmet.bio2rdf": "http://bio2rdf.org/3dmet:$1",
+                "bioregistry.records": "https://records.example.org/$1",
                 "bioregistry.handle": "https://hdl.handle.net/$1",
+                "bioregistry.obo": "http://obo.example.org/obo/$1",
+                "bioregistry.loterre": "http://loterre.example.org/terms/$1",
             },
         ),
         (
@@ -275,23 +286,25 @@ def rejected_file(tmp_path, monkeypatch):
 def test_reviewed_source(tmp_path, config, rejected_file):
     """New namespaces are only added with accept, current entries are kept, rejected ones are removed."""
     with rejected_file.open("a", encoding="utf-8") as f:
-        f.write("bioregistry\thdl.handle.net\tHandle\ntib\tgeonames.org\tonly rejected for tib\n")
+        f.write("bioregistry\trecords.example.org\tRecords\tdataset\ntib\tgeonames.org\tonly rejected for tib\t\n")
     old = {
         "bioregistry.geonames": {"prefix": "geonames", "uri_format": "http://sws.example.org/$1"},
         "bioregistry.taxonomy": {"prefix": "taxonomy", "uri_format": "http://identifiers.org/taxonomy/$1"},
     }
-    rejected = {"bioregistry.handle": {"prefix": "handle", "uri_format": "https://hdl.handle.net/$1"}}
+    rejected = {"bioregistry.records": {"prefix": "records", "uri_format": "https://records.example.org/$1"}}
     (tmp_path / "bioregistry_ontologies.json").write_text(json.dumps(old | rejected), encoding="utf-8")
     _, report = run(tmp_path, config, ["bioregistry"], write=True)
     assert read(tmp_path, "bioregistry") == old
-    assert "new namespaces, not added (--accept adds them) (3)" in report and "- geonames.org" in report
+    assert "new namespaces, not added (--accept adds them) (4)" in report and "- geonames.org" in report
     assert "- identifiers.org/taxonomy" in report
     assert "in rejected_namespaces.tsv, removed (1)" in report
     run(tmp_path, config, ["bioregistry"], write=True, accept=True)
     entries = read(tmp_path, "bioregistry")
     assert old.items() <= entries.items()
     assert "geonames.org" in {harvester.namespace(entry) for entry in entries.values()}
-    assert "hdl.handle.net" not in {harvester.namespace(entry) for entry in entries.values()}
+    assert not {"records.example.org", "hdl.handle.net", "bio2rdf.org/3dmet:"} & {
+        harvester.namespace(entry) for entry in entries.values()
+    }
 
 
 @pytest.mark.parametrize("path", ["vocabulary", "v2/vocabularies"])
@@ -303,6 +316,17 @@ def test_cessda_versions(config, path, version):
     iri = f"https://vocabularies.cessda.eu/{path}/TopicClassification{version}"
     assert helper.get_linked_vocab_by_iri(iri)["prefix"] == "TopicClassification"
     assert helper.get_linked_vocab_by_iri(iri, isnamespaceIRI=True, vocabularies_only=True)
+
+
+def test_min_ratio_of_reviewed_sources():
+    """Entries dropped by the registry are kept, so the file has more entries than the registry."""
+
+    def entries(number):
+        return {str(i): {"name": str(i), "uri_format": f"http://example.org/{i}/$1"} for i in range(number)}
+
+    for rejected, number, too_small in ((None, 7, True), (None, 8, False), ({}, 3, True), ({}, 4, False)):
+        update = harvester.Update("x", entries(number), entries(10), {}, rejected=rejected)
+        assert update.too_small(0.8) is too_small
 
 
 def test_missing_rejected_file(tmp_path, config, rejected_file):
@@ -363,18 +387,22 @@ def test_concept_namespaces(iris, expected):
 
 def test_rejected_file():
     rejected = harvester.load_rejected("bioregistry")
-    assert {"hdl.handle.net", "iana.org/assignments/media-types"} <= rejected
-    assert not {"qudt.org/vocab/unit", "vocab.getty.edu/aat"} & rejected
-    assert {"w3.org/ns", "w3id.org/tib/datacite/class"} <= harvester.load_rejected("tib")
-    assert "purl.org/linked-data/registry" in harvester.load_rejected("earthportal")
-    assert "opengis.net/def/crs/EPSG/0" in harvester.load_rejected("ardc")
+    assert {
+        "europepmc.org/abstract/MED",
+        "gepris.dfg.de/gepris/projekt",
+        "ddbj.nig.ac.jp/search/entry/biosample",
+    } <= rejected
+    assert not {"qudt.org/vocab/unit", "catalogueoflife.org/data/taxon", "id.loc.gov/vocabulary/iso639-2"} & rejected
+    assert {"w3.org/ns", "eionet.europa.eu/gemet/source"} <= harvester.load_rejected("tib")
+    assert "theia-spatial" in harvester.load_rejected("earthportal")
+    assert "vocabularies.coar-repositories.org" in harvester.load_rejected("ardc")
     assert harvester.load_rejected("lov") is None
 
 
 def test_rejected_namespaces_are_not_in_the_lists():
     rows = [line.split("\t") for line in harvester.REJECTED_FILE.read_text(encoding="utf-8").splitlines()]
     assert "\t".join(rows[0]) == harvester.REJECTED_HEADER
-    assert all(len(row) == 3 and row[0] in harvester.REVIEWED_SOURCES for row in rows[1:])
+    assert all(len(row) == 4 and row[3] and row[0] in harvester.REVIEWED_SOURCES for row in rows[1:])
     assert len({tuple(row[:2]) for row in rows}) == len(rows)
     for source in harvester.REVIEWED_SOURCES:
         entries = read(LinkedVocabHelper.linked_vocabs_dir, source)
@@ -384,15 +412,19 @@ def test_rejected_namespaces_are_not_in_the_lists():
 def test_report_does_not_write(tmp_path, config, no_review):
     failed, report = run(tmp_path, config, ["bioregistry"])
     assert not failed and not list(tmp_path.iterdir())
-    # hdl.handle.net and bio2rdf.org are on the list, 3dmet.example.org is a bare host without id pattern
-    assert "suspicious new namespaces (3)" in report
+    # 3dmet.example.org is a bare host without id pattern
+    assert "suspicious new namespaces (1)" in report
+    # hosts of ignored_hosts.txt and directories of vocabularies are left out
+    assert not any(host in report for host in ("hdl.handle.net", "bio2rdf.org", "ols.example.org"))
 
 
 def test_suspicious_namespaces_are_left_out(tmp_path, config, no_review):
     run(tmp_path, config, ["bioregistry"], write=True)
-    assert set(read(tmp_path, "bioregistry")) == {"bioregistry.geonames"}
+    assert set(read(tmp_path, "bioregistry")) == {
+        f"bioregistry.{prefix}" for prefix in ("geonames", "loterre", "obo", "records")
+    }
     run(tmp_path, config, ["bioregistry"], write=True, include_suspicious=True)
-    assert "bioregistry.handle" in read(tmp_path, "bioregistry")
+    assert "bioregistry.3dmet" in read(tmp_path, "bioregistry")
 
 
 def test_namespaces_of_other_files_are_not_new(tmp_path, config):

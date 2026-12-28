@@ -1,0 +1,47 @@
+# Hosts whose namespaces never count as vocabulary, used by the server (LinkedVocabHelper) and by the harvester.
+# One host per line, its subdomains are included. '!' at the start of a line: namespace of a vocabulary on such a
+# host which counts nevertheless. '#' at the start of a line: comment
+
+# identifiers of publications, persons, organisations and arbitrary objects
+doi.org
+orcid.org
+ror.org
+isni.org
+viaf.org
+arxiv.org
+zenodo.org
+researcherid.com
+seipid.com
+nbn-resolving.org
+hdl.handle.net
+n2t.net
+docid.africapidalliance.org
+raid.org
+xframework.id
+ipfs.io
+opencitations.net
+worldcat.org
+isbnsearch.org
+portal.issn.org
+lccn.loc.gov
+oid-base.com
+oid-info.com
+oid-rep.orange-labs.fr
+
+# repositories and registries
+github.com
+fairsharing.org
+
+# copies of other sources, not the namespaces of the publishers
+bio2rdf.org
+biopragmatics.github.io
+
+# vocabularies on these hosts
+! doi.org/10.29172
+! doi.org/10.1351/goldbook.
+! dx.doi.org/10.1351/goldbook.
+! hdl.handle.net/11459
+! fairsharing.org/ontology/
+! github.com/w3c/vsso-core
+! github.com/tibonto/educor
+! vocabulary.raid.org/

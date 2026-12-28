@@ -29,8 +29,10 @@ EXCLUDED = [
     "https://registry.identifiers.org/registry/",
     "https://pubmed.ncbi.nlm.nih.gov/",
     "https://www.kaggle.com/",
-    "http://publications.europa.eu/resource/authority/language",
-    "http://publications.europa.eu/resource/authority/file-type",
+    "http://www.ncbi.nlm.nih.gov/pubmed/",
+    "https://clinicaltrials.gov/ct2/show/",
+    "https://pypi.org/project/",
+    "http://spdx.org/rdf/terms#",  # schema, counts only if used as value
 ]
 VOCABULARIES = [
     "http://purl.obolibrary.org/obo/",
@@ -47,6 +49,19 @@ VOCABULARIES = [
     "http://sws.geonames.org",
     "https://spdx.org/licenses/",
     "http://publications.europa.eu/resource/authority/licence",
+    # controlled lists which describe the record
+    "http://publications.europa.eu/resource/authority/language",
+    "http://publications.europa.eu/resource/authority/file-type",
+    "http://id.loc.gov/vocabulary/iso639-2",
+    "https://www.iana.org/assignments/media-types",
+    # catalogues of taxa and substances
+    "https://www.catalogueoflife.org/data/taxon",
+    "https://www.uniprot.org/uniprotkb",
+    "https://lpsn.dsmz.de/species/escherichia-coli",
+    "http://marineregions.org/mrgid",
+    # vocabularies on hosts of ignored_hosts.txt
+    "https://doi.org/10.29172",
+    "https://vocabulary.raid.org/contributor.role.id",
 ]
 
 
@@ -93,6 +108,35 @@ def test_ids_below_bare_host(helper, iri, expected):
 )
 def test_eu_and_geonames_terms(helper, iri):
     assert helper.get_linked_vocab_by_iri(iri, vocabularies_only=True)
+
+
+@pytest.mark.parametrize(
+    "iri, expected",
+    [
+        ("https://doi.org/10.29172/7c8a2b1e-0000-4b1f-9f0a-000000000000", True),  # PhySH
+        ("https://doi.org/10.1351/goldbook.A00001", True),
+        ("https://doi.org/10.1594/PANGAEA.744818", False),
+        ("https://orcid.org/0000-0002-1825-0097", False),
+        ("http://hdl.handle.net/10273/ABC", False),
+        ("http://www.worldcat.org/oclc/1", False),
+        ("http://bio2rdf.org/go:0008150", False),
+        ("http://bio2rdf.org/wormbase_vocabulary:Gene", False),
+        ("https://github.com/w3c/vsso-core#x", True),
+        ("https://github.com/pangaea-data-publisher/fuji", False),
+    ],
+)
+def test_ignored_hosts(helper, iri, expected):
+    assert bool(helper.get_linked_vocab_by_iri(iri)) is expected
+
+
+def test_exceptions_of_ignored_hosts():
+    """Every exception is on an ignored host and used by a registry entry."""
+    hosts, exceptions = LinkedVocabHelper.load_ignored_hosts()
+    registered = [normalize(ns) for ns in LinkedVocabHelper().linked_vocab_index.namespaces]
+    for exception in exceptions:
+        assert any(exception.split("/")[0].endswith(host) for host in hosts), exception
+    unused = [e for e in exceptions if not any(ns.startswith(e) for ns in registered)]
+    assert not unused
 
 
 def test_list_is_in_registries(helper):
@@ -145,7 +189,7 @@ def test_reasons():
     assert reasons["http://www.isotc211.org/2005/gmd"].startswith("metadata schema")
     assert "FsF-R1.2-01M" in reasons["http://www.w3.org/ns/prov#"]
     assert reasons["https://www.kaggle.com/"].startswith("database")
-    assert reasons["http://publications.europa.eu/resource/authority/language"].startswith("EU authority table")
+    assert reasons["http://www.ncbi.nlm.nih.gov/pubmed/"].startswith("publication")
 
 
 ISO_NAMESPACES = [

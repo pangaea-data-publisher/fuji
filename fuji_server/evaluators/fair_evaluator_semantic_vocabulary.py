@@ -6,6 +6,7 @@ import fnmatch
 
 from fuji_server.evaluators.fair_evaluator import FAIREvaluator
 from fuji_server.helper.linked_vocab_helper import LinkedVocabHelper
+from fuji_server.helper.namespace_matcher import normalize
 from fuji_server.models.semantic_vocabulary import SemanticVocabulary
 from fuji_server.models.semantic_vocabulary_output_inner import SemanticVocabularyOutputInner
 
@@ -25,6 +26,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
     """
 
     namespace_classes = None  # result of lookupNamespaces
+    value_namespaces = None  # registered namespaces of terms used as values
 
     def __init__(self, fuji_instance):
         FAIREvaluator.__init__(self, fuji_instance)
@@ -102,12 +104,27 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
             if not lov_entry:
                 not_registered.append(ns_uri)
                 continue
-            reason = lov_helper.linked_vocab_index.non_vocabulary_reason(lov_entry)
-            if reason:
+            index = lov_helper.linked_vocab_index
+            name = lov_entry.get("name") or lov_entry.get("prefix") or lov_entry["namespace"]
+            reason = index.non_vocabulary_reason(lov_entry)
+            if reason and index.counts_as_value(lov_entry) and self.isUsedAsValue(lov_entry["namespace"]):
+                counted[ns_uri] = f"{name}, used as value"
+            elif reason:
                 not_counted.setdefault(reason, []).append(ns_uri)
             else:
-                counted[ns_uri] = lov_entry.get("name") or lov_entry.get("prefix") or lov_entry["namespace"]
+                counted[ns_uri] = name
         return counted, not_counted, not_registered
+
+    def setValueNamespaces(self):
+        self.value_namespaces = {
+            normalize(namespace)
+            for namespace, entry in (self.fuji.linked_namespace_uri or {}).items()
+            if (entry or {}).get("as_value")
+        }
+
+    def isUsedAsValue(self, namespace):
+        """A term of the namespace is the value of a property, e.g. spdx:algorithm spdx:checksumAlgorithm_sha1"""
+        return normalize(namespace) in (self.value_namespaces or ())
 
     def lookupNamespaces(self):
         """classifyNamespaces for the namespaces of the metadata, done and logged once for both tests:
@@ -192,6 +209,7 @@ class FAIREvaluatorSemanticVocabulary(FAIREvaluator):
         )
 
         test_status = "fail"
+        self.setValueNamespaces()
         # remove duplicates and default namespaces
         self.fuji.namespace_uri, common = self.removeDefaultVocabularies(self.fuji.namespace_uri)
         self.fuji.linked_namespace_uri, common_linked = self.removeDefaultVocabularies(self.fuji.linked_namespace_uri)

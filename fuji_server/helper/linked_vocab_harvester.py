@@ -42,7 +42,7 @@ from fuji_server.helper.namespace_matcher import normalize
 
 CONFIG_FILE = LinkedVocabHelper.fuji_server_dir / "data/linked_vocab_harvester.yaml"
 REJECTED_FILE = LinkedVocabHelper.fuji_server_dir / "data/rejected_namespaces.tsv"
-REJECTED_HEADER = "registry\tnamespace\tname"
+REJECTED_HEADER = "registry\tnamespace\tname\treason"
 EARTH = "earth and related environmental sciences"
 REVIEWED_SOURCES = (
     "bioregistry",
@@ -279,13 +279,18 @@ def harvest_cessda(client, config):
 
 
 def harvest_bioregistry(client, config):
-    """Bioregistry: the URI formats of an entry (also for RDF) and those of its providers"""
+    """Bioregistry: the URI formats of an entry (also for RDF) and those of its providers. Directories of vocabularies
+    (keyword 'registry', this includes the Metaregistry) are left out, but not the servers which publish the terms"""
     exports = "https://raw.githubusercontent.com/biopragmatics/bioregistry/main/exports/"
     registry = client.json(exports + "registry/registry.json")
     subject_map = config["bioregistry"]["subjects"]
+    no_directories = config["bioregistry"].get("no_directories") or []
     entries = {}
     for key, record in registry.items():
         prefix = record.get("prefix") or key.lstrip("_")
+        keywords = set(record.get("keywords") or [])
+        if "registry" in keywords and "skosmos-server" not in keywords and prefix not in no_directories:
+            continue
         formats = [(None, record.get("uri_format")), ("rdf", record.get("rdf_uri_format"))]
         formats += [(provider.get("code"), provider.get("uri_format")) for provider in record.get("providers") or []]
         subjects = sorted({subject_map[k] for k in record.get("keywords") or [] if subject_map.get(k)})
@@ -574,7 +579,13 @@ class Update:
         accept=False,
     ):
         self.source = source
-        self.harvested = {k: v for k, v in harvested.items() if v.get("uri_format")}
+        self.reviewed = rejected is not None
+        # hosts of ignored_hosts.txt: the server does not use these entries either
+        self.harvested = {
+            k: v
+            for k, v in harvested.items()
+            if v.get("uri_format") and not LinkedVocabHelper.is_ignored_domain(v["uri_format"])
+        }
         self.without_namespace = sorted(v["name"] for v in harvested.values() if not v.get("uri_format"))
         self.current = current
         old = {namespace(e) for e in current.values() if e.get("uri_format")}
@@ -621,9 +632,12 @@ class Update:
         names = {}
         for entry in self.harvested.values():
             names.setdefault(namespace(entry), []).append(str(entry.get("name")))
-        return ["{}\t{}\t{}".format(self.source, ns, " | ".join(dict.fromkeys(names[ns]))) for ns in self.unreviewed]
+        return ["{}\t{}\t{}\t".format(self.source, ns, " | ".join(dict.fromkeys(names[ns]))) for ns in self.unreviewed]
 
     def too_small(self, min_ratio):
+        """Reviewed sources keep their entries, also those the registry dropped: they need only half of the ratio"""
+        if self.reviewed:
+            min_ratio /= 2
         return not self.harvested or len(self.harvested) < min_ratio * len(self.current)
 
     def report(self, limit=20):

@@ -52,6 +52,18 @@ DCAT_NS = Namespace("http://www.w3.org/ns/dcat#")
 OWL_NS = Namespace("http://www.w3.org/2002/07/owl#")
 # vocabularies as a whole (see get_ontology_metadata): treated like a schema.org CreativeWork (DefinedTermSet)
 ONTOLOGY_TYPES = frozenset({OWL_NS.Ontology, SKOS.ConceptScheme, SKOS.Collection})
+# their objects name types and the schemas used, they are no values from a vocabulary
+SCHEMA_PREDICATES = frozenset(
+    {
+        RDF.type,
+        RDFS.isDefinedBy,
+        DCTERMS.conformsTo,
+        SCHEMA_CONFORMS_TO,
+        SCHEMA_HTTP.conformsTo,
+        OWL_NS.imports,
+        rdflib.URIRef("http://rdfs.org/ns/void#vocabulary"),
+    }
+)
 
 
 def _rdflib_format(content_type):
@@ -171,11 +183,17 @@ class MetaDataCollectorRdf(MetaDataCollector):
         self.preloaded_response = response
 
     def getAllURIS(self, graph):
-        founduris = []
-        for link in list(graph.objects()):
+        """URIs of the objects -> (values of properties, others: types and the schemas the metadata conform to)"""
+        values, others = set(), set()
+        for _subject, predicate, link in graph:
             if isinstance(link, rdflib.term.URIRef):
-                founduris.append(str(link))
-        return founduris
+                (others if predicate in SCHEMA_PREDICATES else values).add(str(link))
+        return sorted(values), sorted(others - values)
+
+    def set_graph_linked_namespaces(self, graph):
+        values, others = self.getAllURIS(graph)
+        self.setLinkedNamespaces(values)
+        self.setLinkedNamespaces(others, as_value=False)
 
     def set_namespaces(self, graph):
         namespaces = {}
@@ -416,7 +434,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                                 finally:
                                     warning_timer.cancel()
 
-                                self.setLinkedNamespaces(self.getAllURIS(jsonldgraph))
+                                self.set_graph_linked_namespaces(jsonldgraph)
 
                         except Exception as e:
                             self.logger.info(f"FsF-F2-01M : Parsing error (RDFLib), failed to extract JSON-LD -: {e}")
@@ -465,7 +483,7 @@ class MetaDataCollectorRdf(MetaDataCollector):
                             graph = rdflib.Graph(identifier=self.resolved_url)
                             graph.parse(data=rdf_response, format=parse_format)
                             rdf_response_graph = graph
-                            self.setLinkedNamespaces(self.getAllURIS(rdf_response_graph))
+                            self.set_graph_linked_namespaces(rdf_response_graph)
                             RDFparsed = True
                         except Exception as e:
                             # <unknown>:74964:92: unclosed token

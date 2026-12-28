@@ -11,8 +11,11 @@ COPY README.md pyproject.toml ./
 COPY fuji_server ./fuji_server
 RUN pip install --no-cache-dir .
 
-# F-UJI starts a headless browser at startup
-RUN python3 -m playwright install --with-deps chromium
+# libatomic1 is required by the Node.js binary bundled with Playwright
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && python3 -m playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/*
 
 # Docker doesn't like 'localhost'
 RUN sed -i "s|localhost|0.0.0.0 |g" ./fuji_server/config/server.ini

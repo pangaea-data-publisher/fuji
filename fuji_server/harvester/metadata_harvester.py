@@ -1037,7 +1037,9 @@ class MetadataHarvester:
                     schemaorg_dict = self.exclude_null(schemaorg_dict)
                     if schemaorg_dict:
                         self.namespace_uri.extend(schemaorg_collector_embedded.namespaces)
-                        self.linked_namespace_uri.update(schemaorg_collector_embedded.getLinkedNamespaces())
+                        MetaDataCollector.merge_linked_namespaces(
+                            self.linked_namespace_uri, schemaorg_collector_embedded.getLinkedNamespaces()
+                        )
                         self.add_metadata_source(source_schemaorg)
                         # if schemaorg_dict.get("related_resources"):
                         # add object type for future reference
@@ -1294,6 +1296,7 @@ class MetadataHarvester:
 
     async def _merge_rdf_negotiated(self, targeturl, neg_rdf_collector, source_rdf, rdf_dict):
         self.namespace_uri.extend(neg_rdf_collector.getNamespaces())
+        MetaDataCollector.merge_linked_namespaces(self.linked_namespace_uri, neg_rdf_collector.getLinkedNamespaces())
         rdf_dict = self.exclude_null(rdf_dict)
         if rdf_dict:
             self.logger.log(
@@ -1354,6 +1357,9 @@ class MetadataHarvester:
         schemaorg_dict = self.exclude_null(schemaorg_dict)
         if schemaorg_dict:
             self.namespace_uri.extend(schemaorg_collector_negotiated.namespaces)
+            MetaDataCollector.merge_linked_namespaces(
+                self.linked_namespace_uri, schemaorg_collector_negotiated.getLinkedNamespaces()
+            )
             self.add_metadata_source(source_schemaorg)
             await self.merge_metadata(
                 schemaorg_dict,
@@ -1414,7 +1420,9 @@ class MetadataHarvester:
         if namespaces:
             self.namespace_uri.extend(namespaces)
             neg_namespace = namespaces[0]
-        self.linked_namespace_uri.update(negotiated_xml_collector.getLinkedNamespaces())
+        MetaDataCollector.merge_linked_namespaces(
+            self.linked_namespace_uri, negotiated_xml_collector.getLinkedNamespaces()
+        )
         # also XML without recognized data is recorded (its namespaces identify the metadata standard)
         if metadata_neg_dict or namespaces:
             if metadata_neg_dict:
@@ -1709,6 +1717,7 @@ class MetadataHarvester:
 
     async def _merge_linked_rdf(self, metadata_link, typed_rdf_collector, source_rdf, rdf_dict):
         self.namespace_uri.extend(typed_rdf_collector.getNamespaces())
+        MetaDataCollector.merge_linked_namespaces(self.linked_namespace_uri, typed_rdf_collector.getLinkedNamespaces())
         rdf_dict = self.exclude_null(rdf_dict)
         if rdf_dict:
             self.logger.log(
@@ -1770,7 +1779,7 @@ class MetadataHarvester:
         if len(linked_xml_collector.getNamespaces()) > 0:
             lkd_namespace = linked_xml_collector.getNamespaces()[0]
             self.namespace_uri.extend(linked_xml_collector.getNamespaces())
-        self.linked_namespace_uri.update(linked_xml_collector.getLinkedNamespaces())
+        MetaDataCollector.merge_linked_namespaces(self.linked_namespace_uri, linked_xml_collector.getLinkedNamespaces())
         if linked_xml_dict:
             if metadata_link.get("source") == MetadataOfferingMethods.SIGNPOSTING.name:
                 source_linked_xml = MetadataSources.XML_SIGNPOSTING_LINKS
@@ -2015,6 +2024,9 @@ class MetadataHarvester:
                 self.add_metadata_source(MetadataSources.RDFA_EMBEDDED)
 
                 self.namespace_uri.extend(rdfa_collector.getNamespaces())
+                MetaDataCollector.merge_linked_namespaces(
+                    self.linked_namespace_uri, rdfa_collector.getLinkedNamespaces()
+                )
 
                 rdfa_dict = self.exclude_null(rdfa_dict)
 

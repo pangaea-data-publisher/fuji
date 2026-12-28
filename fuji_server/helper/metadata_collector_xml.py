@@ -68,6 +68,7 @@ class MetaDataCollectorXML(MetaDataCollector):
         self.accept_type = AcceptTypes.xml
 
     def getAllURIs(self, metatree):
+        """URLs and URNs given as text or attribute value, without those of the schema (xsi:schemaLocation)"""
         founduris = []
         try:
             # all text element values
@@ -78,7 +79,7 @@ class MetaDataCollectorXML(MetaDataCollector):
                         if is_url(el) or is_urn(el):
                             founduris.append(str(el))
             # all attribute values
-            alr = metatree.xpath("//@*")
+            alr = metatree.xpath("//@*[namespace-uri() != 'http://www.w3.org/2001/XMLSchema-instance']")
             for al in alr:
                 if al not in founduris:
                     if is_url(al) or is_urn(al):

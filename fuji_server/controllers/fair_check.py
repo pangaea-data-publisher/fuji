@@ -57,7 +57,7 @@ from fuji_server.harvester.data_harvester import DataHarvester
 from fuji_server.harvester.github_harvester import GithubHarvester
 from fuji_server.harvester.metadata_harvester import MetadataHarvester
 from fuji_server.helper.linked_vocab_helper import LinkedVocabHelper
-from fuji_server.helper.metadata_collector import MetadataOfferingMethods
+from fuji_server.helper.metadata_collector import MetaDataCollector, MetadataOfferingMethods
 from fuji_server.helper.metadata_mapper import Mapper
 from fuji_server.helper.metric_helper import MetricHelper
 from fuji_server.helper.preprocessor import Preprocessor
@@ -469,7 +469,9 @@ class FAIRCheck:
         self.repeat_pid_check = self.metadata_harvester.repeat_pid_check
         self.namespace_uri.extend(self.metadata_harvester.namespace_uri)
         self.metadata_sources.extend(self.metadata_harvester.metadata_sources)
-        self.linked_namespace_uri.update(self.metadata_harvester.linked_namespace_uri)
+        MetaDataCollector.merge_linked_namespaces(
+            self.linked_namespace_uri, self.metadata_harvester.linked_namespace_uri
+        )
         self.related_resources.extend(self.metadata_harvester.related_resources)
         self.related_resources = list({v["related_resource"]: v for v in self.related_resources}.values())
         self.landing_url = self.metadata_harvester.landing_url
@@ -487,7 +489,9 @@ class FAIRCheck:
         self.repeat_pid_check = self.metadata_harvester.repeat_pid_check
         self.namespace_uri.extend(self.metadata_harvester.namespace_uri)
         self.metadata_sources.extend(self.metadata_harvester.metadata_sources)
-        self.linked_namespace_uri.update(self.metadata_harvester.linked_namespace_uri)
+        MetaDataCollector.merge_linked_namespaces(
+            self.linked_namespace_uri, self.metadata_harvester.linked_namespace_uri
+        )
         self.related_resources.extend(self.metadata_harvester.related_resources)
         self.related_resources = list(
             {v["related_resource"]: v for v in self.related_resources if v.get("related_resource")}.values()

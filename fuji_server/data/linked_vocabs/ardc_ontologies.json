@@ -1,4 +1,13 @@
 {
+  "ardc.adaanzleadvocabulary": {
+    "authority": "ardc",
+    "id": "ardc.adaanzleadvocabulary",
+    "name": "ANZLEAD_Parties",
+    "prefix": "adaanzleadvocabulary",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://editor.vocabs.ands.org.au/ADAANZLEADVocabulary/$1"
+  },
   "ardc.address-types": {
     "authority": "ardc",
     "description": "This vocabulary contains types of addresses as described by the Geocoded National Address File (GNAF). The vocabulary is derived from the GNAF's Address Type code list which is presented within the relational database versions of the GNAF as an authority table (lookup table). The values here are documented in the GNAF product guide. This vocabulary was originally created from the December 2017 version of that guide.",
@@ -76,6 +85,15 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "https://w3id.org/auscope-geochemistry-network/geochemistry/analysis-scale/$1"
+  },
+  "ardc.andsvocabsforvocabschema": {
+    "authority": "ardc",
+    "id": "ardc.andsvocabsforvocabschema",
+    "name": "Vocabularies for Vocabulary Schema",
+    "prefix": "andsvocabsforvocabschema",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://ands.poolparty.biz/ANDSVocabsforVocabSchema/$1"
   },
   "ardc.anzsrc-2020-for": {
     "authority": "ardc",
@@ -335,6 +353,24 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "http://anzsoil.org/def/au/asls/vegetation/$1"
+  },
+  "ardc.au": {
+    "authority": "ardc",
+    "id": "ardc.au",
+    "name": "APPN Adelaide University",
+    "prefix": "au",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://id.plantphenomics.org.au/AU/$1"
+  },
+  "ardc.au-research-vocabulary-rifcs": {
+    "authority": "ardc",
+    "id": "ardc.au-research-vocabulary-rifcs",
+    "name": "Registry Interchange Format - Collections and Services (Vocabularies)",
+    "prefix": "au-research-vocabulary-rifcs",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://purl.org/au-research/vocabulary/RIFCS/$1"
   },
   "ardc.ausplots-forest-methods": {
     "authority": "ardc",
@@ -744,6 +780,24 @@
     "subjects": [],
     "uri_format": "http://resource.geosciml.org/classifier/cgi/contacttype/$1"
   },
+  "ardc.contributor-position-schema": {
+    "authority": "ardc",
+    "id": "ardc.contributor-position-schema",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "contributor-position-schema",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/contributor.position.schema/$1"
+  },
+  "ardc.contributor-role-id": {
+    "authority": "ardc",
+    "id": "ardc.contributor-role-id",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "contributor-role-id",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/contributor.role.id/$1"
+  },
   "ardc.convention-code-for-strike-and-dip-measurements": {
     "authority": "ardc",
     "description": "This scheme describes the concept space for specifying the convention used for reporting the orientation of a planar feature, as defined by the IUGS Commission for Geoscience Information (CGI) Geoscience Terminology Working Group. By extension, it includes all concepts in this conceptScheme, as well as concepts in any previous versions of the scheme. Designed for use in CGI_PlanarOrientation properties in GeoSciML GeologicStructures.",
@@ -765,6 +819,60 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "https://w3id.org/auscope-geochemistry-network/geochemistry/data-reduction-software/$1"
+  },
+  "ardc.def-crs-epsg-0": {
+    "authority": "ardc",
+    "id": "ardc.def-crs-epsg-0",
+    "name": "NEII SRS Name",
+    "prefix": "def-crs-epsg-0",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://opengis.net/def/crs/EPSG/0/$1"
+  },
+  "ardc.def-voc-ga-associationtype": {
+    "authority": "ardc",
+    "id": "ardc.def-voc-ga-associationtype",
+    "name": "Association Type",
+    "prefix": "def-voc-ga-associationtype",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://pid.geoscience.gov.au/def/voc/ga/associationtype/$1"
+  },
+  "ardc.def-voc-ga-onlinefunction": {
+    "authority": "ardc",
+    "id": "ardc.def-voc-ga-onlinefunction",
+    "name": "OnLine Function",
+    "prefix": "def-voc-ga-onlinefunction",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://pid.geoscience.gov.au/def/voc/ga/onlinefunction/$1"
+  },
+  "ardc.def-voc-ga-protocoltype": {
+    "authority": "ardc",
+    "id": "ardc.def-voc-ga-protocoltype",
+    "name": "Protocol Type",
+    "prefix": "def-voc-ga-protocoltype",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://pid.geoscience.gov.au/def/voc/ga/protocoltype/$1"
+  },
+  "ardc.def-voc-ga-servicetype": {
+    "authority": "ardc",
+    "id": "ardc.def-voc-ga-servicetype",
+    "name": "Service Type",
+    "prefix": "def-voc-ga-servicetype",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://pid.geoscience.gov.au/def/voc/ga/servicetype/$1"
+  },
+  "ardc.def-voc-neii-neii-srs-name-http-www-opengis-net-def-crs-epsg-0": {
+    "authority": "ardc",
+    "id": "ardc.def-voc-neii-neii-srs-name-http-www-opengis-net-def-crs-epsg-0",
+    "name": "NEII SRS Name",
+    "prefix": "def-voc-neii-neii-srs-name-http-www-opengis-net-def-crs-epsg-0",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://neii.gov.au/def/voc/NEII/neii-srs-name/http/www.opengis.net/def/crs/EPSG/0/$1"
   },
   "ardc.definitions-for-9am-and-3pm-climate-statistics": {
     "authority": "ardc",
@@ -810,6 +918,15 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "http://resource.geosciml.org/classifier/cgi/descriptionpurpose/$1"
+  },
+  "ardc.description-type-schema": {
+    "authority": "ardc",
+    "id": "ardc.description-type-schema",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "description-type-schema",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/description.type.schema/$1"
   },
   "ardc.detector-intensity-unit": {
     "authority": "ardc",
@@ -943,6 +1060,15 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "http://resource.geosciml.org/classifier/cgi/end-use-potential/$1"
+  },
+  "ardc.env-nea-alum8-get": {
+    "authority": "ardc",
+    "id": "ardc.env-nea-alum8-get",
+    "name": "ALUM v8 to IUCN GET EFG crosswalk",
+    "prefix": "env-nea-alum8-get",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://w3id.org/env/nea/alum8-get/$1"
   },
   "ardc.environmental-impact": {
     "authority": "ardc",
@@ -1309,6 +1435,24 @@
     "subjects": [],
     "uri_format": "http://www.neii.gov.au/def/voc/GW/groundwater-dependent-ecosystems-atlas/$1"
   },
+  "ardc.identifier-license": {
+    "authority": "ardc",
+    "id": "ardc.identifier-license",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "identifier-license",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/identifier.license/$1"
+  },
+  "ardc.identifier-owner-servicepoint": {
+    "authority": "ardc",
+    "id": "ardc.identifier-owner-servicepoint",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "identifier-owner-servicepoint",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/identifier.owner.servicePoint/$1"
+  },
   "ardc.igsn-codelist": {
     "authority": "ardc",
     "description": "This is a profile of the IGSN Codelist created by Geoscience Australia. It is a Semantic Web version of the IGSN XML enumeration codelists that has been made to enable the use of the codelist terms with Semantic Web data models, such as the IGSN ontology employed by Geoscience Australia (GA) to describe physical samples in the GA Samples Register. This codelist and the IGSN ontology act as a bridge between the XML-based IGSN descriptive metadata and general Semantic Web ontologies for samples metadata, such as SOSA.",
@@ -1454,6 +1598,15 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "http://gnafld.net/def/gnaf/code/LocalityTypes#$1"
+  },
+  "ardc.ltu": {
+    "authority": "ardc",
+    "id": "ardc.ltu",
+    "name": "APPN La Trobe University",
+    "prefix": "ltu",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "http://id.plantphenomics.org.au/LTU/$1"
   },
   "ardc.mapping-frame-all-concepts": {
     "authority": "ardc",
@@ -1805,6 +1958,15 @@
     "subjects": [],
     "uri_format": "http://resource.geosciml.org/classifier/cgi/mappedfeatureobservationmethod/$1"
   },
+  "ardc.organisation-role-schema": {
+    "authority": "ardc",
+    "id": "ardc.organisation-role-schema",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "organisation-role-schema",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/organisation.role.schema/$1"
+  },
   "ardc.orientation-determination-method": {
     "authority": "ardc",
     "description": "This scheme specifies concepts used to describe the method used to determine the planar or linear orientation of a GeologicFeature (eg, the dip of a fault), as defined by the IUGS Commission for Geoscience Information (CGI) Geoscience Terminology Working Group. By extension, it includes all concepts in this conceptScheme, as well as concepts in any previous versions of the scheme. Designed for use in the determinationMethod property in GeoSciML GSML_PlanarOrientation and GSML_LinearOrientation elements.",
@@ -2004,6 +2166,24 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "https://w3id.org/auscope-geochemistry-network/geochemistry/reference-elevation/$1"
+  },
+  "ardc.relatedobject-category-id": {
+    "authority": "ardc",
+    "id": "ardc.relatedobject-category-id",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "relatedobject-category-id",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/relatedObject.category.id/$1"
+  },
+  "ardc.relatedobject-schemauri": {
+    "authority": "ardc",
+    "id": "ardc.relatedobject-schemauri",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "relatedobject-schemauri",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/relatedObject.schemaUri/$1"
   },
   "ardc.relative-operator": {
     "authority": "ardc",
@@ -2316,6 +2496,15 @@
     "source": "https://vocabs.ardc.edu.au/",
     "subjects": [],
     "uri_format": "http://www.neii.gov.au/def/voc/EPS/tidal-terminology/$1"
+  },
+  "ardc.traditionalknowledgenotice-schemauri": {
+    "authority": "ardc",
+    "id": "ardc.traditionalknowledgenotice-schemauri",
+    "name": "Research Activity Identifier (RAiD) Controlled Lists",
+    "prefix": "traditionalknowledgenotice-schemauri",
+    "source": "https://vocabs.ardc.edu.au/",
+    "subjects": [],
+    "uri_format": "https://vocabulary.raid.org/traditionalKnowledgeNotice.schemaUri/$1"
   },
   "ardc.tsunami-glossary-of-terms": {
     "authority": "ardc",

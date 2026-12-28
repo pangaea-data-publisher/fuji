@@ -380,13 +380,22 @@ class MetaDataCollector:
     def getContentType(self):
         return self.content_type
 
-    def setLinkedNamespaces(self, meta_source):
+    @staticmethod
+    def merge_linked_namespaces(target, linked_namespaces):
+        """Adds linked namespaces to target. A namespace found as value once stays one ('as_value')."""
+        for namespace, entry in linked_namespaces.items():
+            if namespace not in target or (entry or {}).get("as_value"):
+                target[namespace] = entry
+
+    def setLinkedNamespaces(self, meta_source, as_value=True):
         """Return the Namespaces given the Internatiolized Resource Identifiers(IRIs)
 
         Parameters
         ----------
         meta_source:str or lst
+        as_value: the IRIs are values of properties, not types, schema locations ...
         """
+        found_namespaces = {}
         extractor = _get_url_extractor()
         found_urls = []
         lov_helper = LinkedVocabHelper(Preprocessor.get_linked_vocab_index())
@@ -399,7 +408,8 @@ class MetaDataCollector:
                 if isinstance(url, str):
                     found_lov = lov_helper.get_linked_vocab_by_iri(url)
                     if found_lov:
-                        self.linked_namespaces[found_lov.get("namespace")] = found_lov
+                        found_namespaces[found_lov.get("namespace")] = {**found_lov, "as_value": as_value}
+            self.merge_linked_namespaces(self.linked_namespaces, found_namespaces)
 
     def set_auth_token(self, authtoken, authtokentype):
         self.auth_token = authtoken

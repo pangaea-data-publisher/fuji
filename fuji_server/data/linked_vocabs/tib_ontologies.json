@@ -1,4 +1,13 @@
 {
+  "tib.3-2-1-schema-datatype": {
+    "authority": "tib",
+    "id": "tib.3-2-1-schema-datatype",
+    "name": "QUDT SCHEMA - Datatypes",
+    "prefix": "3-2-1-schema-datatype",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "http://qudt.org/3.2.1/schema/datatype/$1"
+  },
   "tib.acsubtype": {
     "authority": "tib",
     "description": "Controlled vocabulary for the Audubon Core term subtype",
@@ -619,6 +628,15 @@
     "subjects": [],
     "uri_format": "http://purls.helmholtz-metadaten.de/mwo#$1"
   },
+  "tib.obo-msio-owl": {
+    "authority": "tib",
+    "id": "tib.obo-msio-owl",
+    "name": "Metabolomics Standards Initiative Ontology (MSIO)",
+    "prefix": "obo-msio-owl",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "http://purl.obolibrary.org/obo/msio.owl/$1"
+  },
   "tib.oboecharacteristics": {
     "authority": "tib",
     "description": "This ontology contains general terms for (physical) characteristics that are measured either quantitatively or qualitatively.",
@@ -629,6 +647,33 @@
     "source": "https://terminology.tib.eu/",
     "subjects": [],
     "uri_format": "http://ecoinformatics.org/oboe/oboe.1.2/oboe-characteristics.owl#$1"
+  },
+  "tib.odo-ecso8-owl": {
+    "authority": "tib",
+    "id": "tib.odo-ecso8-owl",
+    "name": "The Ecosystems Ontology",
+    "prefix": "odo-ecso8-owl",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "http://purl.dataone.org/odo/ECSO8.owl/$1"
+  },
+  "tib.ontology": {
+    "authority": "tib",
+    "id": "tib.ontology",
+    "name": "NFDIcore Ontology",
+    "prefix": "ontology",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "https://nfdi.fiz-karlsruhe.de/ontology/$1"
+  },
+  "tib.rdf-2018-01-01-core": {
+    "authority": "tib",
+    "id": "tib.rdf-2018-01-01-core",
+    "name": "PhySH - Physics Subject Headings",
+    "prefix": "rdf-2018-01-01-core",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "https://physh.org/rdf/2018/01/01/core/$1"
   },
   "tib.sargon.2": {
     "authority": "tib",
@@ -677,6 +722,24 @@
     "subjects": [],
     "uri_format": "http://www.semanticweb.org/stu/ontologies/2024/9/sargon2#$1"
   },
+  "tib.schema-brickshape": {
+    "authority": "tib",
+    "id": "tib.schema-brickshape",
+    "name": "Brick Ontology",
+    "prefix": "schema-brickshape",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "https://brickschema.org/schema/BrickShape/$1"
+  },
+  "tib.schema-cso": {
+    "authority": "tib",
+    "id": "tib.schema-cso",
+    "name": "Computer Science Ontology",
+    "prefix": "schema-cso",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "http://cso.kmi.open.ac.uk/schema/cso/$1"
+  },
   "tib.sim": {
     "authority": "tib",
     "description": "Dislocation Simulation and Model Ontology.",
@@ -722,6 +785,24 @@
     "subjects": [],
     "uri_format": "http://zbw.eu/stw/$1"
   },
+  "tib.tib-datacite-class": {
+    "authority": "tib",
+    "id": "tib.tib-datacite-class",
+    "name": "DataCite Metadata Schema 4.7",
+    "prefix": "tib-datacite-class",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tib/datacite/class/$1"
+  },
+  "tib.tib-datacite-property": {
+    "authority": "tib",
+    "id": "tib.tib-datacite-property",
+    "name": "DataCite Metadata Schema 4.7",
+    "prefix": "tib-datacite-property",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "https://w3id.org/tib/datacite/property/$1"
+  },
   "tib.tsrto": {
     "authority": "tib",
     "description": "Tensile Stress Relaxation Test Ontology (TSRTO) has been developed for representing the tensile stress relaxation testing process, testing equipment requirements, test pieces characteristics, and related testing parameters and their measurement procedure according to DIN EN ISO 10319-1 standard.",
@@ -744,6 +825,24 @@
     "subjects": [],
     "uri_format": "https://gitlab.com/kupferdigital/process-graphs/tensile-test/$1"
   },
+  "tib.voc-afo-merged-rec-2026-03-merged-without-qudt-and-inferred": {
+    "authority": "tib",
+    "id": "tib.voc-afo-merged-rec-2026-03-merged-without-qudt-and-inferred",
+    "name": "Allotrope Foundation Ontology Merged Without QUDT And Inferred (REC/2025/03)",
+    "prefix": "voc-afo-merged-rec-2026-03-merged-without-qudt-and-inferred",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "http://purl.allotrope.org/voc/afo/merged/REC/2026/03/merged-without-qudt-and-inferred/$1"
+  },
+  "tib.vocab-datatype": {
+    "authority": "tib",
+    "id": "tib.vocab-datatype",
+    "name": "QUDT Vocabulary of Datatypes v3.2.1",
+    "prefix": "vocab-datatype",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "http://qudt.org/vocab/datatype/$1"
+  },
   "tib.vto": {
     "authority": "tib",
     "description": "Vickers Test Ontology (VTO) has been developed for representing the Vickers testing process, testing equipment requirements, test pieces characteristics, and related testing parameters and their measurement procedure according to DIN EN ISO 6507-1 standard.",
@@ -754,5 +853,14 @@
     "source": "https://terminology.tib.eu/",
     "subjects": [],
     "uri_format": "https://w3id.org/pmd/vto/$1"
+  },
+  "tib.wiki-property": {
+    "authority": "tib",
+    "id": "tib.wiki-property",
+    "name": "Ontology of the historical German-language nomenclature for offices and professions | OhdAB",
+    "prefix": "wiki-property",
+    "source": "https://terminology.tib.eu/",
+    "subjects": [],
+    "uri_format": "http://database.factgrid.de/wiki/Property:$1"
   }
 }

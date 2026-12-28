@@ -1,4 +1,14 @@
 {
+  "fuji.algaebase": {
+    "homepage": "https://www.algaebase.org/",
+    "id": "fuji.algaebase",
+    "name": "AlgaeBase",
+    "prefix": "algaebase",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "https://www.algaebase.org/search/species/detail/?species_id=$1"
+  },
   "fuji.bioschemas.profiles": {
     "homepage": "https://bioschemas.org/",
     "id": "fuji.bioschemas.profiles",
@@ -32,6 +42,36 @@
     ],
     "uri_format": "https://bioschemas.org/types/$1"
   },
+  "fuji.chebi.identifiers": {
+    "homepage": "https://www.ebi.ac.uk/chebi/",
+    "id": "fuji.chebi.identifiers",
+    "name": "ChEBI",
+    "prefix": "chebi",
+    "subjects": [
+      "chemical sciences"
+    ],
+    "uri_format": "http://identifiers.org/CHEBI:$1"
+  },
+  "fuji.chebi.identifiers.path": {
+    "homepage": "https://www.ebi.ac.uk/chebi/",
+    "id": "fuji.chebi.identifiers.path",
+    "name": "ChEBI",
+    "prefix": "chebi",
+    "subjects": [
+      "chemical sciences"
+    ],
+    "uri_format": "http://identifiers.org/chebi/CHEBI:$1"
+  },
+  "fuji.chebi.search": {
+    "homepage": "https://www.ebi.ac.uk/chebi/",
+    "id": "fuji.chebi.search",
+    "name": "ChEBI",
+    "prefix": "chebi",
+    "subjects": [
+      "chemical sciences"
+    ],
+    "uri_format": "https://www.ebi.ac.uk/chebi/CHEBI:$1"
+  },
   "fuji.cmso": {
     "id": "fuji.cmso",
     "name": "Computational Material Sample Ontology (CMSO)",
@@ -46,6 +86,24 @@
       "science and technology studies"
     ],
     "uri_format": "http://data.europa.eu/8mn/euroscivoc/$1"
+  },
+  "fuji.finto.yso": {
+    "homepage": "https://finto.fi/",
+    "id": "fuji.finto.yso",
+    "name": "General Finnish Ontology (YSO) and other Finto ontologies",
+    "prefix": "finto",
+    "subjects": [],
+    "uri_format": "http://www.yso.fi/onto/$1"
+  },
+  "fuji.fishbase": {
+    "homepage": "https://www.fishbase.se/",
+    "id": "fuji.fishbase",
+    "name": "FishBase",
+    "prefix": "fishbase",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "https://www.fishbase.se/summary/$1"
   },
   "fuji.gcmd": {
     "homepage": "https://www.earthdata.nasa.gov/data/tools/gcmd-keyword-viewer",
@@ -67,6 +125,16 @@
       "earth and related environmental sciences"
     ],
     "uri_format": "http://gcmdservices.gsfc.nasa.gov/kms/concept/$1"
+  },
+  "fuji.goldbook": {
+    "homepage": "https://goldbook.iupac.org/",
+    "id": "fuji.goldbook",
+    "name": "IUPAC Gold Book Compendium of Chemical Terminology",
+    "prefix": "goldbook",
+    "subjects": [
+      "chemical sciences"
+    ],
+    "uri_format": "https://doi.org/10.1351/goldbook.$1"
   },
   "fuji.hasset": {
     "id": "fuji.hasset",
@@ -98,6 +166,54 @@
     ],
     "uri_format": "http://pid.geoscience.gov.au/def/ont/ga/igsn#$1"
   },
+  "fuji.itis.lsid": {
+    "homepage": "https://www.itis.gov/",
+    "id": "fuji.itis.lsid",
+    "name": "Integrated Taxonomic Information System (ITIS)",
+    "prefix": "itis",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "urn:lsid:itis.gov:itis_tsn:$1"
+  },
+  "fuji.loterre": {
+    "homepage": "https://www.loterre.fr/",
+    "id": "fuji.loterre",
+    "name": "Loterre terminologies",
+    "prefix": "loterre",
+    "subjects": [],
+    "uri_format": "http://data.loterre.fr/ark:/67375/$1"
+  },
+  "fuji.lpsn.genus": {
+    "homepage": "https://lpsn.dsmz.de/",
+    "id": "fuji.lpsn.genus",
+    "name": "List of Prokaryotic names with Standing in Nomenclature (LPSN)",
+    "prefix": "lpsn",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "https://lpsn.dsmz.de/genus/$1"
+  },
+  "fuji.lpsn.species": {
+    "homepage": "https://lpsn.dsmz.de/",
+    "id": "fuji.lpsn.species",
+    "name": "List of Prokaryotic names with Standing in Nomenclature (LPSN)",
+    "prefix": "lpsn",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "https://lpsn.dsmz.de/species/$1"
+  },
+  "fuji.marineregions": {
+    "homepage": "https://www.marineregions.org/",
+    "id": "fuji.marineregions",
+    "name": "Marine Regions Gazetteer",
+    "prefix": "marineregions",
+    "subjects": [
+      "earth and related environmental sciences"
+    ],
+    "uri_format": "http://marineregions.org/mrgid/$1"
+  },
   "fuji.meta-share": {
     "id": "fuji.meta-share",
     "name": "META-SHARE ontology",
@@ -120,6 +236,16 @@
     ],
     "uri_format": "http://www.ics.forth.gr/isl/ontology/MarineTLO/$1"
   },
+  "fuji.paleobiodb": {
+    "homepage": "https://paleobiodb.org/",
+    "id": "fuji.paleobiodb",
+    "name": "Paleobiology Database",
+    "prefix": "paleobiodb",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=$1"
+  },
   "fuji.pldo": {
     "id": "fuji.pldo",
     "name": "Planar Defect Ontology (PLDO)",
@@ -131,6 +257,16 @@
     "name": "Point Defects Ontology (PODO)",
     "prefix": "podo",
     "uri_format": "https://purls.helmholtz-metadaten.de/cdos/podo/$1"
+  },
+  "fuji.powo": {
+    "homepage": "https://powo.science.kew.org/",
+    "id": "fuji.powo",
+    "name": "Plants of the World Online (POWO)",
+    "prefix": "powo",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "https://powo.science.kew.org/taxon/$1"
   },
   "fuji.qudt": {
     "homepage": "http://qudt.org",
@@ -146,6 +282,16 @@
     "prefix": "qudt",
     "sameas": "fuji.qudt",
     "uri_format": "http://qudt.org/2.1/vocab/$1"
+  },
+  "fuji.wfo": {
+    "homepage": "http://www.worldfloraonline.org/",
+    "id": "fuji.wfo",
+    "name": "World Flora Online",
+    "prefix": "wfo",
+    "subjects": [
+      "biological sciences"
+    ],
+    "uri_format": "http://www.worldfloraonline.org/taxon/$1"
   },
   "fuji.wikidata": {
     "id": "fuji.wikidata",

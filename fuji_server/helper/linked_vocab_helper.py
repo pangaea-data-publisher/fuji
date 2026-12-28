@@ -21,10 +21,12 @@ class LinkedVocabIndex:
 
     DEFAULT_REASON = "no semantic resource"  # of non-vocabularies given without reason
 
-    def __init__(self, entries=(), non_vocabularies=()):
+    def __init__(self, entries=(), non_vocabularies=(), value_only=()):
         """non_vocabularies: registered namespaces which are no semantic resources (metadata schemas, databases),
         {namespace: reason} or only the namespaces;
-        their entries stay in the index, see LinkedVocabHelper.get_linked_vocab_by_iri(vocabularies_only=True)"""
+        their entries stay in the index, see LinkedVocabHelper.get_linked_vocab_by_iri(vocabularies_only=True)
+        value_only: those non-vocabularies (schemas) which count if a term of them is used as value"""
+        self.value_only = {normalize(namespace) for namespace in value_only}
         self.entries = list(entries)
         if not isinstance(non_vocabularies, dict):
             non_vocabularies = dict.fromkeys(non_vocabularies, self.DEFAULT_REASON)
@@ -60,6 +62,10 @@ class LinkedVocabIndex:
         """Why this entry is no semantic resource (section of non_vocabulary_namespaces.txt); None: it is one"""
         return self.non_vocabularies.get(normalize(entry["namespace"]))
 
+    def counts_as_value(self, entry):
+        """True for schemas which are semantic resources if a term of them is the value of a property"""
+        return normalize(entry["namespace"]) in self.value_only
+
     def __len__(self):
         return len(self.entries)
 
@@ -68,20 +74,11 @@ class LinkedVocabHelper:
     fuji_server_dir = Path(__file__).parent.parent  # project_root
     linked_vocabs_dir = fuji_server_dir / "data/linked_vocabs"
     non_vocabularies_file = fuji_server_dir / "data/non_vocabulary_namespaces.txt"
-    # prefixes and domains of identifier registries: some ontology registries list them, but they are no vocabularies
+    ignored_hosts_file = fuji_server_dir / "data/ignored_hosts.txt"
+    # prefixes of identifier registries: some ontology registries list them, but they are no vocabularies
     IGNORE_PREFIXES = {"orcid", "doi", "isni", "ror", "wikipedia", "github", "arxiv"}
-    IGNORE_DOMAINS = (
-        "orcid.org",
-        "doi.org",
-        "ror.org",
-        "zenodo.org",
-        "isni.org",
-        "github.com",
-        "arxiv.org",
-        "fairsharing.org",
-        "nbn-resolving.org",
-    )
 
+    _ignored_hosts = None  # (hosts, exceptions) of ignored_hosts.txt
     _default_index = None
     _default_lock = threading.Lock()
 
@@ -108,23 +105,48 @@ class LinkedVocabHelper:
         return registries
 
     @classmethod
-    def load_non_vocabularies(cls):
-        """{namespace: reason} of non_vocabulary_namespaces.txt: one namespace per line, lines starting with '#' are
-        comments, a comment '# [reason]' gives the reason of the namespaces below it"""
-        namespaces, reason = {}, LinkedVocabIndex.DEFAULT_REASON
+    def _read_non_vocabularies(cls):
+        """(namespace, reason, value_only) of non_vocabulary_namespaces.txt: one namespace per line, lines starting
+        with '#' are comments, a comment '# [reason]' gives the reason of the namespaces below it, followed by
+        'if not used as value' if they count as values"""
+        reason, value_only = LinkedVocabIndex.DEFAULT_REASON, False
         with open(cls.non_vocabularies_file, encoding="utf-8") as f:
             for line in map(str.strip, f):
                 if line.startswith("#"):
-                    section = re.match(r"#\s*\[(.+)\]", line)
-                    reason = section[1].strip() if section else reason
+                    section = re.match(r"#\s*\[(.+)\]\s*(if not used as value)?", line)
+                    if section:
+                        reason, value_only = section[1].strip(), bool(section[2])
                 elif line:
-                    namespaces[line] = reason
-        return namespaces
+                    yield line, reason, value_only
+
+    @classmethod
+    def load_non_vocabularies(cls):
+        """{namespace: reason} of non_vocabulary_namespaces.txt"""
+        return {namespace: reason for namespace, reason, _value_only in cls._read_non_vocabularies()}
+
+    @classmethod
+    def load_value_only(cls):
+        """Namespaces of non_vocabulary_namespaces.txt which count if a term of them is used as value"""
+        return {namespace for namespace, _reason, value_only in cls._read_non_vocabularies() if value_only}
+
+    @classmethod
+    def load_ignored_hosts(cls):
+        """(hosts, namespaces on such hosts which count nevertheless) of ignored_hosts.txt"""
+        if cls._ignored_hosts is None:
+            lines = [line.strip() for line in cls.ignored_hosts_file.read_text(encoding="utf-8").splitlines()]
+            lines = [line for line in lines if line and not line.startswith("#")]
+            hosts = tuple(line.lower() for line in lines if not line.startswith("!"))
+            cls._ignored_hosts = (hosts, tuple(normalize(line[1:].strip()) for line in lines if line.startswith("!")))
+        return cls._ignored_hosts
 
     @classmethod
     def is_ignored_domain(cls, uri_format):
+        """True for namespaces on the hosts of ignored_hosts.txt, except those of the vocabularies listed there"""
+        hosts, exceptions = cls.load_ignored_hosts()
         host = (urllib.parse.urlsplit(uri_format).hostname or "").lower()
-        return any(host == domain or host.endswith("." + domain) for domain in cls.IGNORE_DOMAINS)
+        if not any(host == ignored or host.endswith("." + ignored) for ignored in hosts):
+            return False
+        return not normalize(uri_format.split("$1")[0]).startswith(exceptions)
 
     @classmethod
     def registry_entries(cls, registries):
@@ -157,7 +179,7 @@ class LinkedVocabHelper:
 
     @classmethod
     def build_index(cls, registries):
-        index = LinkedVocabIndex(cls.registry_entries(registries), cls.load_non_vocabularies())
+        index = LinkedVocabIndex(cls.registry_entries(registries), cls.load_non_vocabularies(), cls.load_value_only())
         logger.info("Linked vocabularies: %s entries, %s namespaces", len(index), len(index.namespaces))
         return index
 
