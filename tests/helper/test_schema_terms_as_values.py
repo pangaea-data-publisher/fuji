@@ -25,6 +25,11 @@ PREFIXES = """
 @prefix spdx: <http://spdx.org/rdf/terms#> .
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix schemas: <https://schema.org/> .
 <http://example.org/d> a dcat:Dataset ;
 """
 SPDX = "http://spdx.org/rdf/terms"
@@ -72,8 +77,37 @@ def test_schema_terms(turtle, expected):
     assert counted_namespaces(turtle) == expected
 
 
+@pytest.mark.parametrize(
+    "turtle",
+    [
+        "rdfs:subClassOf bf:Work .",
+        "rdfs:subPropertyOf bf:title .",
+        "rdfs:domain bf:Work ; rdfs:range bf:Work .",
+        "owl:equivalentClass bf:Work .",
+        "owl:disjointWith bf:Work .",
+        "rdfs:domain [ owl:unionOf (bf:Work bf:Instance) ] .",
+        "rdfs:subClassOf [ a owl:Restriction ; owl:onProperty bf:title ; owl:someValuesFrom bf:Title ] .",
+        "schema:additionalType bf:Work .",
+        "schemas:additionalType bf:Work .",
+    ],
+)
+def test_axioms_are_no_values(turtle):
+    """An ontology which is built on a schema does not use its terms as values."""
+    assert counted_namespaces(turtle) == set()
+
+
+def test_lists_of_values_count():
+    assert counted_namespaces("dct:type (bf:Dataset bf:Text) .") == {BIBFRAME}
+
+
+def test_cyclic_list():
+    assert counted_namespaces("owl:unionOf _:a . _:a rdf:first bf:Work ; rdf:rest _:a .") == set()
+
+
 def test_vocabularies_count_everywhere():
     for turtle in (
+        "rdfs:subClassOf <http://purl.obolibrary.org/obo/ENVO_00000015> .",
+        "rdfs:domain [ owl:unionOf (<http://purl.obolibrary.org/obo/ENVO_00000015>) ] .",
         "a <http://purl.obolibrary.org/obo/ENVO_00000015> .",
         "dct:subject <http://purl.obolibrary.org/obo/ENVO_00000015> .",
     ):

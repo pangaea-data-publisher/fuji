@@ -52,7 +52,19 @@ DCAT_NS = Namespace("http://www.w3.org/ns/dcat#")
 OWL_NS = Namespace("http://www.w3.org/2002/07/owl#")
 # vocabularies as a whole (see get_ontology_metadata): treated like a schema.org CreativeWork (DefinedTermSet)
 ONTOLOGY_TYPES = frozenset({OWL_NS.Ontology, SKOS.ConceptScheme, SKOS.Collection})
-# their objects name types and the schemas used, they are no values from a vocabulary
+# OWL axioms with a list of classes or properties
+SCHEMA_LIST_PREDICATES = frozenset(
+    {
+        OWL_NS.unionOf,
+        OWL_NS.intersectionOf,
+        OWL_NS.disjointUnionOf,
+        OWL_NS.members,
+        OWL_NS.propertyChainAxiom,
+        OWL_NS.hasKey,
+    }
+)
+# their objects name types, the schemas used or the classes and properties an ontology is built on (axioms),
+# they are no values from a vocabulary
 SCHEMA_PREDICATES = frozenset(
     {
         RDF.type,
@@ -62,6 +74,24 @@ SCHEMA_PREDICATES = frozenset(
         SCHEMA_HTTP.conformsTo,
         OWL_NS.imports,
         rdflib.URIRef("http://rdfs.org/ns/void#vocabulary"),
+        SCHEMA_HTTP.additionalType,
+        rdflib.URIRef("https://schema.org/additionalType"),
+        RDFS.subClassOf,
+        RDFS.subPropertyOf,
+        RDFS.domain,
+        RDFS.range,
+        OWL_NS.equivalentClass,
+        OWL_NS.equivalentProperty,
+        OWL_NS.disjointWith,
+        OWL_NS.propertyDisjointWith,
+        OWL_NS.complementOf,
+        OWL_NS.inverseOf,
+        OWL_NS.onProperty,
+        OWL_NS.onClass,
+        OWL_NS.onDataRange,
+        OWL_NS.onDatatype,
+        OWL_NS.allValuesFrom,
+        OWL_NS.someValuesFrom,
     }
 )
 
@@ -182,12 +212,27 @@ class MetaDataCollectorRdf(MetaDataCollector):
         self.remote_dcat_distributions = {}
         self.preloaded_response = response
 
+    @staticmethod
+    def _schema_list_nodes(graph):
+        """Nodes of the RDF lists of OWL axioms, e.g. rdfs:domain [ owl:unionOf (bf:Work bf:Instance) ]"""
+        nodes = set()
+        pending = [node for predicate in SCHEMA_LIST_PREDICATES for node in graph.objects(None, predicate)]
+        while pending:
+            node = pending.pop()
+            if node not in nodes and node != RDF.nil:
+                nodes.add(node)
+                pending.extend(graph.objects(node, RDF.rest))
+        return nodes
+
     def getAllURIS(self, graph):
-        """URIs of the objects -> (values of properties, others: types and the schemas the metadata conform to)"""
+        """URIs of the objects -> (values of properties, others: types, axioms and the schemas the metadata conform
+        to)"""
         values, others = set(), set()
-        for _subject, predicate, link in graph:
+        schema_list_nodes = self._schema_list_nodes(graph)
+        for subject, predicate, link in graph:
             if isinstance(link, rdflib.term.URIRef):
-                (others if predicate in SCHEMA_PREDICATES else values).add(str(link))
+                is_schema = predicate in SCHEMA_PREDICATES or (predicate == RDF.first and subject in schema_list_nodes)
+                (others if is_schema else values).add(str(link))
         return sorted(values), sorted(others - values)
 
     def set_graph_linked_namespaces(self, graph):
