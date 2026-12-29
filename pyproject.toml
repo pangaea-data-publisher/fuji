@@ -4,8 +4,8 @@ requires = ["hatchling"]
 
 [project]
 authors = [
-  {name = "Robert Huber", email = "rhuber@marum.de"},
-  {name = "Anusuriya Devaraju", email = "anusuriya.devaraju@googlemail.com"}
+  { name = "Robert Huber", email = "rhuber@marum.de" },
+  { name = "Anusuriya Devaraju", email = "anusuriya.devaraju@googlemail.com" }
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
